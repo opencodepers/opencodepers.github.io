@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream — opencodepers</title>
+<meta name="description" content="Stream by opencodepers: a fast, native SOP workspace for procedural 3D paired with a 3D motion marketing showcase.">
+<meta property="og:title" content="Stream — opencodepers">
+<meta property="og:description" content="Stream by opencodepers: a fast, native SOP workspace for procedural 3D paired with a 3D motion marketing showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/meridian.css">
+</head>
+<body data-page="projects" data-base="../">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="hz"><rect width="56" height="56" fill="#fff"/><rect y="26" width="56" height="4" fill="#000"/></mask>
+    <symbol id="mark" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="currentColor" mask="url(#hz)"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="opencodepers home"><svg aria-hidden="true"><use href="#mark"/></svg>opencodepers</a>
+    <nav aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html" class="on" aria-current="page">Projects</a>
+      <a href="../about.html">About</a>
+      <a href="../connect.html">Connect</a>
+    </nav>
+    <div class="top-actions">
+      <button class="tbtn" type="button" data-open-pal aria-label="Open command palette">⌘K</button>
+      <button class="tbtn" type="button" id="theme" aria-label="Toggle theme">Light / Dark</button>
+      <button class="tbtn menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mnav">Menu</button>
+    </div>
+  </div>
+</header>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<nav class="mnav" id="mnav" aria-label="Mobile navigation">
+  <a href="../index.html">Home <span>01</span></a>
+  <a href="../projects.html" class="on">Projects <span>02</span></a>
+  <a href="../about.html">About <span>03</span></a>
+  <a href="../connect.html">Connect <span>04</span></a>
+  <a href="https://github.com/opencodepers" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+</nav>
+
+<main id="main">
+  <!-- VERTICAL: Project Hero -->
+  <section class="hero compact" data-repo-status="Stream">
+    <div class="wrap">
+      <div class="hero-kicker">
+        <a class="label" href="../projects.html" style="text-decoration:none;color:var(--muted)">← Projects</a>
+        <span class="label">/ Stream</span>
+        <span class="status-tag s"><span class="sq"></span>Shipped · Active</span>
+      </div>
+      <h1>Stream <i>3D</i></h1>
+      <div class="hero-actions">
+        <a class="btn btn-stream" href="https://github.com/opencodepers/Stream" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+        <a class="btn btn-secondary" href="../projects.html">All projects</a>
+      </div>
+      <div class="block-strip" aria-hidden="true">
+        <div class="block-cluster">
+          <span class="b-sq b-stream"></span>
+          <span class="b-sq lg b-orange"></span>
+          <span class="b-sq b-amber"></span>
+        </div>
+      </div>
+      <div class="meta">
+        <p>A fast, native SOP workspace for procedural 3D, paired with a 3D-motion marketing page featuring layered perspective and smooth GPU animation.</p>
+        <div><span class="label">Language · Stars</span><div class="v tabular"><span data-st-lang>Rust</span> · <span data-st-stars>5 ★</span></div></div>
+        <div><span class="label">Last Push</span><div class="v tabular" data-st-pushed>recent</div></div>
+        <div><span class="label">License</span><div class="v">MIT · Open Source</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORIZONTAL: Interactive 3D Stage & Motion Specimen Rail -->
+  <section class="sec" id="motion-stage" data-carousel>
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">01 · Motion Study</span>
+        <h2>Depth in motion.</h2>
+        <p>Tilt the 3D stage or swipe horizontally through Stream’s procedural network and UI verification studies.</p>
+        <div class="h-pin-controls" style="margin-top:20px">
+          <button class="icon-btn" type="button" data-carousel-prev aria-label="Previous study">←</button>
+          <span class="h-pin-counter" data-carousel-counter>01 / 03</span>
+          <button class="icon-btn" type="button" data-carousel-next aria-label="Next study">→</button>
+        </div>
+      </div>
+      <div class="body" data-stream-demo>
+        <div class="board rv">
+          <div class="cell full" style="min-height:360px;background-color:var(--bg);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:20px 20px">
+            <span class="label">Interactive 3D Stage · Move pointer or select angle</span>
+            <div class="stream-stage" data-stream-stage style="min-height:280px">
+              <div class="stream-rig" style="width:min(380px,86%)">
+                <div class="stream-layer l1">
+                  <span class="label">SOP / DOP / POP · −36px</span>
+                  <div class="stream-bars"><i></i><i style="width:42%"></i></div>
+                </div>
+                <div class="stream-layer l2">
+                  <span class="label" style="color:var(--accent-stream)">TOP / MAT / VOP · 0px</span>
+                  <div class="stream-bars"><i class="hi"></i><i></i></div>
+                </div>
+                <div class="stream-layer l3">
+                  <span class="label">Viewport · +36px</span>
+                  <div class="stream-bars"><i class="hi"></i><i style="width:76%"></i><i style="width:54%"></i></div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-stream btn-sm" type="button" data-stream-preset="default">Default angle</button>
+              <button class="btn btn-secondary btn-sm" type="button" data-stream-preset="tilt">Opposite tilt</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-stream-preset="flat">Flatten (0°)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="h-carousel-track rv" data-carousel-track tabindex="0" aria-label="Stream motion specimens">
+          <article class="h-slide">
+            <span class="label" style="color:var(--accent-stream)">Study 01 · Panes</span>
+            <h3>Twenty Native Panes</h3>
+            <p>Verified across SOP, DOP, POP, FEM, VOP, CHOP, LOP, COP, MAT, TOP, main, and viewport—including offscreen 1440×900 rasterised UI captures.</p>
+          </article>
+          <article class="h-slide">
+            <span class="label" style="color:var(--accent-stream)">Study 02 · Scheduling</span>
+            <h3>TOP Task Graph</h3>
+            <p>Work items, twelve scheduling nodes, and a dependency-ordered local queue with file caching backed by eighteen automated tests.</p>
+          </article>
+          <article class="h-slide">
+            <span class="label" style="color:var(--accent-stream)">Study 03 · Web Motion</span>
+            <h3>3D Marketing Layer</h3>
+            <p>Uses compositor-only <code>transform</code> and <code>opacity</code> curves (<code>cubic-bezier(.16, 1, .3, 1)</code>) with instant reduced-motion flattening.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERTICAL: Live Commits Explained -->
+  <section class="sec" id="commits">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">02 · Live Commits</span>
+        <h2>Recent Stream commits.</h2>
+        <p>Animated commit spotlight explaining recent changes pulled dynamically from <code>opencodepers/Stream</code>.</p>
+      </div>
+      <div class="body">
+        <div class="commit-explainer rv" data-commit-feed="Stream">
+          <div class="commit-stage-bar">
+            <span class="label" style="color:var(--accent-stream)">opencodepers/Stream · Commits</span>
+            <div class="commit-stage-controls">
+              <button class="btn btn-ghost btn-sm" type="button" data-commit-play>Pause</button>
+              <button class="icon-btn" type="button" data-commit-prev aria-label="Previous commit" style="width:34px;height:34px">←</button>
+              <span class="h-pin-counter" data-commit-counter>01 / 05</span>
+              <button class="icon-btn" type="button" data-commit-next aria-label="Next commit" style="width:34px;height:34px">→</button>
+            </div>
+          </div>
+          <div class="commit-spotlight" data-commit-spotlight aria-live="polite"></div>
+          <div class="commit-timer" aria-hidden="true"><i data-commit-timer style="background:var(--accent-stream)"></i></div>
+          <div class="commit-list" data-commit-list></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERTICAL: Case Study Breakdown -->
+  <section class="sec" id="architecture">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">03 · Architecture</span>
+        <h2>Specs &amp; design.</h2>
+        <p>Core engineering pillars behind Stream’s procedural workspace and marketing presentation.</p>
+      </div>
+      <div class="body">
+        <div class="rv">
+          <div class="h">Project Specs</div>
+          <dl class="defs">
+            <dt>Repository</dt><dd><a href="https://github.com/opencodepers/Stream" target="_blank" rel="noopener noreferrer">https://github.com/opencodepers/Stream ↗</a></dd>
+            <dt>Core Language</dt><dd>Rust (Native Workspace) · HTML / CSS / JS (Marketing Showcase)</dd>
+            <dt>Author</dt><dd>cudic (@opencodepers) · MIT License</dd>
+            <dt>Key Systems</dt><dd>SOP / TOP / MAT node networks, offscreen UI rasteriser, 3D motion web layers</dd>
+          </dl>
+        </div>
+
+        <div class="rv" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line)">
+          <a class="btn btn-ghost" href="../projects.html">← Back to Projects</a>
+          <a class="btn btn-primary" href="./grove.html">Next project: Grove →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>cudic (@opencodepers) · England · Meridian design system</span>
+    <div class="f-links">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../about.html">About</a>
+      <a href="../connect.html">Connect</a>
+      <a href="https://github.com/opencodepers" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://discord.com/users/1553117800543821969" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://www.reddit.com/user/STRIUDER/" target="_blank" rel="noopener noreferrer">Reddit</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toasts" aria-live="polite"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="pal">
+    <input id="pin" placeholder="Jump to page or project…" autocomplete="off" aria-label="Search pages and projects">
+    <ul id="plist"></ul>
+  </div>
+</div>
+
+<script type="module" src="../assets/js/main.js"></script>
+</body>
+</html>

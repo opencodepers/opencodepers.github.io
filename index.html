@@ -1,19 +1,362 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#e9e9ec" />
-    <title>opencodepers — Building for the browser</title>
-    <meta name="description" content="opencodepers builds Cudic, a browser studio for making and playing small games, plus IronStorm, Kino and Orion. Projects that open in a tab." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>opencodepers — Portfolio</title>
+<meta name="description" content="Portfolio for cudic (opencodepers): procedural 3D tooling, real-time Rust graphics, and interactive web motion across Stream, Grove, and OpenEmber.">
+<meta property="og:title" content="opencodepers — Portfolio">
+<meta property="og:description" content="Portfolio for cudic (opencodepers): procedural 3D tooling, real-time Rust graphics, and interactive web motion across Stream, Grove, and OpenEmber.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/meridian.css">
+</head>
+<body data-page="home" data-base="./">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="hz"><rect width="56" height="56" fill="#fff"/><rect y="26" width="56" height="4" fill="#000"/></mask>
+    <symbol id="mark" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="currentColor" mask="url(#hz)"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./index.html" aria-label="opencodepers home"><svg aria-hidden="true"><use href="#mark"/></svg>opencodepers</a>
+    <nav aria-label="Primary">
+      <a href="./index.html" class="on" aria-current="page">Home</a>
+      <a href="./projects.html">Projects</a>
+      <a href="./about.html">About</a>
+      <a href="./connect.html">Connect</a>
+    </nav>
+    <div class="top-actions">
+      <button class="tbtn" type="button" data-open-pal aria-label="Open command palette">⌘K</button>
+      <button class="tbtn" type="button" id="theme" aria-label="Toggle theme">Light / Dark</button>
+      <button class="tbtn menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mnav">Menu</button>
+    </div>
+  </div>
+</header>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<nav class="mnav" id="mnav" aria-label="Mobile navigation">
+  <a href="./index.html" class="on">Home <span>01</span></a>
+  <a href="./projects.html">Projects <span>02</span></a>
+  <a href="./about.html">About <span>03</span></a>
+  <a href="./connect.html">Connect <span>04</span></a>
+  <a href="https://github.com/opencodepers" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+</nav>
+
+<main id="main">
+  <!-- VERTICAL: Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-kicker">
+        <span class="label">cudic · @opencodepers · England</span>
+      </div>
+      <h1>Procedural 3D &amp; <i>kinetic</i> craft.</h1>
+      <div class="hero-actions">
+        <a class="btn btn-ember btn-lg" href="./projects.html">Explore projects</a>
+        <a class="btn btn-secondary btn-lg" href="./connect.html">Connect</a>
+      </div>
+
+      <!-- Flat solid colour geometric strip sitting cleanly on the meta hairline -->
+      <div class="block-strip" aria-label="Project colour index">
+        <div class="block-cluster">
+          <a class="b-link" href="./projects/openember.html" data-tip="OpenEmber — Smoke & fire simulator" aria-label="OpenEmber — Smoke & fire simulator">
+            <span class="b-col"><span class="b-sq b-amber"></span><span class="b-sq b-orange"></span></span>
+            <span class="b-sq b-rot b-ember"></span>
+            <span class="b-sq b-amber"></span>
+          </a>
+          <a class="b-link" href="./projects/grove.html" data-tip="Grove — Procedural tree generator" aria-label="Grove — Procedural tree generator">
+            <span class="b-sq b-grove"></span>
+          </a>
+          <a class="b-link" href="./projects/stream.html" data-tip="Stream — Procedural 3D SOP workspace" aria-label="Stream — Procedural 3D SOP workspace">
+            <span class="b-sq lg b-stream"></span>
+          </a>
+        </div>
+        <div class="block-cluster">
+          <a class="b-link" href="#featured" aria-label="Jump to featured work">
+            <span class="b-col"><span class="b-sq sm b-amber"></span><span class="b-sq sm b-ember"></span></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="meta">
+        <p>Independent developer building native Rust graphics engines, procedural 3D tooling, and expressive web motion—shipping everything publicly on GitHub.</p>
+        <div><span class="label">Creator</span><div class="v">cudic · England</div></div>
+        <div><span class="label">GitHub</span><div class="v"><a href="https://github.com/opencodepers" target="_blank" rel="noopener noreferrer">github.com/opencodepers ↗</a></div></div>
+        <div><span class="label">Website</span><div class="v"><a href="https://cudic.vercel.app" target="_blank" rel="noopener noreferrer">cudic.vercel.app ↗</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERTICAL: Intro with sticky section rail -->
+  <section class="sec" id="intro">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">01 · Overview</span>
+        <h2>Two axes, live status.</h2>
+        <p>Scroll vertically for narrative and live commit history, then turn sideways to inspect Stream, Grove, and OpenEmber.</p>
+      </div>
+      <div class="body">
+        <p class="lede rv">From native Rust compute shaders to 3D web choreography—built openly with <span>verifiable code.</span></p>
+        <div class="rows rv">
+          <div><span class="n" style="color:var(--accent-stream)">01</span><b>Procedural 3D</b><p>Stream pairs a fast native Rust SOP workspace with a smooth 3D-motion marketing showcase.</p></div>
+          <div><span class="n" style="color:var(--accent-grove)">02</span><b>Botanical Systems</b><p>Grove generates procedural trees and plants in Rust + egui with interactive node graphs and LOD controls.</p></div>
+          <div><span class="n" style="color:var(--accent-ember)">03</span><b>GPU Simulation</b><p>OpenEmber is an upcoming real-time smoke and fire simulator powered by Rust and wgpu compute slabs.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORIZONTAL: Pinned Vertical-to-Horizontal Project Showcase -->
+  <section class="h-pin-section" id="featured" data-h-pin aria-label="Featured projects showcase">
+    <div class="h-pin-sticky">
+      <div class="wrap">
+        <div class="h-pin-top">
+          <div>
+            <span class="label">02 · Selected Work</span>
+            <h2>Three active projects.</h2>
+          </div>
+          <div class="h-pin-controls">
+            <button class="icon-btn" type="button" data-pin-prev aria-label="Previous project">←</button>
+            <span class="h-pin-counter" data-pin-counter>01 / 03</span>
+            <button class="icon-btn" type="button" data-pin-next aria-label="Next project">→</button>
+          </div>
+        </div>
+
+        <div class="h-pin-viewport" tabindex="0" aria-label="Projects horizontal rail">
+          <div class="h-pin-track">
+            <!-- Project 1: Stream -->
+            <article class="h-project-card" data-repo-status="Stream">
+              <div class="h-project-media">
+                <div class="stream-stage" data-stream-stage aria-label="Interactive 3D perspective preview for Stream">
+                  <div class="stream-rig">
+                    <div class="stream-layer l1">
+                      <span class="label">SOP · Network</span>
+                      <div class="stream-bars"><i></i><i style="width:45%"></i></div>
+                    </div>
+                    <div class="stream-layer l2">
+                      <span class="label" style="color:var(--accent-stream)">TOP · Scheduler</span>
+                      <div class="stream-bars"><i class="hi"></i><i></i></div>
+                    </div>
+                    <div class="stream-layer l3">
+                      <span class="label" style="color:var(--text)">Stream · 3D Motion</span>
+                      <div class="stream-bars"><i class="hi"></i><i style="width:82%"></i><i style="width:52%"></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="h-project-body">
+                <div>
+                  <div class="h-project-meta">
+                    <span class="label">01 · Procedural 3D &amp; Marketing</span>
+                    <span class="status-tag s"><span class="sq"></span>Shipped · Active</span>
+                  </div>
+                  <h3 class="h-project-title"><span class="sq-mark sq-stream"></span>Stream</h3>
+                  <p class="h-project-desc">A fast, native SOP workspace for procedural 3D alongside a 3D-motion marketing showcase with smooth animation across 20 panes.</p>
+                  <div class="h-project-status">
+                    <div class="st-row"><span class="st-key">Language · Stars</span><span class="st-val"><span data-st-lang>Rust</span> · <span data-st-stars>5 ★</span></span></div>
+                    <div class="st-row"><span class="st-key">Last push</span><span class="st-val" data-st-pushed>1m ago</span></div>
+                    <div class="st-row"><span class="st-key">Latest commit</span><span class="st-val" data-st-head style="max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">loading…</span></div>
+                  </div>
+                </div>
+                <div class="h-project-foot">
+                  <a class="btn btn-stream btn-sm" href="./projects/stream.html">View project</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/Stream" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 2: Grove -->
+            <article class="h-project-card" data-repo-status="grove">
+              <div class="h-project-media">
+                <div class="grove-grid" aria-hidden="true">
+                  <div class="grove-node span2">
+                    <span class="label">Grove · v0.1.0</span>
+                    <span class="mono" style="font-size:11px">Rust + egui</span>
+                  </div>
+                  <div class="grove-node">
+                    <span class="label">Mesh Builder</span>
+                    <div class="grove-line s"></div>
+                    <div class="grove-line"></div>
+                  </div>
+                  <div class="grove-node">
+                    <span class="label">Node Graph</span>
+                    <div class="grove-line"></div>
+                    <div class="grove-line s"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="h-project-body">
+                <div>
+                  <div class="h-project-meta">
+                    <span class="label">02 · Procedural Flora</span>
+                    <span class="status-tag g"><span class="sq"></span>Active · v0.1.0</span>
+                  </div>
+                  <h3 class="h-project-title"><span class="sq-mark sq-grove"></span>Grove</h3>
+                  <p class="h-project-desc">A free procedural tree and plant generator built with Rust and egui—combining parametric growth, mesh builders, LOD settings, and a node graph.</p>
+                  <div class="h-project-status">
+                    <div class="st-row"><span class="st-key">Language · Stars</span><span class="st-val"><span data-st-lang>Rust</span> · <span data-st-stars>0 ★</span></span></div>
+                    <div class="st-row"><span class="st-key">Last push</span><span class="st-val" data-st-pushed>recent</span></div>
+                    <div class="st-row"><span class="st-key">Latest commit</span><span class="st-val" data-st-head style="max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">loading…</span></div>
+                  </div>
+                </div>
+                <div class="h-project-foot">
+                  <a class="btn btn-grove btn-sm" href="./projects/grove.html">View project</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/grove" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 3: OpenEmber -->
+            <article class="h-project-card" data-repo-status="openember">
+              <div class="h-project-media">
+                <div class="ember-plate" aria-hidden="true">
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <span class="label" style="color:var(--accent-ember)">OpenEmber · wgpu</span>
+                    <span class="label">Coming soon</span>
+                  </div>
+                  <div class="ember-slabs">
+                    <div class="ember-slab">z0</div>
+                    <div class="ember-slab">z1</div>
+                    <div class="ember-slab">z2</div>
+                    <div class="ember-slab">z3</div>
+                  </div>
+                  <div class="ember-rule"></div>
+                  <span class="mono" style="font-size:12px;color:var(--muted)">Multi-slab fluid &amp; smoke solver</span>
+                </div>
+              </div>
+              <div class="h-project-body">
+                <div>
+                  <div class="h-project-meta">
+                    <span class="label">03 · Upcoming Simulator</span>
+                    <span class="status-tag e"><span class="sq"></span>Coming soon</span>
+                  </div>
+                  <h3 class="h-project-title"><span class="sq-mark sq-ember"></span>OpenEmber</h3>
+                  <p class="h-project-desc">A free, open-source real-time smoke and fire simulator in Rust and wgpu—currently building out multi-slab advection, curl, and divergence passes.</p>
+                  <div class="h-project-status">
+                    <div class="st-row"><span class="st-key">Language · Stars</span><span class="st-val"><span data-st-lang>Rust</span> · <span data-st-stars>0 ★</span></span></div>
+                    <div class="st-row"><span class="st-key">Last push</span><span class="st-val" data-st-pushed>recent</span></div>
+                    <div class="st-row"><span class="st-key">Latest commit</span><span class="st-val" data-st-head style="max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">loading…</span></div>
+                  </div>
+                </div>
+                <div class="h-project-foot">
+                  <a class="btn btn-ember btn-sm" href="./projects/openember.html">See roadmap</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="h-progress-rail" aria-hidden="true">
+          <div class="h-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERTICAL: Live Animated Commit Explainer -->
+  <section class="sec" id="commits">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">03 · Live Activity</span>
+        <h2>Latest commits, explained.</h2>
+        <p>Pulled dynamically from GitHub across OpenEmber, Stream, and Grove—with plain-language notes on what each commit changed.</p>
+      </div>
+      <div class="body">
+        <div class="commit-explainer rv" data-commit-feed="all">
+          <div class="commit-stage-bar">
+            <span class="label" style="color:var(--text)">Recent Commits</span>
+            <div class="commit-stage-controls">
+              <button class="btn btn-ghost btn-sm" type="button" data-commit-play>Pause</button>
+              <button class="icon-btn" type="button" data-commit-prev aria-label="Previous commit" style="width:34px;height:34px">←</button>
+              <span class="h-pin-counter" data-commit-counter>01 / 06</span>
+              <button class="icon-btn" type="button" data-commit-next aria-label="Next commit" style="width:34px;height:34px">→</button>
+            </div>
+          </div>
+          <div class="commit-spotlight" data-commit-spotlight aria-live="polite"></div>
+          <div class="commit-timer" aria-hidden="true"><i data-commit-timer></i></div>
+          <div class="commit-list" data-commit-list></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORIZONTAL: Skills & Tools Marquee -->
+  <section class="marquee-band" aria-label="Skills and tools">
+    <div class="wrap marquee-label">
+      <span class="label">04 · Tools &amp; Stack</span>
+      <a class="label" href="./about.html" style="text-decoration:none;color:var(--text)">Full toolkit →</a>
+    </div>
+    <div class="marquee">
+      <div class="marquee-track">
+        <div class="m-item"><span class="sq-mark sq-stream"></span>Rust &amp; Native Systems <span>Core</span></div>
+        <div class="m-item"><span class="sq-mark sq-ember"></span>wgpu &amp; Compute Shaders <span>OpenEmber</span></div>
+        <div class="m-item"><span class="sq-mark sq-grove"></span>egui &amp; Node Graphs <span>Grove</span></div>
+        <div class="m-item"><span class="sq-mark sq-stream"></span>SOP / TOP Procedural 3D <span>Stream</span></div>
+        <div class="m-item"><span class="sq-mark sq-amber"></span>3D Web Motion &amp; CSS <span>Kinetic</span></div>
+        <div class="m-item"><span class="sq-mark sq-grove"></span>LOD &amp; Mesh Builders <span>Geometry</span></div>
+        <div class="m-item"><span class="sq-mark sq-ember"></span>Fluid Slab Solvers <span>Simulation</span></div>
+        <div class="m-item" aria-hidden="true"><span class="sq-mark sq-stream"></span>Rust &amp; Native Systems <span>Core</span></div>
+        <div class="m-item" aria-hidden="true"><span class="sq-mark sq-ember"></span>wgpu &amp; Compute Shaders <span>OpenEmber</span></div>
+        <div class="m-item" aria-hidden="true"><span class="sq-mark sq-grove"></span>egui &amp; Node Graphs <span>Grove</span></div>
+        <div class="m-item" aria-hidden="true"><span class="sq-mark sq-stream"></span>SOP / TOP Procedural 3D <span>Stream</span></div>
+        <div class="m-item" aria-hidden="true"><span class="sq-mark sq-amber"></span>3D Web Motion &amp; CSS <span>Kinetic</span></div>
+        <div class="m-item" aria-hidden="true"><span class="sq-mark sq-grove"></span>LOD &amp; Mesh Builders <span>Geometry</span></div>
+        <div class="m-item" aria-hidden="true"><span class="sq-mark sq-ember"></span>Fluid Slab Solvers <span>Simulation</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERTICAL: Call to Action -->
+  <section class="sec" id="cta">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">05 · Connect</span>
+        <h2>Next step.</h2>
+        <p>Follow the repositories on GitHub or reach out directly to collaborate.</p>
+      </div>
+      <div class="body">
+        <p class="lede rv">Interested in procedural 3D, real-time shaders, or building <span>what comes next?</span></p>
+        <div class="rv" style="display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn btn-primary btn-lg" href="./connect.html">Start a conversation</a>
+          <a class="btn btn-secondary btn-lg" href="./about.html">Read story &amp; timeline</a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/opencodepers" target="_blank" rel="noopener noreferrer">github.com/opencodepers ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>cudic (@opencodepers) · England · Meridian design system</span>
+    <div class="f-links">
+      <a href="./index.html">Home</a>
+      <a href="./projects.html">Projects</a>
+      <a href="./about.html">About</a>
+      <a href="./connect.html">Connect</a>
+      <a href="https://github.com/opencodepers" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://discord.com/users/1553117800543821969" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://www.reddit.com/user/STRIUDER/" target="_blank" rel="noopener noreferrer">Reddit</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toasts" aria-live="polite"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="pal">
+    <input id="pin" placeholder="Jump to page or project…" autocomplete="off" aria-label="Search pages and projects">
+    <ul id="plist"></ul>
+  </div>
+</div>
+
+<script type="module" src="./assets/js/main.js"></script>
+</body>
 </html>

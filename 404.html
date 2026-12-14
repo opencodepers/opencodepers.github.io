@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — Page not found · opencodepers</title>
+<meta name="description" content="The requested page could not be found on opencodepers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/meridian.css">
+<style>
+  :root{--bg:#0B0B0C;--surface:#141415;--line:#26262A;--line-strong:#3A3A40;--text:#F4F4F5;--muted:#A1A1A9;--faint:#76767E;--brand:#F4F4F5;--on-brand:#0B0B0C;--accent-ember:#FA500F}
+  [data-theme="light"]{--bg:#FAFAFA;--surface:#FFFFFF;--line:#E4E4E7;--line-strong:#CFCFD4;--text:#1C1C1E;--muted:#52525B;--faint:#71717A;--brand:#1C1C1E;--on-brand:#FFFFFF}
+  body{font-family:"Inter",ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--text);margin:0}
+</style>
+</head>
+<body data-page="404" data-base="./">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="hz"><rect width="56" height="56" fill="#fff"/><rect y="26" width="56" height="4" fill="#000"/></mask>
+    <symbol id="mark" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="currentColor" mask="url(#hz)"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./index.html" aria-label="opencodepers home"><svg aria-hidden="true"><use href="#mark"/></svg>opencodepers</a>
+    <nav aria-label="Primary">
+      <a href="./index.html">Home</a>
+      <a href="./projects.html">Projects</a>
+      <a href="./about.html">About</a>
+      <a href="./connect.html">Connect</a>
+    </nav>
+    <div class="top-actions">
+      <button class="tbtn" type="button" data-open-pal aria-label="Open command palette">⌘K</button>
+      <button class="tbtn" type="button" id="theme" aria-label="Toggle theme">Light / Dark</button>
+      <button class="tbtn menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mnav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<nav class="mnav" id="mnav" aria-label="Mobile navigation">
+  <a href="./index.html">Home <span>01</span></a>
+  <a href="./projects.html">Projects <span>02</span></a>
+  <a href="./about.html">About <span>03</span></a>
+  <a href="./connect.html">Connect <span>04</span></a>
+  <a href="https://github.com/opencodepers" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+</nav>
+
+<main id="main">
+  <section class="hero" style="border-bottom:0;padding-bottom:clamp(64px,12vh,120px)">
+    <div class="wrap">
+      <div class="hero-kicker"><span class="label">Error 404 · Not found</span></div>
+      <h1>This page isn’t <i>here.</i></h1>
+      <p class="lede" style="margin-top:24px">The link may have moved, or the address has a typo. Everything else is still in place.</p>
+      <div class="hero-actions">
+        <a class="btn btn-ember btn-lg" href="./index.html">Back to Home</a>
+        <a class="btn btn-secondary btn-lg" href="./projects.html">Browse Projects</a>
+        <button class="btn btn-ghost btn-lg" type="button" data-open-pal>Jump via palette <span class="k">⌘K</span></button>
+      </div>
+      <div class="block-strip" aria-hidden="true">
+        <div class="block-cluster">
+          <span class="b-sq b-amber"></span>
+          <span class="b-sq b-orange"></span>
+          <span class="b-sq b-ember"></span>
+        </div>
+      </div>
+      <div class="meta">
+        <p>Available destinations across the portfolio.</p>
+        <div><span class="label">Work</span><div class="v"><a href="./projects/stream.html">Stream</a> · <a href="./projects/grove.html">Grove</a> · <a href="./projects/openember.html">OpenEmber</a></div></div>
+        <div><span class="label">Profile</span><div class="v"><a href="./about.html">About</a></div></div>
+        <div><span class="label">Contact</span><div class="v"><a href="./connect.html">Connect</a></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>cudic (@opencodepers) · England · Meridian design system</span>
+    <div class="f-links">
+      <a href="./index.html">Home</a>
+      <a href="./projects.html">Projects</a>
+      <a href="./about.html">About</a>
+      <a href="./connect.html">Connect</a>
+      <a href="https://github.com/opencodepers" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://discord.com/users/1553117800543821969" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://www.reddit.com/user/STRIUDER/" target="_blank" rel="noopener noreferrer">Reddit</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toasts" aria-live="polite"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="pal">
+    <input id="pin" placeholder="Jump to page or project…" autocomplete="off" aria-label="Search pages and projects">
+    <ul id="plist"></ul>
+  </div>
+</div>
+
+<script type="module" src="./assets/js/main.js"></script>
+</body>
+</html>

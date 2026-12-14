@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenEmber (Coming Soon) — opencodepers</title>
+<meta name="description" content="OpenEmber by opencodepers: an upcoming free, open-source real-time smoke and fire simulator in Rust and wgpu.">
+<meta property="og:title" content="OpenEmber (Coming Soon) — opencodepers">
+<meta property="og:description" content="OpenEmber by opencodepers: an upcoming free, open-source real-time smoke and fire simulator in Rust and wgpu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/meridian.css">
+</head>
+<body data-page="projects" data-base="../">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="hz"><rect width="56" height="56" fill="#fff"/><rect y="26" width="56" height="4" fill="#000"/></mask>
+    <symbol id="mark" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="currentColor" mask="url(#hz)"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="opencodepers home"><svg aria-hidden="true"><use href="#mark"/></svg>opencodepers</a>
+    <nav aria-label="Primary">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html" class="on" aria-current="page">Projects</a>
+      <a href="../about.html">About</a>
+      <a href="../connect.html">Connect</a>
+    </nav>
+    <div class="top-actions">
+      <button class="tbtn" type="button" data-open-pal aria-label="Open command palette">⌘K</button>
+      <button class="tbtn" type="button" id="theme" aria-label="Toggle theme">Light / Dark</button>
+      <button class="tbtn menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mnav">Menu</button>
+    </div>
+  </div>
+</header>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<nav class="mnav" id="mnav" aria-label="Mobile navigation">
+  <a href="../index.html">Home <span>01</span></a>
+  <a href="../projects.html" class="on">Projects <span>02</span></a>
+  <a href="../about.html">About <span>03</span></a>
+  <a href="../connect.html">Connect <span>04</span></a>
+  <a href="https://github.com/opencodepers" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+</nav>
+
+<main id="main">
+  <!-- VERTICAL: Coming Soon Hero -->
+  <section class="hero compact" data-repo-status="openember">
+    <div class="wrap">
+      <div class="hero-kicker">
+        <a class="label" href="../projects.html" style="text-decoration:none;color:var(--muted)">← Projects</a>
+        <span class="label">/ OpenEmber · Upcoming</span>
+        <span class="status-tag e"><span class="sq"></span>Coming soon · Active Dev</span>
+      </div>
+      <h1>Open<i>Ember</i></h1>
+      <div class="hero-actions">
+        <a class="btn btn-ember" href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">Follow on GitHub ↗</a>
+        <a class="btn btn-secondary" href="../connect.html">Get notified</a>
+      </div>
+      <div class="block-strip" aria-hidden="true">
+        <div class="block-cluster">
+          <span class="b-col"><span class="b-sq b-amber"></span><span class="b-sq b-orange"></span></span>
+          <span class="b-sq b-rot b-ember"></span>
+          <span class="b-sq b-amber"></span>
+        </div>
+      </div>
+      <div class="meta">
+        <p>A free, open-source real-time smoke and fire simulator built with Rust and wgpu. Currently in active early development ahead of its first public release.</p>
+        <div><span class="label">Stack</span><div class="v"><span data-st-lang>Rust</span> · wgpu</div></div>
+        <div><span class="label">Last Push</span><div class="v tabular" data-st-pushed>recent</div></div>
+        <div><span class="label">Status</span><div class="v">Pre-release · MIT</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORIZONTAL: Milestone Preview Rail (Honest Pre-Release Roadmap) -->
+  <section class="sec" id="roadmap" data-carousel>
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">01 · Coming Soon</span>
+        <h2>Solver roadmap.</h2>
+        <p>OpenEmber is still in active pre-release engineering—here are the real GPU simulation milestones underway instead of a premature case study.</p>
+        <div class="h-pin-controls" style="margin-top:20px">
+          <button class="icon-btn" type="button" data-carousel-prev aria-label="Previous milestone">←</button>
+          <span class="h-pin-counter" data-carousel-counter>01 / 03</span>
+          <button class="icon-btn" type="button" data-carousel-next aria-label="Next milestone">→</button>
+        </div>
+      </div>
+      <div class="body">
+        <div class="alert rv">
+          <div class="ico" style="background:var(--accent-ember)"></div>
+          <div>
+            <b>Pre-release build in progress</b>
+            <span>Multi-slab advection, curl, and divergence passes are actively landing in <code>opencodepers/openember</code> so large 512³ grids fit comfortably under GPU buffer limits.</span>
+          </div>
+        </div>
+
+        <div class="h-carousel-track rv" data-carousel-track tabindex="0" aria-label="OpenEmber upcoming milestones">
+          <article class="h-slide">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="label" style="color:var(--accent-ember)">Milestone 01</span>
+              <span class="status-tag e"><span class="sq"></span>In progress</span>
+            </div>
+            <h3>Multi-Slab Field Solver</h3>
+            <p>Splitting 3D grids (velocity, density, temperature, fuel, pressure) into z-slabs under 200 MB GPU limits with halo plane copies between neighbours.</p>
+          </article>
+          <article class="h-slide">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="label">Milestone 02</span>
+              <span class="status-tag"><span class="sq" style="background:var(--accent-amber)"></span>Up next</span>
+            </div>
+            <h3>Vorticity &amp; Pressure Parity</h3>
+            <p>Converting vorticity confinement and multi-level pressure passes to full multi-slab dispatch with cell-for-cell numerical test parity.</p>
+          </article>
+          <article class="h-slide">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="label">Milestone 03</span>
+              <span class="status-tag"><span class="sq" style="background:var(--line-strong)"></span>Planned</span>
+            </div>
+            <h3>First Public Release</h3>
+            <p>Packaging interactive volumetric rendering, real-time presets, and full documentation as a free MIT-licensed simulator.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERTICAL: Live Commits Explained -->
+  <section class="sec" id="commits">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">02 · Live Progress</span>
+        <h2>Latest solver commits.</h2>
+        <p>Live engineering updates synced from <code>opencodepers/openember</code>, translated into clear summaries.</p>
+      </div>
+      <div class="body">
+        <div class="commit-explainer rv" data-commit-feed="openember">
+          <div class="commit-stage-bar">
+            <span class="label" style="color:var(--accent-ember)">opencodepers/openember · Commits</span>
+            <div class="commit-stage-controls">
+              <button class="btn btn-ghost btn-sm" type="button" data-commit-play>Pause</button>
+              <button class="icon-btn" type="button" data-commit-prev aria-label="Previous commit" style="width:34px;height:34px">←</button>
+              <span class="h-pin-counter" data-commit-counter>01 / 05</span>
+              <button class="icon-btn" type="button" data-commit-next aria-label="Next commit" style="width:34px;height:34px">→</button>
+            </div>
+          </div>
+          <div class="commit-spotlight" data-commit-spotlight aria-live="polite"></div>
+          <div class="commit-timer" aria-hidden="true"><i data-commit-timer style="background:var(--accent-ember)"></i></div>
+          <div class="commit-list" data-commit-list></div>
+        </div>
+
+        <div class="rv" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line)">
+          <a class="btn btn-ghost" href="./grove.html">← Previous: Grove</a>
+          <a class="btn btn-primary" href="../projects.html">Back to all projects</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>cudic (@opencodepers) · England · Meridian design system</span>
+    <div class="f-links">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../about.html">About</a>
+      <a href="../connect.html">Connect</a>
+      <a href="https://github.com/opencodepers" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://discord.com/users/1553117800543821969" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://www.reddit.com/user/STRIUDER/" target="_blank" rel="noopener noreferrer">Reddit</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toasts" aria-live="polite"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="pal">
+    <input id="pin" placeholder="Jump to page or project…" autocomplete="off" aria-label="Search pages and projects">
+    <ul id="plist"></ul>
+  </div>
+</div>
+
+<script type="module" src="../assets/js/main.js"></script>
+</body>
+</html>
