@@ -13,7 +13,11 @@
   var themeBtn = $('#theme');
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
+    if (themeBtn) themeBtn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
     try { localStorage.setItem('mer-theme', theme); } catch (e) {}
+  }
+  if (themeBtn && root.getAttribute('data-theme') === 'light') {
+    themeBtn.setAttribute('aria-label', 'Switch to dark theme');
   }
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
@@ -64,7 +68,7 @@
       }
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 820 && mnav.classList.contains('open')) closeMenu();
+      if (window.innerWidth > 880 && mnav.classList.contains('open')) closeMenu();
     });
   }
 

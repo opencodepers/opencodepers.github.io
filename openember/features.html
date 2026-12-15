@@ -32,6 +32,17 @@
   <defs>
     <mask id="hz"><rect width="56" height="56" fill="#fff"/><rect y="26" width="56" height="4" fill="#000"/></mask>
     <symbol id="mark" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="currentColor" mask="url(#hz)"/></symbol>
+    <!-- Lucide icons v1.92.0 (https://lucide.dev), ISC licence. Inlined as SVG; no network requests. -->
+    <symbol id="ic-check-circle-2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
+    <symbol id="ic-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+    <symbol id="ic-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="ic-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="ic-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="ic-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+    <symbol id="ic-chevrons-left-right" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></symbol>
+    <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
   </defs>
 </svg>
 
@@ -43,11 +54,11 @@
       <a href="./features.html" class="on" aria-current="page">Features</a>
       <a href="./docs.html">Docs</a>
       <a href="./compare.html">Compare</a>
-      <a href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">GitHub <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
     </nav>
     <div class="top-actions">
       <a class="btn btn-ember oe-top-dl" href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
-      <button class="tbtn" type="button" id="theme" aria-label="Toggle light or dark theme">Light / Dark</button>
+      <button class="tbtn theme-btn" type="button" id="theme" aria-label="Toggle light or dark theme"><svg class="oe-lic theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-sun"></use></svg><svg class="oe-lic theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-moon"></use></svg><span>Light / Dark</span></button>
       <button class="tbtn menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mnav">Menu</button>
     </div>
   </div>
@@ -59,8 +70,8 @@
   <a href="./features.html" class="on">Features <span>02</span></a>
   <a href="./docs.html">Docs <span>03</span></a>
   <a href="./compare.html">Compare <span>04</span></a>
-  <a href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Download <span>↗</span></a>
-  <a href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+  <a href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+  <a href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">GitHub <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
   <a href="../index.html">Portfolio <span>05</span></a>
 </nav>
 
@@ -126,13 +137,13 @@
         <span class="label">02 · Same frame, two renders</span>
         <h2 id="ba-title">Drag the split.</h2>
         <p>Both sides are the same plume frame from <code>plume_fire_before_after.png</code> in the repository. The left is the before image; the right is the after image. Drag the handle to compare.</p>
-        <span class="oe2-source">Source: <a href="https://github.com/opencodepers/openember/blob/main/assets/screenshots/plume_fire_before_after.png" target="_blank" rel="noopener noreferrer">plume_fire_before_after.png ↗</a></span>
+        <span class="oe2-source">Source: <a href="https://github.com/opencodepers/openember/blob/main/assets/screenshots/plume_fire_before_after.png" target="_blank" rel="noopener noreferrer">plume_fire_before_after.png <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
       </div>
       <div class="body">
         <div class="oe2-ba" data-ba>
           <img src="./assets/img/before-after-before.webp" width="640" height="360" alt="OpenEmber plume frame before: dim smoke and a small yellow flame." loading="lazy" decoding="async">
           <div class="oe2-ba-after"><img src="./assets/img/before-after-after.webp" width="640" height="360" alt="OpenEmber plume frame after: lit orange plume and bright flame." loading="lazy" decoding="async"></div>
-          <div class="oe2-ba-handle"></div>
+          <div class="oe2-ba-handle"><svg class="oe-lic oe-ba-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-chevrons-left-right"></use></svg></div>
           <span class="oe2-ba-label before">Before</span><span class="oe2-ba-label after">After</span>
           <input type="range" min="0" max="100" value="50" aria-label="Before and after split">
         </div>
@@ -180,7 +191,7 @@
         <span class="label">04 · Export files</span>
         <h2 id="exports-title">Open the actual files.</h2>
         <p>These are the files the exporter wrote for the flame and plume presets, copied from the repository. Hover a row to preview it; click to download it from this site. The JSON sidecars list every frame checksum.</p>
-        <span class="oe2-source">Source: <a href="https://github.com/opencodepers/openember/tree/main/assets/exports" target="_blank" rel="noopener noreferrer">assets/exports ↗</a></span>
+        <span class="oe2-source">Source: <a href="https://github.com/opencodepers/openember/tree/main/assets/exports" target="_blank" rel="noopener noreferrer">assets/exports <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
       </div>
       <div class="body">
         <div class="oe2-export" data-export>
@@ -254,8 +265,8 @@
         <h2 id="graph-title">Everything is a node.</h2>
         <p>Shapes and emitters feed forces, colliders and a simulation, then a render node. Wire them on the graph, search or jump from the node tree, fit the view, read the minimap and randomise seeds. The viewport updates as you edit.</p>
         <div class="oe-rail-links">
-          <a href="https://github.com/opencodepers/openember/blob/main/docs/guide.md" target="_blank" rel="noopener noreferrer">Guide ↗</a>
-          <a href="https://github.com/opencodepers/openember/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture ↗</a>
+          <a href="https://github.com/opencodepers/openember/blob/main/docs/guide.md" target="_blank" rel="noopener noreferrer">Guide <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <a href="https://github.com/opencodepers/openember/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </div>
       </div>
       <div class="body">
@@ -275,7 +286,7 @@
             </button>
             <div class="oe-frame-bar">
               <span class="oe-frame-tag"><b>Fig. 01 · Node graph</b></span>
-              <span class="oe-frame-hint">1600 × 1000</span>
+              <span class="oe-frame-hint">1600 × 1000<svg class="oe-lic oe-hint-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-plus"></use></svg></span>
             </div>
           </div>
           <div class="oe-feature-note">
@@ -295,7 +306,7 @@
         <h2 id="details-title">Every tab has a real control.</h2>
         <p>Select a node and edit it in Node Details. All 45 node kinds have tab strips with wired controls, a keyframe diamond, a reset or randomise menu and an override chip: none, timeline or pinned. Filter rows by name or keyed state.</p>
         <div class="oe-rail-links">
-          <a href="https://github.com/opencodepers/openember/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Node parity table ↗</a>
+          <a href="https://github.com/opencodepers/openember/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Node parity table <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </div>
       </div>
       <div class="body">
@@ -306,7 +317,7 @@
             </button>
             <div class="oe-frame-bar">
               <span class="oe-frame-tag"><b>Fig. 02 · Details tabs</b></span>
-              <span class="oe-frame-hint">1180 × 1000</span>
+              <span class="oe-frame-hint">1180 × 1000<svg class="oe-lic oe-hint-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-plus"></use></svg></span>
             </div>
           </div>
           <div class="oe-feature-note">
@@ -326,7 +337,7 @@
         <h2 id="timeline-title">Key it, scrub it, loop it.</h2>
         <p>Space plays and pauses, L toggles the loop and Shift+F switches between seconds and frames. Keys sit on the timeline with linear, smooth or step curves; Curves opens the editor and key list, and a click on a key moves the playhead to it.</p>
         <div class="oe-rail-links">
-          <a href="https://github.com/opencodepers/openember/blob/main/docs/guide.md" target="_blank" rel="noopener noreferrer">Controls ↗</a>
+          <a href="https://github.com/opencodepers/openember/blob/main/docs/guide.md" target="_blank" rel="noopener noreferrer">Controls <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </div>
       </div>
       <div class="body">
@@ -337,7 +348,7 @@
             </button>
             <div class="oe-frame-bar">
               <span class="oe-frame-tag"><b>Fig. 03 · Timeline</b></span>
-              <span class="oe-frame-hint">1200 × 800</span>
+              <span class="oe-frame-hint">1200 × 800<svg class="oe-lic oe-hint-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-plus"></use></svg></span>
             </div>
           </div>
           <div class="oe-feature-note">
@@ -357,7 +368,7 @@
         <h2 id="particles-title">Round sprites, real forces.</h2>
         <p>The Particle Emitter has ten tabs: Emission, Transform, Freeze, Life, Initial forces, Active forces, Collisions, Shape, Rendering and Injection. Puffs draw as soft round sprites, sorted back to front, with colour, opacity and size over life and additive or translucent blending.</p>
         <div class="oe-rail-links">
-          <a href="https://github.com/opencodepers/openember/blob/main/docs/PARTICLES.md" target="_blank" rel="noopener noreferrer">Particles doc ↗</a>
+          <a href="https://github.com/opencodepers/openember/blob/main/docs/PARTICLES.md" target="_blank" rel="noopener noreferrer">Particles doc <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </div>
       </div>
       <div class="body">
@@ -368,7 +379,7 @@
             </button>
             <div class="oe-frame-bar">
               <span class="oe-frame-tag"><b>Fig. 04 · Particle sprites</b></span>
-              <span class="oe-frame-hint">1280 × 1000</span>
+              <span class="oe-frame-hint">1280 × 1000<svg class="oe-lic oe-hint-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-plus"></use></svg></span>
             </div>
           </div>
           <div class="oe-feature-note">
@@ -388,7 +399,7 @@
         <h2 id="presets-title">Start from something that works.</h2>
         <p>Open the Library from the top bar or press Ctrl+Shift+O for the project palette. Search by title or tag, filter by size, kind or sort order, then open a preset with its graph, keys and render settings ready to change. Duplicate it or save your own .ember file. The repository ships 63 graph presets and a 61-card library catalogue.</p>
         <div class="oe-rail-links">
-          <a href="https://github.com/opencodepers/openember#features" target="_blank" rel="noopener noreferrer">README ↗</a>
+          <a href="https://github.com/opencodepers/openember#features" target="_blank" rel="noopener noreferrer">README <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </div>
       </div>
       <div class="body">
@@ -399,7 +410,7 @@
             </button>
             <div class="oe-frame-bar">
               <span class="oe-frame-tag"><b>Fig. 05 · Preset library</b></span>
-              <span class="oe-frame-hint">940 × 660</span>
+              <span class="oe-frame-hint">940 × 660<svg class="oe-lic oe-hint-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-plus"></use></svg></span>
             </div>
           </div>
           <div class="oe-feature-note">
@@ -419,8 +430,8 @@
         <h2 id="export-title">Out in the formats your pipeline uses.</h2>
         <p>Set frames, size, pass, quality, frame rate, format and folder in the Export dialog. Write a PNG sequence, PNG flipbook, looping GIF, H.264 MP4, linear HDR EXR or OpenVDB, plus JSON or CSV particle rows. EXR can hold beauty alone or all five passes in one file. MP4 export needs ffmpeg on PATH.</p>
         <div class="oe-rail-links">
-          <a href="https://github.com/opencodepers/openember/blob/main/docs/FORMATS.md" target="_blank" rel="noopener noreferrer">Formats ↗</a>
-          <a href="https://github.com/opencodepers/openember/blob/main/docs/guide.md#export" target="_blank" rel="noopener noreferrer">Export guide ↗</a>
+          <a href="https://github.com/opencodepers/openember/blob/main/docs/FORMATS.md" target="_blank" rel="noopener noreferrer">Formats <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <a href="https://github.com/opencodepers/openember/blob/main/docs/guide.md#export" target="_blank" rel="noopener noreferrer">Export guide <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </div>
       </div>
       <div class="body">
@@ -431,7 +442,7 @@
             </button>
             <div class="oe-frame-bar">
               <span class="oe-frame-tag"><b>Fig. 06 · Export</b></span>
-              <span class="oe-frame-hint">1600 × 1000</span>
+              <span class="oe-frame-hint">1600 × 1000<svg class="oe-lic oe-hint-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-plus"></use></svg></span>
             </div>
           </div>
           <div class="oe-feature-note">
@@ -450,7 +461,7 @@
         <span class="label">11 · New in 0.21.0</span>
         <h2 id="new-title">The latest drop.</h2>
         <p>OpenEmber 0.21.0 adds an editable keybinding table, preferences, a headless render farm and one example for every node kind. These are two real 0.21.0 captures from the public repository.</p>
-        <span class="oe2-source">Source: <a href="https://github.com/opencodepers/openember/releases/tag/v0.21.0" target="_blank" rel="noopener noreferrer">Release v0.21.0 ↗</a></span>
+        <span class="oe2-source">Source: <a href="https://github.com/opencodepers/openember/releases/tag/v0.21.0" target="_blank" rel="noopener noreferrer">Release v0.21.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
       </div>
       <div class="body">
         <div data-tabs>
@@ -473,7 +484,7 @@
             <div class="oe2-shot-note"><span>Preferences: timeline unit, frame rate, autosave, project folder, undo depth and UI scale. Each saves at once; Reset to defaults is in the dialog.</span><span class="mono">Real 0.21.0 capture</span></div>
           </div>
         </div>
-        <div class="oe2-docs-note" style="margin-top:12px"><b>Also in 0.21.0:</b> <code>openember render</code> and <code>openember-cli render</code> take frame ranges, a sequence JSON or a job JSON and write PNG, EXR or VDB with progress lines; 45 loadable node examples sit under <code>assets/examples/nodes/</code> with rows in <code>docs/NODES.md</code>. <a class="oe-inline-link" href="https://github.com/opencodepers/openember/releases/tag/v0.21.0" target="_blank" rel="noopener noreferrer">Release notes ↗</a></div>
+        <div class="oe2-docs-note" style="margin-top:12px"><b>Also in 0.21.0:</b> <code>openember render</code> and <code>openember-cli render</code> take frame ranges, a sequence JSON or a job JSON and write PNG, EXR or VDB with progress lines; 45 loadable node examples sit under <code>assets/examples/nodes/</code> with rows in <code>docs/NODES.md</code>. <a class="oe-inline-link" href="https://github.com/opencodepers/openember/releases/tag/v0.21.0" target="_blank" rel="noopener noreferrer">Release notes <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
       </div>
     </div>
   </section>
@@ -485,7 +496,7 @@
         <h2 id="cta-title">Try it on your machine.</h2>
       </div>
       <div class="oe-cta-actions">
-        <a class="btn btn-ember btn-lg" href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Download latest release ↗</a>
+        <a class="btn btn-ember btn-lg" href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Download latest release <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         <a class="btn btn-secondary btn-lg" href="./docs.html">Read the start guide</a>
       </div>
     </div>
