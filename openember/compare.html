@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare with EmberGen — OpenEmber</title>
+<meta name="description" content="What EmberGen has and what OpenEmber has at 0.20.0: an honest, row-by-row parity checklist with ticks, crosses and a reason for every gap, from docs/ROADMAP.md.">
+<link rel="canonical" href="https://opencodepers.github.io/openember/compare.html">
+<meta property="og:title" content="Compare with EmberGen — OpenEmber">
+<meta property="og:description" content="OpenEmber is not EmberGen yet. A row-by-row parity checklist with ticks, crosses and reasons for every gap.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://opencodepers.github.io/openember/compare.html">
+<meta property="og:image" content="https://opencodepers.github.io/openember/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A real OpenEmber fire plume with a grey smoke cap, rendered in the engine.">
+<meta property="og:site_name" content="OpenEmber">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compare with EmberGen — OpenEmber">
+<meta name="twitter:description" content="OpenEmber is not EmberGen yet. A row-by-row parity checklist with ticks, crosses and reasons for every gap.">
+<meta name="twitter:image" content="https://opencodepers.github.io/openember/assets/img/og-image.jpg">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
+<link rel="stylesheet" href="../assets/css/meridian.css">
+<link rel="stylesheet" href="./assets/openember.css">
+</head>
+<body class="oe-page" data-page="openember-compare">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="hz"><rect width="56" height="56" fill="#fff"/><rect y="26" width="56" height="4" fill="#000"/></mask>
+    <symbol id="mark" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="currentColor" mask="url(#hz)"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="opencodepers home"><svg aria-hidden="true"><use href="#mark"/></svg>opencodepers</a>
+    <nav aria-label="OpenEmber">
+      <a href="./index.html">Overview</a>
+      <a href="./features.html">Features</a>
+      <a href="./docs.html">Docs</a>
+      <a href="./compare.html" class="on" aria-current="page">Compare</a>
+      <a href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn btn-ember oe-top-dl" href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
+      <button class="tbtn" type="button" id="theme" aria-label="Toggle light or dark theme">Light / Dark</button>
+      <button class="tbtn menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mnav">Menu</button>
+    </div>
+  </div>
+</header>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<nav class="mnav" id="mnav" aria-label="Mobile navigation">
+  <a href="./index.html">Overview <span>01</span></a>
+  <a href="./features.html">Features <span>02</span></a>
+  <a href="./docs.html">Docs <span>03</span></a>
+  <a href="./compare.html" class="on">Compare <span>04</span></a>
+  <a href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Download <span>↗</span></a>
+  <a href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+  <a href="../index.html">Portfolio <span>05</span></a>
+</nav>
+
+<main id="main">
+
+  <!-- PAGE HERO -->
+  <section class="hero compact oe-page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <div class="hero-kicker">
+        <a class="label" href="./index.html">OpenEmber</a>
+        <span class="label">/ Compare</span>
+        <span class="status-tag"><span class="sq" style="background:var(--accent-amber)"></span>Reference: EmberGen 0.5.3.2</span>
+      </div>
+      <h1 id="page-title">The gap, <i>in full.</i></h1>
+      <p class="oe-page-lede">OpenEmber is not EmberGen yet. This is the parity checklist from <code>docs/ROADMAP.md</code>: what matches today, what is still open, and why. A tick has a test or screenshot proof.</p>
+      <div class="oe-stats">
+        <div class="oe-stat"><span class="label">Roadmap boxes</span><b>39<em>/</em>50</b><span>Ticked. Counted from the checkboxes in docs/ROADMAP.md on 15 December 2026.</span></div>
+        <div class="oe-stat"><span class="label">Group C · to 80%</span><b>19<em>/</em>21</b><span>Features that reach 80% of EmberGen. The two open boxes are hardware speed and 512³ / 768³ runs.</span></div>
+        <div class="oe-stat"><span class="label">Group D · to 100%</span><b>5<em>/</em>9</b><span>Features that reach 100%. Open: 60 fps, full keybinding parity, sequencer / farm scripts, docs for every node.</span></div>
+        <div class="oe-stat"><span class="label">Hardware GPU rows</span><b>0</b><span>No hardware GPU has been measured. Every published timing is from software Vulkan.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLE -->
+  <section class="oe-band" id="rows" aria-labelledby="rows-title">
+    <div class="wrap">
+      <div class="oe-head-split rv">
+        <div>
+          <span class="label">01 · Parity checklist</span>
+          <h2 id="rows-title">Row by row.</h2>
+        </div>
+        <div class="oe-head-copy">
+          <p>A tick means the capability is present with proof in OpenEmber 0.20.0. A cross means it is not, and the last column gives the reason from the roadmap, README or guide. Use <strong>Gaps only</strong> to see what is missing.</p>
+        </div>
+      </div>
+
+      <div data-compare>
+        <div class="oe-table-top">
+          <div class="oe-legend" aria-label="Legend">
+            <span><span class="oe-mark oe-yes" role="img" aria-label="Present">✓</span> Present</span>
+            <span><span class="oe-mark oe-no" role="img" aria-label="Open gap">✕</span> Open gap</span>
+          </div>
+          <div class="oe-filter-wrap">
+            <div class="oe-filter" role="group" aria-label="Filter comparison rows">
+              <button type="button" data-filter="all" aria-pressed="true">All rows</button>
+              <button type="button" data-filter="gaps" aria-pressed="false">Gaps only</button>
+            </div>
+            <span class="oe-filter-count" data-compare-count aria-live="polite">Showing 32 items</span>
+          </div>
+        </div>
+
+        <table class="oe-compare" aria-label="OpenEmber 0.20.0 compared with the EmberGen 0.5.3.2 reference">
+          <colgroup>
+            <col class="c-cap"><col class="c-eg"><col class="c-oe"><col class="c-why">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Capability</th>
+              <th scope="col" class="oe-c">EmberGen</th>
+              <th scope="col" class="oe-c">OpenEmber</th>
+              <th scope="col">Why / proof</th>
+            </tr>
+          </thead>
+
+          <!-- GROUP 01 -->
+          <tbody class="oe-group">
+            <tr><th colspan="4"><span>01</span>The window</th></tr>
+
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Four-panel layout: Node Graph, Viewport, Node Details, Timeline</td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present">✓</span></td>
+              <td class="oe-why" data-label="Why / proof">Graph top left, viewport top right, details below the graph, timeline across the bottom. Matches the reference layout.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Resize, swap and fullscreen every panel <span class="oe-gap-label">Gap</span></td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent">✕</span></td>
+              <td class="oe-why" data-label="Why / proof">Open roadmap item. Drag the edge, the move icon and the fullscreen icon are not built.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Menubar, status bar and viewport tabs</td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present">✓</span></td>
+              <td class="oe-why" data-label="Why / proof">File / Edit / License menu, status bar, and Scene / Render / Export tabs plus Camera and Preview.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Viewport view modes</td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present">✓</span></td>
+              <td class="oe-why" data-label="Why / proof">Simulation, Unlit, Bounding Box, Shapes, Masking, manipulators, entity icons, camera gizmo and render quality are in the View dropdown.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Backplate view and image import <span class="oe-gap-label">Gap</span></td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent">✕</span></td>
+              <td class="oe-why" data-label="Why / proof">There is no backplate yet, so the Backplates view item is greyed. Image import is not in this release.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Node Graph tools</td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present">✓</span></td>
+              <td class="oe-why" data-label="Why / proof">Search, graph tree, seed randomise, fit to view, focus node, reset zoom, fullscreen and minimap.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Node Details filters and override chips</td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present">✓</span></td>
+              <td class="oe-why" data-label="Why / proof">Name filter, keyed filter, reset / randomise menu per row, and none / timeline / pinned override chips.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Timeline tools</td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present">✓</span></td>
+              <td class="oe-why" data-label="Why / proof">Snap to frames, fit keys, reset zoom, fullscreen, transport, previous / next key, loop area, seconds or frames, curve editor and key list.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Project manager with recent presets</td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present">✓</span></td>
+              <td class="oe-why" data-label="Why / proof">Recent projects and presets with thumbnails, search, New project and a Delete that asks first.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Exact viewport camera and view hotkeys <span class="oe-gap-label">Gap</span></td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent">✕</span></td>
+              <td class="oe-why" data-label="Why / proof">Drag to orbit, wheel to zoom and R reset exist. The full EmberGen set — Alt+LMB pan, Ctrl+LMB zoom, Shift+LMB tilt, numpad look keys, U/M/B/H, Shift+Q and 8/9/10 — is an open roadmap item.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Note hotkey and Shift-click node controls <span class="oe-gap-label">Gap</span></td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent">✕</span></td>
+              <td class="oe-why" data-label="Why / proof">Notes and a node toggle exist, but Ctrl+H create note and Shift+click toggle / Shift+LMB multi-select are open hotkey items.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Shortcuts window in Preferences</td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present">✓</span></td>
+              <td class="oe-why" data-label="Why / proof">Search, rebind, reset one and reset all, in Preferences.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Full keybinding and preferences parity <span class="oe-gap-label">Gap</span></td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent">✕</span></td>
+              <td class="oe-why" data-label="Why / proof">Roadmap D item open. Several EmberGen bindings above are still missing.</td>
+            </tr>
+          </tbody>
+
+          <!-- GROUP 02 -->
+          <tbody class="oe-group">
+            <tr><th colspan="4"><span>02</span>Solver and nodes</th></tr>
+
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">45 node kinds with EmberGen tab strips</td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present">✓</span></td>
+              <td class="oe-why" data-label="Why / proof">All 45 node kinds were checked against the live EmberGen node reference in 0.19.0.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Tab strips that match EmberGen exactly <span class="oe-gap-label">Gap</span></td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent">✕</span></td>
+              <td class="oe-why" data-label="Why / proof">28 of 45 rows match exactly. 17 are known differences: OpenEmber-only nodes, some main tab names the reference does not list, Tone Curve, extra Force kinds and split volume-processing nodes. Full list with reasons in the roadmap.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Exact parameter lists on every node <span class="oe-gap-label">Gap</span></td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent">✕</span></td>
+              <td class="oe-why" data-label="Why / proof">Many tab lists are subsets and some rows are OpenEmber-only. Every tab has wired controls, but full EmberGen 0.5.x parameter parity is still open.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Solver tuning and multi-grid simulation</td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present">✓</span></td>
+              <td class="oe-why" data-label="Why / proof">Projection quality presets, pressure iterations, MacCormack advection, sub-grid turbulence, six grids, and masks and colliders on every grid. Closed in 0.11.0 and earlier.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">AOV and render setting rows</td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present">✓</span></td>
+              <td class="oe-why" data-label="Why / proof">Shadows, self shadow, scattering, emission ramp, tone map, grade rows, alpha modes, shapes, per-pass ranges, AO, Flames, Smoke, Fuel, particle occlusion, motion blur and the Six Point pass. Closed from 0.12.0 to 0.18.0.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Six Point world-space, black-background and normal-map options <span class="oe-gap-label">Gap</span></td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent">✕</span></td>
+              <td class="oe-why" data-label="Why / proof">The Six Point pass is in. These three options are listed as not in 0.20.0.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Real GPU performance: 30 fps at 256³ <span class="oe-gap-label">Gap</span></td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent">✕</span></td>
+              <td class="oe-why" data-label="Why / proof">No hardware GPU has been measured. All published timings are milliseconds per step on software Vulkan.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">60 fps at 256³ on a mid GPU <span class="oe-gap-label">Gap</span></td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent">✕</span></td>
+              <td class="oe-why" data-label="Why / proof">Not proven. Roadmap D item open, and no hardware frame time at any grid size is measured.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">512³ and 768³ runs <span class="oe-gap-label">Gap</span></td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent">✕</span></td>
+              <td class="oe-why" data-label="Why / proof">Not run. The solver measured 108.7 bytes a cell at 0.10.0: 512³ needs about 13.6 GB and 768³ about 45.9 GB. The release machine has 7 GB of RAM and a software driver. The slab solver is in place.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">One versioned project file for the whole window</td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present">✓</span></td>
+              <td class="oe-why" data-label="Why / proof">Nodes, links, notes, timeline keys, render and export settings, variations, camera and viewport save in one <code>.ember</code> file. Old files load with defaults; newer files say so in one line.</td>
+            </tr>
+          </tbody>
+
+          <!-- GROUP 03 -->
+          <tbody class="oe-group">
+            <tr><th colspan="4"><span>03</span>Particles</th></tr>
+
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Particle emission, forces and sprites</td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present">✓</span></td>
+              <td class="oe-why" data-label="Why / proof">Closed in 0.20.0: ten tabs, burst and continuous emission, lifetime and speed ranges, size and colour over life, analytic colliders and bounds, sorted soft round sprites, additive and translucent blending.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Particle sprite lighting and cast shadows <span class="oe-gap-label">Gap</span></td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent">✕</span></td>
+              <td class="oe-why" data-label="Why / proof">Not built. Lighting and Cast Shadows stay an open item instead of hidden stored values.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Particle collision with static mesh triangles <span class="oe-gap-label">Gap</span></td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent">✕</span></td>
+              <td class="oe-why" data-label="Why / proof">Puffs collide with analytic box, sphere, plane and cylinder colliders and bounds. Mesh colliders are skipped: no triangle-mesh BVH is compiled for puffs.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Particle Freeze / unfreeze thresholds <span class="oe-gap-label">Gap</span></td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent">✕</span></td>
+              <td class="oe-why" data-label="Why / proof">Emit frozen particles is wired. The reference gives no names, ranges or units for unfreeze threshold rows, so none were added.</td>
+            </tr>
+          </tbody>
+
+          <!-- GROUP 04 -->
+          <tbody class="oe-group">
+            <tr><th colspan="4"><span>04</span>Exports and pipeline</th></tr>
+
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Image, EXR, VDB and particle exports</td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present">✓</span></td>
+              <td class="oe-why" data-label="Why / proof">PNG sequence, PNG flipbook, looping GIF, H.264 MP4, linear HDR EXR (beauty or five layers), OpenVDB density and temperature grids up to 128³, and JSON / CSV particle rows. MP4 needs ffmpeg on PATH.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Export variations</td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present">✓</span></td>
+              <td class="oe-why" data-label="Why / proof">Seed rows for resolution, frame count, emitter rate and fire colour. Run all writes one folder per variation.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">VDB opened in Blender, Houdini or Unreal <span class="oe-gap-label">Gap</span></td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent">✕</span></td>
+              <td class="oe-why" data-label="Why / proof">Not tested. The VDB passes an independent reader and a fixed 32³ byte fixture; no export has been opened in Blender, Houdini or Unreal in the repository yet.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Render farm scripts and sequencer export <span class="oe-gap-label">Gap</span></td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent">✕</span></td>
+              <td class="oe-why" data-label="Why / proof">Roadmap D item open. Not in 0.20.0.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Documentation and examples for every node <span class="oe-gap-label">Gap</span></td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent">✕</span></td>
+              <td class="oe-why" data-label="Why / proof">Roadmap D item open. Guides cover the features, but every node does not yet have its own documentation page and example.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="oe-compare-note">
+        <p><b>How to read this:</b> the EmberGen column records the capability set used as the parity target in <code>docs/ROADMAP.md</code> (EmberGen 0.5.3.2 reference), not a separate audit of EmberGen. The OpenEmber column records what is proven in 0.20.0. Counts are the roadmap checkboxes at commit 16c6e4c, 15 December 2026.</p>
+        <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Full roadmap and node table ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEXT -->
+  <section class="sec" id="next" aria-labelledby="next-title">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">02 · What comes next</span>
+        <h2 id="next-title">Still on the list.</h2>
+        <p>The open boxes are not hidden in a changelog. They sit in the public roadmap with the reason and, where one exists, the test or measurement still needed.</p>
+        <div class="oe-rail-meta"><b>Roadmap checked</b><br>15 December 2026<br><a href="https://github.com/opencodepers/openember/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md ↗</a></div>
+      </div>
+      <div class="body">
+        <div class="oe-next-grid rv">
+          <div class="oe-next-card">
+            <span class="label">From the README · next large pieces</span>
+            <ul class="oe-next-list">
+              <li>Multi-emitter blending weights</li>
+              <li>A project file that keeps the undo stack</li>
+              <li>Turbulence presets and a noise library</li>
+              <li>A faster solver at 256³ and above</li>
+              <li>A Blender bridge</li>
+              <li>Sample scenes</li>
+            </ul>
+          </div>
+          <div class="oe-next-note">
+            <span class="label">What this page does not claim</span>
+            <h3>No unproven numbers. No hidden gaps.</h3>
+            <p>No hardware frame rate, no 512³ or 768³ run, no Blender, Houdini or Unreal round trip, no per-node parameter parity and no speed multiplier. OpenEmber 0.20.0 is an early release.</p>
+            <p>If a feature or measurement is not proven in <code>docs/</code> or shown in a real screenshot, this site does not claim it.</p>
+            <div class="btn-row">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/openember/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Read the roadmap ↗</a>
+              <a class="btn btn-ghost btn-sm" href="./features.html">See the real app →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="oe-cta-band" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div>
+        <span class="label">OpenEmber · v0.20.0 · MIT</span>
+        <h2 id="cta-title">Try the build.</h2>
+      </div>
+      <div class="oe-cta-actions">
+        <a class="btn btn-ember btn-lg" href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Download latest release ↗</a>
+        <a class="btn btn-secondary btn-lg" href="./docs.html">Read the start guide</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>cudic (@opencodepers) · England · Meridian design system</span>
+    <div class="f-links">
+      <a href="./index.html">Overview</a>
+      <a href="./features.html">Features</a>
+      <a href="./docs.html">Docs</a>
+      <a href="./compare.html">Compare</a>
+      <a href="../index.html">Portfolio</a>
+      <a href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://discord.com/users/1553117800543821969" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://www.reddit.com/user/STRIUDER/" target="_blank" rel="noopener noreferrer">Reddit</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toasts" aria-live="polite"></div>
+<script src="./assets/site.js" defer></script>
+</body>
+</html>

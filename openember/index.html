@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenEmber — Free, open-source real-time smoke and fire</title>
+<meta name="description" content="Free, open-source real-time smoke and fire for VFX, built in Rust and wgpu. 45 node kinds, real screenshots, honest software benchmarks and desktop builds.">
+<link rel="canonical" href="https://opencodepers.github.io/openember/">
+<meta property="og:title" content="OpenEmber — Free, open-source real-time smoke and fire">
+<meta property="og:description" content="Free, open-source real-time smoke and fire. For everyone who could not afford EmberGen. Built in Rust and wgpu, MIT licensed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://opencodepers.github.io/openember/">
+<meta property="og:image" content="https://opencodepers.github.io/openember/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A real OpenEmber fire plume with a grey smoke cap rising from a source, rendered in the engine.">
+<meta property="og:site_name" content="OpenEmber">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenEmber — Free, open-source real-time smoke and fire">
+<meta name="twitter:description" content="Free, open-source real-time smoke and fire. For everyone who could not afford EmberGen.">
+<meta name="twitter:image" content="https://opencodepers.github.io/openember/assets/img/og-image.jpg">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
+<link rel="stylesheet" href="../assets/css/meridian.css">
+<link rel="stylesheet" href="./assets/openember.css">
+</head>
+<body class="oe-page" data-page="openember-home">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="hz"><rect width="56" height="56" fill="#fff"/><rect y="26" width="56" height="4" fill="#000"/></mask>
+    <symbol id="mark" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="currentColor" mask="url(#hz)"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="opencodepers home"><svg aria-hidden="true"><use href="#mark"/></svg>opencodepers</a>
+    <nav aria-label="OpenEmber">
+      <a href="./index.html" class="on" aria-current="page">Overview</a>
+      <a href="./features.html">Features</a>
+      <a href="./docs.html">Docs</a>
+      <a href="./compare.html">Compare</a>
+      <a href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn btn-ember oe-top-dl" href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
+      <button class="tbtn" type="button" id="theme" aria-label="Toggle light or dark theme">Light / Dark</button>
+      <button class="tbtn menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mnav">Menu</button>
+    </div>
+  </div>
+</header>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<nav class="mnav" id="mnav" aria-label="Mobile navigation">
+  <a href="./index.html" class="on">Overview <span>01</span></a>
+  <a href="./features.html">Features <span>02</span></a>
+  <a href="./docs.html">Docs <span>03</span></a>
+  <a href="./compare.html">Compare <span>04</span></a>
+  <a href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Download <span>↗</span></a>
+  <a href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+  <a href="../index.html">Portfolio <span>05</span></a>
+</nav>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="oe-hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="oe-hero-grid">
+        <div class="oe-hero-copy">
+          <div class="oe-kicker">
+            <span class="oe-kicker-line"><span class="label">OpenEmber · v0.20.0</span></span>
+            <span class="status-tag e"><span class="sq"></span>MIT · Rust + wgpu</span>
+          </div>
+          <h1 id="hero-title">Open<i>Ember</i></h1>
+          <p class="oe-hero-line">Free, open-source real-time smoke and fire. For everyone who could not afford EmberGen.</p>
+          <div class="oe-hero-actions">
+            <a class="btn btn-ember btn-lg" href="#download">Download latest release</a>
+            <a class="btn btn-secondary btn-lg" href="./features.html">Take the feature tour</a>
+          </div>
+          <div class="block-strip oe-block-strip" aria-hidden="true">
+            <div class="block-cluster">
+              <span class="b-col"><span class="b-sq b-amber"></span><span class="b-sq b-orange"></span></span>
+              <span class="b-sq b-rot b-ember"></span>
+              <span class="b-sq b-amber"></span>
+            </div>
+            <span class="label">Smoke and fire in a box</span>
+          </div>
+          <div class="oe-hero-meta">
+            <span><i></i>45 node kinds</span>
+            <span><i></i>VDB · EXR · PNG · GIF · MP4</span>
+            <span><i></i>Windows · macOS · Linux</span>
+          </div>
+        </div>
+
+        <figure class="oe-hero-figure">
+          <div class="oe-frame">
+            <img class="oe-frame-media" src="./assets/img/hero-plume-fire.webp" srcset="./assets/img/hero-plume-fire-960.webp 960w, ./assets/img/hero-plume-fire.webp 1280w" sizes="(max-width: 960px) 92vw, 46vw" width="1280" height="720" alt="A real OpenEmber render: a yellow-orange fire plume rises from a source, with a grey smoke cap against a dark sky." fetchpriority="high" decoding="async">
+            <div class="oe-frame-bar">
+              <span class="oe-frame-tag"><b>Real engine render</b></span>
+              <span>Plume · fire</span>
+              <span>1280 × 720</span>
+            </div>
+          </div>
+          <figcaption class="oe-hero-caption">A real frame from the engine. Every image on this site is an OpenEmber render or an app capture from the public repository.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY POINTS -->
+  <section class="sec" id="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">01 · What it is</span>
+        <h2 id="why-title">A simulator, not a mockup.</h2>
+        <p>Three things matter at this stage: the solver, the graph and the files it writes. Here is what works in 0.20.0, with the limits left visible.</p>
+        <div class="oe-rail-meta"><b>Current release</b><br>v0.20.0 · 15 December 2026<br><a href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Release notes ↗</a></div>
+      </div>
+      <div class="body">
+        <div class="oe-board rv">
+          <article class="oe-point oe-point--amber">
+            <div class="oe-point-top"><span class="label">01 / Solver</span><span class="tag">wgpu compute</span></div>
+            <h3>Real-time GPU solver</h3>
+            <p>A wgpu compute solver steps velocity, density and temperature on a 3D grid. Every pass also runs in z-slabs, so larger grids fit the device buffer limit. The viewport updates as you edit.</p>
+            <div class="oe-point-foot"><b>Note:</b> hardware frame times are not measured yet. Published timings use a software Vulkan device.</div>
+          </article>
+          <article class="oe-point oe-point--orange">
+            <div class="oe-point-top"><span class="label">02 / Graph</span><span class="tag">45 node kinds</span></div>
+            <h3>45 node kinds</h3>
+            <p>Emitters, shapes, forces, colliders, masks, modulators, lights, render passes and output. Every kind has a tab strip with wired controls, a keyframe diamond and a reset or randomise menu.</p>
+            <div class="oe-point-foot"><b>Graph, details, timeline.</b> <a href="./features.html#graph">See the feature tour →</a></div>
+          </article>
+          <article class="oe-point oe-point--ember">
+            <div class="oe-point-top"><span class="label">03 / Output</span><span class="tag">6 formats</span></div>
+            <h3>Exports that leave the app</h3>
+            <p>VDB volumes, linear HDR EXR, PNG sequences, PNG flipbooks, looping GIFs and H.264 MP4, built for Blender, Houdini and Unreal pipelines. Export variations run several seeds into separate folders.</p>
+            <div class="oe-point-foot"><b>Note:</b> the VDB passes an independent reader. A Blender, Houdini or Unreal round trip is not verified yet.</div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="oe-band" id="gallery" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="oe-head-split rv">
+        <div>
+          <span class="label">02 · Gallery</span>
+          <h2 id="gallery-title">Real scenes. Real frames.</h2>
+        </div>
+        <div class="oe-head-copy">
+          <p>Twelve captures from the engine and its presets, all taken from the public repository. No stock art, no mockups, no comps. Click or tap any frame to enlarge it.</p>
+        </div>
+      </div>
+
+      <div class="oe-gallery">
+        <figure class="oe-tile rv">
+          <button class="oe-tile-media" type="button" data-zoom="./assets/img/gallery-candle.webp" data-title="Candle — built-in fire preset">
+            <img src="./assets/img/gallery-candle-sm.webp" srcset="./assets/img/gallery-candle-sm.webp 480w, ./assets/img/gallery-candle.webp 960w" sizes="(max-width: 520px) 92vw, (max-width: 800px) 46vw, (max-width: 1080px) 31vw, 298px" width="960" height="540" alt="Candle preset: a cream candle with a small yellow flame and a thin smoke thread." loading="lazy" decoding="async">
+          </button>
+          <figcaption class="oe-tile-cap"><b>Candle</b><span>Fire preset</span></figcaption>
+        </figure>
+
+        <figure class="oe-tile rv">
+          <button class="oe-tile-media" type="button" data-zoom="./assets/img/gallery-plume-fire-128.webp" data-title="Plume · fire at 128³">
+            <img src="./assets/img/gallery-plume-fire-128-sm.webp" srcset="./assets/img/gallery-plume-fire-128-sm.webp 360w, ./assets/img/gallery-plume-fire-128.webp 480w" sizes="(max-width: 520px) 92vw, (max-width: 800px) 46vw, (max-width: 1080px) 31vw, 298px" width="480" height="360" alt="Plume fire at 128 cubed: three yellow-orange flames with pale smoke rising above a dark horizon." loading="lazy" decoding="async">
+          </button>
+          <figcaption class="oe-tile-cap"><b>Plume · fire</b><span>128³ still</span></figcaption>
+        </figure>
+
+        <figure class="oe-tile rv">
+          <button class="oe-tile-media" type="button" data-zoom="./assets/img/gallery-chimney.webp" data-title="Chimney — built-in smoke preset">
+            <img src="./assets/img/gallery-chimney-sm.webp" srcset="./assets/img/gallery-chimney-sm.webp 480w, ./assets/img/gallery-chimney.webp 960w" sizes="(max-width: 520px) 92vw, (max-width: 800px) 46vw, (max-width: 1080px) 31vw, 298px" width="960" height="540" alt="Chimney preset: a grey smoke column leaving a square hole in a dark stone wall under a dim sky." loading="lazy" decoding="async">
+          </button>
+          <figcaption class="oe-tile-cap"><b>Chimney</b><span>Smoke preset</span></figcaption>
+        </figure>
+
+        <figure class="oe-tile rv">
+          <button class="oe-tile-media" type="button" data-zoom="./assets/img/gallery-vortex-plume.webp" data-title="Vortex plume — live viewport crop">
+            <img src="./assets/img/gallery-vortex-plume-sm.webp" srcset="./assets/img/gallery-vortex-plume-sm.webp 480w, ./assets/img/gallery-vortex-plume.webp 723w" sizes="(max-width: 520px) 92vw, (max-width: 800px) 46vw, (max-width: 1080px) 31vw, 298px" width="723" height="542" alt="Vortex plume preset: a tall flame twisted by a vortex force in the OpenEmber viewport." loading="lazy" decoding="async">
+          </button>
+          <figcaption class="oe-tile-cap"><b>Vortex plume</b><span>Viewport</span></figcaption>
+        </figure>
+
+        <figure class="oe-tile rv">
+          <button class="oe-tile-media" type="button" data-zoom="./assets/img/gallery-noise-burst.webp" data-title="Noise burst — live viewport crop">
+            <img src="./assets/img/gallery-noise-burst-sm.webp" srcset="./assets/img/gallery-noise-burst-sm.webp 480w, ./assets/img/gallery-noise-burst.webp 723w" sizes="(max-width: 520px) 92vw, (max-width: 800px) 46vw, (max-width: 1080px) 31vw, 298px" width="723" height="542" alt="Noise burst preset: a fire burst breaking up under turbulence in the OpenEmber viewport." loading="lazy" decoding="async">
+          </button>
+          <figcaption class="oe-tile-cap"><b>Noise burst</b><span>Viewport</span></figcaption>
+        </figure>
+
+        <figure class="oe-tile rv">
+          <button class="oe-tile-media" type="button" data-zoom="./assets/img/gallery-box-jet.webp" data-title="Box jet — live viewport crop">
+            <img src="./assets/img/gallery-box-jet-sm.webp" srcset="./assets/img/gallery-box-jet-sm.webp 480w, ./assets/img/gallery-box-jet.webp 723w" sizes="(max-width: 520px) 92vw, (max-width: 800px) 46vw, (max-width: 1080px) 31vw, 298px" width="723" height="542" alt="Box jet preset: a flat sheet of flame fired from a slot emitter in the OpenEmber viewport." loading="lazy" decoding="async">
+          </button>
+          <figcaption class="oe-tile-cap"><b>Box jet</b><span>Viewport</span></figcaption>
+        </figure>
+
+        <figure class="oe-tile rv">
+          <button class="oe-tile-media" type="button" data-zoom="./assets/img/gallery-plume.webp" data-title="Plume — built-in smoke preset">
+            <img src="./assets/img/gallery-plume-sm.webp" srcset="./assets/img/gallery-plume-sm.webp 480w, ./assets/img/gallery-plume.webp 960w" sizes="(max-width: 520px) 92vw, (max-width: 800px) 46vw, (max-width: 1080px) 31vw, 298px" width="960" height="540" alt="Plume preset: a grey smoke puff rising above a dark horizon under a muted sky." loading="lazy" decoding="async">
+          </button>
+          <figcaption class="oe-tile-cap"><b>Plume</b><span>Smoke preset</span></figcaption>
+        </figure>
+
+        <figure class="oe-tile rv">
+          <button class="oe-tile-media" type="button" data-zoom="./assets/img/gallery-explosion.webp" data-title="Explosion — built-in fire preset">
+            <img src="./assets/img/gallery-explosion-sm.webp" srcset="./assets/img/gallery-explosion-sm.webp 480w, ./assets/img/gallery-explosion.webp 960w" sizes="(max-width: 520px) 92vw, (max-width: 800px) 46vw, (max-width: 1080px) 31vw, 298px" width="960" height="540" alt="Explosion preset: a grey smoke cloud with red fire breaking up above the ground." loading="lazy" decoding="async">
+          </button>
+          <figcaption class="oe-tile-cap"><b>Explosion</b><span>Fire preset</span></figcaption>
+        </figure>
+
+        <figure class="oe-tile rv">
+          <button class="oe-tile-media" type="button" data-zoom="./assets/img/gallery-wind-gust.webp" data-title="Wind gust — live viewport crop">
+            <img src="./assets/img/gallery-wind-gust-sm.webp" srcset="./assets/img/gallery-wind-gust-sm.webp 480w, ./assets/img/gallery-wind-gust.webp 723w" sizes="(max-width: 520px) 92vw, (max-width: 800px) 46vw, (max-width: 1080px) 31vw, 298px" width="723" height="542" alt="Wind gust preset: a flame bent sideways by wind in the OpenEmber viewport." loading="lazy" decoding="async">
+          </button>
+          <figcaption class="oe-tile-cap"><b>Wind gust</b><span>Viewport</span></figcaption>
+        </figure>
+
+        <figure class="oe-tile rv">
+          <button class="oe-tile-media" type="button" data-zoom="./assets/img/gallery-two-emitters.webp" data-title="Two emitters — live viewport crop">
+            <img src="./assets/img/gallery-two-emitters-sm.webp" srcset="./assets/img/gallery-two-emitters-sm.webp 480w, ./assets/img/gallery-two-emitters.webp 723w" sizes="(max-width: 520px) 92vw, (max-width: 800px) 46vw, (max-width: 1080px) 31vw, 298px" width="723" height="542" alt="Two emitters preset: a bright, dense flame column in the OpenEmber viewport." loading="lazy" decoding="async">
+          </button>
+          <figcaption class="oe-tile-cap"><b>Two emitters</b><span>Viewport</span></figcaption>
+        </figure>
+
+        <figure class="oe-tile rv">
+          <button class="oe-tile-media" type="button" data-zoom="./assets/img/gallery-dust-jet.webp" data-title="Dust jet — live viewport crop">
+            <img src="./assets/img/gallery-dust-jet-sm.webp" srcset="./assets/img/gallery-dust-jet-sm.webp 480w, ./assets/img/gallery-dust-jet.webp 723w" sizes="(max-width: 520px) 92vw, (max-width: 800px) 46vw, (max-width: 1080px) 31vw, 298px" width="723" height="542" alt="Dust jet preset: a pale dust jet shooting across the OpenEmber viewport." loading="lazy" decoding="async">
+          </button>
+          <figcaption class="oe-tile-cap"><b>Dust jet</b><span>Viewport</span></figcaption>
+        </figure>
+
+        <figure class="oe-tile rv">
+          <button class="oe-tile-media" type="button" data-zoom="./assets/img/gallery-smoke-block.webp" data-title="Smoke block — live viewport crop">
+            <img src="./assets/img/gallery-smoke-block-sm.webp" srcset="./assets/img/gallery-smoke-block-sm.webp 480w, ./assets/img/gallery-smoke-block.webp 723w" sizes="(max-width: 520px) 92vw, (max-width: 800px) 46vw, (max-width: 1080px) 31vw, 298px" width="723" height="542" alt="Smoke block preset: grey smoke pouring around a glowing orange block collider in the OpenEmber viewport." loading="lazy" decoding="async">
+          </button>
+          <figcaption class="oe-tile-cap"><b>Smoke block</b><span>Viewport</span></figcaption>
+        </figure>
+      </div>
+
+      <p class="oe-gallery-note">Sources: <code>assets/screenshots/</code> in the openember repository. Candle, Chimney, Plume and Explosion are preset frames; the Plume fire tile is a crop of the 128³ still; viewport tiles are cropped from full app captures. Nothing here is stock art.</p>
+    </div>
+  </section>
+
+  <!-- PERFORMANCE -->
+  <section class="sec" id="performance" aria-labelledby="perf-title">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">03 · Performance</span>
+        <h2 id="perf-title">Measured on what we have.</h2>
+        <p>These are the numbers in the repository, not a hardware target. The test machine has a software Vulkan device, so read the table as software cost and method.</p>
+        <div class="oe-rail-meta"><b>Source</b><br>docs/PERFORMANCE.md<br><a href="https://github.com/opencodepers/openember/blob/main/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">Read the method ↗</a></div>
+      </div>
+      <div class="body">
+        <div class="alert oe-alert rv">
+          <div class="ico" aria-hidden="true"></div>
+          <div>
+            <b>The 8 ms hardware gate is open.</b>
+            <span>Target: one 1280 × 720 frame in 8 ms or less at 128³ cells and 6 substeps on a hardware GPU. No hardware GPU has been measured, so no hardware number is claimed or estimated.</span>
+          </div>
+        </div>
+
+        <div class="rv">
+          <div class="oe-machine">
+            <b>Device:</b> llvmpipe (LLVM 20.1.2, 256 bits), Vulkan, device type <code>Cpu</code>, through lavapipe 25.2.8.<br>
+            <b>Method:</b> milliseconds per full step, <code>adaptive_substeps = false</code>. GPU 6d uses <code>step_device</code> with no volume upload or readback. Single runs on this shared VM vary by about 20%.
+          </div>
+
+          <div class="oe-scroll-hint" aria-hidden="true">Swipe the table sideways for GPU 6c / 6d and CPU rows →</div>
+          <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Solver benchmark table on lavapipe, milliseconds per full step. Scrolls sideways on small screens.">
+            <table class="tbl oe-perf" aria-label="Solver benchmark on lavapipe, milliseconds per full step">
+              <thead>
+                <tr>
+                  <th scope="col">Res.</th>
+                  <th scope="col">Substeps</th>
+                  <th scope="col">GPU 6b (copy)</th>
+                  <th scope="col">GPU 6c</th>
+                  <th scope="col" class="hl">GPU 6d</th>
+                  <th scope="col">CPU 6b</th>
+                  <th scope="col">CPU 6c</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="res">32³</td><td class="num">1</td><td class="num">10.9</td><td class="num">18.0</td><td class="num hl">8.4</td><td class="num">4.6</td><td class="num">5.1</td></tr>
+                <tr><td class="res">32³</td><td class="num">4</td><td class="num">51.9</td><td class="num">42.5</td><td class="num hl">28.3</td><td class="num">20.0</td><td class="num">21.6</td></tr>
+                <tr><td class="res">32³</td><td class="num">8</td><td class="num">72.5</td><td class="num">81.9</td><td class="num hl">58.9</td><td class="num">50.2</td><td class="num">55.5</td></tr>
+                <tr><td class="res">64³</td><td class="num">1</td><td class="num">52.3</td><td class="num">40.1</td><td class="num hl">34.7</td><td class="num">42.4</td><td class="num">32.9</td></tr>
+                <tr><td class="res">64³</td><td class="num">4</td><td class="num">157.3</td><td class="num">147.9</td><td class="num hl">118.2</td><td class="num">168.3</td><td class="num">122.1</td></tr>
+                <tr><td class="res">64³</td><td class="num">8</td><td class="num">268.5</td><td class="num">308.2</td><td class="num hl">247.3</td><td class="num">346.3</td><td class="num">294.7</td></tr>
+                <tr><td class="res">128³</td><td class="num">1</td><td class="num">327.2</td><td class="num">236.5</td><td class="num hl">217.6</td><td class="num">347.1</td><td class="num">248.3</td></tr>
+                <tr><td class="res">128³</td><td class="num">4</td><td class="num">867.4</td><td class="num">825.1</td><td class="num hl">793.1</td><td class="num">1229.5</td><td class="num">900.5</td></tr>
+                <tr><td class="res">128³</td><td class="num">8</td><td class="num">1534.0</td><td class="num">1748.2</td><td class="num hl">1583.4</td><td class="num">2486.8</td><td class="num">1974.6</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="oe-perf-foot">
+            <p class="cap">Command: <code>openember-cli benchmark --matrix</code>; CPU rows with <code>OPENEMBER_CPU=1</code>. No multiplier claims: the lowest 128³ figure in the table is 793.1 ms at 4 substeps, and it is a software result.</p>
+            <div class="oe-perf-links">
+              <a href="https://github.com/opencodepers/openember/blob/main/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">Method ↗</a>
+              <a href="./compare.html#rows">Compare with EmberGen</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="sec" id="download" aria-labelledby="download-title">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">04 · Download</span>
+        <h2 id="download-title">Take the 0.20.0 build.</h2>
+        <p>Three desktop builds sit on the latest GitHub release. Pick your platform, unpack the archive and run the app.</p>
+        <div class="oe-rail-meta"><b>Current release</b><br>v0.20.0 · 15 December 2026<br><a href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Latest release ↗</a></div>
+      </div>
+      <div class="body">
+        <div class="oe-dl-grid rv">
+          <article class="oe-dl">
+            <div class="oe-dl-top"><span class="label">01 · Windows</span><span class="arch">x86_64</span></div>
+            <h3>Windows</h3>
+            <p>Windows 10 and 11, 64-bit. Unpack the zip and run openember.exe.</p>
+            <a class="btn btn-primary" href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Download for Windows ↗</a>
+          </article>
+          <article class="oe-dl">
+            <div class="oe-dl-top"><span class="label">02 · macOS</span><span class="arch">arm64</span></div>
+            <h3>macOS</h3>
+            <p>Apple silicon. Unpack the zip and run the openember binary.</p>
+            <a class="btn btn-primary" href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Download for macOS ↗</a>
+          </article>
+          <article class="oe-dl">
+            <div class="oe-dl-top"><span class="label">03 · Linux</span><span class="arch">x86_64</span></div>
+            <h3>Linux</h3>
+            <p>64-bit. Unpack the tar.gz and run the openember binary.</p>
+            <a class="btn btn-primary" href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Download for Linux ↗</a>
+          </article>
+        </div>
+
+        <div class="oe-dl-notes rv">
+          <div><b>Release page</b><p>All three buttons open the latest release on GitHub. At the time of writing it is <code>v0.20.0</code>.</p></div>
+          <div><b>Checksums</b><p>Each archive has a <code>.sha256</code> file beside it on the release page. Compare the hash after downloading.</p></div>
+          <div><b>Graphics</b><p>Needs Vulkan on Windows and Linux, DX12 on Windows, or Metal on macOS. Source builds need Rust 1.95 or newer.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILT IN THE OPEN -->
+  <section class="sec" id="open" aria-labelledby="open-title">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">05 · Open source</span>
+        <h2 id="open-title">Built in the open.</h2>
+        <p>MIT licensed. The code, the tests and every open roadmap box are public. If a claim is not proven there, this site does not make it.</p>
+        <div class="oe-rail-meta"><b>Licence</b><br>MIT · © 2026 The OpenEmber authors</div>
+      </div>
+      <div class="body">
+        <div class="oe-open rv">
+          <div class="oe-open-card">
+            <span class="label">Roadmap · checkboxes ticked</span>
+            <div class="oe-progress-line"><b>39 / 50</b><span>boxes ticked in docs/ROADMAP.md,<br>as counted on 15 December 2026</span></div>
+            <div class="oe-progress-track" role="img" aria-label="39 of 50 roadmap checkboxes ticked"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <ul class="oe-progress-list">
+              <li><span>A · Window: panels, menus, tabs, lists</span><b>10 / 11</b></li>
+              <li><span>B · Hotkeys, as EmberGen binds them</span><b>5 / 9</b></li>
+              <li><span>C · Features to reach 80% of EmberGen</span><b>19 / 21</b></li>
+              <li><span>D · Features to reach 100%</span><b>5 / 9</b></li>
+            </ul>
+            <div class="btn-row">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/openember/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Read the roadmap ↗</a>
+              <a class="btn btn-ghost btn-sm" href="./compare.html">See the full comparison →</a>
+            </div>
+          </div>
+
+          <div class="oe-open-card oe-repo-card">
+            <span class="label">Repository</span>
+            <div class="oe-repo-code">opencodepers/openember</div>
+            <p>Rust and wgpu. The CPU reference solver, GPU compute solver, raymarcher, exporters, desktop app and headless CLI live in one public workspace.</p>
+            <ul class="oe-link-list">
+              <li><a href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer"><span class="t">GitHub repository</span><span class="d">Source, issues, releases</span><span class="arrow">↗</span></a></li>
+              <li><a href="https://github.com/opencodepers/openember/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer"><span class="t">Roadmap</span><span class="d">Every parity box and proof</span><span class="arrow">↗</span></a></li>
+              <li><a href="https://github.com/opencodepers/openember/blob/main/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer"><span class="t">Performance</span><span class="d">Benchmark table and method</span><span class="arrow">↗</span></a></li>
+              <li><a href="https://github.com/opencodepers/openember/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer"><span class="t">Architecture</span><span class="d">Crate map and data flow</span><span class="arrow">↗</span></a></li>
+              <li><a href="https://github.com/opencodepers/openember/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><span class="t">MIT licence</span><span class="d">Use, change and ship it</span><span class="arrow">↗</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>cudic (@opencodepers) · England · Meridian design system</span>
+    <div class="f-links">
+      <a href="./index.html">Overview</a>
+      <a href="./features.html">Features</a>
+      <a href="./docs.html">Docs</a>
+      <a href="./compare.html">Compare</a>
+      <a href="../index.html">Portfolio</a>
+      <a href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://discord.com/users/1553117800543821969" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://www.reddit.com/user/STRIUDER/" target="_blank" rel="noopener noreferrer">Reddit</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toasts" aria-live="polite"></div>
+<div class="oe-lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image" hidden>
+  <div class="oe-lightbox-inner">
+    <div class="oe-lightbox-bar"><b id="lb-title"></b><button class="oe-lightbox-close" id="lb-close" type="button">Close [Esc]</button></div>
+    <div class="oe-lightbox-body"><img id="lb-img" alt=""></div>
+  </div>
+</div>
+<script src="./assets/site.js" defer></script>
+</body>
+</html>

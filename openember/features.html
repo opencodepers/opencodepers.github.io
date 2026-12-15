@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature tour — OpenEmber</title>
+<meta name="description" content="A tour of OpenEmber in real screenshots: the node graph, Node Details tabs, timeline and curves, particle sprites, the preset library and the export dialog.">
+<link rel="canonical" href="https://opencodepers.github.io/openember/features.html">
+<meta property="og:title" content="Feature tour — OpenEmber">
+<meta property="og:description" content="Node graph, details tabs, timeline, particle sprites, presets and export, shown in real captures of the OpenEmber app.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://opencodepers.github.io/openember/features.html">
+<meta property="og:image" content="https://opencodepers.github.io/openember/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A real OpenEmber fire plume with a grey smoke cap, rendered in the engine.">
+<meta property="og:site_name" content="OpenEmber">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Feature tour — OpenEmber">
+<meta name="twitter:description" content="Node graph, details tabs, timeline, particle sprites, presets and export, shown in real captures of the OpenEmber app.">
+<meta name="twitter:image" content="https://opencodepers.github.io/openember/assets/img/og-image.jpg">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
+<link rel="stylesheet" href="../assets/css/meridian.css">
+<link rel="stylesheet" href="./assets/openember.css">
+</head>
+<body class="oe-page" data-page="openember-features">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="hz"><rect width="56" height="56" fill="#fff"/><rect y="26" width="56" height="4" fill="#000"/></mask>
+    <symbol id="mark" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="currentColor" mask="url(#hz)"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="opencodepers home"><svg aria-hidden="true"><use href="#mark"/></svg>opencodepers</a>
+    <nav aria-label="OpenEmber">
+      <a href="./index.html">Overview</a>
+      <a href="./features.html" class="on" aria-current="page">Features</a>
+      <a href="./docs.html">Docs</a>
+      <a href="./compare.html">Compare</a>
+      <a href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn btn-ember oe-top-dl" href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
+      <button class="tbtn" type="button" id="theme" aria-label="Toggle light or dark theme">Light / Dark</button>
+      <button class="tbtn menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mnav">Menu</button>
+    </div>
+  </div>
+</header>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<nav class="mnav" id="mnav" aria-label="Mobile navigation">
+  <a href="./index.html">Overview <span>01</span></a>
+  <a href="./features.html" class="on">Features <span>02</span></a>
+  <a href="./docs.html">Docs <span>03</span></a>
+  <a href="./compare.html">Compare <span>04</span></a>
+  <a href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Download <span>↗</span></a>
+  <a href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+  <a href="../index.html">Portfolio <span>05</span></a>
+</nav>
+
+<main id="main">
+
+  <!-- PAGE HERO -->
+  <section class="hero compact oe-page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <div class="hero-kicker">
+        <a class="label" href="./index.html">OpenEmber</a>
+        <span class="label">/ Feature tour</span>
+      </div>
+      <h1 id="page-title">Look inside the <i>window.</i></h1>
+      <p class="oe-page-lede">Six parts of the app, each shown with a real capture from the public repository. No mockups, no comps. Click or tap any screenshot to see it full size.</p>
+      <div class="oe-jumpnav" aria-label="Feature sections">
+        <a href="#graph"><span>01</span>Node graph</a>
+        <a href="#details"><span>02</span>Details tabs</a>
+        <a href="#timeline"><span>03</span>Timeline</a>
+        <a href="#particles"><span>04</span>Particle sprites</a>
+        <a href="#presets"><span>05</span>Presets</a>
+        <a href="#export"><span>06</span>Export</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 · NODE GRAPH -->
+  <section class="sec oe-feature" id="graph" aria-labelledby="graph-title">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">01 · Node graph</span>
+        <h2 id="graph-title">Everything is a node.</h2>
+        <p>Shapes and emitters feed forces, colliders and a simulation, then a render node. Wire them on the graph, search or jump from the node tree, fit the view, read the minimap and randomise seeds. The viewport updates as you edit.</p>
+        <div class="oe-rail-links">
+          <a href="https://github.com/opencodepers/openember/blob/main/docs/guide.md" target="_blank" rel="noopener noreferrer">Guide ↗</a>
+          <a href="https://github.com/opencodepers/openember/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture ↗</a>
+        </div>
+      </div>
+      <div class="body">
+        <figure class="oe-feature-figure rv">
+          <div class="oe-frame">
+            <button class="oe-zoom" type="button" data-zoom="./assets/img/ui-graph.webp" data-title="Node graph — real app capture" aria-label="Enlarge node graph screenshot">
+              <img src="./assets/img/ui-graph.webp" width="1600" height="1000" alt="OpenEmber node graph with Shape, Emitter, Force, Simulation and Render nodes linked, beside a live viewport and simulation controls." loading="lazy" decoding="async">
+            </button>
+            <div class="oe-frame-bar">
+              <span class="oe-frame-tag"><b>Fig. 01 · Node graph</b></span>
+              <span class="oe-frame-hint">1600 × 1000</span>
+            </div>
+          </div>
+          <div class="oe-feature-note">
+            <span>Shape, emitter, forces, simulation and render wired on the graph. The viewport sits beside it.</span>
+            <span class="mono">Real app capture</span>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · DETAILS TABS -->
+  <section class="sec oe-feature" id="details" aria-labelledby="details-title">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">02 · Details tabs</span>
+        <h2 id="details-title">Every tab has a real control.</h2>
+        <p>Select a node and edit it in Node Details. All 45 node kinds have tab strips with wired controls, a keyframe diamond, a reset or randomise menu and an override chip: none, timeline or pinned. Filter rows by name or keyed state.</p>
+        <div class="oe-rail-links">
+          <a href="https://github.com/opencodepers/openember/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Node parity table ↗</a>
+        </div>
+      </div>
+      <div class="body">
+        <figure class="oe-feature-figure rv">
+          <div class="oe-frame">
+            <button class="oe-zoom" type="button" data-zoom="./assets/img/ui-details.webp" data-title="Node Details — Particle Emitter tabs and Emission rows" aria-label="Enlarge Node Details screenshot">
+              <img src="./assets/img/ui-details.webp" width="1180" height="1000" alt="OpenEmber Node Details for a Particle Emitter, showing ten tabs and the Emission rows next to the node graph and particle viewport." loading="lazy" decoding="async">
+            </button>
+            <div class="oe-frame-bar">
+              <span class="oe-frame-tag"><b>Fig. 02 · Details tabs</b></span>
+              <span class="oe-frame-hint">1180 × 1000</span>
+            </div>
+          </div>
+          <div class="oe-feature-note">
+            <span>Particle Emitter: ten tabs, with the Emission rows open. A crop of the 0.20.0 window.</span>
+            <span class="mono">Real app capture</span>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · TIMELINE -->
+  <section class="sec oe-feature" id="timeline" aria-labelledby="timeline-title">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">03 · Timeline</span>
+        <h2 id="timeline-title">Key it, scrub it, loop it.</h2>
+        <p>Space plays and pauses, L toggles the loop and Shift+F switches between seconds and frames. Keys sit on the timeline with linear, smooth or step curves; Curves opens the editor and key list, and a click on a key moves the playhead to it.</p>
+        <div class="oe-rail-links">
+          <a href="https://github.com/opencodepers/openember/blob/main/docs/guide.md" target="_blank" rel="noopener noreferrer">Controls ↗</a>
+        </div>
+      </div>
+      <div class="body">
+        <figure class="oe-feature-figure rv">
+          <div class="oe-frame">
+            <button class="oe-zoom" type="button" data-zoom="./assets/img/ui-timeline.webp" data-title="Timeline — keyed_burst at frame 12" aria-label="Enlarge timeline screenshot">
+              <img src="./assets/img/ui-timeline.webp" width="1200" height="800" alt="OpenEmber at frame 12 of the keyed_burst preset: keyframed values on the right, transport controls and timeline below, and a smoke burst in the viewport." loading="lazy" decoding="async">
+            </button>
+            <div class="oe-frame-bar">
+              <span class="oe-frame-tag"><b>Fig. 03 · Timeline</b></span>
+              <span class="oe-frame-hint">1200 × 800</span>
+            </div>
+          </div>
+          <div class="oe-feature-note">
+            <span>Keyed burst at frame 12: keyframed values, transport controls and the timeline.</span>
+            <span class="mono">Real app capture</span>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · PARTICLE SPRITES -->
+  <section class="sec oe-feature" id="particles" aria-labelledby="particles-title">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">04 · Particle sprites</span>
+        <h2 id="particles-title">Round sprites, real forces.</h2>
+        <p>The Particle Emitter has ten tabs: Emission, Transform, Freeze, Life, Initial forces, Active forces, Collisions, Shape, Rendering and Injection. Puffs draw as soft round sprites, sorted back to front, with colour, opacity and size over life and additive or translucent blending.</p>
+        <div class="oe-rail-links">
+          <a href="https://github.com/opencodepers/openember/blob/main/docs/PARTICLES.md" target="_blank" rel="noopener noreferrer">Particles doc ↗</a>
+        </div>
+      </div>
+      <div class="body">
+        <figure class="oe-feature-figure rv">
+          <div class="oe-frame">
+            <button class="oe-zoom" type="button" data-zoom="./assets/img/ui-particles.webp" data-title="Particle sprites — soft round sprites in the live viewport" aria-label="Enlarge particle sprites screenshot">
+              <img src="./assets/img/ui-particles.webp" width="1280" height="1000" alt="OpenEmber viewport with a rising cloud of soft round particle sprites, with the Particle Emitter Node Details below the node graph." loading="lazy" decoding="async">
+            </button>
+            <div class="oe-frame-bar">
+              <span class="oe-frame-tag"><b>Fig. 04 · Particle sprites</b></span>
+              <span class="oe-frame-hint">1280 × 1000</span>
+            </div>
+          </div>
+          <div class="oe-feature-note">
+            <span>Soft round sprites in the live viewport. A crop of the 0.20.0 window.</span>
+            <span class="mono">Real app capture</span>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · PRESETS -->
+  <section class="sec oe-feature" id="presets" aria-labelledby="presets-title">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">05 · Presets</span>
+        <h2 id="presets-title">Start from something that works.</h2>
+        <p>Open the Library from the top bar or press Ctrl+Shift+O for the project palette. Search by title or tag, filter by size, kind or sort order, then open a preset with its graph, keys and render settings ready to change. Duplicate it or save your own .ember file. The repository ships 63 graph presets and a 61-card library catalogue.</p>
+        <div class="oe-rail-links">
+          <a href="https://github.com/opencodepers/openember#features" target="_blank" rel="noopener noreferrer">README ↗</a>
+        </div>
+      </div>
+      <div class="body">
+        <figure class="oe-feature-figure rv">
+          <div class="oe-frame">
+            <button class="oe-zoom" type="button" data-zoom="./assets/img/ui-presets.webp" data-title="Preset library — filtered to force presets" aria-label="Enlarge preset library screenshot">
+              <img src="./assets/img/ui-presets.webp" width="940" height="660" alt="OpenEmber Library dialog filtered to force presets, showing four cards with thumbnails, descriptions, tags and Open, Duplicate and favourite buttons." loading="lazy" decoding="async">
+            </button>
+            <div class="oe-frame-bar">
+              <span class="oe-frame-tag"><b>Fig. 05 · Preset library</b></span>
+              <span class="oe-frame-hint">940 × 660</span>
+            </div>
+          </div>
+          <div class="oe-feature-note">
+            <span>Library filtered by the tag force: thumbnails, descriptions, tags and Open / Duplicate. A crop of the dialog.</span>
+            <span class="mono">Real app capture</span>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · EXPORT -->
+  <section class="sec oe-feature" id="export" aria-labelledby="export-title">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">06 · Export</span>
+        <h2 id="export-title">Out in the formats your pipeline uses.</h2>
+        <p>Set frames, size, pass, quality, frame rate, format and folder in the Export dialog. Write a PNG sequence, PNG flipbook, looping GIF, H.264 MP4, linear HDR EXR or OpenVDB, plus JSON or CSV particle rows. EXR can hold beauty alone or all five passes in one file. MP4 export needs ffmpeg on PATH.</p>
+        <div class="oe-rail-links">
+          <a href="https://github.com/opencodepers/openember/blob/main/docs/FORMATS.md" target="_blank" rel="noopener noreferrer">Formats ↗</a>
+          <a href="https://github.com/opencodepers/openember/blob/main/docs/guide.md#export" target="_blank" rel="noopener noreferrer">Export guide ↗</a>
+        </div>
+      </div>
+      <div class="body">
+        <figure class="oe-feature-figure rv">
+          <div class="oe-frame">
+            <button class="oe-zoom" type="button" data-zoom="./assets/img/ui-export.webp" data-title="Export dialog — EXR with all passes" aria-label="Enlarge export dialog screenshot">
+              <img src="./assets/img/ui-export.webp" width="1600" height="1000" alt="OpenEmber Export dialog over the viewport, with EXR with all passes selected, frame range 30 to 120, 512 by 288 size and a bright flame behind it." loading="lazy" decoding="async">
+            </button>
+            <div class="oe-frame-bar">
+              <span class="oe-frame-tag"><b>Fig. 06 · Export</b></span>
+              <span class="oe-frame-hint">1600 × 1000</span>
+            </div>
+          </div>
+          <div class="oe-feature-note">
+            <span>Export dialog with EXR with all passes selected, frames 30 to 120 at 512 × 288.</span>
+            <span class="mono">Real app capture</span>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="oe-cta-band" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div>
+        <span class="label">OpenEmber · v0.20.0 · MIT</span>
+        <h2 id="cta-title">Try it on your machine.</h2>
+      </div>
+      <div class="oe-cta-actions">
+        <a class="btn btn-ember btn-lg" href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Download latest release ↗</a>
+        <a class="btn btn-secondary btn-lg" href="./docs.html">Read the start guide</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>cudic (@opencodepers) · England · Meridian design system</span>
+    <div class="f-links">
+      <a href="./index.html">Overview</a>
+      <a href="./features.html">Features</a>
+      <a href="./docs.html">Docs</a>
+      <a href="./compare.html">Compare</a>
+      <a href="../index.html">Portfolio</a>
+      <a href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://discord.com/users/1553117800543821969" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://www.reddit.com/user/STRIUDER/" target="_blank" rel="noopener noreferrer">Reddit</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toasts" aria-live="polite"></div>
+<div class="oe-lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image" hidden>
+  <div class="oe-lightbox-inner">
+    <div class="oe-lightbox-bar"><b id="lb-title"></b><button class="oe-lightbox-close" id="lb-close" type="button">Close [Esc]</button></div>
+    <div class="oe-lightbox-body"><img id="lb-img" alt=""></div>
+  </div>
+</div>
+<script src="./assets/site.js" defer></script>
+</body>
+</html>

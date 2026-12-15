@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start guide — OpenEmber</title>
+<meta name="description" content="How to start with OpenEmber: download the build, open a preset, move the camera, scrub the timeline and export. Links to the repository docs.">
+<link rel="canonical" href="https://opencodepers.github.io/openember/docs.html">
+<meta property="og:title" content="Start guide — OpenEmber">
+<meta property="og:description" content="Download, open a preset, move the camera, scrub the timeline and export, in five plain steps.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://opencodepers.github.io/openember/docs.html">
+<meta property="og:image" content="https://opencodepers.github.io/openember/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A real OpenEmber fire plume with a grey smoke cap, rendered in the engine.">
+<meta property="og:site_name" content="OpenEmber">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Start guide — OpenEmber">
+<meta name="twitter:description" content="Download, open a preset, move the camera, scrub the timeline and export, in five plain steps.">
+<meta name="twitter:image" content="https://opencodepers.github.io/openember/assets/img/og-image.jpg">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
+<link rel="stylesheet" href="../assets/css/meridian.css">
+<link rel="stylesheet" href="./assets/openember.css">
+</head>
+<body class="oe-page" data-page="openember-docs">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="hz"><rect width="56" height="56" fill="#fff"/><rect y="26" width="56" height="4" fill="#000"/></mask>
+    <symbol id="mark" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="currentColor" mask="url(#hz)"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="opencodepers home"><svg aria-hidden="true"><use href="#mark"/></svg>opencodepers</a>
+    <nav aria-label="OpenEmber">
+      <a href="./index.html">Overview</a>
+      <a href="./features.html">Features</a>
+      <a href="./docs.html" class="on" aria-current="page">Docs</a>
+      <a href="./compare.html">Compare</a>
+      <a href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn btn-ember oe-top-dl" href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
+      <button class="tbtn" type="button" id="theme" aria-label="Toggle light or dark theme">Light / Dark</button>
+      <button class="tbtn menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mnav">Menu</button>
+    </div>
+  </div>
+</header>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<nav class="mnav" id="mnav" aria-label="Mobile navigation">
+  <a href="./index.html">Overview <span>01</span></a>
+  <a href="./features.html">Features <span>02</span></a>
+  <a href="./docs.html" class="on">Docs <span>03</span></a>
+  <a href="./compare.html">Compare <span>04</span></a>
+  <a href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Download <span>↗</span></a>
+  <a href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+  <a href="../index.html">Portfolio <span>05</span></a>
+</nav>
+
+<main id="main">
+
+  <!-- PAGE HERO -->
+  <section class="hero compact oe-page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <div class="hero-kicker">
+        <a class="label" href="./index.html">OpenEmber</a>
+        <span class="label">/ Docs</span>
+      </div>
+      <h1 id="page-title">Start in five <i>steps.</i></h1>
+      <p class="oe-page-lede">Download the app, open a preset, move the camera, scrub the timeline and export a shot. Every step matches the 0.20.0 build; the full reference lives in the repository.</p>
+      <div class="oe-facts">
+        <div class="oe-fact"><span class="label">Version</span><b>v0.20.0</b></div>
+        <div class="oe-fact"><span class="label">Licence</span><b>MIT</b></div>
+        <div class="oe-fact"><span class="label">Builds</span><b>Windows x64 · macOS arm64 · Linux x64</b></div>
+        <div class="oe-fact"><span class="label">Graphics</span><b>Vulkan · DX12 · Metal</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section class="sec" id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">On this page</span>
+        <h2 id="start-title">Quick start.</h2>
+        <p>Five short steps, then the source build and every repository doc in one place.</p>
+        <nav class="oe-docs-index" aria-label="On this page">
+          <a href="#download">Download the build <span>01</span></a>
+          <a href="#preset">Open a preset <span>02</span></a>
+          <a href="#camera">Move the camera <span>03</span></a>
+          <a href="#timeline-step">Scrub the timeline <span>04</span></a>
+          <a href="#export-step">Export <span>05</span></a>
+          <a href="#source">Build from source <span>06</span></a>
+          <a href="#repo-docs">Repository docs <span>07</span></a>
+        </nav>
+        <div class="oe-rail-meta">Full reference<br><a href="https://github.com/opencodepers/openember/blob/main/docs/guide.md" target="_blank" rel="noopener noreferrer">docs/guide.md ↗</a></div>
+      </div>
+
+      <div class="body">
+        <div class="oe-steps">
+
+          <!-- 01 -->
+          <section class="oe-step" id="download" aria-labelledby="step-1-title">
+            <div class="oe-step-head"><span class="oe-step-n">01</span><h2 id="step-1-title">Download the build</h2></div>
+            <div class="oe-step-body">
+              <p>Open the latest release on GitHub and pick the archive for your system: Windows x86_64, macOS arm64 or Linux x86_64. Unpack it, then run <code>openember</code>. On Windows the binary is <code>openember.exe</code>.</p>
+              <div class="btn-row">
+                <a class="btn btn-primary btn-sm" href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Windows x64 ↗</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">macOS arm64 ↗</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Linux x64 ↗</a>
+              </div>
+              <dl class="defs oe-defs">
+                <dt>Graphics</dt>
+                <dd>Vulkan on Windows and Linux, DX12 on Windows, or Metal on macOS.</dd>
+                <dt>Checksums</dt>
+                <dd>Each archive has a <code>.sha256</code> file on the release page. Compare its hash with the downloaded file.</dd>
+                <dt>Archives</dt>
+                <dd>The zip or tar.gz holds the app, README, licence and changelog.</dd>
+                <dt>Source</dt>
+                <dd>Rust 1.95 or newer. The commands are under <a class="oe-inline-link" href="#source">Build from source</a>.</dd>
+              </dl>
+            </div>
+          </section>
+
+          <!-- 02 -->
+          <section class="oe-step" id="preset" aria-labelledby="step-2-title">
+            <div class="oe-step-head"><span class="oe-step-n">02</span><h2 id="step-2-title">Open a preset</h2></div>
+            <div class="oe-step-body">
+              <p>Open the <strong>Library</strong> from the top bar, or press <span class="oe-kbd">Ctrl</span>+<span class="oe-kbd">Shift</span>+<span class="oe-kbd">O</span> for the project palette. Search by title or tag, pick a preset and click <strong>Open</strong>. <strong>File → Project manager…</strong> lists recent projects and recent presets.</p>
+              <p>Your work saves to one <code>.ember</code> file. <span class="oe-kbd">Ctrl</span>+<span class="oe-kbd">S</span> saves, <span class="oe-kbd">Ctrl</span>+<span class="oe-kbd">Shift</span>+<span class="oe-kbd">S</span> saves as, <span class="oe-kbd">Ctrl</span>+<span class="oe-kbd">O</span> opens and <span class="oe-kbd">Ctrl</span>+<span class="oe-kbd">Shift</span>+<span class="oe-kbd">N</span> starts a new project. The repository ships 63 graph presets and a 61-card library catalogue.</p>
+            </div>
+          </section>
+
+          <!-- 03 -->
+          <section class="oe-step" id="camera" aria-labelledby="step-3-title">
+            <div class="oe-step-head"><span class="oe-step-n">03</span><h2 id="step-3-title">Move the camera</h2></div>
+            <div class="oe-step-body">
+              <p>The viewport is live. <strong>Drag</strong> in the viewport to orbit and use the <strong>mouse wheel</strong> to zoom. Press <span class="oe-kbd">R</span> to reset the camera.</p>
+              <p>Use the <strong>View</strong> menu to switch between Simulation, Unlit, Bounding Box and Shapes. The pass strip across the top of the viewport switches between Beauty, Density, Temperature, Velocity, Pressure, Matte, Depth, Isosurface, Shaded, Six Point and Fuel.</p>
+            </div>
+          </section>
+
+          <!-- 04 -->
+          <section class="oe-step" id="timeline-step" aria-labelledby="step-4-title">
+            <div class="oe-step-head"><span class="oe-step-n">04</span><h2 id="step-4-title">Scrub the timeline</h2></div>
+            <div class="oe-step-body">
+              <p>Press <span class="oe-kbd">Space</span> to play or pause, and <span class="oe-kbd">L</span> to toggle the loop. Click the timeline ruler to move the playhead, or use the transport buttons under the viewport to step frames. <span class="oe-kbd">Shift</span>+<span class="oe-kbd">F</span> switches between seconds and frames.</p>
+              <p>To key a value, click the diamond beside a numeric row in Node Details, or right-click the value. Click <strong>Curves</strong> to open the curve editor and key list; a click on a key moves the playhead to it.</p>
+            </div>
+          </section>
+
+          <!-- 05 -->
+          <section class="oe-step" id="export-step" aria-labelledby="step-5-title">
+            <div class="oe-step-head"><span class="oe-step-n">05</span><h2 id="step-5-title">Export</h2></div>
+            <div class="oe-step-body">
+              <p>Open the <strong>Export</strong> tab on the viewport. Set the frame range, size, pass, quality, frame rate, format and folder, then click <strong>Start</strong>. A run writes a <code>manifest.json</code> with each file and its checksum.</p>
+              <div class="oe-formats" aria-label="Export formats">
+                <div class="oe-format"><b>PNG seq.</b><span>8-bit sRGB with alpha, tone-mapped, one file per frame.</span></div>
+                <div class="oe-format"><b>Flipbook</b><span>One PNG atlas of columns × rows plus a JSON sidecar.</span></div>
+                <div class="oe-format"><b>GIF</b><span>Looping 256-colour animation with a sidecar; no dithering.</span></div>
+                <div class="oe-format"><b>MP4</b><span>H.264 through ffmpeg. ffmpeg must be on PATH.</span></div>
+                <div class="oe-format"><b>EXR</b><span>32-bit float linear HDR. Beauty alone, or five passes in one file.</span></div>
+                <div class="oe-format"><b>VDB</b><span>OpenVDB density and temperature grids, 32-bit float, up to 128³.</span></div>
+                <div class="oe-format"><b>Particles</b><span>JSON or CSV rows for Burst nodes and Particle Emitter puffs.</span></div>
+                <div class="oe-format"><b>Variations</b><span>Run seeded rows into separate folders with one click.</span></div>
+              </div>
+              <div class="oe-callout"><span><b>Not verified yet:</b> opening an exported VDB in Blender, Houdini or Unreal. The format passes an independent reader and a fixed byte fixture; a DCC round trip is still on the list.</span></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 06 · SOURCE -->
+        <section class="oe-subhead" id="source" aria-labelledby="source-title">
+          <span class="label">06 · Optional</span>
+          <h2 id="source-title">Build from source</h2>
+          <p>You need a stable Rust toolchain, version 1.95 or newer. Clone the repository and run the desktop app:</p>
+          <div class="oe-code">
+            <div class="oe-code-bar">
+              <span class="label">Terminal</span>
+              <button type="button" data-copy="git clone https://github.com/opencodepers/openember&#10;cd openember&#10;cargo run --release -p openember-app">Copy</button>
+            </div>
+            <pre><code>git clone https://github.com/opencodepers/openember
+cd openember
+cargo run --release -p openember-app</code></pre>
+          </div>
+          <p>On Linux, install <code>libvulkan-dev</code>, <code>mesa-vulkan-drivers</code> and the window packages listed in the README first. The headless <code>openember-cli</code> and the MCP server build from the same workspace; the command table is in <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/main/docs/AI.md" target="_blank" rel="noopener noreferrer">docs/AI.md ↗</a>.</p>
+        </section>
+
+        <!-- 07 · REPO DOCS -->
+        <section class="oe-subhead" id="repo-docs" aria-labelledby="repo-docs-title">
+          <span class="label">07 · Reference</span>
+          <h2 id="repo-docs-title">Repository docs</h2>
+          <p>Every feature, flag, format and measurement lives in the open repository.</p>
+          <div class="oe-doclinks">
+            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/main/README.md" target="_blank" rel="noopener noreferrer"><b>README</b><i>↗</i><span>Download table, feature list and release notes</span></a>
+            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/main/docs/guide.md" target="_blank" rel="noopener noreferrer"><b>Guide</b><i>↗</i><span>Quick start, presets, masks, export and controls</span></a>
+            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer"><b>Roadmap</b><i>↗</i><span>EmberGen parity checklist, node table and open reasons</span></a>
+            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/main/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer"><b>Performance</b><i>↗</i><span>Lavapipe benchmark table, method and the open gate</span></a>
+            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/main/docs/PARTICLES.md" target="_blank" rel="noopener noreferrer"><b>Particles</b><i>↗</i><span>Particle Emitter controls, units and sprites</span></a>
+            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/main/docs/FORMATS.md" target="_blank" rel="noopener noreferrer"><b>Formats</b><i>↗</i><span>VDB, EXR, flipbook, GIF and scene JSON</span></a>
+            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer"><b>Architecture</b><i>↗</i><span>Crate map and data flow</span></a>
+            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/main/docs/AI.md" target="_blank" rel="noopener noreferrer"><b>AI and CLI</b><i>↗</i><span>Command table, JSON contract and MCP setup</span></a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="oe-cta-band" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div>
+        <span class="label">OpenEmber · v0.20.0 · MIT</span>
+        <h2 id="cta-title">Get the build.</h2>
+      </div>
+      <div class="oe-cta-actions">
+        <a class="btn btn-ember btn-lg" href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Download latest release ↗</a>
+        <a class="btn btn-secondary btn-lg" href="./features.html">Take the feature tour</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>cudic (@opencodepers) · England · Meridian design system</span>
+    <div class="f-links">
+      <a href="./index.html">Overview</a>
+      <a href="./features.html">Features</a>
+      <a href="./docs.html">Docs</a>
+      <a href="./compare.html">Compare</a>
+      <a href="../index.html">Portfolio</a>
+      <a href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://discord.com/users/1553117800543821969" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://www.reddit.com/user/STRIUDER/" target="_blank" rel="noopener noreferrer">Reddit</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toasts" aria-live="polite"></div>
+<script src="./assets/site.js" defer></script>
+</body>
+</html>
