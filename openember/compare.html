@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compare with EmberGen — OpenEmber</title>
-<meta name="description" content="What EmberGen has and what OpenEmber has at 0.20.0: an honest, row-by-row parity checklist with ticks, crosses and a reason for every gap, from docs/ROADMAP.md.">
+<meta name="description" content="What EmberGen has and what OpenEmber has at 0.21.0: an honest, row-by-row parity checklist with ticks, crosses and a reason for every gap, from docs/ROADMAP.md.">
 <link rel="canonical" href="https://opencodepers.github.io/openember/compare.html">
 <meta property="og:title" content="Compare with EmberGen — OpenEmber">
 <meta property="og:description" content="OpenEmber is not EmberGen yet. A row-by-row parity checklist with ticks, crosses and reasons for every gap.">
@@ -23,6 +23,7 @@
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
 <link rel="stylesheet" href="../assets/css/meridian.css">
 <link rel="stylesheet" href="./assets/openember.css">
+<link rel="stylesheet" href="./assets/v2.css">
 </head>
 <body class="oe-page" data-page="openember-compare">
 <a class="skip" href="#main">Skip to content</a>
@@ -76,9 +77,9 @@
       <h1 id="page-title">The gap, <i>in full.</i></h1>
       <p class="oe-page-lede">OpenEmber is not EmberGen yet. This is the parity checklist from <code>docs/ROADMAP.md</code>: what matches today, what is still open, and why. A tick has a test or screenshot proof.</p>
       <div class="oe-stats">
-        <div class="oe-stat"><span class="label">Roadmap boxes</span><b>39<em>/</em>50</b><span>Ticked. Counted from the checkboxes in docs/ROADMAP.md on 15 December 2026.</span></div>
+        <div class="oe-stat"><span class="label">Roadmap boxes</span><b>42<em>/</em>50</b><span>Ticked. Counted from the checkboxes in docs/ROADMAP.md on 15 December 2026.</span></div>
         <div class="oe-stat"><span class="label">Group C · to 80%</span><b>19<em>/</em>21</b><span>Features that reach 80% of EmberGen. The two open boxes are hardware speed and 512³ / 768³ runs.</span></div>
-        <div class="oe-stat"><span class="label">Group D · to 100%</span><b>5<em>/</em>9</b><span>Features that reach 100%. Open: 60 fps, full keybinding parity, sequencer / farm scripts, docs for every node.</span></div>
+        <div class="oe-stat"><span class="label">Group D · to 100%</span><b>8<em>/</em>9</b><span>Features that reach 100%. Open: 60 fps at 256³ on a mid GPU. Keybindings, render farm and node examples closed in 0.21.0.</span></div>
         <div class="oe-stat"><span class="label">Hardware GPU rows</span><b>0</b><span>No hardware GPU has been measured. Every published timing is from software Vulkan.</span></div>
       </div>
     </div>
@@ -93,8 +94,15 @@
           <h2 id="rows-title">Row by row.</h2>
         </div>
         <div class="oe-head-copy">
-          <p>A tick means the capability is present with proof in OpenEmber 0.20.0. A cross means it is not, and the last column gives the reason from the roadmap, README or guide. Use <strong>Gaps only</strong> to see what is missing.</p>
+          <p>A tick means the capability is present with proof in OpenEmber 0.21.0. A cross means it is not, and the last column gives the reason from the roadmap, README or guide. Use <strong>Gaps only</strong> to see what is missing.</p>
         </div>
+      </div>
+
+      <div class="oe2-compare-proof">
+        <span>Source: <a href="https://github.com/opencodepers/openember/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md ↗</a></span>
+        <span>Release: <a href="https://github.com/opencodepers/openember/releases/tag/v0.21.0" target="_blank" rel="noopener noreferrer">v0.21.0 ↗</a></span>
+        <span>CI: <a href="https://github.com/opencodepers/openember/actions/runs/49617759200" target="_blank" rel="noopener noreferrer">run 49617759200 ↗</a></span>
+        <span>Counted 15 December 2026</span>
       </div>
 
       <div data-compare>
@@ -112,7 +120,7 @@
           </div>
         </div>
 
-        <table class="oe-compare" aria-label="OpenEmber 0.20.0 compared with the EmberGen 0.5.3.2 reference">
+        <table class="oe-compare" aria-label="OpenEmber 0.21.0 compared with the EmberGen 0.5.3.2 reference">
           <colgroup>
             <col class="c-cap"><col class="c-eg"><col class="c-oe"><col class="c-why">
           </colgroup>
@@ -213,11 +221,11 @@
               <td class="oe-why" data-label="Why / proof">Search, rebind, reset one and reset all, in Preferences.</td>
             </tr>
 
-            <tr class="oe-row" data-gap="true">
-              <td class="oe-cap" data-label="Capability">Full keybinding and preferences parity <span class="oe-gap-label">Gap</span></td>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Full keybinding and preferences parity</td>
               <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
-              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent">✕</span></td>
-              <td class="oe-why" data-label="Why / proof">Roadmap D item open. Several EmberGen bindings above are still missing.</td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present">✓</span></td>
+              <td class="oe-why" data-label="Why / proof">Closed in 0.21.0: one keybinding table for all 64 actions with EmberGen defaults, search, Conflicts only, red conflict rows, rebind and reset; Preferences for timeline unit, frame rate, autosave, project folder, undo depth and UI scale. The remaining keymap gaps are the two rows above.</td>
             </tr>
           </tbody>
 
@@ -264,7 +272,7 @@
               <td class="oe-cap" data-label="Capability">Six Point world-space, black-background and normal-map options <span class="oe-gap-label">Gap</span></td>
               <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
               <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent">✕</span></td>
-              <td class="oe-why" data-label="Why / proof">The Six Point pass is in. These three options are listed as not in 0.20.0.</td>
+              <td class="oe-why" data-label="Why / proof">The Six Point pass is in. These three options were listed as not in 0.20.0; the 0.21.0 release notes list no change to them.</td>
             </tr>
 
             <tr class="oe-row" data-gap="true">
@@ -354,25 +362,25 @@
               <td class="oe-why" data-label="Why / proof">Not tested. The VDB passes an independent reader and a fixed 32³ byte fixture; no export has been opened in Blender, Houdini or Unreal in the repository yet.</td>
             </tr>
 
-            <tr class="oe-row" data-gap="true">
-              <td class="oe-cap" data-label="Capability">Render farm scripts and sequencer export <span class="oe-gap-label">Gap</span></td>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Render farm scripts and sequencer export</td>
               <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
-              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent">✕</span></td>
-              <td class="oe-why" data-label="Why / proof">Roadmap D item open. Not in 0.20.0.</td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present">✓</span></td>
+              <td class="oe-why" data-label="Why / proof">Closed in 0.21.0: <code>openember render</code> and <code>openember-cli render</code> take <code>--frame</code>, <code>--sequence</code>, <code>--job</code>, <code>--out</code>, <code>--format png|exr|vdb</code>, <code>--resolution</code>, <code>--bit-depth</code> and <code>--samples</code>, with progress lines and exit codes. Open rows: separate Scene-node look, sprites, non-default FOV and full Force parity on the CPU fallback.</td>
             </tr>
 
-            <tr class="oe-row" data-gap="true">
-              <td class="oe-cap" data-label="Capability">Documentation and examples for every node <span class="oe-gap-label">Gap</span></td>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Documentation and examples for every node</td>
               <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present">✓</span></td>
-              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent">✕</span></td>
-              <td class="oe-why" data-label="Why / proof">Roadmap D item open. Guides cover the features, but every node does not yet have its own documentation page and example.</td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present">✓</span></td>
+              <td class="oe-why" data-label="Why / proof">Closed in 0.21.0: 45 loadable <code>.ember</code> examples under <code>assets/examples/nodes/</code>, one row each in <code>docs/NODES.md</code>, and a test that each loads and compiles.</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div class="oe-compare-note">
-        <p><b>How to read this:</b> the EmberGen column records the capability set used as the parity target in <code>docs/ROADMAP.md</code> (EmberGen 0.5.3.2 reference), not a separate audit of EmberGen. The OpenEmber column records what is proven in 0.20.0. Counts are the roadmap checkboxes at commit 16c6e4c, 15 December 2026.</p>
+        <p><b>How to read this:</b> the EmberGen column records the capability set used as the parity target in <code>docs/ROADMAP.md</code> (EmberGen 0.5.3.2 reference), not a separate audit of EmberGen. The OpenEmber column records what is proven in 0.21.0. Counts are the roadmap checkboxes at commit c36f995 (v0.21.0), 15 December 2026.</p>
         <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Full roadmap and node table ↗</a>
       </div>
     </div>
@@ -403,7 +411,7 @@
           <div class="oe-next-note">
             <span class="label">What this page does not claim</span>
             <h3>No unproven numbers. No hidden gaps.</h3>
-            <p>No hardware frame rate, no 512³ or 768³ run, no Blender, Houdini or Unreal round trip, no per-node parameter parity and no speed multiplier. OpenEmber 0.20.0 is an early release.</p>
+            <p>No hardware frame rate, no 512³ or 768³ run, no Blender, Houdini or Unreal round trip, no per-node parameter parity and no speed multiplier. OpenEmber 0.21.0 is an early release.</p>
             <p>If a feature or measurement is not proven in <code>docs/</code> or shown in a real screenshot, this site does not claim it.</p>
             <div class="btn-row">
               <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/openember/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Read the roadmap ↗</a>
@@ -418,7 +426,7 @@
   <section class="oe-cta-band" aria-labelledby="cta-title">
     <div class="wrap">
       <div>
-        <span class="label">OpenEmber · v0.20.0 · MIT</span>
+        <span class="label">OpenEmber · v0.21.0 · MIT</span>
         <h2 id="cta-title">Try the build.</h2>
       </div>
       <div class="oe-cta-actions">
@@ -447,5 +455,6 @@
 
 <div class="toast-host" id="toasts" aria-live="polite"></div>
 <script src="./assets/site.js" defer></script>
+<script src="./assets/v2.js" defer></script>
 </body>
 </html>

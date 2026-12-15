@@ -23,6 +23,7 @@
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
 <link rel="stylesheet" href="../assets/css/meridian.css">
 <link rel="stylesheet" href="./assets/openember.css">
+<link rel="stylesheet" href="./assets/v2.css">
 </head>
 <body class="oe-page" data-page="openember-features">
 <a class="skip" href="#main">Skip to content</a>
@@ -65,31 +66,191 @@
 
 <main id="main">
 
-  <!-- PAGE HERO -->
-  <section class="hero compact oe-page-hero" aria-labelledby="page-title">
+  <!-- FEATURE HERO + LIVE 3D STACK -->
+  <section class="oe2-feature-hero" aria-labelledby="page-title">
     <div class="wrap">
-      <div class="hero-kicker">
+      <div class="oe2-kicker">
         <a class="label" href="./index.html">OpenEmber</a>
         <span class="label">/ Feature tour</span>
+        <span class="oe2-chip"><i></i>v0.21.0 · real frames</span>
       </div>
       <h1 id="page-title">Look inside the <i>window.</i></h1>
-      <p class="oe-page-lede">Six parts of the app, each shown with a real capture from the public repository. No mockups, no comps. Click or tap any screenshot to see it full size.</p>
-      <div class="oe-jumpnav" aria-label="Feature sections">
-        <a href="#graph"><span>01</span>Node graph</a>
-        <a href="#details"><span>02</span>Details tabs</a>
-        <a href="#timeline"><span>03</span>Timeline</a>
-        <a href="#particles"><span>04</span>Particle sprites</a>
-        <a href="#presets"><span>05</span>Presets</a>
-        <a href="#export"><span>06</span>Export</a>
+      <p class="oe2-lede">A live 3D stack built from twelve real OpenEmber plume frames, then six parts of the app shown with real captures from the public repository. Move the pointer to orbit the stack; pull the layers apart with the spread control.</p>
+      <div class="oe2-jump" aria-label="Feature sections">
+        <a href="#stack"><span>01</span>Layer stack</a>
+        <a href="#before-after"><span>02</span>Before / after</a>
+        <a href="#sheet"><span>03</span>Flipbook sheet</a>
+        <a href="#export-files"><span>04</span>Export files</a>
+        <a href="#graph"><span>05</span>Node graph</a>
+        <a href="#details"><span>06</span>Details tabs</a>
+        <a href="#timeline"><span>07</span>Timeline</a>
+        <a href="#particles"><span>08</span>Particles</a>
+        <a href="#presets"><span>09</span>Presets</a>
+        <a href="#export"><span>10</span>Export dialog</a>
+        <a href="#new"><span>11</span>New in 0.21.0</a>
+      </div>
+
+      <div class="oe2-stack" id="stack" data-stack>
+        <div class="oe2-stack-stage">
+          <div class="oe2-stack-frame" aria-hidden="true"></div>
+          <canvas class="oe2-stack-canvas" data-stack-canvas aria-label="WebGL depth stack of 12 real OpenEmber plume frames"></canvas>
+          <img class="oe2-stack-fallback" data-stack-fallback src="./assets/img/plume-still.webp" width="480" height="270" alt="A real OpenEmber plume render, used as the static fallback." hidden>
+          <div class="oe2-stack-hud"><span>Real frames · plume</span><span>12 layers · 480 × 270</span></div>
+          <div class="oe2-stack-hudbot"><b data-stack-frame>F 056</b><span>Drag to orbit</span></div>
+        </div>
+        <div class="oe2-stack-bar">
+          <div class="oe2-stack-controls">
+            <button id="stack-play" data-stack-play type="button" aria-pressed="true">Pause</button>
+            <label class="oe2-stack-ctl">Spread <input class="oe2-range" data-stack-spread type="range" min="1" max="2.6" step="0.05" value="1" aria-label="Layer spread"><span data-stack-spread-val>1.00×</span></label>
+            <select data-stack-speed aria-label="Playback speed">
+              <option value="0.5" selected>0.5×</option>
+              <option value="1">1×</option>
+              <option value="2">2×</option>
+            </select>
+          </div>
+          <div class="oe2-stack-links"><a href="./assets/exports/plume.gif">plume.gif</a><span>·</span><a href="./assets/exports/plume.json">plume.json</a><span>·</span><a href="./assets/frames/manifest.json">manifest</a></div>
+        </div>
+        <p class="oe2-stack-note" data-stack-note hidden>WebGL 2 is off or motion is reduced. Showing a real engine still; the flipbook sheet below still works.</p>
+      </div>
+      <div class="oe2-stack-caption">
+        <span>The pixels are 12 real OpenEmber frames. Stacking them in depth is a viewer effect, not a simulation.</span>
+        <span class="mono">WebGL 2 · no video · no CDN</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · BEFORE / AFTER -->
+  <section class="oe2-feature" id="before-after" aria-labelledby="ba-title">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">02 · Same frame, two renders</span>
+        <h2 id="ba-title">Drag the split.</h2>
+        <p>Both sides are the same plume frame from <code>plume_fire_before_after.png</code> in the repository. The left is the before image; the right is the after image. Drag the handle to compare.</p>
+        <span class="oe2-source">Source: <a href="https://github.com/opencodepers/openember/blob/main/assets/screenshots/plume_fire_before_after.png" target="_blank" rel="noopener noreferrer">plume_fire_before_after.png ↗</a></span>
+      </div>
+      <div class="body">
+        <div class="oe2-ba" data-ba>
+          <img src="./assets/img/before-after-before.webp" width="640" height="360" alt="OpenEmber plume frame before: dim smoke and a small yellow flame." loading="lazy" decoding="async">
+          <div class="oe2-ba-after"><img src="./assets/img/before-after-after.webp" width="640" height="360" alt="OpenEmber plume frame after: lit orange plume and bright flame." loading="lazy" decoding="async"></div>
+          <div class="oe2-ba-handle"></div>
+          <span class="oe2-ba-label before">Before</span><span class="oe2-ba-label after">After</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Before and after split">
+        </div>
+        <div class="oe2-ba-meta"><span>Before · dim smoke, small flame</span><span>After · lit plume</span><span>640 × 360 · real image pair</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · FLIPBOOK SHEET -->
+  <section class="oe2-feature" id="sheet" aria-labelledby="sheet-title">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">03 · Flipbook sheet</span>
+        <h2 id="sheet-title">Hover a cell. See the frame.</h2>
+        <p>Twelve real flame frames, exported by OpenEmber as a 480 × 270 GIF. Hover or tap a cell to load it into the stage, drag the scrubber, or press Play. The grid is the same 12-frame set the exporter wrote.</p>
+        <span class="oe2-source">Files: <a href="./assets/exports/flame.gif">flame.gif</a> · <a href="./assets/exports/flame.json">flame.json</a></span>
+      </div>
+      <div class="body">
+        <div class="oe2-sheet" data-sheet data-prefix="flame">
+          <div class="oe2-sheet-stage">
+            <img data-sheet-stage src="./assets/frames/flame-00.webp" width="480" height="270" alt="OpenEmber flame frame 20 of 67." loading="lazy" decoding="async">
+            <div class="oe2-sheet-stage-bar"><b data-sheet-frame>F 020 · 01 / 12</b><span>Flame · 480 × 270 · real frames</span></div>
+          </div>
+          <div class="oe2-sheet-side">
+            <span class="label">12 frames · hover or tap</span>
+            <div class="oe2-sheet-grid" data-sheet-grid></div>
+            <div class="oe2-sheet-controls">
+              <button type="button" data-sheet-play aria-pressed="false">Play</button>
+              <input class="oe2-range" data-sheet-scrub type="range" min="0" max="11" step="1" value="0" aria-label="Frame">
+              <button type="button" data-sheet-layout="4" aria-pressed="true">4 × 3</button>
+              <button type="button" data-sheet-layout="3">3 × 4</button>
+              <button type="button" data-sheet-layout="6">6 × 2</button>
+            </div>
+          </div>
+        </div>
+        <div class="oe2-shot-note"><span>Flame frames 20–31. The stage and cells load the real frame files; the GIF on disk is the same sequence.</span><span class="mono">Real frames</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · EXPORT FILES -->
+  <section class="oe2-feature" id="export-files" aria-labelledby="exports-title">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">04 · Export files</span>
+        <h2 id="exports-title">Open the actual files.</h2>
+        <p>These are the files the exporter wrote for the flame and plume presets, copied from the repository. Hover a row to preview it; click to download it from this site. The JSON sidecars list every frame checksum.</p>
+        <span class="oe2-source">Source: <a href="https://github.com/opencodepers/openember/tree/main/assets/exports" target="_blank" rel="noopener noreferrer">assets/exports ↗</a></span>
+      </div>
+      <div class="body">
+        <div class="oe2-export" data-export>
+          <div class="oe2-export-list">
+            <a class="oe2-export-row" href="./assets/exports/flame.gif" download data-export-row data-kind="image" data-src="./assets/exports/flame.gif" data-title="flame.gif" data-meta="GIF · 109,465 B · 480 × 270 · 12 frames · isosurface pass">
+              <span class="fmt">GIF</span><span class="name">flame.gif<small>Looping 12-frame GIF · isosurface pass</small></span><span class="bytes">109.5 KB</span>
+            </a>
+            <a class="oe2-export-row" href="./assets/exports/plume.gif" download data-export-row data-kind="image" data-src="./assets/exports/plume.gif" data-title="plume.gif" data-meta="GIF · 154,149 B · 480 × 270 · 12 frames · beauty pass">
+              <span class="fmt">GIF</span><span class="name">plume.gif<small>Looping 12-frame GIF · beauty pass</small></span><span class="bytes">154.1 KB</span>
+            </a>
+            <a class="oe2-export-row" href="./assets/exports/flame.json" download data-export-row data-kind="file" data-file='{
+  "gif": "flame.gif",
+  "frames": 12,
+  "fps": 24,
+  "pass": "isosurface",
+  "start": 20,
+  "end": 31,
+  "width": 480,
+  "height": 270,
+  "loop_count": 0,
+  "palette": "median cut from the frames, 256 colours, no dithering",
+  "palette_colours": 256,
+  "checksums": [
+    { "frame": 20, "index": 0, "checksum": "faee757f472a65d8" },
+    { "frame": 21, "index": 1, "checksum": "f350bafeac7d42e7" },
+    { "frame": 22, "index": 2, "checksum": "bb1b7ace474868b2" },
+    ... 12 frame checksums
+  ]
+}' data-title="flame.json" data-meta="JSON sidecar · 1,320 B · 12 frame checksums">
+              <span class="fmt">JSON</span><span class="name">flame.json<small>Sidecar: 12 frames, 24 fps, 12 checksums</small></span><span class="bytes">1.32 KB</span>
+            </a>
+            <a class="oe2-export-row" href="./assets/exports/plume.json" download data-export-row data-kind="file" data-file='{
+  "gif": "plume.gif",
+  "frames": 12,
+  "fps": 24,
+  "pass": "beauty",
+  "start": 56,
+  "end": 67,
+  "width": 480,
+  "height": 270,
+  "loop_count": 0,
+  "palette": "median cut from the frames, 256 colours, no dithering",
+  "palette_colours": 256,
+  "checksums": [
+    { "frame": 56, "index": 0, "checksum": "ced96d2d8571c624" },
+    { "frame": 57, "index": 1, "checksum": "67737aa04b934df0" },
+    { "frame": 58, "index": 2, "checksum": "fb1c8530322f3529" },
+    ... 12 frame checksums
+  ]
+}' data-title="plume.json" data-meta="JSON sidecar · 1,316 B · 12 frame checksums">
+              <span class="fmt">JSON</span><span class="name">plume.json<small>Sidecar: 12 frames, 24 fps, 12 checksums</small></span><span class="bytes">1.32 KB</span>
+            </a>
+          </div>
+          <div class="oe2-export-preview" data-export-preview>
+            <img src="./assets/exports/flame.gif" width="480" height="270" alt="Preview of a real OpenEmber GIF export." loading="lazy" decoding="async">
+            <pre class="oe2-export-file" data-export-file hidden></pre>
+            <div class="oe2-export-cap" data-export-cap><b>flame.gif</b><br>GIF · 109,465 B · 480 × 270 · 12 frames · isosurface pass</div>
+          </div>
+        </div>
+        <div class="oe2-shot-note"><span>The JSON preview is a shortened excerpt of the real sidecar; click the row to download the full file.</span><span class="mono">Real exports</span></div>
       </div>
     </div>
   </section>
 
   <!-- 01 · NODE GRAPH -->
+
   <section class="sec oe-feature" id="graph" aria-labelledby="graph-title">
     <div class="wrap">
       <div class="rail">
-        <span class="label">01 · Node graph</span>
+        <span class="label">05 · Node graph</span>
         <h2 id="graph-title">Everything is a node.</h2>
         <p>Shapes and emitters feed forces, colliders and a simulation, then a render node. Wire them on the graph, search or jump from the node tree, fit the view, read the minimap and randomise seeds. The viewport updates as you edit.</p>
         <div class="oe-rail-links">
@@ -101,7 +262,16 @@
         <figure class="oe-feature-figure rv">
           <div class="oe-frame">
             <button class="oe-zoom" type="button" data-zoom="./assets/img/ui-graph.webp" data-title="Node graph — real app capture" aria-label="Enlarge node graph screenshot">
-              <img src="./assets/img/ui-graph.webp" width="1600" height="1000" alt="OpenEmber node graph with Shape, Emitter, Force, Simulation and Render nodes linked, beside a live viewport and simulation controls." loading="lazy" decoding="async">
+              <span class="oe2-graph-wrap">
+                <img src="./assets/img/ui-graph.webp" width="1600" height="1000" alt="OpenEmber node graph with Shape, Emitter, Force, Simulation and Render nodes linked, beside a live viewport and simulation controls." loading="lazy" decoding="async">
+                <svg class="oe2-graph-flow" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <path d="M528 307 L576 307"/>
+                  <path d="M790 307 L846 307"/>
+                  <path d="M1058 307 L1110 307"/>
+                  <path d="M528 468 C640 448 740 372 846 326"/>
+                  <path d="M528 628 C640 580 760 440 846 330"/>
+                </svg>
+              </span>
             </button>
             <div class="oe-frame-bar">
               <span class="oe-frame-tag"><b>Fig. 01 · Node graph</b></span>
@@ -109,8 +279,8 @@
             </div>
           </div>
           <div class="oe-feature-note">
-            <span>Shape, emitter, forces, simulation and render wired on the graph. The viewport sits beside it.</span>
-            <span class="mono">Real app capture</span>
+            <span>Shape, emitter, forces, simulation and render wired on the graph. Orange pulses are an overlay on the five wires in this capture.</span>
+            <span class="mono">Real capture + overlay</span>
           </div>
         </figure>
       </div>
@@ -121,7 +291,7 @@
   <section class="sec oe-feature" id="details" aria-labelledby="details-title">
     <div class="wrap">
       <div class="rail">
-        <span class="label">02 · Details tabs</span>
+        <span class="label">06 · Details tabs</span>
         <h2 id="details-title">Every tab has a real control.</h2>
         <p>Select a node and edit it in Node Details. All 45 node kinds have tab strips with wired controls, a keyframe diamond, a reset or randomise menu and an override chip: none, timeline or pinned. Filter rows by name or keyed state.</p>
         <div class="oe-rail-links">
@@ -152,7 +322,7 @@
   <section class="sec oe-feature" id="timeline" aria-labelledby="timeline-title">
     <div class="wrap">
       <div class="rail">
-        <span class="label">03 · Timeline</span>
+        <span class="label">07 · Timeline</span>
         <h2 id="timeline-title">Key it, scrub it, loop it.</h2>
         <p>Space plays and pauses, L toggles the loop and Shift+F switches between seconds and frames. Keys sit on the timeline with linear, smooth or step curves; Curves opens the editor and key list, and a click on a key moves the playhead to it.</p>
         <div class="oe-rail-links">
@@ -183,7 +353,7 @@
   <section class="sec oe-feature" id="particles" aria-labelledby="particles-title">
     <div class="wrap">
       <div class="rail">
-        <span class="label">04 · Particle sprites</span>
+        <span class="label">08 · Particle sprites</span>
         <h2 id="particles-title">Round sprites, real forces.</h2>
         <p>The Particle Emitter has ten tabs: Emission, Transform, Freeze, Life, Initial forces, Active forces, Collisions, Shape, Rendering and Injection. Puffs draw as soft round sprites, sorted back to front, with colour, opacity and size over life and additive or translucent blending.</p>
         <div class="oe-rail-links">
@@ -214,7 +384,7 @@
   <section class="sec oe-feature" id="presets" aria-labelledby="presets-title">
     <div class="wrap">
       <div class="rail">
-        <span class="label">05 · Presets</span>
+        <span class="label">09 · Presets</span>
         <h2 id="presets-title">Start from something that works.</h2>
         <p>Open the Library from the top bar or press Ctrl+Shift+O for the project palette. Search by title or tag, filter by size, kind or sort order, then open a preset with its graph, keys and render settings ready to change. Duplicate it or save your own .ember file. The repository ships 63 graph presets and a 61-card library catalogue.</p>
         <div class="oe-rail-links">
@@ -245,7 +415,7 @@
   <section class="sec oe-feature" id="export" aria-labelledby="export-title">
     <div class="wrap">
       <div class="rail">
-        <span class="label">06 · Export</span>
+        <span class="label">10 · Export</span>
         <h2 id="export-title">Out in the formats your pipeline uses.</h2>
         <p>Set frames, size, pass, quality, frame rate, format and folder in the Export dialog. Write a PNG sequence, PNG flipbook, looping GIF, H.264 MP4, linear HDR EXR or OpenVDB, plus JSON or CSV particle rows. EXR can hold beauty alone or all five passes in one file. MP4 export needs ffmpeg on PATH.</p>
         <div class="oe-rail-links">
@@ -273,10 +443,45 @@
     </div>
   </section>
 
+  <!-- 11 · NEW IN 0.21.0 -->
+  <section class="oe2-feature" id="new" aria-labelledby="new-title">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">11 · New in 0.21.0</span>
+        <h2 id="new-title">The latest drop.</h2>
+        <p>OpenEmber 0.21.0 adds an editable keybinding table, preferences, a headless render farm and one example for every node kind. These are two real 0.21.0 captures from the public repository.</p>
+        <span class="oe2-source">Source: <a href="https://github.com/opencodepers/openember/releases/tag/v0.21.0" target="_blank" rel="noopener noreferrer">Release v0.21.0 ↗</a></span>
+      </div>
+      <div class="body">
+        <div data-tabs>
+          <div class="oe2-tabs" role="tablist" aria-label="0.21.0 real captures">
+            <button type="button" role="tab" data-tab="kb" aria-selected="true">Keybindings</button>
+            <button type="button" role="tab" data-tab="prefs" aria-selected="false">Preferences</button>
+          </div>
+          <div class="oe2-tab-panel" data-panel="kb">
+            <div class="oe2-shot">
+              <img src="./assets/img/ui-keybindings-021.png" width="1600" height="1000" alt="OpenEmber 0.21.0 Keybindings dialog with search, Conflicts only filter, a conflict row in red, rebind and reset controls." loading="lazy" decoding="async">
+              <div class="oe2-shot-bar"><b>Keybindings · 0.21.0 capture</b><span>1600 × 1000</span></div>
+            </div>
+            <div class="oe2-shot-note"><span>Keybindings dialog filtered to conflicts; the capture shows one conflict. 64 actions, search, rebind, reset one and reset all.</span><span class="mono">Real 0.21.0 capture</span></div>
+          </div>
+          <div class="oe2-tab-panel" data-panel="prefs" hidden>
+            <div class="oe2-shot">
+              <img src="./assets/img/ui-preferences-021.png" width="1600" height="1000" alt="OpenEmber 0.21.0 Preferences dialog with timeline unit, frame rate, autosave interval and folder, default project folder, undo depth and UI scale." loading="lazy" decoding="async">
+              <div class="oe2-shot-bar"><b>Preferences · 0.21.0 capture</b><span>1600 × 1000</span></div>
+            </div>
+            <div class="oe2-shot-note"><span>Preferences: timeline unit, frame rate, autosave, project folder, undo depth and UI scale. Each saves at once; Reset to defaults is in the dialog.</span><span class="mono">Real 0.21.0 capture</span></div>
+          </div>
+        </div>
+        <div class="oe2-docs-note" style="margin-top:12px"><b>Also in 0.21.0:</b> <code>openember render</code> and <code>openember-cli render</code> take frame ranges, a sequence JSON or a job JSON and write PNG, EXR or VDB with progress lines; 45 loadable node examples sit under <code>assets/examples/nodes/</code> with rows in <code>docs/NODES.md</code>. <a class="oe-inline-link" href="https://github.com/opencodepers/openember/releases/tag/v0.21.0" target="_blank" rel="noopener noreferrer">Release notes ↗</a></div>
+      </div>
+    </div>
+  </section>
+
   <section class="oe-cta-band" aria-labelledby="cta-title">
     <div class="wrap">
       <div>
-        <span class="label">OpenEmber · v0.20.0 · MIT</span>
+        <span class="label">OpenEmber · v0.21.0 · MIT</span>
         <h2 id="cta-title">Try it on your machine.</h2>
       </div>
       <div class="oe-cta-actions">
@@ -311,5 +516,6 @@
   </div>
 </div>
 <script src="./assets/site.js" defer></script>
+<script src="./assets/v2.js" defer></script>
 </body>
 </html>
