@@ -91,7 +91,7 @@
       ['Projects', basePath + 'projects.html', 'page'],
       ['Stream — Procedural 3D SOP Workspace', basePath + 'projects/stream.html', 'shipped'],
       ['Grove — Procedural Tree & Plant Generator', basePath + 'projects/grove.html', 'active · v0.1.0'],
-      ['OpenEmber — Real-time Smoke & Fire Simulator', basePath + 'projects/openember.html', 'live · v0.21.0'],
+      ['OpenEmber — Real-time Smoke & Fire Simulator', 'https://opencodepers.github.io/openember/', 'live · v0.21.0'],
       ['About — cudic · Story, skills & timeline', basePath + 'about.html', 'page'],
       ['Connect — GitHub, Discord & Reddit', basePath + 'connect.html', 'page'],
       ['GitHub — github.com/opencodepers', 'https://github.com/opencodepers', 'external'],
@@ -664,7 +664,7 @@
     openember: {
       repo: 'opencodepers/openember',
       label: 'OpenEmber',
-      pageUrl: 'projects/openember.html',
+      pageUrl: 'https://opencodepers.github.io/openember/',
       badgeClass: 'e',
       statusText: 'Live · v0.21.0',
       accentVar: 'var(--accent-ember)',
@@ -1039,7 +1039,7 @@
       if (nextBtn) nextBtn.disabled = activeList.length <= 1;
 
       const footEl = $('[data-ci-foot]', modal);
-      const pageHref = basePath + item.pageUrl;
+      const pageHref = /^https?:\/\//.test(item.pageUrl) ? item.pageUrl : basePath + item.pageUrl;
 
       bodyEl.classList.remove('is-step-next', 'is-step-prev');
       if (!reducedMotion()) {
