@@ -91,7 +91,7 @@
       ['Projects', basePath + 'projects.html', 'page'],
       ['Stream — Procedural 3D SOP Workspace', basePath + 'projects/stream.html', 'shipped'],
       ['Grove — Procedural Tree & Plant Generator', basePath + 'projects/grove.html', 'active · v0.1.0'],
-      ['OpenEmber — Real-time Smoke & Fire Simulator', basePath + 'projects/openember.html', 'coming soon'],
+      ['OpenEmber — Real-time Smoke & Fire Simulator', basePath + 'projects/openember.html', 'live · v0.21.0'],
       ['About — cudic · Story, skills & timeline', basePath + 'about.html', 'page'],
       ['Connect — GitHub, Discord & Reddit', basePath + 'connect.html', 'page'],
       ['GitHub — github.com/opencodepers', 'https://github.com/opencodepers', 'external'],
@@ -666,7 +666,7 @@
       label: 'OpenEmber',
       pageUrl: 'projects/openember.html',
       badgeClass: 'e',
-      statusText: 'Coming soon · Active Dev',
+      statusText: 'Live · v0.21.0',
       accentVar: 'var(--accent-ember)',
       fallbackMeta: { language: 'Rust', stargazers_count: 0, pushed_at: '2026-12-13T14:00:00Z', license: { spdx_id: 'MIT' } },
       fallbackCommits: [

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenEmber (Coming Soon) — opencodepers</title>
-<meta name="description" content="OpenEmber by opencodepers: an upcoming free, open-source real-time smoke and fire simulator in Rust and wgpu.">
-<meta property="og:title" content="OpenEmber (Coming Soon) — opencodepers">
-<meta property="og:description" content="OpenEmber by opencodepers: an upcoming free, open-source real-time smoke and fire simulator in Rust and wgpu.">
+<title>OpenEmber — opencodepers</title>
+<meta name="description" content="OpenEmber by opencodepers: a free, open-source real-time smoke and fire simulator in Rust and wgpu. Live at v0.21.0.">
+<meta property="og:title" content="OpenEmber — opencodepers">
+<meta property="og:description" content="OpenEmber by opencodepers: a free, open-source real-time smoke and fire simulator in Rust and wgpu. Live at v0.21.0.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -49,18 +49,19 @@
 </nav>
 
 <main id="main">
-  <!-- VERTICAL: Coming Soon Hero -->
+  <!-- VERTICAL: Live Hero -->
   <section class="hero compact" data-repo-status="openember">
     <div class="wrap">
       <div class="hero-kicker">
         <a class="label" href="../projects.html" style="text-decoration:none;color:var(--muted)">← Projects</a>
-        <span class="label">/ OpenEmber · Upcoming</span>
-        <span class="status-tag e"><span class="sq"></span>Coming soon · Active Dev</span>
+        <span class="label">/ OpenEmber · Live</span>
+        <span class="status-tag e"><span class="sq"></span>Live · v0.21.0</span>
       </div>
       <h1>Open<i>Ember</i></h1>
       <div class="hero-actions">
-        <a class="btn btn-ember" href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">Follow on GitHub ↗</a>
-        <a class="btn btn-secondary" href="../connect.html">Get notified</a>
+        <a class="btn btn-ember" href="https://opencodepers.github.io/openember/" target="_blank" rel="noopener noreferrer">Open live site ↗</a>
+        <a class="btn btn-secondary" href="https://github.com/opencodepers/openember/releases" target="_blank" rel="noopener noreferrer">Download v0.21.0 ↓</a>
+        <a class="btn btn-ghost" href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">GitHub repo ↗</a>
       </div>
       <div class="block-strip" aria-hidden="true">
         <div class="block-cluster">
@@ -70,61 +71,44 @@
         </div>
       </div>
       <div class="meta">
-        <p>A free, open-source real-time smoke and fire simulator built with Rust and wgpu. Currently in active early development ahead of its first public release.</p>
+        <p>A free, open-source real-time smoke and fire simulator built with Rust and wgpu. Live at v0.21.0 with desktop builds for Windows, macOS and Linux.</p>
         <div><span class="label">Stack</span><div class="v"><span data-st-lang>Rust</span> · wgpu</div></div>
+        <div><span class="label">Latest Release</span><div class="v">v0.21.0</div></div>
         <div><span class="label">Last Push</span><div class="v tabular" data-st-pushed>recent</div></div>
-        <div><span class="label">Status</span><div class="v">Pre-release · MIT</div></div>
+        <div><span class="label">Status</span><div class="v">Live · MIT</div></div>
       </div>
     </div>
   </section>
 
-  <!-- HORIZONTAL: Milestone Preview Rail (Honest Pre-Release Roadmap) -->
-  <section class="sec" id="roadmap" data-carousel>
+  <!-- HORIZONTAL: Live Release -->
+  <section class="sec" id="release">
     <div class="wrap">
       <div class="rail">
-        <span class="label">01 · Coming Soon</span>
-        <h2>Solver roadmap.</h2>
-        <p>OpenEmber is still in active pre-release engineering—here are the real GPU simulation milestones underway instead of a premature case study.</p>
-        <div class="h-pin-controls" style="margin-top:20px">
-          <button class="icon-btn" type="button" data-carousel-prev aria-label="Previous milestone">←</button>
-          <span class="h-pin-counter" data-carousel-counter>01 / 03</span>
-          <button class="icon-btn" type="button" data-carousel-next aria-label="Next milestone">→</button>
-        </div>
+        <span class="label">01 · Live Release</span>
+        <h2>What is in v0.21.0.</h2>
+        <p>OpenEmber is live and free to download. Read what the current release includes, then open the live site, the repository or the downloads.</p>
       </div>
       <div class="body">
         <div class="alert rv">
           <div class="ico" style="background:var(--accent-ember)"></div>
           <div>
-            <b>Pre-release build in progress</b>
-            <span>Multi-slab advection, curl, and divergence passes are actively landing in <code>opencodepers/openember</code> so large 512³ grids fit comfortably under GPU buffer limits.</span>
+            <b>OpenEmber v0.21.0 is live</b>
+            <span>A free, open-source real-time smoke and fire simulator for games and VFX, built with Rust and wgpu and released under the MIT license. Desktop downloads for Windows, macOS and Linux are on <a href="https://github.com/opencodepers/openember/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</span>
           </div>
         </div>
 
-        <div class="h-carousel-track rv" data-carousel-track tabindex="0" aria-label="OpenEmber upcoming milestones">
-          <article class="h-slide">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <span class="label" style="color:var(--accent-ember)">Milestone 01</span>
-              <span class="status-tag e"><span class="sq"></span>In progress</span>
-            </div>
-            <h3>Multi-Slab Field Solver</h3>
-            <p>Splitting 3D grids (velocity, density, temperature, fuel, pressure) into z-slabs under 200 MB GPU limits with halo plane copies between neighbours.</p>
-          </article>
-          <article class="h-slide">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <span class="label">Milestone 02</span>
-              <span class="status-tag"><span class="sq" style="background:var(--accent-amber)"></span>Up next</span>
-            </div>
-            <h3>Vorticity &amp; Pressure Parity</h3>
-            <p>Converting vorticity confinement and multi-level pressure passes to full multi-slab dispatch with cell-for-cell numerical test parity.</p>
-          </article>
-          <article class="h-slide">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <span class="label">Milestone 03</span>
-              <span class="status-tag"><span class="sq" style="background:var(--line-strong)"></span>Planned</span>
-            </div>
-            <h3>First Public Release</h3>
-            <p>Packaging interactive volumetric rendering, real-time presets, and full documentation as a free MIT-licensed simulator.</p>
-          </article>
+        <div class="rows rv" aria-label="What is in OpenEmber v0.21.0">
+          <div><span class="n">01</span><b>Node graph</b><p>Build smoke and fire setups as a node graph.</p></div>
+          <div><span class="n">02</span><b>Live viewport</b><p>Watch the simulation run live in the viewport as you work.</p></div>
+          <div><span class="n">03</span><b>GPU solver</b><p>Real-time smoke and fire simulation in Rust and wgpu.</p></div>
+          <div><span class="n">04</span><b>Raymarched renders</b><p>Render the simulation volume with raymarched output.</p></div>
+          <div><span class="n">05</span><b>VDB and PNG flipbook export</b><p>Export simulation data to VDB and rendered frames to PNG flipbooks.</p></div>
+        </div>
+
+        <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-ember" href="https://opencodepers.github.io/openember/" target="_blank" rel="noopener noreferrer">Open live site ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/opencodepers/openember/releases" target="_blank" rel="noopener noreferrer">Download v0.21.0 ↓</a>
+          <a class="btn btn-ghost" href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">GitHub repo ↗</a>
         </div>
       </div>
     </div>

@@ -13,7 +13,7 @@ Static multi-page portfolio for **cudic (`@opencodepers`)** built on the **Merid
 ├── projects/
 │   ├── stream.html             # Stream: interactive 3D motion stage, live commit feed & specs
 │   ├── grove.html              # Grove: Rust + egui procedural tree generator walkthrough & live commits
-│   └── openember.html          # OpenEmber: pre-release Rust + wgpu smoke/fire solver roadmap & live commits
+│   └── openember.html          # OpenEmber: live Rust + wgpu smoke/fire simulator feature list & live commits
 └── assets/
     ├── css/meridian.css        # Core Meridian tokens, project accents & vertical/horizontal axis extensions
     └── js/main.js              # Theme switch, ⌘K palette, pinned rail, live GitHub repo status & commit explainer
