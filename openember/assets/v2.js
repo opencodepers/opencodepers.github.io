@@ -343,14 +343,30 @@
   function initHero() {
     var hero = $('[data-hero]');
     if (!hero) return;
-    var img = $('[data-hero-img]', hero);
     var viewport = $('[data-hero-viewport]', hero);
+    var modalBtn = $('#open-flipbook');
+    if (viewport) {
+      viewport.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        var r = viewport.getBoundingClientRect();
+        viewport.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+        viewport.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+      });
+      viewport.addEventListener('pointerleave', function () {
+        viewport.style.setProperty('--px', '0');
+        viewport.style.setProperty('--py', '0');
+      });
+    }
     var play = $('#hero-play');
+    if (!play) {
+      if (modalBtn) modalBtn.addEventListener('click', function () { openFlipbook(); });
+      return;
+    }
+    var img = $('[data-hero-img]', hero);
     var scrub = $('#hero-scrub');
     var speed = $('#hero-speed');
     var frameEl = $('#hero-frame');
     var countEl = $('#hero-frame-count');
-    var modalBtn = $('#open-flipbook');
     var list = frames.plume;
     var state = { i: 0, playing: !reduceMotion, speed: 0.5, raf: 0, last: 0, painted: -1 };
     // Preload the 12 real frames so scrubbing does not flash.
@@ -396,22 +412,6 @@
       paint(state.i);
     });
     if (speed) speed.addEventListener('change', function () { state.speed = Number(speed.value) || 0.5; });
-    if (viewport) {
-      viewport.addEventListener('pointermove', function (e) {
-        if (e.pointerType === 'touch') return;
-        var r = viewport.getBoundingClientRect();
-        viewport.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-        viewport.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
-      });
-      viewport.addEventListener('pointerleave', function () {
-        viewport.style.setProperty('--px', '0');
-        viewport.style.setProperty('--py', '0');
-      });
-    }
-    if (modalBtn) modalBtn.addEventListener('click', function () {
-      setPlaying(false);
-      openFlipbook();
-    });
     paint(0);
     setPlaying(state.playing);
   }

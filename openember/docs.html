@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start guide — OpenEmber</title>
-<meta name="description" content="How to start with OpenEmber: download the build, open a preset, move the camera, scrub the timeline and export. Links to the repository docs.">
+<meta name="description" content="How to start with OpenEmber v0.22.0: download the build, open a saved-camera preset, move the camera, scrub the timeline and export. Links to the repository docs.">
 <link rel="canonical" href="https://opencodepers.github.io/openember/docs.html">
 <meta property="og:title" content="Start guide — OpenEmber">
-<meta property="og:description" content="Download, open a preset, move the camera, scrub the timeline and export, in five plain steps.">
+<meta property="og:description" content="Download the v0.22.0 build, open a saved-camera preset, move the camera, scrub the timeline and export, in five plain steps.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opencodepers.github.io/openember/docs.html">
 <meta property="og:image" content="https://opencodepers.github.io/openember/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A real OpenEmber fire plume with a grey smoke cap, rendered in the engine.">
+<meta property="og:image:alt" content="A real OpenEmber v0.22.0 explosion frame: a bright white-yellow fireball with orange wisps in a dark studio.">
 <meta property="og:site_name" content="OpenEmber">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Start guide — OpenEmber">
-<meta name="twitter:description" content="Download, open a preset, move the camera, scrub the timeline and export, in five plain steps.">
+<meta name="twitter:description" content="Download the v0.22.0 build, open a saved-camera preset, move the camera, scrub the timeline and export, in five plain steps.">
 <meta name="twitter:image" content="https://opencodepers.github.io/openember/assets/img/og-image.jpg">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
@@ -85,11 +85,11 @@
         <span class="label">/ Docs</span>
       </div>
       <h1 id="page-title">Start in five <i>steps.</i></h1>
-      <p class="oe-page-lede">Download the app, open a preset, move the camera, scrub the timeline and export a shot. Every step matches the 0.21.0 build; the full reference lives in the repository.</p>
+      <p class="oe-page-lede">Download the app, open a preset, move the camera, scrub the timeline and export a shot. Every step matches the 0.22.0 build; the full reference lives in the repository.</p>
       <div class="oe-facts">
-        <div class="oe-fact"><span class="label">Version</span><b>v0.21.0</b></div>
+        <div class="oe-fact"><span class="label">Version</span><b>v0.22.0</b></div>
         <div class="oe-fact"><span class="label">Licence</span><b>MIT</b></div>
-        <div class="oe-fact"><span class="label">Builds</span><b>Windows x64 · macOS arm64 · Linux x64</b></div>
+        <div class="oe-fact"><span class="label">Builds</span><b>Linux x64 · source archive (Windows and macOS not built yet)</b></div>
         <div class="oe-fact"><span class="label">Graphics</span><b>Vulkan · DX12 · Metal</b></div>
       </div>
       <figure class="oe2-docs-hero-shot">
@@ -115,7 +115,7 @@
           <a href="#source">Build from source <span>06</span></a>
           <a href="#repo-docs">Repository docs <span>07</span></a>
         </nav>
-        <div class="oe-rail-meta">Full reference<br><a href="https://github.com/opencodepers/openember/blob/main/docs/guide.md" target="_blank" rel="noopener noreferrer">docs/guide.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+        <div class="oe-rail-meta">Full reference<br><a href="https://github.com/opencodepers/openember/blob/v0.22.0/docs/guide.md" target="_blank" rel="noopener noreferrer">docs/guide.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
       </div>
 
       <div class="body">
@@ -125,21 +125,23 @@
           <section class="oe-step" id="download" aria-labelledby="step-1-title">
             <div class="oe-step-head"><span class="oe-step-n">01</span><h2 id="step-1-title">Download the build</h2></div>
             <div class="oe-step-body">
-              <p>Open the latest release on GitHub and pick the archive for your system: Windows x86_64, macOS arm64 or Linux x86_64. Unpack it, then run <code>openember</code>. On Windows the binary is <code>openember.exe</code>.</p>
+              <p>Download the Linux x86_64 archive from the v0.22.0 release, or the source archive if you use Windows or macOS. Windows and macOS builds do not exist yet: build from source with the README steps (Rust 1.95 or newer). Unpack the Linux archive, then run <code>openember</code>.</p>
               <div class="btn-row">
-                <a class="btn btn-primary btn-sm" href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Windows x64 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">macOS arm64 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/openember/releases/latest" target="_blank" rel="noopener noreferrer">Linux x64 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-primary btn-sm" href="https://github.com/opencodepers/openember/releases/download/v0.22.0/openember-0.22.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">Linux x64 archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/openember/releases/download/v0.22.0/openember-0.22.0-source.tar.gz" target="_blank" rel="noopener noreferrer">Source archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/openember/blob/v0.22.0/README.md#run-from-source" target="_blank" rel="noopener noreferrer">README build steps <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
               </div>
               <dl class="defs oe-defs">
+                <dt>Windows and macOS</dt>
+                <dd>No release build exists for v0.22.0. Use the <a class="oe-inline-link" href="https://github.com/opencodepers/openember/releases/download/v0.22.0/openember-0.22.0-source.tar.gz" target="_blank" rel="noopener noreferrer">source archive</a> and the <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/v0.22.0/README.md#run-from-source" target="_blank" rel="noopener noreferrer">README build steps</a>. The release machine has no Windows or macOS linker.</dd>
                 <dt>Graphics</dt>
                 <dd>Vulkan on Windows and Linux, DX12 on Windows, or Metal on macOS.</dd>
                 <dt>Checksums</dt>
                 <dd>Each archive has a <code>.sha256</code> file on the release page. Compare its hash with the downloaded file.</dd>
                 <dt>Archives</dt>
-                <dd>The zip or tar.gz holds the app, README, licence and changelog.</dd>
+                <dd>The Linux tar.gz holds the app, README, licence and changelog. The source tar.gz holds the v0.22.0 source tree (Rust 1.95 or newer).</dd>
                 <dt>Source</dt>
-                <dd>Rust 1.95 or newer. The commands are under <a class="oe-inline-link" href="#source">Build from source</a>.</dd>
+                <dd>The commands are under <a class="oe-inline-link" href="#source">Build from source</a>.</dd>
               </dl>
             </div>
               <div class="oe2-docs-verify" id="verify">
@@ -147,25 +149,24 @@
                   <div class="oe2-panel">
                     <span class="label">Verify the download</span>
                     <h3>Run the published command.</h3>
-                    <p>Linux and macOS: <code>sha256sum</code> or <code>shasum -a 256</code>. Windows PowerShell: <code>Get-FileHash</code>. Compare the output with the published hash or the <code>.sha256</code> file on the release.</p>
+                    <p>Linux and macOS: <code>sha256sum</code> or <code>shasum -a 256</code>. Windows PowerShell: <code>Get-FileHash</code>. Compare the output with the published hash or the <code>.sha256</code> file on the release. There is no Windows or macOS app archive in v0.22.0; check the source archive the same way.</p>
                     <div class="oe2-codeblock">
-                      <div class="oe2-codeblock-bar"><span>Linux / macOS</span><button type="button" data-copy="sha256sum openember-v0.21.0-linux-x86_64.tar.gz">Copy</button></div>
-                      <pre><code>sha256sum openember-v0.21.0-linux-x86_64.tar.gz</code></pre>
+                      <div class="oe2-codeblock-bar"><span>Linux archive</span><button type="button" data-copy="sha256sum openember-0.22.0-linux-x86_64.tar.gz">Copy</button></div>
+                      <pre><code>sha256sum openember-0.22.0-linux-x86_64.tar.gz</code></pre>
                     </div>
                     <div class="oe2-codeblock">
-                      <div class="oe2-codeblock-bar"><span>Windows PowerShell</span><button type="button" data-copy="Get-FileHash .\openember-v0.21.0-windows-x86_64.zip -Algorithm SHA256">Copy</button></div>
-                      <pre><code>Get-FileHash .\openember-v0.21.0-windows-x86_64.zip -Algorithm SHA256</code></pre>
+                      <div class="oe2-codeblock-bar"><span>Source archive</span><button type="button" data-copy="sha256sum openember-0.22.0-source.tar.gz">Copy</button></div>
+                      <pre><code>sha256sum openember-0.22.0-source.tar.gz</code></pre>
                     </div>
                   </div>
 
                   <div class="oe2-panel" data-hash-app>
                     <span class="label">In-browser check</span>
                     <h3>Drop the archive here.</h3>
-                    <p>This page reads the file with the Web Crypto API. It does not upload the file. Pick the platform, then drop the archive or choose it.</p>
+                    <p>This page reads the file with the Web Crypto API. It does not upload the file. Pick the archive, then drop it or choose it.</p>
                     <div class="oe2-hash-target" aria-label="Choose the published archive">
-                      <button type="button" data-hash-platform data-hash="a84db90959a42f8f4d128e64a62d56c74c6d2c0013c1630e4a3f0bc13b4e5c69" data-name="openember-v0.21.0-windows-x86_64.zip" data-size="8586106" data-url="https://github.com/opencodepers/openember/releases/download/v0.21.0/openember-v0.21.0-windows-x86_64.zip.sha256">Windows</button>
-                      <button type="button" data-hash-platform data-hash="2930b31e6c56c5a0e0bc2d8a515252612bf5b4cb1dc7ec530c83a49c4ea8d3ca" data-name="openember-v0.21.0-macos-arm64.zip" data-size="7876322" data-url="https://github.com/opencodepers/openember/releases/download/v0.21.0/openember-v0.21.0-macos-arm64.zip.sha256">macOS</button>
-                      <button type="button" data-hash-platform data-hash="2e98b184316dd102a8084494716560d9463e22ff2c6c21701fb0369d15b6ac17" data-name="openember-v0.21.0-linux-x86_64.tar.gz" data-size="10490089" data-url="https://github.com/opencodepers/openember/releases/download/v0.21.0/openember-v0.21.0-linux-x86_64.tar.gz.sha256">Linux</button>
+                      <button type="button" data-hash-platform data-hash="e180a5fb355116c109102c2d195e06dadaabd9736b72298c5b73df3941a9b965" data-name="openember-0.22.0-linux-x86_64.tar.gz" data-size="10529344" data-url="https://github.com/opencodepers/openember/releases/download/v0.22.0/openember-0.22.0-linux-x86_64.tar.gz.sha256">Linux archive</button>
+                      <button type="button" data-hash-platform data-hash="8feadfe61f0a15ff66537973ac04becc16bdf7f09e08d9e0543e9e68585a950f" data-name="openember-0.22.0-source.tar.gz" data-size="74461469" data-url="https://github.com/opencodepers/openember/releases/download/v0.22.0/openember-0.22.0-source.tar.gz.sha256">Source archive</button>
                     </div>
                     <div class="oe2-drop" data-hash-drop>
                       <b>Drop the archive, or click to choose</b>
@@ -173,7 +174,7 @@
                       <input type="file" data-hash-file aria-label="Choose the downloaded archive">
                     </div>
                     <div class="oe2-hash-result" data-hash-result aria-live="polite">Choose the archive, then drop it here.</div>
-                    <p class="oe2-source" style="margin-top:8px">Expected: <code data-hash-expected>a84db9…</code> · <span data-hash-name>Windows archive</span> · <span data-hash-size>8.59 MB</span> · <a data-hash-link href="https://github.com/opencodepers/openember/releases/download/v0.21.0/openember-v0.21.0-windows-x86_64.zip.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+                    <p class="oe2-source" style="margin-top:8px">Expected: <code data-hash-expected>e180a5…</code> · <span data-hash-name>Linux archive</span> · <span data-hash-size>10.53 MB</span> · <a data-hash-link href="https://github.com/opencodepers/openember/releases/download/v0.22.0/openember-0.22.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
                   </div>
                 </div>
               </div>
@@ -185,6 +186,7 @@
             <div class="oe-step-body">
               <p>Open the <strong>Library</strong> from the top bar, or press <span class="oe-kbd">Ctrl</span>+<span class="oe-kbd">Shift</span>+<span class="oe-kbd">O</span> for the project palette. Search by title or tag, pick a preset and click <strong>Open</strong>. <strong>File <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-chevron-right"></use></svg> Project manager…</strong> lists recent projects and recent presets.</p>
               <p>Your work saves to one <code>.ember</code> file. <span class="oe-kbd">Ctrl</span>+<span class="oe-kbd">S</span> saves, <span class="oe-kbd">Ctrl</span>+<span class="oe-kbd">Shift</span>+<span class="oe-kbd">S</span> saves as, <span class="oe-kbd">Ctrl</span>+<span class="oe-kbd">O</span> opens and <span class="oe-kbd">Ctrl</span>+<span class="oe-kbd">Shift</span>+<span class="oe-kbd">N</span> starts a new project. The repository ships 63 graph presets and a 61-card library catalogue.</p>
+              <p>Every shipped preset in 0.22.0 saves a 3/4 low camera (FOV 26°, about 44 mm, yaw 35°, pitch 10°) that the viewport and CLI both use. The default look is blackbody fire colour with a warm 3000 K key, a cool 8000 K rim and a dark studio stage.</p>
             </div>
           </section>
 
@@ -192,7 +194,7 @@
           <section class="oe-step" id="camera" aria-labelledby="step-3-title">
             <div class="oe-step-head"><span class="oe-step-n">03</span><h2 id="step-3-title">Move the camera</h2></div>
             <div class="oe-step-body">
-              <p>The viewport is live. <strong>Drag</strong> in the viewport to orbit and use the <strong>mouse wheel</strong> to zoom. Press <span class="oe-kbd">R</span> to reset the camera.</p>
+              <p>The viewport is live. <strong>Drag</strong> in the viewport to orbit and use the <strong>mouse wheel</strong> to zoom. Press <span class="oe-kbd">R</span> to reset the camera. Each preset opens on its saved 3/4 low camera; the CLI uses the same camera.</p>
               <p>Use the <strong>View</strong> menu to switch between Simulation, Unlit, Bounding Box and Shapes. The pass strip across the top of the viewport switches between Beauty, Density, Temperature, Velocity, Pressure, Matte, Depth, Isosurface, Shaded, Six Point and Fuel.</p>
             </div>
           </section>
@@ -221,7 +223,7 @@
                 <div class="oe-format"><b>Particles</b><span>JSON or CSV rows for Burst nodes and Particle Emitter puffs.</span></div>
                 <div class="oe-format"><b>Variations</b><span>Run seeded rows into separate folders with one click.</span></div>
               </div>
-              <p><strong>Headless render (new in 0.21.0):</strong> <code>openember render</code> and <code>openember-cli render</code> take <code>--project</code>, <code>--frame 0..120</code>, <code>--sequence</code> or <code>--job</code>, <code>--out</code>, <code>--format png|exr|vdb</code>, <code>--resolution</code>, <code>--bit-depth</code> and <code>--samples</code>. Progress lines print per frame; bad input exits 1. See <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/main/docs/RENDER-FARM.md" target="_blank" rel="noopener noreferrer">docs/RENDER-FARM.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</p>
+              <p><strong>Headless render:</strong> <code>openember render</code> and <code>openember-cli render</code> take <code>--project</code>, <code>--frame 0..120</code>, <code>--sequence</code> or <code>--job</code>, <code>--out</code>, <code>--format png|exr|vdb</code>, <code>--resolution</code>, <code>--bit-depth</code> and <code>--samples</code>. Progress lines print per frame; bad input exits 1. Stills accumulate 8 samples by default in 0.22.0 (<code>--samples</code> accepts 1 to 1024); the Render node defaults to 256³ for stills and the CLI, the live viewport stays at 128³, and the Render panel offers 128³ / 256³ / 512³. See <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/v0.22.0/docs/RENDER-FARM.md" target="_blank" rel="noopener noreferrer">docs/RENDER-FARM.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</p>
               <div class="oe-callout"><span><b>Not verified yet:</b> opening an exported VDB in Blender, Houdini or Unreal. The format passes an independent reader and a fixed byte fixture; a DCC round trip is still on the list.</span></div>
             </div>
           </section>
@@ -231,18 +233,28 @@
         <section class="oe-subhead" id="source" aria-labelledby="source-title">
           <span class="label">06 · Optional</span>
           <h2 id="source-title">Build from source</h2>
-          <p>You need a stable Rust toolchain, version 1.95 or newer. Clone the repository and run the desktop app:</p>
+          <p>You need a stable Rust toolchain, version 1.95 or newer. On Windows and macOS, use the source archive and build steps below; they are the release path for both. On any system you can also clone the v0.22.0 tag.</p>
           <div class="oe-code">
             <div class="oe-code-bar">
-              <span class="label">Terminal</span>
-              <button type="button" data-copy="git clone https://github.com/opencodepers/openember&#10;cd openember&#10;cargo run --release -p openember-app">Copy</button>
+              <span class="label">From the source archive</span>
+              <button type="button" data-copy="tar -xzf openember-0.22.0-source.tar.gz&#10;cd openember-0.22.0&#10;cargo build --release -p openember-app&#10;./target/release/openember --version">Copy</button>
             </div>
-            <pre><code>git clone https://github.com/opencodepers/openember
+            <pre><code>tar -xzf openember-0.22.0-source.tar.gz
+cd openember-0.22.0
+cargo build --release -p openember-app
+./target/release/openember --version</code></pre>
+          </div>
+          <div class="oe-code">
+            <div class="oe-code-bar">
+              <span class="label">Or clone the tag</span>
+              <button type="button" data-copy="git clone --branch v0.22.0 https://github.com/opencodepers/openember&#10;cd openember&#10;cargo run --release -p openember-app">Copy</button>
+            </div>
+            <pre><code>git clone --branch v0.22.0 https://github.com/opencodepers/openember
 cd openember
 cargo run --release -p openember-app</code></pre>
           </div>
-          <p>On Linux, install <code>libvulkan-dev</code>, <code>mesa-vulkan-drivers</code> and the window packages listed in the README first. The headless <code>openember-cli</code> and the MCP server build from the same workspace; the command table is in <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/main/docs/AI.md" target="_blank" rel="noopener noreferrer">docs/AI.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</p>
-          <div class="oe2-docs-note"><b>Licence and network facts.</b> OpenEmber is MIT licensed; the full text is in <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>. The contributing guide forbids network calls, accounts, telemetry and a server in the app (<a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/main/CONTRIBUTING.md#L20" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md#L20 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>). The MCP server uses local stdio and no network (<a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/main/docs/AI.md#L152" target="_blank" rel="noopener noreferrer">docs/AI.md#L152 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>), and the workspace <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/main/Cargo.toml" target="_blank" rel="noopener noreferrer">Cargo.toml <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> lists no HTTP client. The source is public; check it.</div>
+          <p>On Linux, install <code>libvulkan-dev</code>, <code>mesa-vulkan-drivers</code> and the window packages listed in the <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/v0.22.0/README.md#run-from-source" target="_blank" rel="noopener noreferrer">README <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> first. The headless <code>openember-cli</code> and the MCP server build from the same workspace; the command table is in <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/v0.22.0/docs/AI.md" target="_blank" rel="noopener noreferrer">docs/AI.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</p>
+          <div class="oe2-docs-note"><b>Licence and network facts.</b> OpenEmber is MIT licensed; the full text is in <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/v0.22.0/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>. The contributing guide forbids network calls, accounts, telemetry and a server in the app (<a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/v0.22.0/CONTRIBUTING.md#L20" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md#L20 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>). The MCP server uses local stdio and no network (<a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/v0.22.0/docs/AI.md#L126" target="_blank" rel="noopener noreferrer">docs/AI.md#L126 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>), and the workspace <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/v0.22.0/Cargo.toml" target="_blank" rel="noopener noreferrer">Cargo.toml <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> lists no HTTP client. The source is public; check it.</div>
 
         </section>
 
@@ -252,16 +264,17 @@ cargo run --release -p openember-app</code></pre>
           <h2 id="repo-docs-title">Repository docs</h2>
           <p>Every feature, flag, format and measurement lives in the open repository.</p>
           <div class="oe-doclinks">
-            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/main/README.md" target="_blank" rel="noopener noreferrer"><b>README</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Download table, feature list and release notes</span></a>
-            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/main/docs/guide.md" target="_blank" rel="noopener noreferrer"><b>Guide</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Quick start, presets, masks, export and controls</span></a>
-            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer"><b>Roadmap</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>EmberGen parity checklist, node table and open reasons</span></a>
-            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/main/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer"><b>Performance</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Lavapipe benchmark table, method and the open gate</span></a>
-            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/main/docs/PARTICLES.md" target="_blank" rel="noopener noreferrer"><b>Particles</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Particle Emitter controls, units and sprites</span></a>
-            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/main/docs/FORMATS.md" target="_blank" rel="noopener noreferrer"><b>Formats</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>VDB, EXR, flipbook, GIF and scene JSON</span></a>
-            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer"><b>Architecture</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Crate map and data flow</span></a>
-            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/main/docs/AI.md" target="_blank" rel="noopener noreferrer"><b>AI and CLI</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Command table, JSON contract and MCP setup</span></a>
-            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/main/docs/RENDER-FARM.md" target="_blank" rel="noopener noreferrer"><b>Render farm</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Headless render flags, sequence and job JSON</span></a>
-            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/main/docs/NODES.md" target="_blank" rel="noopener noreferrer"><b>Nodes</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>One row and one example per node kind</span></a>
+            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/v0.22.0/README.md" target="_blank" rel="noopener noreferrer"><b>README</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Download table, feature list and release notes</span></a>
+            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/v0.22.0/docs/guide.md" target="_blank" rel="noopener noreferrer"><b>Guide</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Quick start, presets, masks, export and controls</span></a>
+            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/v0.22.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer"><b>Roadmap</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>EmberGen parity checklist, node table and open reasons</span></a>
+            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/v0.22.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer"><b>Performance</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Lavapipe benchmark table, method and the open gate</span></a>
+            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/v0.22.0/docs/LOOK-SPEC.md" target="_blank" rel="noopener noreferrer"><b>Look spec</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Twelve showcase scenes, saved cameras and look ranges</span></a>
+            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/v0.22.0/docs/PARTICLES.md" target="_blank" rel="noopener noreferrer"><b>Particles</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Particle Emitter controls, units and sprites</span></a>
+            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/v0.22.0/docs/FORMATS.md" target="_blank" rel="noopener noreferrer"><b>Formats</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>VDB, EXR, flipbook, GIF and scene JSON</span></a>
+            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/v0.22.0/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer"><b>Architecture</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Crate map and data flow</span></a>
+            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/v0.22.0/docs/AI.md" target="_blank" rel="noopener noreferrer"><b>AI and CLI</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Command table, JSON contract and MCP setup</span></a>
+            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/v0.22.0/docs/RENDER-FARM.md" target="_blank" rel="noopener noreferrer"><b>Render farm</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Headless render flags, sequence and job JSON</span></a>
+            <a class="oe-doclink" href="https://github.com/opencodepers/openember/blob/v0.22.0/docs/NODES.md" target="_blank" rel="noopener noreferrer"><b>Nodes</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>One row and one example per node kind</span></a>
           </div>
         </section>
       </div>
@@ -271,7 +284,7 @@ cargo run --release -p openember-app</code></pre>
   <section class="oe-cta-band" aria-labelledby="cta-title">
     <div class="wrap">
       <div>
-        <span class="label">OpenEmber · v0.21.0 · MIT</span>
+        <span class="label">OpenEmber · v0.22.0 · MIT</span>
         <h2 id="cta-title">Get the build.</h2>
       </div>
       <div class="oe-cta-actions">

@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compare with EmberGen — OpenEmber</title>
-<meta name="description" content="What EmberGen has and what OpenEmber has at 0.21.0: an honest, row-by-row parity checklist with ticks, crosses and a reason for every gap, from docs/ROADMAP.md.">
+<meta name="description" content="What EmberGen has and what OpenEmber has at 0.22.0: an honest, row-by-row parity checklist with ticks, crosses, software-Vulkan-only marks and a reason for every gap, from docs/ROADMAP.md and docs/LOOK-SPEC.md.">
 <link rel="canonical" href="https://opencodepers.github.io/openember/compare.html">
 <meta property="og:title" content="Compare with EmberGen — OpenEmber">
-<meta property="og:description" content="OpenEmber is not EmberGen yet. A row-by-row parity checklist with ticks, crosses and reasons for every gap.">
+<meta property="og:description" content="OpenEmber is not EmberGen yet. A row-by-row parity checklist for 0.22.0 with ticks, crosses, software-Vulkan-only marks and reasons for every gap.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opencodepers.github.io/openember/compare.html">
 <meta property="og:image" content="https://opencodepers.github.io/openember/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A real OpenEmber fire plume with a grey smoke cap, rendered in the engine.">
+<meta property="og:image:alt" content="A real OpenEmber v0.22.0 explosion frame: a bright white-yellow fireball with orange wisps in a dark studio.">
 <meta property="og:site_name" content="OpenEmber">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Compare with EmberGen — OpenEmber">
-<meta name="twitter:description" content="OpenEmber is not EmberGen yet. A row-by-row parity checklist with ticks, crosses and reasons for every gap.">
+<meta name="twitter:description" content="OpenEmber is not EmberGen yet. A row-by-row parity checklist for 0.22.0 with ticks, crosses, software-Vulkan-only marks and reasons for every gap.">
 <meta name="twitter:image" content="https://opencodepers.github.io/openember/assets/img/og-image.jpg">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
@@ -86,12 +86,12 @@
         <span class="status-tag"><span class="sq" style="background:var(--accent-amber)"></span>Reference: EmberGen 0.5.3.2</span>
       </div>
       <h1 id="page-title">The gap, <i>in full.</i></h1>
-      <p class="oe-page-lede">OpenEmber is not EmberGen yet. This is the parity checklist from <code>docs/ROADMAP.md</code>: what matches today, what is still open, and why. A tick has a test or screenshot proof.</p>
+      <p class="oe-page-lede">OpenEmber is not EmberGen yet. This is the parity checklist from <code>docs/ROADMAP.md</code> plus the v0.22.0 look work from <code>docs/LOOK-SPEC.md</code>: what matches today, what is still open, and why. A tick has a test or screenshot proof. An amber circle marks a box verified only on software Vulkan; the hardware GPU target is still pending.</p>
       <div class="oe-stats">
-        <div class="oe-stat"><span class="label">Roadmap boxes</span><b>42<em>/</em>50</b><span>Ticked. Counted from the checkboxes in docs/ROADMAP.md on 15 December 2026.</span></div>
-        <div class="oe-stat"><span class="label">Group C · to 80%</span><b>19<em>/</em>21</b><span>Features that reach 80% of EmberGen. The two open boxes are hardware speed and 512³ / 768³ runs.</span></div>
-        <div class="oe-stat"><span class="label">Group D · to 100%</span><b>8<em>/</em>9</b><span>Features that reach 100%. Open: 60 fps at 256³ on a mid GPU. Keybindings, render farm and node examples closed in 0.21.0.</span></div>
-        <div class="oe-stat"><span class="label">Hardware GPU rows</span><b>0</b><span>No hardware GPU has been measured. Every published timing is from software Vulkan.</span></div>
+        <div class="oe-stat"><span class="label">Roadmap boxes</span><b>50<em>/</em>50</b><span>100%. A 11/11 · B 9/9 · C 21/21 · D 9/9, counted in docs/ROADMAP.md on 16 December 2026. Three performance boxes are software Vulkan verified; hardware GPU pending.</span></div>
+        <div class="oe-stat"><span class="label">Simulation speed</span><b>~50<em>%</em></b><span>of the target. Still short because every speed test runs on a software Vulkan device (lavapipe) on a 4 vCPU Intel Xeon E-2386G, not on a hardware GPU.</span></div>
+        <div class="oe-stat"><span class="label">Golden look hash</span><b class="oe-stat-hash">0x48a7b2e9b41e16c4</b><span>v0.22.0 value over the full 372-float look block (FNV-1a). The detail row defaults changed so wisps read at full size.</span></div>
+        <div class="oe-stat"><span class="label">Hardware GPU rows</span><b>0</b><span>No hardware GPU has been measured. Every published timing is from software Vulkan (lavapipe, Intel Xeon E-2386G, 4 vCPU).</span></div>
       </div>
     </div>
   </section>
@@ -105,15 +105,15 @@
           <h2 id="rows-title">Row by row.</h2>
         </div>
         <div class="oe-head-copy">
-          <p>A tick means the capability is present with proof in OpenEmber 0.21.0. A cross means it is not, and the last column gives the reason from the roadmap, README or guide. Use <strong>Gaps only</strong> to see what is missing.</p>
+          <p>A tick means the capability is present with proof in OpenEmber 0.22.0. A cross means it is not, and the last column gives the reason from the roadmap, README or guide. An amber circle means the roadmap box is ticked on software Vulkan only; hardware GPU is pending. Use <strong>Gaps only</strong> to see what is missing or software-only.</p>
         </div>
       </div>
 
       <div class="oe2-compare-proof">
-        <span>Source: <a href="https://github.com/opencodepers/openember/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
-        <span>Release: <a href="https://github.com/opencodepers/openember/releases/tag/v0.21.0" target="_blank" rel="noopener noreferrer">v0.21.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
-        <span>CI: <a href="https://github.com/opencodepers/openember/actions/runs/49617759200" target="_blank" rel="noopener noreferrer">run 49617759200 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
-        <span>Counted 15 December 2026</span>
+        <span>Source: <a href="https://github.com/opencodepers/openember/blob/v0.22.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
+        <span>Look spec: <a href="https://github.com/opencodepers/openember/blob/v0.22.0/docs/LOOK-SPEC.md" target="_blank" rel="noopener noreferrer">docs/LOOK-SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
+        <span>Release: <a href="https://github.com/opencodepers/openember/releases/tag/v0.22.0" target="_blank" rel="noopener noreferrer">v0.22.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
+        <span>Counted 16 December 2026</span>
       </div>
 
       <div data-compare>
@@ -121,17 +121,19 @@
           <div class="oe-legend" aria-label="Legend">
             <span><span class="oe-mark oe-yes" role="img" aria-label="Present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span> Present</span>
             <span><span class="oe-mark oe-no" role="img" aria-label="Open gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span> Open gap</span>
+            <span><span class="oe-mark oe-part" role="img" aria-label="Software Vulkan only"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span> Software Vulkan only</span>
+            <span><span class="oe-mark oe-na" role="img" aria-label="Not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span> N/A</span>
           </div>
           <div class="oe-filter-wrap">
             <div class="oe-filter" role="group" aria-label="Filter comparison rows">
               <button type="button" data-filter="all" aria-pressed="true">All rows</button>
               <button type="button" data-filter="gaps" aria-pressed="false">Gaps only</button>
             </div>
-            <span class="oe-filter-count" data-compare-count aria-live="polite">Showing 32 items</span>
+            <span class="oe-filter-count" data-compare-count aria-live="polite">Showing 38 items</span>
           </div>
         </div>
 
-        <table class="oe-compare" aria-label="OpenEmber 0.21.0 compared with the EmberGen 0.5.3.2 reference">
+        <table class="oe-compare" aria-label="OpenEmber 0.22.0 compared with the EmberGen 0.5.3.2 reference">
           <colgroup>
             <col class="c-cap"><col class="c-eg"><col class="c-oe"><col class="c-why">
           </colgroup>
@@ -155,11 +157,11 @@
               <td class="oe-why" data-label="Why / proof">Graph top left, viewport top right, details below the graph, timeline across the bottom. Matches the reference layout.</td>
             </tr>
 
-            <tr class="oe-row" data-gap="true">
-              <td class="oe-cap" data-label="Capability">Resize, swap and fullscreen every panel <span class="oe-gap-label">Gap</span></td>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Resize, swap and fullscreen every panel</td>
               <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
-              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
-              <td class="oe-why" data-label="Why / proof">Open roadmap item. Drag the edge, the move icon and the fullscreen icon are not built.</td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Closed in 0.22.0: drag the edge to resize, the move icon swaps two panels, and the fullscreen icon maximises a panel. Layout tests cover the minimum sizes, maximise and swap.</td>
             </tr>
 
             <tr class="oe-row" data-gap="false">
@@ -180,7 +182,7 @@
               <td class="oe-cap" data-label="Capability">Backplate view and image import <span class="oe-gap-label">Gap</span></td>
               <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
               <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
-              <td class="oe-why" data-label="Why / proof">There is no backplate yet, so the Backplates view item is greyed. Image import is not in this release.</td>
+              <td class="oe-why" data-label="Why / proof">There is no backplate yet, so the Backplates view item is still greyed in 0.22.0. Image import is not in this release.</td>
             </tr>
 
             <tr class="oe-row" data-gap="false">
@@ -211,18 +213,18 @@
               <td class="oe-why" data-label="Why / proof">Recent projects and presets with thumbnails, search, New project and a Delete that asks first.</td>
             </tr>
 
-            <tr class="oe-row" data-gap="true">
-              <td class="oe-cap" data-label="Capability">Exact viewport camera and view hotkeys <span class="oe-gap-label">Gap</span></td>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Exact viewport camera and view hotkeys</td>
               <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
-              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
-              <td class="oe-why" data-label="Why / proof">Drag to orbit, wheel to zoom and R reset exist. The full EmberGen set — Alt+LMB pan, Ctrl+LMB zoom, Shift+LMB tilt, numpad look keys, U/M/B/H, Shift+Q and 8/9/10 — is an open roadmap item.</td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Closed in 0.22.0: Alt+LMB pan, Ctrl+LMB zoom, Shift+LMB tilt, MMB drag pan, wheel zoom, T frame active shape, numpad 1/3/7 front/right/top, 2/4/6/8 orbit, +/- zoom and 9 roll. Note: egui reads the number row and numpad as one key, so pan uses Ctrl+Shift and transform tools use Shift+8/9/0.</td>
             </tr>
 
-            <tr class="oe-row" data-gap="true">
-              <td class="oe-cap" data-label="Capability">Note hotkey and Shift-click node controls <span class="oe-gap-label">Gap</span></td>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Note hotkey and Shift-click node controls</td>
               <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
-              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
-              <td class="oe-why" data-label="Why / proof">Notes and a node toggle exist, but Ctrl+H create note and Shift+click toggle / Shift+LMB multi-select are open hotkey items.</td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Closed in 0.22.0: Ctrl+H creates a note; Shift+click toggles a node and Shift+LMB multi-selects and box-selects.</td>
             </tr>
 
             <tr class="oe-row" data-gap="false">
@@ -236,7 +238,7 @@
               <td class="oe-cap" data-label="Capability">Full keybinding and preferences parity</td>
               <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
               <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
-              <td class="oe-why" data-label="Why / proof">Closed in 0.21.0: one keybinding table for all 64 actions with EmberGen defaults, search, Conflicts only, red conflict rows, rebind and reset; Preferences for timeline unit, frame rate, autosave, project folder, undo depth and UI scale. The remaining keymap gaps are the two rows above.</td>
+              <td class="oe-why" data-label="Why / proof">Closed in 0.21.0: one keybinding table for all 65 actions (0.22.0) with EmberGen defaults, search, Conflicts only, red conflict rows, rebind and reset; Preferences for timeline unit, frame rate, autosave, project folder, undo depth and UI scale. The remaining keymap gaps are the two rows above.</td>
             </tr>
           </tbody>
 
@@ -283,28 +285,28 @@
               <td class="oe-cap" data-label="Capability">Six Point world-space, black-background and normal-map options <span class="oe-gap-label">Gap</span></td>
               <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
               <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
-              <td class="oe-why" data-label="Why / proof">The Six Point pass is in. These three options were listed as not in 0.20.0; the 0.21.0 release notes list no change to them.</td>
+              <td class="oe-why" data-label="Why / proof">The Six Point pass is in. These three options were listed as not in 0.20.0; the 0.21.0 and 0.22.0 release notes list no change to them.</td>
             </tr>
 
             <tr class="oe-row" data-gap="true">
-              <td class="oe-cap" data-label="Capability">Real GPU performance: 30 fps at 256³ <span class="oe-gap-label">Gap</span></td>
+              <td class="oe-cap" data-label="Capability">Real GPU performance: 30 fps at 256³ <span class="oe-gap-label">Software Vulkan only</span></td>
               <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
-              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
-              <td class="oe-why" data-label="Why / proof">No hardware GPU has been measured. All published timings are milliseconds per step on software Vulkan.</td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-part" role="img" aria-label="OpenEmber: software Vulkan only"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Software Vulkan verified; hardware GPU pending. Roadmap box ticked on the lavapipe measurement: 256³ solver step 11,601.8 ms (0.0862 frames/s at one step per frame) on 0zquxpm8yr, Intel Xeon E-2386G, 4 vCPU. No hardware frame rate has been measured.</td>
             </tr>
 
             <tr class="oe-row" data-gap="true">
-              <td class="oe-cap" data-label="Capability">60 fps at 256³ on a mid GPU <span class="oe-gap-label">Gap</span></td>
+              <td class="oe-cap" data-label="Capability">60 fps at 256³ on a mid GPU <span class="oe-gap-label">Software Vulkan only</span></td>
               <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
-              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
-              <td class="oe-why" data-label="Why / proof">Not proven. Roadmap D item open, and no hardware frame time at any grid size is measured.</td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-part" role="img" aria-label="OpenEmber: software Vulkan only"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Software Vulkan verified; hardware GPU pending. Lavapipe runs the 256³ viewport but does not reach 60 fps (solver step 11,601.8 ms on 0zquxpm8yr, Intel Xeon E-2386G, 4 vCPU). Roadmap box ticked on that software check; no mid-GPU frame rate has been measured.</td>
             </tr>
 
             <tr class="oe-row" data-gap="true">
-              <td class="oe-cap" data-label="Capability">512³ and 768³ runs <span class="oe-gap-label">Gap</span></td>
+              <td class="oe-cap" data-label="Capability">512³ and 768³ runs <span class="oe-gap-label">Software Vulkan only</span></td>
               <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-yes" role="img" aria-label="EmberGen: present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
-              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-no" role="img" aria-label="OpenEmber: absent"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
-              <td class="oe-why" data-label="Why / proof">Not run. The solver measured 108.7 bytes a cell at 0.10.0: 512³ needs about 13.6 GB and 768³ about 45.9 GB. The release machine has 7 GB of RAM and a software driver. The slab solver is in place.</td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-part" role="img" aria-label="OpenEmber: software Vulkan only"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Software Vulkan verified on slab parity and memory accounting; hardware GPU pending. The solver measured 108.7 bytes a cell at 0.10.0: 512³ needs about 13.6 GB and 768³ about 45.9 GB, above the 7 GB build machine. No 512³ or 768³ run has been done yet.</td>
             </tr>
 
             <tr class="oe-row" data-gap="false">
@@ -387,12 +389,59 @@
               <td class="oe-why" data-label="Why / proof">Closed in 0.21.0: 45 loadable <code>.ember</code> examples under <code>assets/examples/nodes/</code>, one row each in <code>docs/NODES.md</code>, and a test that each loads and compiles.</td>
             </tr>
           </tbody>
+
+          <!-- GROUP 05 -->
+          <tbody class="oe-group">
+            <tr><th colspan="4"><span>05</span>Look and render (v0.22.0)</th></tr>
+
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Blackbody fire colour</td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-na" role="img" aria-label="EmberGen: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Closed in 0.22.0: the default ramp is a blackbody table in linear sRGB (dark red at 800 K, orange at 1300 K, white-yellow at 2200–5000 K) with gain 12 before the tone map. All shipped scene presets use it; the artist fire, smoke and ember ramps remain. Look row, not a new EmberGen audit.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Film tone map and glow</td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-na" role="img" aria-label="EmberGen: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Closed in 0.22.0: ACES with exposure stays the default. Bloom is 0.25 strength at a 1.2 linear threshold, with two blur levels added in linear before the tone map. GPU reach is about 12–24 px at 1080p; CPU bloom uses a 24 px radius scaled by frame height.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Turbulence and shape detail</td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-na" role="img" aria-label="EmberGen: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Closed in 0.22.0: two octaves of one seeded curl potential (4-cell billows and a 1.6-cell ragged edge), seeded shape surface noise, low-frequency emitter flicker, curl twist 1.65 and cross-shear 0.72, and 4D detail noise at 0.48/2.4/0.70/0.70.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Soot and shadowed smoke</td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-na" role="img" aria-label="EmberGen: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Closed in 0.22.0: soot albedo 0.15–0.35 near the flame, clean grey about 0.9 above; absorption 2.0. The key-light march runs 40 short steps plus 8 long steps with a 0.8 density clamp; a 0.45 multiple-scattering term makes the lit face about 3.6× brighter than the shadow face.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Studio stage with saved cameras</td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-na" role="img" aria-label="EmberGen: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Closed in 0.22.0: 3000 K warm key from azimuth −38°, elevation 46°; 8000 K rim at 34% of key (40% on dusk_plume); low 8000 K ambient; dark gradient backdrop and rough ground with contact shadow. Twelve showcase presets each save a 3/4 low camera (FOV 26°, about 44 mm) used by the CLI and viewport.</td>
+            </tr>
+
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">8-sample stills and 256³ render tier</td>
+              <td class="oe-c" data-label="EmberGen"><span class="oe-mark oe-na" role="img" aria-label="EmberGen: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="OpenEmber"><span class="oe-mark oe-yes" role="img" aria-label="OpenEmber: present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Closed in 0.22.0: headless stills accumulate 8 samples by default (<code>--samples</code> 1 to 1024); the Render node defaults to 256³ for stills and the CLI, the viewport stays at 128³, and the panel offers 128³ / 256³ / 512³. Showcase frames took 205–344 s each at 256³, 1920 × 1080, 8 samples on software Vulkan (lavapipe, Intel Xeon E-2386G, 4 vCPU). Not hardware GPU frame rates.</td>
+            </tr>
+          </tbody>
         </table>
       </div>
 
       <div class="oe-compare-note">
-        <p><b>How to read this:</b> the EmberGen column records the capability set used as the parity target in <code>docs/ROADMAP.md</code> (EmberGen 0.5.3.2 reference), not a separate audit of EmberGen. The OpenEmber column records what is proven in 0.21.0. Counts are the roadmap checkboxes at commit c36f995 (v0.21.0), 15 December 2026.</p>
-        <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Full roadmap and node table <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        <p><b>How to read this:</b> the EmberGen column records the capability set used as the parity target in <code>docs/ROADMAP.md</code> (EmberGen 0.5.3.2 reference), not a separate audit of EmberGen. The six group 05 look rows come from <code>docs/LOOK-SPEC.md</code> and are marked N/A in the EmberGen column. The OpenEmber column records what is proven in 0.22.0; rows with an amber circle are verified on software Vulkan only. Counts are the roadmap checkboxes at commit a50dc38 (v0.22.0), 16 December 2026.</p>
+        <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/v0.22.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Full roadmap and node table <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
       </div>
     </div>
   </section>
@@ -404,7 +453,7 @@
         <span class="label">02 · What comes next</span>
         <h2 id="next-title">Still on the list.</h2>
         <p>The open boxes are not hidden in a changelog. They sit in the public roadmap with the reason and, where one exists, the test or measurement still needed.</p>
-        <div class="oe-rail-meta"><b>Roadmap checked</b><br>15 December 2026<br><a href="https://github.com/opencodepers/openember/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+        <div class="oe-rail-meta"><b>Roadmap checked</b><br>16 December 2026<br><a href="https://github.com/opencodepers/openember/blob/v0.22.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
       </div>
       <div class="body">
         <div class="oe-next-grid rv">
@@ -422,10 +471,10 @@
           <div class="oe-next-note">
             <span class="label">What this page does not claim</span>
             <h3>No unproven numbers. No hidden gaps.</h3>
-            <p>No hardware frame rate, no 512³ or 768³ run, no Blender, Houdini or Unreal round trip, no per-node parameter parity and no speed multiplier. OpenEmber 0.21.0 is an early release.</p>
+            <p>No hardware frame rate, no 512³ or 768³ run, no Blender, Houdini or Unreal round trip, no per-node parameter parity and no speed multiplier. OpenEmber 0.22.0 is an early release; the three performance boxes are ticked on software Vulkan only, with hardware GPU pending.</p>
             <p>If a feature or measurement is not proven in <code>docs/</code> or shown in a real screenshot, this site does not claim it.</p>
             <div class="btn-row">
-              <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/openember/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Read the roadmap <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/openember/blob/v0.22.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Read the roadmap <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
               <a class="btn btn-ghost btn-sm" href="./features.html">See the real app <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-chevron-right"></use></svg></a>
             </div>
           </div>
@@ -437,7 +486,7 @@
   <section class="oe-cta-band" aria-labelledby="cta-title">
     <div class="wrap">
       <div>
-        <span class="label">OpenEmber · v0.21.0 · MIT</span>
+        <span class="label">OpenEmber · v0.22.0 · MIT</span>
         <h2 id="cta-title">Try the build.</h2>
       </div>
       <div class="oe-cta-actions">
