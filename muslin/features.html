@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feature tour - Muslin</title>
-<meta name="description" content="A tour of Muslin v0.2.0: the 2D pattern studio with Bezier outlines, seams, darts and internal lines, the 3D avatar viewport with live cloth simulation, the built-in T-shirt example, CLI, headless render-3d and the 12-tool MCP server. Real renders only.">
+<meta name="description" content="A tour of Muslin v0.3.0: the 2D pattern studio, layered cloth physics with self-collision, eight fabric presets, wind, pressure, tacks and pleats, avatar sizes and poses, the T-shirt and layered outfit examples, CLI and export formats, and the 13-tool MCP server. Real renders only.">
 <link rel="canonical" href="https://opencodepers.github.io/muslin/features.html">
 <meta property="og:title" content="Feature tour - Muslin">
-<meta property="og:description" content="Muslin v0.2.0 features: 2D pattern studio, 3D avatar cloth simulation, built-in T-shirt, CLI, headless render-3d and 12-tool MCP server.">
+<meta property="og:description" content="Muslin v0.3.0 features: layered cloth physics, eight fabric presets, wind, pressure, tacks and pleats, avatar sizes and poses, glTF/GLB/retopo exports, CLI and 13-tool MCP server.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opencodepers.github.io/muslin/features.html">
 <meta property="og:image" content="https://opencodepers.github.io/muslin/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Muslin v0.2.0 editor studio view with the T-shirt simulated on the avatar.">
+<meta property="og:image:alt" content="Muslin v0.3.0 editor studio view with the layered outfit simulated on the avatar.">
 <meta property="og:site_name" content="Muslin">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Feature tour - Muslin">
-<meta name="twitter:description" content="Muslin v0.2.0 features: 2D pattern studio, 3D avatar cloth simulation, built-in T-shirt, CLI, headless render-3d and 12-tool MCP server.">
+<meta name="twitter:description" content="Muslin v0.3.0 features: layered cloth physics, fabric presets, wind, pressure, tacks and pleats, avatar sizes and poses, glTF/GLB/retopo exports, CLI and 13-tool MCP server.">
 <meta name="twitter:image" content="https://opencodepers.github.io/muslin/assets/img/og-image.jpg">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
@@ -95,29 +95,27 @@
 </nav>
 
 <main id="main">
-
-  <!-- FEATURE HERO -->
   <section class="mu-feature-hero" aria-labelledby="page-title">
     <div class="wrap">
       <div class="oe2-kicker">
         <a class="label" href="./index.html">Muslin</a>
         <span class="label">/ Feature tour</span>
-        <span class="oe2-chip"><i></i>v0.2.0 - real renders</span>
+        <span class="oe2-chip"><i></i>v0.3.0 - real renders</span>
       </div>
       <h1 id="page-title">From pattern to <i>drape.</i></h1>
-      <p class="mu-lede">A live 2D pattern studio, a 3D avatar viewport with the cloth solver in a worker thread, and the built-in T-shirt that sews four pieces and drapes them on the mannequin. Every image below is real output from v0.2.0, not a mockup.</p>
+      <p class="mu-lede">A live 2D pattern studio, a 3D avatar viewport with layered cloth physics, and two built-in examples: a T-shirt and a layered outfit with four layers, pleats and tacks. v0.3.0 adds self-collision, eight fabric presets, wind and pressure, avatar sizes and poses, and real glTF, GLB and retopology exports. Every image below is real output from v0.3.0, not a mockup.</p>
       <div class="oe2-jump mu-jump" aria-label="Feature sections">
         <a href="#views"><span>01</span>Three views</a>
         <a href="#pattern"><span>02</span>2D pattern studio</a>
         <a href="#viewport"><span>03</span>3D avatar viewport</a>
-        <a href="#tshirt"><span>04</span>T-shirt example</a>
-        <a href="#cli"><span>05</span>CLI and render-3d</a>
+        <a href="#tshirt"><span>04</span>Built-in examples</a>
+        <a href="#cli"><span>05</span>CLI and exports</a>
         <a href="#mcp"><span>06</span>MCP server</a>
         <a href="#formats"><span>07</span>Formats and limits</a>
       </div>
       <div class="oe2-hero-shot">
-        <img src="./assets/showcase/editor-studio.webp" width="1600" height="1000" alt="Muslin v0.2.0 studio view: pattern studio on the left, T-shirt on the avatar in the 3D viewport, and the sewing and simulation inspector on the right." decoding="async">
-        <div class="oe2-hero-shot-bar"><b>Fig. 01 - Studio view of the built-in T-shirt on the avatar</b><span>1600 x 1000 - real UI capture through muslin-editor --screenshot - software Vulkan (llvmpipe)</span></div>
+        <img src="./assets/showcase/layered-studio.webp" width="1600" height="1000" alt="Muslin v0.3.0 studio view of the layered outfit: pattern pieces on the left, layered outfit on the avatar in the 3D viewport, and pieces, sewing and physics inspector on the right." decoding="async">
+        <div class="oe2-hero-shot-bar"><b>Fig. 01 - Studio view of the layered outfit on the avatar</b><span>1600 x 1000 - real UI capture through muslin-editor --screenshot - software Vulkan (llvmpipe)</span></div>
       </div>
     </div>
   </section>
@@ -128,8 +126,8 @@
       <div class="rail">
         <span class="label">01 - Three views</span>
         <h2 id="views-title">One project. Three views.</h2>
-        <p>Switch between Studio, 3D and 2D from the top bar. All three are captures of the same running app and the same built-in T-shirt pattern.</p>
-        <span class="oe2-source">Source: <a href="https://github.com/opencodepers/muslin/tree/v0.2.0/assets/showcase" target="_blank" rel="noopener noreferrer">assets/showcase <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
+        <p>Switch between Studio, 3D and 2D from the top bar. All three are captures of the same running app with the built-in T-shirt pattern and the v0.3.0 physics inspector.</p>
+        <span class="oe2-source">Source: <a href="https://github.com/opencodepers/muslin/tree/v0.3.0/assets/showcase" target="_blank" rel="noopener noreferrer">assets/showcase <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
       </div>
       <div class="body">
         <div data-tabs>
@@ -140,10 +138,10 @@
           </div>
           <div class="oe2-tab-panel" data-panel="studio">
             <div class="mu-shot">
-              <img src="./assets/showcase/editor-studio.webp" width="1600" height="1000" alt="Muslin studio view: 2D pattern studio and 3D avatar viewport side by side, with the pieces, sewing list and simulation metrics inspector on the right." loading="lazy" decoding="async">
+              <img src="./assets/showcase/editor-studio.webp" width="1600" height="1000" alt="Muslin v0.3.0 studio view: 2D pattern studio and 3D avatar viewport side by side, with the pieces, sewing list and physics inspector on the right." loading="lazy" decoding="async">
               <div class="mu-shot-bar"><b>Studio - editor-studio.png</b><span>1600 x 1000 - headless screenshot path - egui + wgpu on llvmpipe</span></div>
             </div>
-            <div class="oe2-shot-note"><span>Studio mode shows the 2D pieces and the 3D viewport together, with the sewing list and simulation readout on the right. The simulation runs in a worker thread so the UI stays responsive.</span><span class="mono">Real UI capture</span></div>
+            <div class="oe2-shot-note"><span>Studio mode shows the 2D pieces and the 3D viewport together, with the sewing list, physics controls and simulation readout on the right. The simulation runs in a worker thread so the UI stays responsive.</span><span class="mono">Real UI capture</span></div>
           </div>
           <div class="oe2-tab-panel" data-panel="view3d" hidden>
             <div class="mu-shot">
@@ -171,10 +169,10 @@
       <div class="rail">
         <span class="label">02 - 2D pattern studio</span>
         <h2 id="pattern-title">Draw the pattern. Sew the seams.</h2>
-        <p>Pieces are closed paths of lines and cubic Beziers in millimetres. Select and drag points, add or remove vertices, convert segments, mark seam lines, add internal lines and map sewing relations between pieces.</p>
+        <p>Pieces are closed paths of lines and cubic Beziers in millimetres. Select and drag points, add or remove vertices, convert segments, mark seam lines, add internal lines and map sewing relations between pieces. In v0.3.0, darts and internal lines drive the solver and grainlines set the shear bias.</p>
         <div class="oe-rail-links">
-          <a href="https://github.com/opencodepers/muslin/blob/v0.2.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">Pattern spec <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-          <a href="https://github.com/opencodepers/muslin/blob/v0.2.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">CLI edits <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <a href="https://github.com/opencodepers/muslin/blob/v0.3.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">Pattern spec <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <a href="https://github.com/opencodepers/muslin/blob/v0.3.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">CLI edits <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </div>
       </div>
       <div class="body">
@@ -193,18 +191,18 @@
             <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-scissors"></use></svg></span>
             <span class="label">Seams and sewing</span>
             <h3>Seam lines and sewing relations</h3>
-            <p>Toggle seam lines on outline segments, map two seams with an optional reversed direction, and read the sewing list. The T-shirt has ten relations.</p>
+            <p>Toggle seam lines on outline segments, map two seams with an optional reversed direction, and read the sewing list. The T-shirt has ten relations; the layered outfit has twelve.</p>
           </div>
           <div class="mu-point">
             <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
-            <span class="label">Internal lines and pieces</span>
-            <h3>Guides, darts, grain lines, rectangles</h3>
-            <p>Draw and edit straight internal lines of kind guide, dart or grainline. Add rectangular pieces, rename them, and undo or redo edits.</p>
+            <span class="label">Construction and layers</span>
+            <h3>Guides, darts, grain lines, tacks, pleats</h3>
+            <p>Draw guides, darts and grainlines. Set a piece's layer order, add point or line tacks between pieces, and add pleats with a fold line, width and depth. Darts and guides become fold constraints; grainlines set shear bias.</p>
           </div>
         </div>
         <ul class="mu-list">
-          <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check"></use></svg><span><b>Shipped in v0.2.0:</b> point and piece editing, Bezier handles, seam toggling, sewing mapping, internal lines, undo/redo, zoom and pan, and a validated <code>.muslin</code> schema v1 in millimetres.</span></li>
-          <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg><span><b>Not in v0.2.0:</b> no multi-select, copy/paste, rulers, snapping, validation highlighting or dirty-state prompt. No tacks or pleats. Internal lines are stored, drawn and editable, but do not cut cloth or drive the solver yet.</span></li>
+          <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check"></use></svg><span><b>Shipped in v0.3.0:</b> point and piece editing, Bezier handles, seam toggling, sewing mapping, internal lines, layers, tacks, pleats, piece removal, undo/redo, zoom and pan, and a validated <code>.muslin</code> schema v1 in millimetres. New fields are optional with defaults, so v0.1 and v0.2 files still load.</span></li>
+          <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg><span><b>Not in v0.3.0:</b> no seam-length mismatch hints, multi-select, copy/paste, rulers, snapping, validation highlighting or dirty-state prompt. Tacks and pleats are entered as coordinates in modal forms, not dragged in the 2D view, and layers change with a numeric control rather than drag reordering.</span></li>
         </ul>
       </div>
     </div>
@@ -216,50 +214,50 @@
       <div class="rail">
         <span class="label">03 - 3D avatar viewport</span>
         <h2 id="viewport-title">The cloth falls while the UI stays alive.</h2>
-        <p>The wgpu viewport draws the avatar mannequin, the cloth mesh, a PBR-ish fabric shading model, and a studio floor and grid. The solver runs in a worker thread with progress frames and cancellation.</p>
+        <p>The wgpu viewport draws the avatar mannequin, the cloth mesh, a PBR-ish fabric shading model, and a studio floor and grid. The solver runs in a worker thread with progress frames and cancellation. v0.3.0 adds layered cloth, self-collision, wind, pressure and avatar presets.</p>
         <div class="oe-rail-links">
-          <a href="https://github.com/opencodepers/muslin/blob/v0.2.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer">Decisions <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-          <a href="https://github.com/opencodepers/muslin/blob/v0.2.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">Performance <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <a href="https://github.com/opencodepers/muslin/blob/v0.3.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer">Decisions <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <a href="https://github.com/opencodepers/muslin/blob/v0.3.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">Performance <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </div>
       </div>
       <div class="body">
         <div class="mu-shot" style="margin-bottom:12px">
-          <img src="./assets/showcase/editor-3d.webp" width="1600" height="1000" alt="Muslin 3D viewport: T-shirt draped on the avatar mannequin, with orbit camera hints and a timeline at the bottom reading frame 9 / 9, 2.00 s." loading="lazy" decoding="async">
-          <div class="mu-shot-bar"><b>editor-3d.png - real app capture</b><span>1600 x 1000 - avatar + cloth - timeline frame 9 / 9 - 2.00 s</span></div>
+          <img src="./assets/showcase/layered-outfit.webp" width="1200" height="1500" alt="Real wgpu render of the layered outfit on the avatar: tan jacket over a pleated skirt and shirt, with a collar band, 1200 x 1500." loading="lazy" decoding="async">
+          <div class="mu-shot-bar"><b>layered-outfit.png - real render-3d output</b><span>1200 x 1500 - yaw 26, pitch 8 - layered showcase simulation - software Vulkan (llvmpipe)</span></div>
         </div>
         <div class="mu-points">
           <div class="mu-point">
-            <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-shirt"></use></svg></span>
-            <span class="label">Garment and body</span>
-            <h3>Avatar collision and drape</h3>
-            <p>Sewn pieces wrap around the mannequin and collide with a primitive body collider with 5 mm inflation, torso wrap and body friction.</p>
+            <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
+            <span class="label">Layers and collision</span>
+            <h3>Self-collision with layer order</h3>
+            <p>Spatial-hash self-collision with a deterministic 27-cell lookup, layer-priority separation and cloth-to-cloth friction. Higher layers sit outside lower ones: shirt 0, skirt 1, jacket 2, collar 3 in the layered outfit.</p>
           </div>
           <div class="mu-point">
-            <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-play"></use></svg></span>
-            <span class="label">Timeline</span>
-            <h3>Play, pause, step and scrub</h3>
-            <p>The worker thread records simulation frames for playback. Play or pause, step a frame, scrub the timeline and read frame and time.</p>
+            <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-wind"></use></svg></span>
+            <span class="label">Forces and fabric</span>
+            <h3>Wind, gusts, pressure and eight presets</h3>
+            <p>Wind with 3D direction and sinusoidal gusts, pressure along cloth normals with an optional piece filter, and eight fabric presets from cotton poplin to neoprene. Presets are tuned starting points, not lab-measured data.</p>
           </div>
           <div class="mu-point">
-            <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-camera"></use></svg></span>
-            <span class="label">Render path</span>
-            <h3>Same renderer headless</h3>
-            <p><code>muslin render-3d</code> and MCP <code>render_viewport</code> use the same viewport renderer to write PNGs with no display server.</p>
+            <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-ruler"></use></svg></span>
+            <span class="label">Avatar presets</span>
+            <h3>S/M/L sizes and four poses</h3>
+            <p>Body size presets S, M and L with a height and chest/waist/hip readout, and A-pose, T-pose, arms down and sitting poses. The mannequin, collider, wrap and renderer share the resolved size and pose.</p>
           </div>
         </div>
-        <div class="mu-note"><b>Honest state:</b> the solver is a deterministic position-based (PBD) geometric model with stretch, bend, stitch, gravity, drag, pins, ground collision and ground friction. It is not a validated engineering cloth model. No self-collision, wind, pressure or fabric presets yet.</div>
+        <div class="mu-note"><b>Honest state:</b> the solver is a deterministic position-based (PBD) geometric model with stretch, shear, bend, fold, stitch and tack constraints, spatial-hash self-collision, gravity, drag, wind, pressure and body collision. It is not a validated engineering cloth model. Fabric values are reference or tuned by eye, friction is velocity damping, and high pressure on very light fabric can destabilise the explicit step. <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v0.3.0/docs/FABRIC.md" target="_blank" rel="noopener noreferrer">FABRIC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
       </div>
     </div>
   </section>
 
-  <!-- 04 T-SHIRT EXAMPLE -->
+  <!-- 04 BUILT-IN EXAMPLES -->
   <section class="oe2-feature" id="tshirt" aria-labelledby="tshirt-title">
     <div class="wrap">
       <div class="rail">
-        <span class="label">04 - Built-in example</span>
-        <h2 id="tshirt-title">Four pieces. Ten sewings. One T-shirt.</h2>
-        <p>The app opens with the T-shirt example and simulates it on the avatar automatically. <code>examples/tshirt.muslin</code> is the same pattern for the CLI.</p>
-        <span class="oe2-source">Files: <a href="https://github.com/opencodepers/muslin/blob/v0.2.0/examples/tshirt.muslin" target="_blank" rel="noopener noreferrer">examples/tshirt.muslin <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
+        <span class="label">04 - Built-in examples</span>
+        <h2 id="tshirt-title">Two examples. A T-shirt and a layered outfit.</h2>
+        <p>The app opens with the T-shirt example and simulates it on the avatar automatically. The layered template button loads the v0.3.0 showcase: eight pieces in four layers, twelve sewings, six pleats and four tacks. Both patterns ship as files for the CLI.</p>
+        <span class="oe2-source">Files: <a href="https://github.com/opencodepers/muslin/blob/v0.3.0/examples/tshirt.muslin" target="_blank" rel="noopener noreferrer">examples/tshirt.muslin <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - <a href="https://github.com/opencodepers/muslin/blob/v0.3.0/examples/layered.muslin" target="_blank" rel="noopener noreferrer">examples/layered.muslin <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
       </div>
       <div class="body">
         <div class="mu-pair">
@@ -268,7 +266,7 @@
               <img src="./assets/showcase/tshirt-avatar.webp" width="1200" height="1500" alt="Real wgpu render of the simulated T-shirt on the avatar mannequin, front three-quarter view, warm muslin cloth on the front and back and cool steel sleeves." loading="lazy" decoding="async">
               <div class="mu-shot-bar"><b>Front - tshirt-avatar.png</b><span>1200 x 1500 - yaw 24, pitch 7, distance 3.55</span></div>
             </div>
-            <figcaption>Real <code>muslin render-3d</code> output from the saved simulation. Software Vulkan (llvmpipe).</figcaption>
+            <figcaption>Real <code>muslin render-3d</code> output from the saved v0.3.0 T-shirt simulation. Software Vulkan (llvmpipe).</figcaption>
           </figure>
           <figure>
             <div class="mu-shot">
@@ -278,70 +276,79 @@
             <figcaption>The same simulated T-shirt at <code>--yaw=-65</code>. Both views are real wgpu renders, not mockups.</figcaption>
           </figure>
         </div>
-        <div class="oe2-subhead" style="margin-top:18px"><h3>What the example contains</h3><span class="label">v0.2.0 - measured 17 Dec 2026</span></div>
+        <div class="oe2-subhead" style="margin-top:18px"><h3>What the examples contain</h3><span class="label">v0.3.0 - measured 17 Dec 2026</span></div>
         <ul class="mu-list">
-          <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check"></use></svg><span><b>Pieces:</b> <code>front</code>, <code>back</code>, <code>sleeve_right</code>, <code>sleeve_left</code> - four pieces and ten sewing relations, with 20 seam lines and 6 internal lines.</span></li>
-          <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check"></use></svg><span><b>Mesh and mass:</b> 1410 particles, 2518 triangles, 115.0 g fabric mass, 3924 stretch constraints, 3628 bend constraints and 106 stitch constraints at 25 mm spacing.</span></li>
-          <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check"></use></svg><span><b>Seams and accuracy:</b> stitch gap max 0.650 mm, mean 0.031 mm. Stretch error mean 0.938%, max 65.968% on local sleeve-cap short edges (DECISIONS.md D-22).</span></li>
-          <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check"></use></svg><span><b>Determinism on this machine only:</b> three result JSON files were byte-identical, SHA-256 <code>a0e67a4f9ea3fe043640577fd9396d44a08ed82e5d3d8c69eb2fc0b7baaa2891</code>.</span></li>
+          <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check"></use></svg><span><b>T-shirt pieces:</b> <code>front</code>, <code>back</code>, <code>sleeve_right</code>, <code>sleeve_left</code> - four pieces and ten sewing relations, with 20 seam lines and 6 internal lines.</span></li>
+          <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check"></use></svg><span><b>T-shirt mesh and accuracy:</b> 1410 particles, 2518 triangles, 115.0 g, 3924 stretch, 1441 shear, 3628 bend, 14 fold and 106 stitch constraints at 25 mm spacing. Stitch gap max 1.217 mm, mean 0.078 mm. Stretch error mean 1.006%, max 74.690% on local sleeve-cap short edges (DECISIONS.md D-22).</span></li>
+          <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check"></use></svg><span><b>Layered outfit pieces:</b> eight pieces in four layers (shirt 0, pleated skirt 1, shortened jacket 2, collar 3), twelve sewing relations, six pleats and four tacks (two point, two line).</span></li>
+          <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check"></use></svg><span><b>Layered mesh and accuracy:</b> 1644 particles, 2830 triangles, 251.1 g, 4466 stretch, 1631 shear, 4022 bend, 112 fold, 102 stitch and 4 tack constraints at 35 mm spacing. Stitch gap max 0.598 mm, mean 0.022 mm. Stretch error mean 2.288%, max 46.856% (local short-edge artifact).</span></li>
+          <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check"></use></svg><span><b>Determinism on this machine only:</b> three T-shirt result JSON files were byte-identical, SHA-256 <code>6f712e005fa201ebee34533ccf4f240359485db7f73de6b557c9facd744d00ae</code>; three layered result files were byte-identical, SHA-256 <code>d9518736336451fb17b5a3e04c1d1ca616cacb585d22cb8a89f323dce7e5d245</code>.</span></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- 05 CLI AND RENDER-3D -->
+  <!-- 05 CLI AND EXPORTS -->
   <section class="oe2-feature" id="cli" aria-labelledby="cli-title">
     <div class="wrap">
       <div class="rail">
-        <span class="label">05 - CLI and headless render</span>
-        <h2 id="cli-title">Script it. Render it headless.</h2>
-        <p>One <code>muslin</code> binary covers pattern creation, simulation, exports and the MCP server. It needs no GPU or display for the core, CLI and MCP parts. <code>render-3d</code> needs Vulkan and works on lavapipe.</p>
+        <span class="label">05 - CLI, exports and headless render</span>
+        <h2 id="cli-title">Script it. Export it. Render it headless.</h2>
+        <p>One <code>muslin</code> binary covers pattern creation, simulation, every export format, batch scripts and the MCP server. It needs no GPU or display for the core, CLI and MCP parts. <code>render-3d</code> needs Vulkan and works on lavapipe.</p>
         <div class="oe-rail-links">
-          <a href="https://github.com/opencodepers/muslin/blob/v0.2.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">CLI reference <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <a href="https://github.com/opencodepers/muslin/blob/v0.3.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">CLI reference <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </div>
       </div>
       <div class="body">
         <div class="oe-code">
           <div class="oe-code-bar">
-            <span class="label">T-shirt to PNG, headless</span>
-            <button type="button" data-copy="muslin new tshirt.muslin --template tshirt&#10;muslin simulate tshirt.muslin --avatar --steps 240 --spacing 25 --iterations 12 --save-result tshirt.sim.json --obj tshirt.obj&#10;muslin render-3d tshirt.sim.json --png tshirt.png --width 1200 --height 1500 --yaw 24 --pitch 7 --distance 3.55">Copy</button>
+            <span class="label">Layered outfit: simulate with wind and pressure, write every export, render headless</span>
+            <button type="button" data-copy="muslin simulate examples/layered.muslin --avatar --steps 90 --spacing 35 --substeps 2 --iterations 8 --fabric cotton-poplin --wind-speed 4 --wind-direction 1,0,0.2 --pressure 25 --pressure-pieces jacket_front,jacket_back --body-size m --body-pose a-pose --frames 15 --save-result layered.sim.json --obj-retopo layered.retopo.obj --gltf layered.gltf --glb layered.glb --obj-frames frames --animation-cache layered.cache.json&#10;muslin render-3d layered.sim.json --png layered.png --width 1200 --height 1500 --yaw 26 --pitch 8">Copy</button>
           </div>
-          <pre><code>muslin new tshirt.muslin --template tshirt
-muslin simulate tshirt.muslin --avatar --steps 240 --spacing 25 \
-  --iterations 12 --save-result tshirt.sim.json --obj tshirt.obj
-muslin render-3d tshirt.sim.json --png tshirt.png --width 1200 --height 1500 \
-  --yaw 24 --pitch 7 --distance 3.55</code></pre>
+          <pre><code>muslin simulate examples/layered.muslin --avatar --steps 90 --spacing 35 \
+  --substeps 2 --iterations 8 --fabric cotton-poplin \
+  --wind-speed 4 --wind-direction 1,0,0.2 \
+  --pressure 25 --pressure-pieces jacket_front,jacket_back \
+  --body-size m --body-pose a-pose --frames 15 \
+  --save-result layered.sim.json --obj-retopo layered.retopo.obj \
+  --gltf layered.gltf --glb layered.glb --obj-frames frames \
+  --animation-cache layered.cache.json
+muslin render-3d layered.sim.json --png layered.png --width 1200 --height 1500 \
+  --yaw 26 --pitch 8</code></pre>
         </div>
         <div class="oe-code" style="margin-top:10px">
           <div class="oe-code-bar">
-            <span class="label">Headless app screenshot (real UI, no display server)</span>
-            <button type="button" data-copy="muslin-editor --screenshot editor.png --width 1600 --height 1000 --mode studio&#10;# modes: studio | 3d | 2d">Copy</button>
+            <span class="label">Headless app screenshot with physics flags (real UI, no display server)</span>
+            <button type="button" data-copy="muslin-editor --pattern examples/layered.muslin --screenshot layered.png --width 1600 --height 1000 --mode studio --steps 90 --fabric cotton-poplin --wind-speed 4 --wind-gust 2 --wind-direction 78 --pressure 25 --pressure-pieces jacket_front,jacket_back --body-size m --body-pose a-pose">Copy</button>
           </div>
-          <pre><code>muslin-editor --screenshot editor.png --width 1600 --height 1000 --mode studio
-# modes: studio | 3d | 2d</code></pre>
+          <pre><code>muslin-editor --pattern examples/layered.muslin \
+  --screenshot layered.png --width 1600 --height 1000 --mode studio --steps 90 \
+  --fabric cotton-poplin --wind-speed 4 --wind-gust 2 --wind-direction 78 \
+  --pressure 25 --pressure-pieces jacket_front,jacket_back \
+  --body-size m --body-pose a-pose</code></pre>
         </div>
-        <div class="oe2-subhead" style="margin-top:20px"><h3>What the CLI covers in v0.2.0</h3><span class="label">muslin --help</span></div>
+        <div class="oe2-subhead" style="margin-top:20px"><h3>What the CLI covers in v0.3.0</h3><span class="label">muslin --help</span></div>
         <div class="mu-points">
           <div class="mu-point">
             <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-terminal"></use></svg></span>
-            <span class="label">Core</span>
-            <h3>new, open, simulate, export, render</h3>
-            <p>Template patterns (<code>drape</code>, <code>panel</code>, <code>tshirt</code>), validation, headless solver, OBJ export and the software SVG preview. <code>simulate --avatar</code> wraps and collides on the mannequin.</p>
-          </div>
-          <div class="mu-point">
-            <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-pen-tool"></use></svg></span>
-            <span class="label">Pattern edits</span>
-            <h3>Nine edit commands</h3>
-            <p><code>add-piece</code>, <code>rename-piece</code>, <code>set-point</code>, <code>add-point</code>, <code>remove-point</code>, <code>set-segment</code>, <code>add-seam</code>, <code>add-internal-line</code>, <code>add-sewing</code>. Each validates before writing.</p>
+            <span class="label">Core and edits</span>
+            <h3>new, open, simulate, export, render, render-3d, batch</h3>
+            <p>Templates <code>drape</code>, <code>panel</code>, <code>tshirt</code> and <code>layered</code>. Seventeen pattern-edit commands including <code>remove-piece</code>, <code>remove-seam</code>, <code>remove-internal-line</code>, <code>set-layer</code>, <code>add-tack</code>, <code>remove-tack</code>, <code>add-pleat</code> and <code>remove-pleat</code>. Batch supports <code>avatar</code>, all solver options, export outputs and <code>render3d</code>.</p>
           </div>
           <div class="mu-point">
             <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-file-output"></use></svg></span>
+            <span class="label">Exports</span>
+            <h3>OBJ, retopo OBJ, glTF 2.0, GLB, frames, cache</h3>
+            <p>Triangle OBJ, quad retopology OBJ with shelf-packed UVs, glTF 2.0 and GLB with normals, per-piece colors, UVs and baked morph-target animation, OBJ per frame, and the <code>muslin-animation-cache</code> v1 JSON. <code>export</code> re-exports any format from a saved result.</p>
+          </div>
+          <div class="mu-point">
+            <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-camera"></use></svg></span>
             <span class="label">Headless output</span>
             <h3>render-3d to PNG</h3>
-            <p>Avatar, shaded cloth, studio floor and grid with camera flags: <code>--width</code>, <code>--height</code>, <code>--yaw</code>, <code>--pitch</code>, <code>--distance</code>, <code>--target-y</code>, <code>--fov</code>, <code>--no-avatar</code>, <code>--no-floor</code>.</p>
+            <p>Avatar, shaded cloth, studio floor and grid with camera flags: <code>--width</code>, <code>--height</code>, <code>--yaw</code>, <code>--pitch</code>, <code>--distance</code>, <code>--target-y</code>, <code>--fov</code>, <code>--no-avatar</code>, <code>--no-floor</code>. Avatar size and pose come from the saved result config.</p>
           </div>
         </div>
-        <div class="mu-note"><b>CLI gaps in v0.2.0:</b> no <code>remove-seam</code>, <code>remove-internal-line</code> or piece deletion in the CLI; batch scripts have no <code>avatar</code> option and no <code>render3d</code> command. MCP <code>edit_piece</code> supports the remove actions.</div>
+        <div class="mu-note"><b>v0.2.0 CLI gaps closed in v0.3.0:</b> <code>remove-piece</code>, <code>remove-seam</code> and <code>remove-internal-line</code> exist now; batch scripts support <code>avatar</code>, all solver options, export outputs and <code>render3d</code>. The app still exports only triangle OBJ; glTF, GLB, retopo, frame sequences and the animation cache are CLI, batch and MCP only.</div>
       </div>
     </div>
   </section>
@@ -351,10 +358,10 @@ muslin render-3d tshirt.sim.json --png tshirt.png --width 1200 --height 1500 \
     <div class="wrap">
       <div class="rail">
         <span class="label">06 - MCP server</span>
-        <h2 id="mcp-title">Twelve tools over local stdio.</h2>
-        <p><code>muslin mcp</code> serves Model Context Protocol on stdin/stdout with newline-delimited JSON-RPC 2.0. It uses the same core as the CLI and adds pattern editing and headless 3D render.</p>
+        <h2 id="mcp-title">Thirteen tools over local stdio.</h2>
+        <p><code>muslin mcp</code> serves Model Context Protocol on stdin/stdout with newline-delimited JSON-RPC 2.0. It uses the same core as the CLI and adds pattern editing, layered simulation, mesh export and headless 3D render.</p>
         <div class="oe-rail-links">
-          <a href="https://github.com/opencodepers/muslin/blob/v0.2.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">MCP guide <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <a href="https://github.com/opencodepers/muslin/blob/v0.3.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">MCP guide <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </div>
       </div>
       <div class="body">
@@ -363,19 +370,19 @@ muslin render-3d tshirt.sim.json --png tshirt.png --width 1200 --height 1500 \
             <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-server"></use></svg></span>
             <span class="label">Pattern</span>
             <h3>State and pattern tools</h3>
-            <p><code>get_state</code>, <code>create_pattern</code>, <code>open_pattern</code>, <code>save_pattern</code>, <code>get_pattern</code>, <code>add_panel</code>.</p>
+            <p><code>get_state</code>, <code>create_pattern</code> (now accepts <code>layered</code>), <code>open_pattern</code>, <code>save_pattern</code>, <code>get_pattern</code>, <code>add_panel</code>.</p>
           </div>
           <div class="mu-point">
             <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-scissors"></use></svg></span>
             <span class="label">Edit and sew</span>
-            <h3>Editing and sewing tools</h3>
-            <p><code>edit_piece</code> (rename, points, segments, seams, internal lines) and <code>add_sewing</code>.</p>
+            <h3>Editing, layers, tacks and pleats</h3>
+            <p><code>edit_piece</code> adds <code>set_layer</code>, <code>remove_piece</code>, <code>add_tack</code>, <code>remove_tack</code>, <code>add_pleat</code> and <code>remove_pleat</code>, plus the existing point, segment, seam and internal-line actions. <code>add_sewing</code> maps seams.</p>
           </div>
           <div class="mu-point">
             <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-image"></use></svg></span>
             <span class="label">Simulate and output</span>
-            <h3>Simulation and render tools</h3>
-            <p><code>run_simulation</code> (with <code>avatar</code>), <code>export_obj</code>, <code>render_preview</code> and <code>render_viewport</code>.</p>
+            <h3>Physics, exports and renders</h3>
+            <p><code>run_simulation</code> accepts fabric, self-collision, layer gap, wind, pressure, body size/pose and <code>frame_stride</code>. Output tools: <code>export_obj</code>, new <code>export_mesh</code> (obj, retopo, gltf, glb, obj_frames, animation_cache), <code>render_preview</code> and <code>render_viewport</code>.</p>
           </div>
         </div>
         <div class="oe-code">
@@ -393,7 +400,7 @@ muslin render-3d tshirt.sim.json --png tshirt.png --width 1200 --height 1500 \
 }</code></pre>
         </div>
         <ul class="mu-list" style="margin-top:12px">
-          <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check"></use></svg><span><b>Protocol:</b> supports <code>2025-06-18</code>, <code>2025-03-26</code> and <code>2024-11-05</code>; tools capability only. Local stdio, no network ports and no authentication.</span></li>
+          <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check"></use></svg><span><b>Protocol:</b> supports <code>2025-06-18</code>, <code>2025-03-26</code> and <code>2024-11-05</code>; tools capability only. Local stdio, no network ports and no authentication. Server version <code>0.3.0</code>.</span></li>
           <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check"></use></svg><span><b>Staleness:</b> edits mark an existing simulation stale; exports still work and report <code>"stale": true</code>, so re-run <code>run_simulation</code> before exporting if the pattern changed.</span></li>
           <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg><span><b>Caveat:</b> the server reads and writes any path a tool argument specifies, including paths outside the pattern folder. Run it only from a client you trust and grant only the filesystem access you intend.</span></li>
         </ul>
@@ -415,14 +422,18 @@ muslin render-3d tshirt.sim.json --png tshirt.png --width 1200 --height 1500 \
       </div>
       <div class="body">
         <div class="oe-formats" aria-label="Formats">
-          <div class="oe-format"><b>.muslin</b><span>Pattern file, JSON schema version 1, millimetres, pretty-printed with stable ordering and strict field checks.</span></div>
-          <div class="oe-format"><b>OBJ</b><span>Final cloth mesh in metres, Y up, smooth normals, one group per piece. No UVs yet.</span></div>
+          <div class="oe-format"><b>.muslin</b><span>Pattern file, JSON schema version 1, millimetres. v0.3.0 adds optional <code>layer</code>, <code>tacks</code> and <code>pleats</code> with defaults, so older files still load.</span></div>
+          <div class="oe-format"><b>OBJ</b><span>Final triangle cloth mesh in metres, Y up, smooth normals, one group per piece. The app's Export modal writes this format only.</span></div>
+          <div class="oe-format"><b>Retopo OBJ</b><span>Deterministic triangle pairing into quads where possible, leftover triangles kept, smooth normals, and a shelf-packed per-piece UV atlas from pattern positions. No decimation or seam-aware unwrap.</span></div>
+          <div class="oe-format"><b>glTF 2.0</b><span>Embedded base64 buffer with positions, normals, per-piece vertex colors, UVs, and baked morph-target animation with STEP weights when frames were captured. No materials or textures.</span></div>
+          <div class="oe-format"><b>GLB</b><span>Binary glTF version of the same asset, with the same geometry, colors, UVs and baked morph-target animation. CLI, batch and MCP only.</span></div>
+          <div class="oe-format"><b>OBJ frames + cache</b><span>One OBJ per captured frame (<code>cloth_0000.obj</code>, ...) and the documented JSON <code>muslin-animation-cache</code> v1 with metres, Y up, frames, triangles, pieces and fps.</span></div>
           <div class="oe-format"><b>SVG</b><span>Headless software preview with flat shading and labels. No GPU and no PBR.</span></div>
           <div class="oe-format"><b>PNG</b><span>Headless 3D viewport render from <code>render-3d</code> or MCP <code>render_viewport</code>. Needs a Vulkan adapter; lavapipe works.</span></div>
-          <div class="oe-format"><b>Sim JSON</b><span>Saved simulation result with final positions, triangles, sewing reports, config and deterministic metrics.</span></div>
-          <div class="oe-format"><b>Not yet</b><span>FBX, glTF, UV unwrap, retopology, body sizes or poses, self-collision, layering, wind, pressure, fabric presets, tacks and pleats.</span></div>
+          <div class="oe-format"><b>Sim JSON</b><span>Saved simulation result with final positions, triangles, sewing reports, config, deterministic metrics, captured frames and pattern positions.</span></div>
+          <div class="oe-format"><b>Not yet</b><span>FBX, Alembic, DXF or pattern import, seam-aware UV unwrap, decimation or smoothing, materials and textures in glTF, rigging, custom avatar measurements, per-piece fabric overrides, UI export for the new formats, and an AI workflow.</span></div>
         </div>
-        <div class="mu-note" style="margin-top:14px"><b>Read the source:</b> the repository has README, SPEC, CLI, MCP, ROADMAP, CHANGELOG, DECISIONS, BRAND, PERFORMANCE and CONTRIBUTING at tag v0.2.0. <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/tree/v0.2.0/docs" target="_blank" rel="noopener noreferrer">docs at v0.2.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+        <div class="mu-note" style="margin-top:14px"><b>Read the source:</b> the repository has README, SPEC, CLI, MCP, FABRIC, ROADMAP, CHANGELOG, DECISIONS, BRAND, PERFORMANCE and CONTRIBUTING at tag v0.3.0. <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/tree/v0.3.0/docs" target="_blank" rel="noopener noreferrer">docs at v0.3.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
       </div>
     </div>
   </section>
@@ -430,11 +441,11 @@ muslin render-3d tshirt.sim.json --png tshirt.png --width 1200 --height 1500 \
   <section class="oe-cta-band" aria-labelledby="cta-title">
     <div class="wrap">
       <div>
-        <span class="label">Muslin - v0.2.0 - MIT</span>
-        <h2 id="cta-title">Start with the T-shirt.</h2>
+        <span class="label">Muslin - v0.3.0 - MIT</span>
+        <h2 id="cta-title">Start with the layered outfit.</h2>
       </div>
       <div class="oe-cta-actions">
-        <a class="btn btn-muslin btn-lg" href="./index.html#download">Download v0.2.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        <a class="btn btn-muslin btn-lg" href="./index.html#download">Download v0.3.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         <a class="btn btn-secondary btn-lg" href="./docs.html">Read the start guide</a>
       </div>
     </div>

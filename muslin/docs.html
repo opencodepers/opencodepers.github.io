@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start guide - Muslin</title>
-<meta name="description" content="How to start with Muslin v0.2.0: download the build, open the desktop app, run the T-shirt example, render 3D headlessly, use the MCP server and build from source. Links to the repository docs.">
+<meta name="description" content="How to start with Muslin v0.3.0: download the build, open the desktop app, run the layered outfit with wind and pressure, render 3D headlessly, export glTF/GLB/retopo OBJ, use the MCP server and build from source. Links to the repository docs.">
 <link rel="canonical" href="https://opencodepers.github.io/muslin/docs.html">
 <meta property="og:title" content="Start guide - Muslin">
-<meta property="og:description" content="Muslin v0.2.0 start guide: download, open the editor, run the T-shirt example, headless render-3d, MCP server and build from source.">
+<meta property="og:description" content="Muslin v0.3.0 start guide: download, open the editor, run the layered outfit, export glTF/GLB/retopo OBJ, headless render-3d, MCP server and build from source.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opencodepers.github.io/muslin/docs.html">
 <meta property="og:image" content="https://opencodepers.github.io/muslin/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Muslin v0.2.0 editor studio view with the T-shirt simulated on the avatar.">
+<meta property="og:image:alt" content="Muslin v0.3.0 editor studio view with the layered outfit simulated on the avatar.">
 <meta property="og:site_name" content="Muslin">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Start guide - Muslin">
-<meta name="twitter:description" content="Muslin v0.2.0 start guide: download, open the editor, run the T-shirt example, headless render-3d, MCP server and build from source.">
+<meta name="twitter:description" content="Muslin v0.3.0 start guide: download, open the editor, run the layered outfit, export glTF/GLB/retopo OBJ, headless render-3d, MCP server and build from source.">
 <meta name="twitter:image" content="https://opencodepers.github.io/muslin/assets/img/og-image.jpg">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
@@ -95,7 +95,6 @@
 </nav>
 
 <main id="main">
-
   <!-- PAGE HERO -->
   <section class="hero compact oe-page-hero" aria-labelledby="page-title">
     <div class="wrap">
@@ -103,17 +102,17 @@
         <a class="label" href="./index.html">Muslin</a>
         <span class="label">/ Docs</span>
       </div>
-      <h1 id="page-title">Start in four <i>steps.</i></h1>
-      <p class="oe-page-lede">Download a v0.2.0 archive, open the desktop app with the built-in T-shirt, run the same example from the CLI, then render a 3D PNG with no display server. Every command matches the 0.2.0 build; the full reference lives in the repository.</p>
+      <h1 id="page-title">Start with the layered <i>outfit.</i></h1>
+      <p class="oe-page-lede">Download a v0.3.0 archive, open the desktop app with the built-in T-shirt or layered outfit, run the layered showcase from the CLI with wind and pressure, then render a 3D PNG with no display server. Every command matches the 0.3.0 build; the full reference lives in the repository.</p>
       <div class="oe-facts">
-        <div class="oe-fact"><span class="label">Version</span><b>v0.2.0</b></div>
+        <div class="oe-fact"><span class="label">Version</span><b>v0.3.0</b></div>
         <div class="oe-fact"><span class="label">Licence</span><b>MIT</b></div>
-        <div class="oe-fact"><span class="label">Builds</span><b>Linux x86_64 - Windows x86_64 - macOS arm64</b></div>
+        <div class="oe-fact"><span class="label">Builds</span><b>Linux x86_64 - Windows x86_64 - macOS arm64 - Source</b></div>
         <div class="oe-fact"><span class="label">Graphics</span><b>Vulkan via wgpu 24 (llvmpipe tested)</b></div>
       </div>
       <figure class="mu-doc-figure">
-        <img src="./assets/showcase/editor-2d.webp" width="1600" height="1000" alt="Muslin v0.2.0 2D pattern view with four T-shirt pieces, Bezier outlines, seam lines, darts and the sewing list." decoding="async">
-        <div class="mu-shot-bar"><b>Real app capture - 2D pattern view</b><span>1600 x 1000 - muslin-editor --screenshot --mode 2d - software Vulkan (llvmpipe)</span></div>
+        <img src="./assets/showcase/layered-studio.webp" width="1600" height="1000" alt="Muslin v0.3.0 studio view with the layered outfit pattern, the simulated layered outfit on the avatar, layer numbers in the piece list and the physics inspector." decoding="async">
+        <div class="mu-shot-bar"><b>Real app capture - layered outfit studio view</b><span>1600 x 1000 - muslin-editor --screenshot --mode studio - software Vulkan (llvmpipe)</span></div>
       </figure>
     </div>
   </section>
@@ -128,13 +127,13 @@
         <nav class="oe-docs-index" aria-label="On this page">
           <a href="#download">Download the build <span>01</span></a>
           <a href="#editor">Open the desktop app <span>02</span></a>
-          <a href="#cli">Run the T-shirt example <span>03</span></a>
+          <a href="#cli">Run the layered outfit <span>03</span></a>
           <a href="#render3d">Render 3D headlessly <span>04</span></a>
           <a href="#mcp">MCP server <span>05</span></a>
           <a href="#source">Build from source <span>06</span></a>
           <a href="#repo-docs">Repository docs <span>07</span></a>
         </nav>
-        <div class="oe-rail-meta">Full reference<br><a href="https://github.com/opencodepers/muslin/blob/v0.2.0/README.md" target="_blank" rel="noopener noreferrer">README.md at v0.2.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+        <div class="oe-rail-meta">Full reference<br><a href="https://github.com/opencodepers/muslin/blob/v0.3.0/README.md" target="_blank" rel="noopener noreferrer">README.md at v0.3.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
       </div>
 
       <div class="body">
@@ -144,26 +143,27 @@
           <section class="oe-step" id="download" aria-labelledby="step-1-title">
             <div class="oe-step-head"><span class="oe-step-n">01</span><h2 id="step-1-title">Download the build</h2></div>
             <div class="oe-step-body">
-              <p>Download the archive for Linux x86_64, Windows x86_64 or macOS arm64 from the v0.2.0 release. Each archive has a <code>.sha256</code> file and the release attaches <code>muslin-v0.2.0-SHA256SUMS.txt</code> for all three. Unpack the archive, then run <code>muslin-editor</code> for the app or <code>muslin</code> for the CLI.</p>
+              <p>Download the archive for Linux x86_64, Windows x86_64 or macOS arm64 from the v0.3.0 release, or take the source archive. Each archive has a <code>.sha256</code> file and the release attaches <code>muslin-v0.3.0-SHA256SUMS.txt</code> for all four. Unpack the archive, then run <code>muslin-editor</code> for the app or <code>muslin</code> for the CLI.</p>
               <div class="btn-row">
-                <a class="btn btn-muslin btn-sm" href="https://github.com/opencodepers/muslin/releases/download/v0.2.0/muslin-v0.2.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">Linux x86_64 archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/muslin/releases/download/v0.2.0/muslin-v0.2.0-windows-x86_64.zip" target="_blank" rel="noopener noreferrer">Windows x86_64 zip <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/muslin/releases/download/v0.2.0/muslin-v0.2.0-macos-arm64.tar.gz" target="_blank" rel="noopener noreferrer">macOS arm64 archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/muslin/releases/download/v0.2.0/muslin-v0.2.0-SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS.txt <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-muslin btn-sm" href="https://github.com/opencodepers/muslin/releases/download/v0.3.0/muslin-v0.3.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">Linux x86_64 archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/muslin/releases/download/v0.3.0/muslin-v0.3.0-windows-x86_64.zip" target="_blank" rel="noopener noreferrer">Windows x86_64 zip <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/muslin/releases/download/v0.3.0/muslin-v0.3.0-macos-arm64.tar.gz" target="_blank" rel="noopener noreferrer">macOS arm64 archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/muslin/releases/download/v0.3.0/muslin-v0.3.0-source.tar.gz" target="_blank" rel="noopener noreferrer">Source archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/muslin/releases/download/v0.3.0/muslin-v0.3.0-SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS.txt <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
               </div>
               <dl class="defs oe-defs">
                 <dt>Linux</dt>
-                <dd><code>muslin-v0.2.0-linux-x86_64.tar.gz</code> (7,635,756 bytes). Needs Vulkan and X11 or Wayland libraries from your distribution. For headless rendering without a GPU, install Mesa lavapipe (<code>mesa-vulkan-drivers</code>) and <code>libvulkan1</code>.</dd>
+                <dd><code>muslin-v0.3.0-linux-x86_64.tar.gz</code> (8,010,650 bytes). Needs Vulkan and X11 or Wayland libraries from your distribution. For headless rendering without a GPU, install Mesa lavapipe (<code>mesa-vulkan-drivers</code>) and <code>libvulkan1</code>.</dd>
                 <dt>Windows</dt>
-                <dd><code>muslin-v0.2.0-windows-x86_64.zip</code> (7,781,020 bytes). Holds <code>muslin.exe</code> and <code>muslin-editor.exe</code>.</dd>
+                <dd><code>muslin-v0.3.0-windows-x86_64.zip</code> (8,203,560 bytes). Holds <code>muslin.exe</code> and <code>muslin-editor.exe</code>.</dd>
                 <dt>macOS</dt>
-                <dd><code>muslin-v0.2.0-macos-arm64.tar.gz</code> (6,257,446 bytes). <strong>Not signed or notarised:</strong> macOS warns on first open.</dd>
-                <dt>Contents</dt>
-                <dd>Each archive holds <code>muslin</code> (or <code>.exe</code>), <code>muslin-editor</code> (or <code>.exe</code>), <code>README.md</code>, <code>LICENSE</code> and <code>examples/tshirt.muslin</code>.</dd>
-                <dt>Checksums</dt>
-                <dd>Linux x86_64 SHA-256 <code>aaf30a63e10eeeb46c17778d7ddb8e4c6b0328a737b5d1f2fadff02420f1381c</code>; Windows x86_64 <code>07d4862eb1edc73d448c6c634551db489fe5cfac11c3cee536636e346a3fa243</code>; macOS arm64 <code>7f0195338306fb24e7d40396a7c5060ad42f525b8c6129b50e75107c058f55d0</code>.</dd>
+                <dd><code>muslin-v0.3.0-macos-arm64.tar.gz</code> (6,595,542 bytes). <strong>Not signed or notarised:</strong> macOS warns on first open.</dd>
                 <dt>Source</dt>
-                <dd>No source archive is attached to the release asset list. GitHub serves the tag archive at <code>github.com/opencodepers/muslin/archive/refs/tags/v0.2.0.tar.gz</code>; commands are under <a class="oe-inline-link" href="#source">Build from source</a>.</dd>
+                <dd><code>muslin-v0.3.0-source.tar.gz</code> (2,954,474 bytes). The source tree at tag v0.3.0, with its own <code>.sha256</code> file. Build steps are under <a class="oe-inline-link" href="#source">Build from source</a>.</dd>
+                <dt>Contents</dt>
+                <dd>Each binary archive holds <code>muslin</code> (or <code>.exe</code>), <code>muslin-editor</code> (or <code>.exe</code>), <code>README.md</code>, <code>LICENSE</code>, <code>examples/tshirt.muslin</code> and <code>examples/layered.muslin</code>.</dd>
+                <dt>Checksums</dt>
+                <dd>Linux x86_64 SHA-256 <code>5ad744c6e80351f1294b17dd7611e9db850565472383236ba24569179489fca6</code>; Windows x86_64 <code>c762c5dcda5f76c12dee14c0b63d01d0f082a887ac2c2f62a4f98e3db4aa341a</code>; macOS arm64 <code>d9651c7d775d577233ef6c5ef2e96717a9510c09c79219489b28db032aaa0b38</code>; source <code>0322bdf1a9148bc40a1531abe577375058ff5ba37d288ce9932ccd49298e63ae</code>.</dd>
               </dl>
               <div class="oe2-docs-verify" id="verify">
                 <div class="oe2-verify">
@@ -172,20 +172,24 @@
                     <h3>Run the published command.</h3>
                     <p>Linux and macOS: <code>sha256sum</code> or <code>shasum -a 256</code>. Windows PowerShell: <code>Get-FileHash</code>. Compare the output with the hash on this page or the <code>.sha256</code> file on the release.</p>
                     <div class="oe2-codeblock">
-                      <div class="oe2-codeblock-bar"><span>Linux archive</span><button type="button" data-copy="sha256sum muslin-v0.2.0-linux-x86_64.tar.gz">Copy</button></div>
-                      <pre><code>sha256sum muslin-v0.2.0-linux-x86_64.tar.gz</code></pre>
+                      <div class="oe2-codeblock-bar"><span>Linux archive</span><button type="button" data-copy="sha256sum muslin-v0.3.0-linux-x86_64.tar.gz">Copy</button></div>
+                      <pre><code>sha256sum muslin-v0.3.0-linux-x86_64.tar.gz</code></pre>
                     </div>
                     <div class="oe2-codeblock">
-                      <div class="oe2-codeblock-bar"><span>Windows archive</span><button type="button" data-copy="Get-FileHash muslin-v0.2.0-windows-x86_64.zip -Algorithm SHA256">Copy</button></div>
-                      <pre><code>Get-FileHash muslin-v0.2.0-windows-x86_64.zip -Algorithm SHA256</code></pre>
+                      <div class="oe2-codeblock-bar"><span>Windows archive</span><button type="button" data-copy="Get-FileHash muslin-v0.3.0-windows-x86_64.zip -Algorithm SHA256">Copy</button></div>
+                      <pre><code>Get-FileHash muslin-v0.3.0-windows-x86_64.zip -Algorithm SHA256</code></pre>
                     </div>
                     <div class="oe2-codeblock">
-                      <div class="oe2-codeblock-bar"><span>macOS archive</span><button type="button" data-copy="shasum -a 256 muslin-v0.2.0-macos-arm64.tar.gz">Copy</button></div>
-                      <pre><code>shasum -a 256 muslin-v0.2.0-macos-arm64.tar.gz</code></pre>
+                      <div class="oe2-codeblock-bar"><span>macOS archive</span><button type="button" data-copy="shasum -a 256 muslin-v0.3.0-macos-arm64.tar.gz">Copy</button></div>
+                      <pre><code>shasum -a 256 muslin-v0.3.0-macos-arm64.tar.gz</code></pre>
                     </div>
                     <div class="oe2-codeblock">
-                      <div class="oe2-codeblock-bar"><span>All three at once</span><button type="button" data-copy="sha256sum -c muslin-v0.2.0-SHA256SUMS.txt">Copy</button></div>
-                      <pre><code>sha256sum -c muslin-v0.2.0-SHA256SUMS.txt</code></pre>
+                      <div class="oe2-codeblock-bar"><span>Source archive</span><button type="button" data-copy="sha256sum muslin-v0.3.0-source.tar.gz">Copy</button></div>
+                      <pre><code>sha256sum muslin-v0.3.0-source.tar.gz</code></pre>
+                    </div>
+                    <div class="oe2-codeblock">
+                      <div class="oe2-codeblock-bar"><span>All four at once</span><button type="button" data-copy="sha256sum -c muslin-v0.3.0-SHA256SUMS.txt">Copy</button></div>
+                      <pre><code>sha256sum -c muslin-v0.3.0-SHA256SUMS.txt</code></pre>
                     </div>
                   </div>
 
@@ -194,9 +198,10 @@
                     <h3>Drop the archive here.</h3>
                     <p>This page reads the file with the Web Crypto API. It does not upload the file. Pick the archive, then drop it or choose it.</p>
                     <div class="oe2-hash-target" aria-label="Choose the published archive">
-                      <button type="button" data-hash-platform data-hash="aaf30a63e10eeeb46c17778d7ddb8e4c6b0328a737b5d1f2fadff02420f1381c" data-name="muslin-v0.2.0-linux-x86_64.tar.gz" data-size="7635756" data-url="https://github.com/opencodepers/muslin/releases/download/v0.2.0/muslin-v0.2.0-linux-x86_64.tar.gz.sha256">Linux archive</button>
-                      <button type="button" data-hash-platform data-hash="07d4862eb1edc73d448c6c634551db489fe5cfac11c3cee536636e346a3fa243" data-name="muslin-v0.2.0-windows-x86_64.zip" data-size="7781020" data-url="https://github.com/opencodepers/muslin/releases/download/v0.2.0/muslin-v0.2.0-windows-x86_64.zip.sha256">Windows archive</button>
-                      <button type="button" data-hash-platform data-hash="7f0195338306fb24e7d40396a7c5060ad42f525b8c6129b50e75107c058f55d0" data-name="muslin-v0.2.0-macos-arm64.tar.gz" data-size="6257446" data-url="https://github.com/opencodepers/muslin/releases/download/v0.2.0/muslin-v0.2.0-macos-arm64.tar.gz.sha256">macOS archive</button>
+                      <button type="button" data-hash-platform data-hash="5ad744c6e80351f1294b17dd7611e9db850565472383236ba24569179489fca6" data-name="muslin-v0.3.0-linux-x86_64.tar.gz" data-size="8010650" data-url="https://github.com/opencodepers/muslin/releases/download/v0.3.0/muslin-v0.3.0-linux-x86_64.tar.gz.sha256">Linux archive</button>
+                      <button type="button" data-hash-platform data-hash="c762c5dcda5f76c12dee14c0b63d01d0f082a887ac2c2f62a4f98e3db4aa341a" data-name="muslin-v0.3.0-windows-x86_64.zip" data-size="8203560" data-url="https://github.com/opencodepers/muslin/releases/download/v0.3.0/muslin-v0.3.0-windows-x86_64.zip.sha256">Windows archive</button>
+                      <button type="button" data-hash-platform data-hash="d9651c7d775d577233ef6c5ef2e96717a9510c09c79219489b28db032aaa0b38" data-name="muslin-v0.3.0-macos-arm64.tar.gz" data-size="6595542" data-url="https://github.com/opencodepers/muslin/releases/download/v0.3.0/muslin-v0.3.0-macos-arm64.tar.gz.sha256">macOS archive</button>
+                      <button type="button" data-hash-platform data-hash="0322bdf1a9148bc40a1531abe577375058ff5ba37d288ce9932ccd49298e63ae" data-name="muslin-v0.3.0-source.tar.gz" data-size="2956474" data-url="https://github.com/opencodepers/muslin/releases/download/v0.3.0/muslin-v0.3.0-source.tar.gz.sha256">Source archive</button>
                     </div>
                     <div class="oe2-drop" data-hash-drop>
                       <b>Drop the archive, or click to choose</b>
@@ -204,7 +209,7 @@
                       <input type="file" data-hash-file aria-label="Choose the downloaded archive">
                     </div>
                     <div class="oe2-hash-result" data-hash-result aria-live="polite">Choose the archive, then drop it here.</div>
-                    <p class="oe2-source" style="margin-top:8px">Expected: <code data-hash-expected>aaf30a...</code> - <span data-hash-name>Linux archive</span> - <span data-hash-size>7.64 MB</span> - <a data-hash-link href="https://github.com/opencodepers/muslin/releases/download/v0.2.0/muslin-v0.2.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+                    <p class="oe2-source" style="margin-top:8px">Expected: <code data-hash-expected>5ad744...</code> - <span data-hash-name>Linux archive</span> - <span data-hash-size>8.01 MB</span> - <a data-hash-link href="https://github.com/opencodepers/muslin/releases/download/v0.3.0/muslin-v0.3.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
                   </div>
                 </div>
               </div>
@@ -215,44 +220,56 @@
           <section class="oe-step" id="editor" aria-labelledby="step-2-title">
             <div class="oe-step-head"><span class="oe-step-n">02</span><h2 id="step-2-title">Open the desktop app</h2></div>
             <div class="oe-step-body">
-              <p>Unpack the archive and run <code>muslin-editor</code> (on Windows, <code>muslin-editor.exe</code>). The app opens with the built-in T-shirt example and runs the avatar simulation in a worker thread. Use the top bar to switch between <strong>Studio</strong>, <strong>3D</strong> and <strong>2D</strong> views, run the simulation, undo or redo, and open or save <code>.muslin</code> patterns.</p>
-              <p>The left rail holds the 2D tools. The right inspector lists pieces, sewing relations and simulation metrics. The app is a native window through <code>eframe</code>/<code>egui</code> 0.31 and <code>wgpu</code> 24, and needs a display server plus a Vulkan-capable graphics stack.</p>
+              <p>Unpack the archive and run <code>muslin-editor</code> (on Windows, <code>muslin-editor.exe</code>). The app opens with the built-in T-shirt example and runs the avatar simulation in a worker thread. Use the top bar to switch between <strong>Studio</strong>, <strong>3D</strong> and <strong>2D</strong> views, run the simulation, undo or redo, and open or save <code>.muslin</code> patterns. The v0.3.0 layered template button loads the eight-piece layered outfit.</p>
+              <p>The right inspector now exposes the physics controls: fabric preset, wind speed, gust speed, wind direction azimuth, pressure, pressure on selected piece only, layer gap and self-collision. It lists each piece with its layer, plus a layers/tacks/pleats section with add and remove actions. Body size S/M/L, poses A-pose, T-pose, arms down and sitting, and a height and chest/waist/hip measurement readout sit in the same panel.</p>
               <div class="oe-code">
                 <div class="oe-code-bar">
                   <span class="label">Open the app or a pattern</span>
-                  <button type="button" data-copy="./muslin-editor&#10;./muslin-editor examples/tshirt.muslin">Copy</button>
+                  <button type="button" data-copy="./muslin-editor&#10;./muslin-editor examples/tshirt.muslin&#10;./muslin-editor examples/layered.muslin">Copy</button>
                 </div>
                 <pre><code>./muslin-editor
-./muslin-editor examples/tshirt.muslin</code></pre>
+./muslin-editor examples/tshirt.muslin
+./muslin-editor examples/layered.muslin</code></pre>
               </div>
               <div class="oe-code">
                 <div class="oe-code-bar">
-                  <span class="label">Headless screenshot path (no display server)</span>
-                  <button type="button" data-copy="./muslin-editor --screenshot editor.png --width 1600 --height 1000 --mode studio&#10;# modes: studio | 3d | 2d; optional --frame last|mid|first, --yaw, --pitch, --distance, --pattern">Copy</button>
+                  <span class="label">Headless screenshot path with physics flags (no display server)</span>
+                  <button type="button" data-copy="./muslin-editor --pattern examples/layered.muslin --screenshot layered.png --width 1600 --height 1000 --mode studio --steps 90 --fabric cotton-poplin --wind-speed 4 --wind-gust 2 --wind-direction 78 --pressure 25 --pressure-pieces jacket_front,jacket_back --body-size m --body-pose a-pose&#10;# modes: studio | 3d | 2d; also --frame last|mid|first, --no-self-collision, --layer-gap">Copy</button>
                 </div>
-                <pre><code>./muslin-editor --screenshot editor.png --width 1600 --height 1000 --mode studio
-# modes: studio | 3d | 2d; optional --frame last|mid|first, --yaw, --pitch, --distance, --pattern</code></pre>
+                <pre><code>./muslin-editor --pattern examples/layered.muslin \
+  --screenshot layered.png --width 1600 --height 1000 --mode studio --steps 90 \
+  --fabric cotton-poplin --wind-speed 4 --wind-gust 2 --wind-direction 78 \
+  --pressure 25 --pressure-pieces jacket_front,jacket_back \
+  --body-size m --body-pose a-pose
+# modes: studio | 3d | 2d; also --frame last|mid|first, --no-self-collision, --layer-gap</code></pre>
               </div>
               <div class="oe-callout"><span><b>Not verified on a physical display:</b> the build cloud VM had no display server, so live mouse and keyboard interaction in a window was not manually tested. The real egui UI was verified through the headless <code>--screenshot</code> path with offscreen wgpu on llvmpipe.</span></div>
+              <div class="mu-note"><b>App limits:</b> the Export modal still writes triangle OBJ only. glTF, GLB, retopo OBJ, OBJ frames and the animation cache are CLI, batch and MCP only. App wind is azimuth-only without a vertical component or numeric vector; gust frequency is fixed at the default; pressure is all pieces or the selected piece only; one fabric preset applies to the whole simulation.</div>
             </div>
           </section>
 
           <!-- 03 -->
           <section class="oe-step" id="cli" aria-labelledby="step-3-title">
-            <div class="oe-step-head"><span class="oe-step-n">03</span><h2 id="step-3-title">Run the T-shirt example</h2></div>
+            <div class="oe-step-head"><span class="oe-step-n">03</span><h2 id="step-3-title">Run the layered outfit</h2></div>
             <div class="oe-step-body">
-              <p>The <code>muslin</code> binary creates the T-shirt pattern, simulates it on the avatar and writes the result JSON and OBJ. Use <code>--steps</code>, <code>--spacing</code>, <code>--iterations</code> and <code>--avatar</code> to match the measured run: 240 steps, 25 mm spacing, 12 iterations on the avatar.</p>
+              <p>The <code>muslin</code> binary simulates the layered showcase with wind, jacket pressure and frame capture, then writes every v0.3.0 export in one pass. Create the pattern with <code>./muslin new layered.muslin --template layered</code> or use the committed <code>examples/layered.muslin</code>.</p>
               <div class="oe-code">
                 <div class="oe-code-bar">
-                  <span class="label">Create, simulate and export the T-shirt</span>
-                  <button type="button" data-copy="./muslin new tshirt.muslin --template tshirt&#10;./muslin simulate tshirt.muslin --avatar --steps 240 --spacing 25 --iterations 12 --save-result tshirt.sim.json --obj tshirt.obj">Copy</button>
+                  <span class="label">Simulate the layered outfit and write every export</span>
+                  <button type="button" data-copy="./muslin simulate examples/layered.muslin --avatar --steps 90 --spacing 35 --substeps 2 --iterations 8 --fabric cotton-poplin --wind-speed 4 --wind-direction 1,0,0.2 --pressure 25 --pressure-pieces jacket_front,jacket_back --body-size m --body-pose a-pose --frames 15 --save-result layered.sim.json --summary layered.summary.json --obj-retopo layered.retopo.obj --gltf layered.gltf --glb layered.glb --obj-frames frames --animation-cache layered.cache.json">Copy</button>
                 </div>
-                <pre><code>./muslin new tshirt.muslin --template tshirt
-./muslin simulate tshirt.muslin --avatar --steps 240 --spacing 25 \
-  --iterations 12 --save-result tshirt.sim.json --obj tshirt.obj</code></pre>
+                <pre><code>./muslin simulate examples/layered.muslin --avatar --steps 90 --spacing 35 \
+  --substeps 2 --iterations 8 --fabric cotton-poplin \
+  --wind-speed 4 --wind-direction 1,0,0.2 \
+  --pressure 25 --pressure-pieces jacket_front,jacket_back \
+  --body-size m --body-pose a-pose --frames 15 \
+  --save-result layered.sim.json --summary layered.summary.json \
+  --obj-retopo layered.retopo.obj --gltf layered.gltf --glb layered.glb \
+  --obj-frames frames --animation-cache layered.cache.json</code></pre>
               </div>
-              <p>The console summary prints particles, triangles, fabric mass, constraints, stitch gap, stretch error and timings. The measured run reports 1410 particles, 2518 triangles, 115.0 g, stitch gap 0.650 mm max / 0.031 mm mean, and stretch error 0.938% mean / 65.968% max (local sleeve-cap short edges; see <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v0.2.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer">DECISIONS.md D-22 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>). These timings are local to the build VM, not a cross-machine benchmark.</p>
-              <p>The older v0.1 workflow still works: <code>muslin new drape.muslin</code>, <code>simulate</code>, <code>export</code>, <code>render</code> for the software SVG preview, and <code>batch examples/batch.muslin-script</code>. Full command and batch reference: <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v0.2.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">docs/CLI.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</p>
+              <p>That run writes a result JSON with 7 frames, a quad retopology OBJ with UVs, glTF 2.0, GLB with baked morph-target animation, one OBJ per frame and a JSON animation cache. The measured run reports 1644 particles, 2830 triangles, 251.1 g, 4466 stretch / 1631 shear / 4022 bend / 112 fold / 102 stitch / 4 tack constraints, stitch gap 0.598 mm max / 0.022 mm mean, and stretch error 2.288% mean / 46.856% max (a local short-edge artifact). Re-export later from the saved result with <code>./muslin export layered.sim.json --glb layered.glb --obj-retopo layered.retopo.obj</code>.</p>
+              <p>The T-shirt workflow still works: <code>./muslin new tshirt.muslin --template tshirt</code>, then <code>./muslin simulate tshirt.muslin --avatar --steps 240 --spacing 25 --iterations 12 --save-result tshirt.sim.json --obj tshirt.obj</code>. The v0.3.0 measured T-shirt run reports 1410 particles, 2518 triangles, 115.0 g, 3924 stretch / 1441 shear / 3628 bend / 14 fold / 106 stitch constraints, stitch gap 1.217 mm max / 0.078 mm mean, and stretch error 1.006% mean / 74.690% max (local sleeve-cap short edges; see <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v0.3.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer">DECISIONS.md D-22 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>). These numbers are local to the build VM, not a cross-machine benchmark.</p>
+              <p>New edit commands include <code>remove-piece</code>, <code>remove-seam</code>, <code>remove-internal-line</code>, <code>set-layer</code>, <code>add-tack</code>, <code>remove-tack</code>, <code>add-pleat</code> and <code>remove-pleat</code>. Batch scripts support <code>avatar</code>, all solver options, export outputs, glTF/GLB/retopo formats and <code>render3d</code>. Full command and batch reference: <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v0.3.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">docs/CLI.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</p>
             </div>
           </section>
 
@@ -260,20 +277,21 @@
           <section class="oe-step" id="render3d" aria-labelledby="step-4-title">
             <div class="oe-step-head"><span class="oe-step-n">04</span><h2 id="step-4-title">Render 3D headlessly</h2></div>
             <div class="oe-step-body">
-              <p><code>render-3d</code> draws the same viewport renderer as the app's 3D view and MCP <code>render_viewport</code>: avatar mannequin, shaded cloth, studio floor and grid, written to PNG with no display server. It needs a Vulkan adapter. On a machine without a GPU, Mesa lavapipe works.</p>
+              <p><code>render-3d</code> draws the same viewport renderer as the app's 3D view and MCP <code>render_viewport</code>: avatar mannequin, shaded cloth, studio floor and grid, written to PNG with no display server. It reads the avatar size and pose stored in the saved result config. It needs a Vulkan adapter. On a machine without a GPU, Mesa lavapipe works.</p>
               <div class="oe-code">
                 <div class="oe-code-bar">
-                  <span class="label">Render the saved T-shirt simulation to PNG</span>
-                  <button type="button" data-copy="./muslin render-3d tshirt.sim.json --png tshirt.png --width 1200 --height 1500 --yaw 24 --pitch 7 --distance 3.55&#10;./muslin render-3d tshirt.sim.json --png tshirt-side.png --yaw=-65">Copy</button>
+                  <span class="label">Render the layered outfit and the T-shirt to PNG</span>
+                  <button type="button" data-copy="./muslin render-3d layered.sim.json --png layered.png --width 1200 --height 1500 --yaw 26 --pitch 8&#10;./muslin render-3d tshirt.sim.json --png tshirt.png --width 1200 --height 1500 --yaw 24 --pitch 7 --distance 3.55">Copy</button>
                 </div>
-                <pre><code>./muslin render-3d tshirt.sim.json --png tshirt.png --width 1200 --height 1500 \
-  --yaw 24 --pitch 7 --distance 3.55
-./muslin render-3d tshirt.sim.json --png tshirt-side.png --yaw=-65</code></pre>
+                <pre><code>./muslin render-3d layered.sim.json --png layered.png --width 1200 --height 1500 \
+  --yaw 26 --pitch 8
+./muslin render-3d tshirt.sim.json --png tshirt.png --width 1200 --height 1500 \
+  --yaw 24 --pitch 7 --distance 3.55</code></pre>
               </div>
               <p>Other camera and scene flags: <code>--target-y</code> (0.96), <code>--fov</code> (30), <code>--no-avatar</code> and <code>--no-floor</code>. Negative values use the <code>--flag=-value</code> form. On Debian or Ubuntu, install <code>mesa-vulkan-drivers</code> and <code>libvulkan1</code> for software Vulkan. The command prints the adapter name and PNG size.</p>
               <figure class="mu-shot" style="margin-top:16px">
-                <img src="./assets/showcase/tshirt-side.webp" width="1200" height="1500" alt="Real wgpu render-3d output of the simulated T-shirt on the avatar, side view at yaw -65, 1200 x 1500." loading="lazy" decoding="async">
-                <div class="mu-shot-bar"><b>Real render-3d output - tshirt-side.png</b><span>1200 x 1500 - llvmpipe software Vulkan - 316-368 ms for a 1200 x 1500 frame on host w9cpnext4o</span></div>
+                <img src="./assets/showcase/layered-outfit.webp" width="1200" height="1500" alt="Real wgpu render-3d output of the simulated layered outfit on the avatar: tan jacket over a pleated skirt and shirt with a collar band, 1200 x 1500." loading="lazy" decoding="async">
+                <div class="mu-shot-bar"><b>Real render-3d output - layered-outfit.png</b><span>1200 x 1500 - llvmpipe software Vulkan - 107/108/120 ms layered, 111/108/101 ms T-shirt on host w9cpnext4o (release profile, 3 runs)</span></div>
               </figure>
             </div>
           </section>
@@ -282,13 +300,14 @@
           <div class="oe-subhead" id="mcp" style="margin-top:48px">
             <span class="label">05 - Automation</span>
             <h2 id="mcp-title">MCP server</h2>
-            <p><code>muslin mcp</code> starts a Model Context Protocol server on stdin/stdout. It uses newline-delimited JSON-RPC 2.0, supports protocol versions <code>2025-06-18</code>, <code>2025-03-26</code> and <code>2024-11-05</code>, and exposes 12 tools: <code>get_state</code>, <code>create_pattern</code>, <code>open_pattern</code>, <code>save_pattern</code>, <code>get_pattern</code>, <code>add_panel</code>, <code>edit_piece</code>, <code>add_sewing</code>, <code>run_simulation</code>, <code>export_obj</code>, <code>render_preview</code>, <code>render_viewport</code>.</p>
+            <p><code>muslin mcp</code> starts a Model Context Protocol server on stdin/stdout. It uses newline-delimited JSON-RPC 2.0, supports protocol versions <code>2025-06-18</code>, <code>2025-03-26</code> and <code>2024-11-05</code>, and exposes 13 tools: <code>get_state</code>, <code>create_pattern</code>, <code>open_pattern</code>, <code>save_pattern</code>, <code>get_pattern</code>, <code>add_panel</code>, <code>edit_piece</code>, <code>add_sewing</code>, <code>run_simulation</code>, <code>export_obj</code>, <code>export_mesh</code>, <code>render_preview</code> and <code>render_viewport</code>.</p>
+            <p>In v0.3.0, <code>create_pattern</code> accepts the <code>layered</code> template; <code>run_simulation</code> accepts fabric, self-collision, layer gap, wind, gust, pressure, body size/pose and <code>frame_stride</code>; <code>edit_piece</code> adds <code>set_layer</code>, <code>remove_piece</code>, <code>add_tack</code>, <code>remove_tack</code>, <code>add_pleat</code> and <code>remove_pleat</code>; and <code>export_mesh</code> writes OBJ, retopo OBJ, glTF, GLB, per-frame OBJ or the animation cache.</p>
             <div class="oe-code">
               <div class="oe-code-bar">
-                <span class="label">Start the server with the T-shirt preloaded</span>
-                <button type="button" data-copy="./muslin mcp --load examples/tshirt.muslin">Copy</button>
+                <span class="label">Start the server with the layered outfit preloaded</span>
+                <button type="button" data-copy="./muslin mcp --load examples/layered.muslin">Copy</button>
               </div>
-              <pre><code>./muslin mcp --load examples/tshirt.muslin</code></pre>
+              <pre><code>./muslin mcp --load examples/layered.muslin</code></pre>
             </div>
             <div class="oe-code" style="margin-top:10px">
               <div class="oe-code-bar">
@@ -304,46 +323,47 @@
   }
 }</code></pre>
             </div>
-            <div class="mu-note"><b>Security:</b> the MCP server is a local stdio process. It does not open network ports and does not authenticate. It reads and writes any file path a tool argument specifies, so run it only from a client you trust and grant only the filesystem access you intend. Tool schemas and errors are in <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v0.2.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">docs/MCP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</div>
+            <div class="mu-note"><b>Security:</b> the MCP server is a local stdio process. It does not open network ports and does not authenticate. It reads and writes any file path a tool argument specifies, so run it only from a client you trust and grant only the filesystem access you intend. Tool schemas and errors are in <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v0.3.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">docs/MCP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</div>
           </div>
 
           <!-- 06 SOURCE -->
           <div class="oe-subhead" id="source" style="margin-top:44px">
             <span class="label">06 - Optional</span>
             <h2 id="source-title">Build from source</h2>
-            <p>You need a stable Rust toolchain, tested with <code>rustc 1.100.1</code>. The core, CLI and MCP server need no GPU or display. The editor and <code>render-3d</code> need a Vulkan-capable graphics stack; a desktop session also needs the usual X11 or Wayland libraries.</p>
+            <p>You need a stable Rust toolchain, tested with <code>rustc 1.100.1</code>. You can also unpack the attached <code>muslin-v0.3.0-source.tar.gz</code>. The core, CLI and MCP server need no GPU or display. The editor and <code>render-3d</code> need a Vulkan-capable graphics stack; a desktop session also needs the usual X11 or Wayland libraries.</p>
             <div class="oe-code">
               <div class="oe-code-bar">
-                <span class="label">Clone the v0.2.0 tag and build</span>
-                <button type="button" data-copy="git clone --branch v0.2.0 https://github.com/opencodepers/muslin.git&#10;cd muslin&#10;cargo build --release --locked -p muslin-cli -p muslin-app&#10;./target/release/muslin --version&#10;./target/release/muslin-editor --help">Copy</button>
+                <span class="label">Clone the v0.3.0 tag and build</span>
+                <button type="button" data-copy="git clone --branch v0.3.0 https://github.com/opencodepers/muslin.git&#10;cd muslin&#10;cargo build --release --locked -p muslin-cli -p muslin-app&#10;./target/release/muslin --version&#10;./target/release/muslin-editor --help">Copy</button>
               </div>
-              <pre><code>git clone --branch v0.2.0 https://github.com/opencodepers/muslin.git
+              <pre><code>git clone --branch v0.3.0 https://github.com/opencodepers/muslin.git
 cd muslin
 cargo build --release --locked -p muslin-cli -p muslin-app
 ./target/release/muslin --version
 ./target/release/muslin-editor --help</code></pre>
             </div>
-            <p>On Linux without a GPU, install Mesa lavapipe (<code>mesa-vulkan-drivers</code>) and <code>libvulkan1</code> for headless rendering and screenshots. The full README with quick start, example commands and limitations is at <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v0.2.0/README.md" target="_blank" rel="noopener noreferrer">README.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</p>
-            <div class="oe2-docs-note"><b>Licence and source facts.</b> Muslin is MIT licensed, copyright 2026 Cudic (opencodepers); the full text is in <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v0.2.0/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>. The workspace at tag v0.2.0 has five crates (<code>muslin-core</code>, <code>muslin-render</code>, <code>muslin-app</code>, <code>muslin-mcp</code>, <code>muslin-cli</code>). Its manifest lists no HTTP client and no async runtime. The MCP server is local stdio only. The source is public; check it.</div>
+            <p>On Linux without a GPU, install Mesa lavapipe (<code>mesa-vulkan-drivers</code>) and <code>libvulkan1</code> for headless rendering and screenshots. The full README with quick start, example commands and limitations is at <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v0.3.0/README.md" target="_blank" rel="noopener noreferrer">README.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</p>
+            <div class="oe2-docs-note"><b>Licence and source facts.</b> Muslin is MIT licensed, copyright 2026 Cudic (opencodepers); the full text is in <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v0.3.0/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>. The workspace at tag v0.3.0 has five crates (<code>muslin-core</code>, <code>muslin-render</code>, <code>muslin-app</code>, <code>muslin-mcp</code>, <code>muslin-cli</code>). Its manifest lists no HTTP client and no async runtime. The MCP server is local stdio only. The source is public; check it.</div>
           </div>
 
           <!-- 07 REPO DOCS -->
           <div class="oe-subhead" id="repo-docs" style="margin-top:44px">
             <span class="label">07 - Reference</span>
             <h2 id="repo-docs-title">Repository docs</h2>
-            <p>Every feature, flag, format and measurement lives in the open repository at tag v0.2.0.</p>
+            <p>Every feature, flag, format and measurement lives in the open repository at tag v0.3.0.</p>
             <div class="oe-doclinks">
-              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/blob/v0.2.0/README.md" target="_blank" rel="noopener noreferrer"><b>README</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Quick start, showcase images, measured numbers and known limitations</span></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/blob/v0.2.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer"><b>Pattern spec</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Pattern data model, .muslin schema v1, solver defaults and meshing</span></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/blob/v0.2.0/docs/CLI.md" target="_blank" rel="noopener noreferrer"><b>CLI reference</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Every command, flag, batch syntax, editor flags and CLI gaps</span></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/blob/v0.2.0/docs/MCP.md" target="_blank" rel="noopener noreferrer"><b>MCP guide</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>12 tool schemas, errors, example session and security notes</span></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/blob/v0.2.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer"><b>Roadmap</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>v0.1 to v1.0 targets and the open items after v0.2.0</span></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/blob/v0.2.0/docs/CHANGELOG.md" target="_blank" rel="noopener noreferrer"><b>Changelog</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>v0.2.0 and v0.1.0 additions, changes and known limitations</span></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/blob/v0.2.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer"><b>Decisions</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Design records including Meridian v1.1 and D-22 stretch caveat</span></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/blob/v0.2.0/docs/BRAND.md" target="_blank" rel="noopener noreferrer"><b>Brand guide</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Meridian tokens, mark rules, typography and Lucide-only icons</span></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/blob/v0.2.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer"><b>Performance</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Raw runs, commands, machine details and what is not measured</span></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/blob/v0.2.0/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer"><b>Contributing</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Build, test and contribution rules</span></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/tree/v0.2.0/examples" target="_blank" rel="noopener noreferrer"><b>Examples</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>tshirt.muslin, drape and panel patterns, batch script, MCP config</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/blob/v0.3.0/README.md" target="_blank" rel="noopener noreferrer"><b>README</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Quick start, showcase images, measured numbers and known limitations</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/blob/v0.3.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer"><b>Pattern spec</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Pattern data model, .muslin schema v1, solver defaults, tacks and pleats</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/blob/v0.3.0/docs/CLI.md" target="_blank" rel="noopener noreferrer"><b>CLI reference</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Every command, flag, export format, batch syntax and editor flag</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/blob/v0.3.0/docs/MCP.md" target="_blank" rel="noopener noreferrer"><b>MCP guide</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>13 tool schemas, errors, example session and security notes</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/blob/v0.3.0/docs/FABRIC.md" target="_blank" rel="noopener noreferrer"><b>Fabric presets</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Eight presets, every value, and which values are reference vs tuned by eye</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/blob/v0.3.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer"><b>Roadmap</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>v0.1 to v1.0 targets and the open items after v0.3.0</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/blob/v0.3.0/docs/CHANGELOG.md" target="_blank" rel="noopener noreferrer"><b>Changelog</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>v0.3.0 additions, changes and known limitations</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/blob/v0.3.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer"><b>Decisions</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Design records D-25 to D-33, Meridian v1.1 and D-22 stretch caveat</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/blob/v0.3.0/docs/BRAND.md" target="_blank" rel="noopener noreferrer"><b>Brand guide</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Meridian tokens, mark rules, typography and Lucide-only icons</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/blob/v0.3.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer"><b>Performance</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>v0.3.0 release-profile raw runs, commands, machine details and limits</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/blob/v0.3.0/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer"><b>Contributing</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Build, test and contribution rules</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/muslin/tree/v0.3.0/examples" target="_blank" rel="noopener noreferrer"><b>Examples</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>tshirt.muslin, layered.muslin, drape and panel patterns, batch script, MCP config</span></a>
             </div>
           </div>
         </div>
@@ -354,11 +374,11 @@ cargo build --release --locked -p muslin-cli -p muslin-app
   <section class="oe-cta-band" aria-labelledby="cta-title">
     <div class="wrap">
       <div>
-        <span class="label">Muslin - v0.2.0 - MIT</span>
+        <span class="label">Muslin - v0.3.0 - MIT</span>
         <h2 id="cta-title">Get the build.</h2>
       </div>
       <div class="oe-cta-actions">
-        <a class="btn btn-muslin btn-lg" href="https://github.com/opencodepers/muslin/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer">Download v0.2.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        <a class="btn btn-muslin btn-lg" href="https://github.com/opencodepers/muslin/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">Download v0.3.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         <a class="btn btn-secondary btn-lg" href="./features.html">Take the feature tour</a>
       </div>
     </div>
