@@ -1438,6 +1438,24 @@
     });
   }
 
+  async function githubRateBudget() {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 3000);
+      const res = await fetch('https://api.github.com/rate_limit', {
+        headers: { Accept: 'application/vnd.github+json' },
+        signal: ctrl.signal,
+      });
+      clearTimeout(timer);
+      if (!res.ok) return Infinity;
+      const json = await res.json();
+      const core = json?.resources?.core;
+      return core && typeof core.remaining === 'number' ? core.remaining : Infinity;
+    } catch {
+      return Infinity;
+    }
+  }
+
   async function initLiveRepoData() {
     const statusSlots = $$('[data-repo-status]');
     const commitFeeds = $$('[data-commit-feed]');
@@ -1470,10 +1488,12 @@
     });
     applyRepoDataToDom(initialMap, statusSlots, commitFeeds);
 
-    // Fetch live GitHub updates in the background and refresh DOM if live data succeeds
-    const entries = await Promise.all(
-      Array.from(neededKeys).map(async (k) => [k, await fetchRepoLive(k)])
-    );
+    // Check the free rate_limit endpoint first; skip repo calls when the public budget is spent
+    const needed = Array.from(neededKeys);
+    const remaining = await githubRateBudget();
+    const entries = remaining >= needed.length * 2 + 2
+      ? await Promise.all(needed.map(async (k) => [k, await fetchRepoLive(k)]))
+      : needed.map((k) => [k, initialMap[k]]);
     const liveMap = Object.fromEntries(entries);
     if (Object.values(liveMap).some((v) => v && v.source !== 'snapshot')) {
       applyRepoDataToDom(liveMap, statusSlots, commitFeeds);
