@@ -109,6 +109,12 @@
 .mu-pair .mu-shot{background:#08080A}
 .mu-pair figcaption{margin-top:7px;font-size:11.5px;line-height:1.5;color:var(--faint)}
 @media(max-width:620px){.mu-pair{grid-template-columns:1fr}}
+.mu-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.mu-trio figure,.mu-quad figure{margin:0;min-width:0}
+.mu-quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start}
+.mu-trio figcaption,.mu-quad figcaption{margin-top:7px;font-size:11.5px;line-height:1.5;color:var(--faint)}
+@media(max-width:760px){.mu-trio{grid-template-columns:1fr}}
+@media(max-width:620px){.mu-quad{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Docs */
 .mu-doc-figure{border:1px solid var(--line-strong);border-radius:6px;overflow:hidden;margin-top:28px;background:var(--surface)}

@@ -15,7 +15,7 @@ Static multi-page portfolio for **cudic (`@opencodepers`)** built on the **Merid
 │   ├── grove.html              # Grove: Rust + egui procedural tree generator walkthrough & live commits
 │   └── openember.html          # OpenEmber: live Rust + wgpu smoke/fire simulator feature list & live commits
 ├── openember/                  # OpenEmber product site (v0.23.0): overview, features, docs, compare
-├── muslin/                     # Muslin product site (v0.5.0): overview, features, docs, compare, assets/showcase
+├── muslin/                     # Muslin product site (v0.6.0): overview, features, docs, compare, assets/showcase
 └── assets/
     ├── css/meridian.css        # Core Meridian tokens, project accents & vertical/horizontal axis extensions
     └── js/main.js              # Theme switch, ⌘K palette, pinned rail, live GitHub repo status & commit explainer
