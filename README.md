@@ -1,6 +1,6 @@
 # opencodepers — Portfolio
 
-Static multi-page portfolio for **cudic (`@opencodepers`)** built on the **Meridian** design system (`Inter`, `JetBrains Mono`, dark/light themes, project-keyed cobalt/emerald/ember accents, and live GitHub status + animated commit explainers). Ready to deploy directly on **GitHub Pages** with zero build step required, or via `npm run build`.
+Static multi-page portfolio for **cudic (`@opencodepers`)** built on the **Meridian** design system (`Inter`, `JetBrains Mono`, dark/light themes, project-keyed cobalt/emerald/ember/muslin accents, and live GitHub status + animated commit explainers), plus the product sites for **OpenEmber** (`openember/`) and **Muslin** (`muslin/`). Ready to deploy directly on **GitHub Pages** with zero build step required, or via `npm run build`.
 
 ## File Structure
 
@@ -14,6 +14,8 @@ Static multi-page portfolio for **cudic (`@opencodepers`)** built on the **Merid
 │   ├── stream.html             # Stream: interactive 3D motion stage, live commit feed & specs
 │   ├── grove.html              # Grove: Rust + egui procedural tree generator walkthrough & live commits
 │   └── openember.html          # OpenEmber: live Rust + wgpu smoke/fire simulator feature list & live commits
+├── openember/                  # OpenEmber product site (v0.23.0): overview, features, docs, compare
+├── muslin/                     # Muslin product site (v0.2.0): overview, features, docs, compare, assets/showcase
 └── assets/
     ├── css/meridian.css        # Core Meridian tokens, project accents & vertical/horizontal axis extensions
     └── js/main.js              # Theme switch, ⌘K palette, pinned rail, live GitHub repo status & commit explainer
@@ -25,6 +27,7 @@ Static multi-page portfolio for **cudic (`@opencodepers`)** built on the **Merid
 - `opencodepers/Stream`
 - `opencodepers/grove`
 - `opencodepers/openember`
+- `opencodepers/muslin`
 
 Responses are cached in `sessionStorage` for 5 minutes and fall back smoothly to verified snapshot metadata if GitHub's unauthenticated rate limit is reached. Each commit message is parsed into a concise plain-language **"What changed"** explanation inside the animated commit spotlight.
 

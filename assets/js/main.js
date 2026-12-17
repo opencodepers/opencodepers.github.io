@@ -92,6 +92,7 @@
       ['Stream — Procedural 3D SOP Workspace', basePath + 'projects/stream.html', 'shipped'],
       ['Grove — Procedural Tree & Plant Generator', basePath + 'projects/grove.html', 'active · v0.1.0'],
       ['OpenEmber — Real-time Smoke & Fire Simulator', 'https://opencodepers.github.io/openember/', 'live · v0.21.0'],
+      ['Muslin — 3D Clothing Design & Cloth Simulation', 'https://opencodepers.github.io/muslin/', 'live · v0.2.0'],
       ['About — cudic · Story, skills & timeline', basePath + 'about.html', 'page'],
       ['Connect — GitHub, Discord & Reddit', basePath + 'connect.html', 'page'],
       ['GitHub — github.com/opencodepers', 'https://github.com/opencodepers', 'external'],
@@ -713,6 +714,56 @@
         },
       ],
     },
+    muslin: {
+      repo: 'opencodepers/muslin',
+      label: 'Muslin',
+      pageUrl: 'https://opencodepers.github.io/muslin/',
+      badgeClass: 'm',
+      statusText: 'Live · v0.2.0',
+      accentVar: 'var(--accent-muslin)',
+      fallbackMeta: { language: 'Rust', stargazers_count: 0, pushed_at: '2026-12-17T16:36:28Z', license: { spdx_id: 'MIT' } },
+      fallbackCommits: [
+        {
+          sha: '5e4827a',
+          date: '2026-12-17T16:36:28Z',
+          message: 'ci: use macos-15 runner label and remove probe workflow',
+          stats: { additions: 2, deletions: 17 },
+          files: [
+            { filename: '.github/workflows/ci.yml', status: 'modified', additions: 1, deletions: 1 },
+            { filename: '.github/workflows/probe-macos.yml', status: 'removed', additions: 0, deletions: 15 },
+            { filename: '.github/workflows/release.yml', status: 'modified', additions: 1, deletions: 1 },
+          ],
+        },
+        {
+          sha: 'f376579',
+          date: '2026-12-17T16:25:38Z',
+          message: 'ci(release): always rebuild combined checksums from attached archives',
+          stats: { additions: 6, deletions: 8 },
+          files: [
+            { filename: '.github/workflows/release.yml', status: 'modified', additions: 6, deletions: 8 },
+          ],
+        },
+        {
+          sha: '8cefea0',
+          date: '2026-12-17T16:07:03Z',
+          message: 'ci(release): build Linux archive on Ubuntu 24.04 for glibc 2.39 compatibility',
+          stats: { additions: 1, deletions: 1 },
+          files: [
+            { filename: '.github/workflows/release.yml', status: 'modified', additions: 1, deletions: 1 },
+          ],
+        },
+        {
+          sha: '1d1c77e',
+          date: '2026-12-17T15:57:33Z',
+          message: 'fix(app): add --version; release: build on tag push',
+          stats: { additions: 12, deletions: 5 },
+          files: [
+            { filename: '.github/workflows/release.yml', status: 'modified', additions: 8, deletions: 5 },
+            { filename: 'crates/muslin-app/src/main.rs', status: 'modified', additions: 4, deletions: 0 },
+          ],
+        },
+      ],
+    },
   };
 
   function escapeHtml(s) {
@@ -1169,7 +1220,7 @@
     // 2. Render Animated Commit Explainers + Tactile Inspector Hook
     commitFeeds.forEach((feed) => {
       const scope = feed.getAttribute('data-commit-feed');
-      const keys = scope === 'all' ? ['openember', 'Stream', 'grove'] : [scope];
+      const keys = scope === 'all' ? ['openember', 'muslin', 'Stream', 'grove'] : [scope];
       const combined = [];
 
       keys.forEach((k) => {
@@ -1399,6 +1450,7 @@
         neededKeys.add('Stream');
         neededKeys.add('grove');
         neededKeys.add('openember');
+        neededKeys.add('muslin');
       } else if (scope) {
         neededKeys.add(scope);
       }
