@@ -92,7 +92,7 @@
       ['Stream — Procedural 3D SOP Workspace', basePath + 'projects/stream.html', 'shipped'],
       ['Grove — Procedural Tree & Plant Generator', basePath + 'projects/grove.html', 'active · v0.1.0'],
       ['OpenEmber — Real-time Smoke & Fire Simulator', 'https://opencodepers.github.io/openember/', 'live · v0.21.0'],
-      ['Muslin — 3D Clothing Design & Cloth Simulation', 'https://opencodepers.github.io/muslin/', 'live · v0.3.0'],
+      ['Muslin — 3D Clothing Design & Cloth Simulation', 'https://opencodepers.github.io/muslin/', 'live · v0.4.0'],
       ['About — cudic · Story, skills & timeline', basePath + 'about.html', 'page'],
       ['Connect — GitHub, Discord & Reddit', basePath + 'connect.html', 'page'],
       ['GitHub — github.com/opencodepers', 'https://github.com/opencodepers', 'external'],
@@ -719,10 +719,41 @@
       label: 'Muslin',
       pageUrl: 'https://opencodepers.github.io/muslin/',
       badgeClass: 'm',
-      statusText: 'Live · v0.3.0',
+      statusText: 'Live · v0.4.0',
       accentVar: 'var(--accent-muslin)',
-      fallbackMeta: { language: 'Rust', stargazers_count: 0, pushed_at: '2026-12-17T18:00:11Z', license: { spdx_id: 'MIT' } },
+      fallbackMeta: { language: 'Rust', stargazers_count: 0, pushed_at: '2026-12-17T20:08:01Z', license: { spdx_id: 'MIT' } },
       fallbackCommits: [
+        {
+          sha: '16570ca',
+          date: '2026-12-17T20:08:01Z',
+          message: 'Release v0.4.0: offline design assistant, sketch tracing, sewing plans, fit loop',
+          stats: { additions: 9356, deletions: 186 },
+          files: [
+            { filename: 'crates/muslin-core/src/design.rs', status: 'added', additions: 2074, deletions: 0 },
+            { filename: 'crates/muslin-core/src/sketch.rs', status: 'added', additions: 2101, deletions: 0 },
+            { filename: 'crates/muslin-core/src/sewing.rs', status: 'added', additions: 702, deletions: 0 },
+            { filename: 'crates/muslin-core/src/fit.rs', status: 'added', additions: 403, deletions: 0 },
+            { filename: 'docs/AI.md', status: 'added', additions: 225, deletions: 0 },
+          ],
+        },
+        {
+          sha: 'f7f20f2',
+          date: '2026-12-17T20:07:23Z',
+          message: 'Add temporary release import workflow',
+          stats: { additions: 27, deletions: 0 },
+          files: [
+            { filename: '.github/workflows/release.yml', status: 'modified', additions: 27, deletions: 0 },
+          ],
+        },
+        {
+          sha: 'cd477f2',
+          date: '2026-12-17T18:24:59Z',
+          message: 'Record verified v0.3.0 release asset sizes and hashes',
+          stats: { additions: 15, deletions: 9 },
+          files: [
+            { filename: 'docs/releases/v0.3.0.md', status: 'modified', additions: 15, deletions: 9 },
+          ],
+        },
         {
           sha: '2c8b70d',
           date: '2026-12-17T18:00:11Z',
@@ -731,36 +762,6 @@
           files: [
             { filename: '.github/workflows/release.yml', status: 'modified', additions: 24, deletions: 3 },
             { filename: 'docs/releases/v0.3.0.md', status: 'modified', additions: 9, deletions: 1 },
-          ],
-        },
-        {
-          sha: 'bb94291',
-          date: '2026-12-17T17:59:26Z',
-          message: 'Release v0.3.0: cloth solver depth, exports, and editor controls',
-          stats: { additions: 990, deletions: 109 },
-          files: [
-            { filename: 'crates/muslin-core/src/gltf.rs', status: 'added', additions: 556, deletions: 0 },
-            { filename: 'crates/muslin-core/src/fabric.rs', status: 'added', additions: 241, deletions: 0 },
-            { filename: 'docs/FABRIC.md', status: 'added', additions: 46, deletions: 0 },
-            { filename: 'README.md', status: 'modified', additions: 147, deletions: 109 },
-          ],
-        },
-        {
-          sha: '67e1cc7',
-          date: '2026-12-17T17:59:15Z',
-          message: 'Skip workflow files in bootstrap commit',
-          stats: { additions: 1, deletions: 0 },
-          files: [
-            { filename: '.github/workflows/bootstrap.yml', status: 'modified', additions: 1, deletions: 0 },
-          ],
-        },
-        {
-          sha: '5258a9f',
-          date: '2026-12-17T17:58:23Z',
-          message: 'Point bootstrap workflow at staged payload',
-          stats: { additions: 2, deletions: 17 },
-          files: [
-            { filename: '.github/workflows/bootstrap.yml', status: 'modified', additions: 2, deletions: 17 },
           ],
         },
       ],
