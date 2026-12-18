@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare - Terrane v0.1.0 against World Machine, Gaea and World Creator</title>
+<meta name="description" content="Terrane v0.1.0 compared with World Machine, Gaea and World Creator on 23 capabilities across engine, output, editor, automation and licence. Public official facts checked 18 December 2026; unconfirmed cells marked open. Terrane 0.1.0 has 14 of 23; it loses on editor, node graph, masks, splats, textures, carving, prompt tools, export formats and GPU compute, and leads on free MIT licence, open source, headless CLI, MCP server and a single native binary with no license server.">
+<link rel="canonical" href="https://opencodepers.github.io/terrane/compare.html">
+<meta property="og:title" content="Compare - Terrane v0.1.0 against World Machine, Gaea and World Creator">
+<meta property="og:description" content="Terrane v0.1.0 compared with World Machine, Gaea and World Creator on 23 capabilities across engine, output, editor, automation and licence. Public official facts checked 18 December 2026; unconfirmed cells marked open. Terrane 0.1.0 has 14 of 23; it loses on editor, node graph, masks, splats, textures, carving, prompt tools, export formats and GPU compute, and leads on free MIT licence, open source, headless CLI, MCP server and a single native binary with no license server.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://opencodepers.github.io/terrane/compare.html">
+<meta property="og:image" content="https://opencodepers.github.io/terrane/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Real Terrane v0.1.0 render: a wide overview of an island heightfield in colour on open sea.">
+<meta property="og:site_name" content="Terrane">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compare - Terrane v0.1.0 against World Machine, Gaea and World Creator">
+<meta name="twitter:description" content="Terrane v0.1.0 vs World Machine, Gaea and World Creator: 23 capabilities, official facts dated 18 Dec 2026, gaps named plainly, 14 of 23 for Terrane.">
+<meta name="twitter:image" content="https://opencodepers.github.io/terrane/assets/img/og-image.jpg">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
+<link rel="stylesheet" href="../assets/css/meridian.css">
+<link rel="stylesheet" href="./assets/base.css">
+<link rel="stylesheet" href="./assets/v2.css">
+<link rel="stylesheet" href="./assets/terrane.css">
+</head>
+<body class="oe-page" data-page="terrane-compare">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="hz"><rect width="56" height="56" fill="#fff"/><rect y="26" width="56" height="4" fill="#000"/></mask>
+    <symbol id="mark" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="currentColor" mask="url(#hz)"/></symbol>
+    <!-- Lucide icons (https://lucide.dev), ISC licence. Inlined as SVG; no network requests. -->
+    <symbol id="ic-check-circle-2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
+    <symbol id="ic-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+    <symbol id="ic-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="ic-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="ic-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="ic-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+    <symbol id="ic-chevrons-left-right" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></symbol>
+    <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="ic-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></symbol>
+    <symbol id="ic-shirt" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23"/></symbol>
+    <symbol id="ic-pen-tool" viewBox="0 0 24 24"><path d="m18 13-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18"/><path d="M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704z"/><path d="m3 3 6.586 6.586"/><circle cx="11" cy="11" r="2"/></symbol>
+    <symbol id="ic-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+    <symbol id="ic-terminal" viewBox="0 0 24 24"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></symbol>
+    <symbol id="ic-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M15 8V2"/><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"/><path d="M9 8V2"/></symbol>
+    <symbol id="ic-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+    <symbol id="ic-file-output" viewBox="0 0 24 24"><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M4 9.344V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-1.821-1.172"/><path d="m7 12-3 3"/><path d="m7 18-3-3h8"/></symbol>
+    <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="ic-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
+    <symbol id="ic-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></symbol>
+    <symbol id="ic-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+    <symbol id="ic-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
+    <symbol id="ic-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
+    <symbol id="ic-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="ic-magnet" viewBox="0 0 24 24"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/><path d="m5 8 4 4"/><path d="m12 15 4 4"/></symbol>
+    <symbol id="ic-library" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol>
+    <symbol id="ic-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></symbol>
+    <symbol id="ic-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="ic-file-code" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 12.5 8 15l2 2.5"/><path d="m14 12.5 2 2.5-2 2.5"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="opencodepers home"><svg aria-hidden="true"><use href="#mark"/></svg>opencodepers</a>
+    <nav aria-label="Terrane">
+      <a href="./index.html">Overview</a>
+      <a href="./features.html">Features</a>
+      <a href="./docs.html">Docs</a>
+      <a href="./compare.html" class="on" aria-current="page">Compare</a>
+      <a href="https://github.com/opencodepers/terrane" target="_blank" rel="noopener noreferrer">GitHub <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn btn-terrane oe-top-dl" href="./index.html#download">Download</a>
+      <button class="tbtn theme-btn" type="button" id="theme" aria-label="Toggle light or dark theme"><svg class="oe-lic theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-sun"></use></svg><svg class="oe-lic theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-moon"></use></svg><span>Light / Dark</span></button>
+      <button class="tbtn menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mnav">Menu</button>
+    </div>
+  </div>
+</header>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<nav class="mnav" id="mnav" aria-label="Mobile navigation">
+  <a href="./index.html">Overview <span>01</span></a>
+  <a href="./features.html">Features <span>02</span></a>
+  <a href="./docs.html">Docs <span>03</span></a>
+  <a href="./compare.html" class="on">Compare <span>04</span></a>
+  <a href="./index.html#download">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-chevron-right"></use></svg></a>
+  <a href="https://github.com/opencodepers/terrane" target="_blank" rel="noopener noreferrer">GitHub <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+  <a href="../index.html">Portfolio <span>06</span></a>
+</nav>
+
+<main id="main">
+  <!-- PAGE HERO -->
+  <section class="hero compact oe-page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <div class="hero-kicker">
+        <a class="label" href="./index.html">Terrane</a>
+        <span class="label">/ Compare</span>
+        <span class="status-tag"><span class="sq" style="background:var(--accent-terrane)"></span>Terrane v0.1.0 - 18 Dec 2026</span>
+      </div>
+      <h1 id="page-title">Young engine. <i>Honest gaps.</i></h1>
+      <p class="oe-page-lede">Terrane 0.1.0 is not a finished replacement for World Machine, Gaea or World Creator, and this table does not pretend otherwise. <b>Terrane 0.1.0 loses on the interactive editor, node graph, masks and splat maps, texture splatting, road and river tools, prompt tools, export formats, GPU compute, tiled builds, mesh import and plugins.</b> It <b>leads on licence terms and automation</b>: it is free and MIT, fully open source, has a built-in headless CLI (12 commands) and a built-in MCP server (9 tools), and ships as a single native binary with no license server, no account and no paid tiers. This table checks <b>23 capabilities</b>: <b>14 yes, 0 open or partial, 9 no</b> for Terrane v0.1.0. Competitor cells use public official facts only, checked on 18 December 2026; where a fact is not confirmed it is marked open, not guessed. No competitor was installed, run or benchmarked for this page, and no competitor timings or prices beyond the public list prices quoted in the licence row are given.</p>
+      <div class="oe-stats">
+        <div class="oe-stat"><span class="label">Licence</span><b>MIT<em>.</em></b><span>Free to use, modify and redistribute, including commercially. The full source is public. Terrane has no paid tier, no license server and no account. World Machine, Gaea and World Creator are proprietary; World Machine and Gaea have free tiers with limits, World Creator lists no free tier.</span></div>
+        <div class="oe-stat"><span class="label">Terrane v0.1.0</span><b>14<em>/</em>23</b><span>Capabilities present in v0.1.0 with proof in the repository, source or release assets. 9 are not there yet and 0 are open or partial: 9 open items in all. Use <b>Gaps only</b> to see them.</span></div>
+        <div class="oe-stat"><span class="label">Where Terrane leads</span><b>4 <em>things</em></b><span>Free and MIT with the whole product open source; a built-in headless CLI with JSON output on every command; a built-in MCP server with 9 tools over stdio; and a single native binary with no license server or account. Terrane also exports binary STL, which is not confirmed in the other three public format lists.</span></div>
+        <div class="oe-stat"><span class="label">Measured on the v0.1.0 VM (2 vCPU, llvmpipe)</span><b>54.7 <em>s</em></b><span>Hydraulic erosion 2048 x 2048 with 300k droplets on Freebuff cloud VM host tl9amwnysw (2 vCPU AMD Ryzen 7 3800X, 3.8 GiB RAM, no GPU, llvmpipe LLVM 20.1.2); 1024 / 150k took 11.4 s. Offscreen render 1280 x 800 colour 1,132.5 ms, 1920 x 1080 colour 1,676.0 ms; all render numbers are software Vulkan, no hardware GPU timing. Single runs vary by about 10 to 30 percent on this shared VM. No competitor numbers are given.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="oe-band" id="rows" aria-labelledby="rows-title">
+    <div class="wrap">
+      <div class="oe-head-split rv">
+        <div>
+          <span class="label">01 - Comparison table</span>
+          <h2 id="rows-title">Row by row.</h2>
+        </div>
+        <div class="oe-head-copy">
+          <p>A green tick means the capability is present. A red cross means it is not in v0.1.0 and an amber circle marks a partial or open/unconfirmed item; the Gaps only filter shows both. The Terrane column is checked against <code>docs/SPEC.md</code>, <code>docs/CLI.md</code>, <code>docs/MCP.md</code>, <code>docs/ROADMAP.md</code>, <code>docs/CHANGELOG.md</code> and <code>docs/PERFORMANCE.md</code> at tag v0.1.0. The other columns carry only public facts from official sites and docs, checked on 18 December 2026. They were not installed, run or benchmarked for this page, and no competitor numbers are given. Where an official source does not confirm a row, it is marked open. Features listed on a roadmap, in Early Access or as coming soon are not counted as shipped.</p>
+        </div>
+      </div>
+
+      <div class="oe2-compare-proof">
+        <span>Source: <a href="https://github.com/opencodepers/terrane/blob/v0.1.0/README.md" target="_blank" rel="noopener noreferrer">README.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
+        <span>Spec: <a href="https://github.com/opencodepers/terrane/blob/v0.1.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
+        <span>Roadmap: <a href="https://github.com/opencodepers/terrane/blob/v0.1.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
+        <span>Performance: <a href="https://github.com/opencodepers/terrane/blob/v0.1.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
+        <span>Release: <a href="https://github.com/opencodepers/terrane/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">v0.1.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
+        <span>Counted 18 December 2026</span>
+      </div>
+
+      <div class="tt-compare" data-compare>
+        <div class="oe-table-top">
+          <div class="oe-legend" aria-label="Legend">
+            <span><span class="oe-mark oe-yes" role="img" aria-label="Present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span> Present</span>
+            <span><span class="oe-mark oe-no" role="img" aria-label="Not available"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span> Not there yet</span>
+            <span><span class="oe-mark oe-part" role="img" aria-label="Open or partial"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span> Open / partial</span>
+            <span><span class="oe-mark oe-na" role="img" aria-label="Not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span> Not compared</span>
+          </div>
+          <div class="oe-filter-wrap">
+            <div class="oe-filter" role="group" aria-label="Filter comparison rows">
+              <button type="button" data-filter="all" aria-pressed="true">All rows</button>
+              <button type="button" data-filter="gaps" aria-pressed="false">Gaps only</button>
+            </div>
+            <span class="oe-filter-count" data-compare-count aria-live="polite">Showing 23 rows</span>
+          </div>
+        </div>
+
+        <table class="oe-compare" aria-label="Terrane 0.1.0 compared with World Machine, Gaea and World Creator">
+          <colgroup>
+            <col class="c-cap"><col class="c-wm"><col class="c-ga"><col class="c-wc"><col class="c-tt"><col class="c-why">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Capability</th>
+              <th scope="col" class="oe-c">World Machine</th>
+              <th scope="col" class="oe-c">Gaea</th>
+              <th scope="col" class="oe-c">World Creator</th>
+              <th scope="col" class="oe-c">Terrane v0.1.0</th>
+              <th scope="col">Why / proof</th>
+            </tr>
+          </thead>
+
+          <tbody class="oe-group">
+            <tr><th colspan="6"><span>01</span>Engine</th></tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Heightfield engine</td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-yes" role="img" aria-label="World Machine: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-yes" role="img" aria-label="Gaea: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-yes" role="img" aria-label="World Creator: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Terrane v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane: dense float32 grids 16 x 16 to 8192 x 8192, .terrane v1 with CRC32. World Machine, Gaea and World Creator are heightfield terrain tools.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Procedural generators</td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-yes" role="img" aria-label="World Machine: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-yes" role="img" aria-label="Gaea: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-yes" role="img" aria-label="World Creator: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Terrane v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane: 7 generators (fbm, ridged, billow, domain_warp, island, terraces, gradient). World Machine: over 100 devices including fractals and generators. Gaea: generators and shaping nodes. World Creator: layer-based procedural terrain tools.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Combine operations</td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-yes" role="img" aria-label="World Machine: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-yes" role="img" aria-label="Gaea: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-yes" role="img" aria-label="World Creator: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Terrane v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane: 10 JSON ops (add, multiply, blend, min, max, clamp, curve, levels, invert, autolevel) via --ops / --ops-file. Competitors combine layers and devices in their editors or node graphs.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Hydraulic erosion</td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-yes" role="img" aria-label="World Machine: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-yes" role="img" aria-label="Gaea: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-yes" role="img" aria-label="World Creator: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Terrane v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane: wave-batched droplets, deterministic at fixed wave size. World Machine: flow and thermal erosion simulation. Gaea: Erosion and Erosion_2. World Creator: erosion and fluid simulation.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Thermal erosion</td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-yes" role="img" aria-label="World Machine: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-yes" role="img" aria-label="Gaea: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-part" role="img" aria-label="World Creator: open or partial"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Terrane v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane: talus relaxation with hardness PNG or procedural strata. World Machine: lists thermal erosion. Gaea: Thermal Erosion 3 in Gaea 3. World Creator: erosion suite is public, but a separate thermal pass is not named in the official feature list (open).</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Flow, wetness and erosion maps</td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-yes" role="img" aria-label="World Machine: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-yes" role="img" aria-label="Gaea: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-yes" role="img" aria-label="World Creator: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Terrane v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane: stores erosion, deposition, flow accumulation and wetness in .terrane and writes them as PNG maps. World Machine: flow/water and erosion outputs. Gaea: masks and map outputs. World Creator: flow, erosion and sediment maps.</td>
+            </tr>
+          </tbody>
+
+          <tbody class="oe-group">
+            <tr><th colspan="6"><span>02</span>Output</th></tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">16-bit PNG + RAW export</td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-yes" role="img" aria-label="World Machine: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-yes" role="img" aria-label="Gaea: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-yes" role="img" aria-label="World Creator: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Terrane v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane: 16-bit PNG heightmap, RAW R16 and RAW R32. World Machine: PNG, TIFF, EXR and RAW. Gaea: PNG, RAW and other image formats. World Creator: RAW 8/16/32-bit, EXR and more.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">OBJ and STL mesh export</td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-part" role="img" aria-label="World Machine: open or partial"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-part" role="img" aria-label="Gaea: open or partial"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-part" role="img" aria-label="World Creator: open or partial"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Terrane v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane: OBJ text and binary STL with vertex stride. World Machine: OBJ, glTF and GLB confirmed; STL not confirmed (open). Gaea: OBJ, FBX, glTF and PLY confirmed; STL not confirmed (open). World Creator: mesh export confirmed; STL not named in the official format list (open).</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Offscreen render without a window</td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-part" role="img" aria-label="World Machine: open or partial"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-part" role="img" aria-label="Gaea: open or partial"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-part" role="img" aria-label="World Creator: open or partial"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Terrane v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane: built-in offscreen wgpu renderer, tested headless on llvmpipe with no display. The others render in their applications and some offer headless CLI builds or exports, but a separate no-window render path was not confirmed in their public docs (open).</td>
+            </tr>
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">EXR / TIFF / GeoTIFF export <span class="oe-gap-label">No</span></td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-part" role="img" aria-label="World Machine: open or partial"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-part" role="img" aria-label="Gaea: open or partial"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-yes" role="img" aria-label="World Creator: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-no" role="img" aria-label="Terrane v0.1.0: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane 0.1.0: not written; PNG16, PNG8, RAW R16/R32, OBJ and binary STL only. World Machine: EXR and TIFF confirmed; GeoTIFF not confirmed (open). Gaea: TIFF and EXR confirmed; GeoTIFF not listed (open). World Creator: EXR and GeoTIFF listed among exports.</td>
+            </tr>
+          </tbody>
+
+          <tbody class="oe-group">
+            <tr><th colspan="6"><span>03</span>Editor</th></tr>
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Interactive editor <span class="oe-gap-label">No</span></td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-yes" role="img" aria-label="World Machine: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-yes" role="img" aria-label="Gaea: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-yes" role="img" aria-label="World Creator: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-no" role="img" aria-label="Terrane v0.1.0: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane 0.1.0 has no window or editor: it is a CLI and MCP tool with offscreen rendering. The editor is the first v0.2.0 roadmap item. World Machine, Gaea and World Creator ship interactive desktop applications.</td>
+            </tr>
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Node graph <span class="oe-gap-label">No</span></td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-yes" role="img" aria-label="World Machine: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-yes" role="img" aria-label="Gaea: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-yes" role="img" aria-label="World Creator: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-no" role="img" aria-label="Terrane v0.1.0: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane 0.1.0 has no node graph; it is v0.2.0. World Machine: node graph with devices, macros, groups and blueprints. Gaea: Infinity Graph node workspace. World Creator: node graph in World Creator 4 (Early Access, included with purchase); World Creator 3 is layer-based.</td>
+            </tr>
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Masks and splat maps <span class="oe-gap-label">No</span></td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-yes" role="img" aria-label="World Machine: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-yes" role="img" aria-label="Gaea: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-yes" role="img" aria-label="World Creator: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-no" role="img" aria-label="Terrane v0.1.0: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane 0.1.0 has no masks or splat maps; the roadmap puts them in v0.3.0. World Machine: selectors, weightmaps and splat maps. Gaea: masks, SatMaps and splat/colour maps. World Creator: masks, distributions and splat maps.</td>
+            </tr>
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Texture and colour splatting <span class="oe-gap-label">No</span></td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-yes" role="img" aria-label="World Machine: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-yes" role="img" aria-label="Gaea: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-yes" role="img" aria-label="World Creator: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-no" role="img" aria-label="Terrane v0.1.0: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane 0.1.0 has no texture import or splatting; v0.4.0 on the roadmap. World Machine: PBR texturing and weightmaps. Gaea: surfacing, SatMaps and splat/colour. World Creator: material layering, PBR textures and scans, splat maps.</td>
+            </tr>
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Road and river tools <span class="oe-gap-label">No</span></td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-yes" role="img" aria-label="World Machine: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-yes" role="img" aria-label="Gaea: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-yes" role="img" aria-label="World Creator: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-no" role="img" aria-label="Terrane v0.1.0: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane 0.1.0 has no carving tools; mesh, road and river carving are v0.5.0. World Machine: River Tool. Gaea 3: S-Rivers and Road interactive editors. World Creator: River Generator and path tools.</td>
+            </tr>
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Prompt to heightmap <span class="oe-gap-label">No</span></td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-part" role="img" aria-label="World Machine: open or partial"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-part" role="img" aria-label="Gaea: open or partial"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-part" role="img" aria-label="World Creator: open or partial"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-no" role="img" aria-label="Terrane v0.1.0: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane 0.1.0 has no prompt or AI feature; v0.6.0 on the roadmap. World Machine: an MCP server / AI API is planned, not shipped, and a built-in prompt-to-heightmap was not confirmed (open). Gaea: no built-in prompt feature confirmed (open). World Creator 4: an MCP server lets an external AI client drive the editor, but no built-in prompt-to-heightmap was confirmed (open).</td>
+            </tr>
+          </tbody>
+
+          <tbody class="oe-group">
+            <tr><th colspan="6"><span>04</span>Automation</th></tr>
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">GPU compute for terrain <span class="oe-gap-label">No</span></td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-yes" role="img" aria-label="World Machine: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-yes" role="img" aria-label="Gaea: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-yes" role="img" aria-label="World Creator: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-no" role="img" aria-label="Terrane v0.1.0: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane 0.1.0: generation and erosion run on the CPU only. World Machine: Code device GPU Slang compute. Gaea: Erosion_2 can use GPU or CPU, with CUDA 13.0+, HIP 7.2+ or OpenCL. World Creator: GPU-based real-time terrain engine.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Headless CLI</td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-part" role="img" aria-label="World Machine: open or partial"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-yes" role="img" aria-label="Gaea: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-yes" role="img" aria-label="World Creator: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Terrane v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane: the terrane binary has 12 commands and runs fully headless; every command except mcp takes --json. Gaea: Build Swarm headless CLI (Gaea.Swarm.exe) in Professional and Enterprise. World Creator: WorldCreator --cli commands and batch processing. World Machine: automation scripts, script editor and console in Professional, but a fully headless CLI build was not confirmed (open).</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Built-in MCP server</td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-no" role="img" aria-label="World Machine: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-no" role="img" aria-label="Gaea: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-yes" role="img" aria-label="World Creator: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Terrane v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane: built-in MCP server (terrane mcp or terrane-mcp) with 9 tools over stdio JSON-RPC. World Machine: MCP server / AI API is planned and not shipped. Gaea: no official MCP server; the official licence page says unauthorised MCP/connectors/AI agents need prior written permission. World Creator: MCP server built into World Creator 4, connecting an external AI client to the running editor.</td>
+            </tr>
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Script or plugin interface <span class="oe-gap-label">No</span></td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-yes" role="img" aria-label="World Machine: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-part" role="img" aria-label="Gaea: open or partial"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-part" role="img" aria-label="World Creator: open or partial"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-no" role="img" aria-label="Terrane v0.1.0: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane 0.1.0 has no plugin or script API; v1.0.0 targets a WASM plugin or script interface. World Machine: Lua host API and automation scripts. Gaea: expressions, Math node, macros and CLI; a general plugin API was not confirmed (open). World Creator: CLI, batch, MCP and DCC bridges; a general plugin API was not confirmed (open).</td>
+            </tr>
+          </tbody>
+
+          <tbody class="oe-group">
+            <tr><th colspan="6"><span>05</span>Licence</th></tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Free version available</td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-yes" role="img" aria-label="World Machine: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-yes" role="img" aria-label="Gaea: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-no" role="img" aria-label="World Creator: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Terrane v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane: the whole v0.1.0 is free under MIT, with no paid tier and no limits. World Machine: Basic is free with a 1K (1025 x 1025) limit, personal non-commercial use and 4 threads; Indie $119, Professional $299, Studio $1999. Gaea: Community is free with a 1K limit and non-commercial use; Indie $99, Professional $199, Enterprise $299. World Creator: no free tier listed; paid Individual and Company licensing.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Open source licence</td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-no" role="img" aria-label="World Machine: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-no" role="img" aria-label="Gaea: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-no" role="img" aria-label="World Creator: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Terrane v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane: MIT, copyright 2026 Cudic (opencodepers), full source public. World Machine, Gaea and World Creator are proprietary closed-source commercial products.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Native Windows, macOS and Linux builds</td>
+              <td class="oe-c" data-label="World Machine"><span class="oe-mark oe-yes" role="img" aria-label="World Machine: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gaea"><span class="oe-mark oe-no" role="img" aria-label="Gaea: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="World Creator"><span class="oe-mark oe-part" role="img" aria-label="World Creator: open or partial"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Terrane v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Terrane v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Terrane: Linux x86_64, macOS arm64 and Windows x86_64 archives. The Linux archive was run on the build VM; macOS and Windows were built by CI but never executed, only archive contents checked, not code-signed or notarised. World Machine: Windows 10+ and macOS 15+, Linux glibc 2.34+ since Dragontail Peak. Gaea: Windows only (Windows 10/11; no macOS or Linux). World Creator: Windows x64 and macOS Apple Silicon today; World Creator 3 also Linux x64; a Linux build for World Creator 4 is listed as coming soon (partial).</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="oe2-compare-note" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.6;color:var(--faint)">
+          <p><b>How to read the other columns.</b> World Machine, Gaea and World Creator were not installed, run or benchmarked for this page. Their marks reflect public official facts as of 18 December 2026: licence, platforms, editions and the features their official pages and docs state. An amber circle in a competitor column means the public source does not confirm the row, not that the tool lacks it. No competitor timings, performance claims or unpublished prices are given. The Terrane column is checked against the repository at tag <code>v0.1.0</code>, the release assets downloaded and hashed for this site, and the measured runs in <code>docs/PERFORMANCE.md</code>. No speed comparison is claimed or implied.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="oe-band" id="timings" aria-labelledby="timings-title">
+    <div class="wrap">
+      <div class="oe-head-split rv">
+        <div>
+          <span class="label">02 - Measured timings</span>
+          <h2 id="timings-title">The numbers, with the machine.</h2>
+        </div>
+        <div class="oe-head-copy">
+          <p>Only numbers measured for Terrane are shown. They come from <code>docs/PERFORMANCE.md</code> at tag v0.1.0 and were not compared with World Machine, Gaea or World Creator. <b>All rows were measured on one machine: Freebuff cloud VM host <code>tl9amwnysw</code>, 2 online vCPU AMD Ryzen 7 3800X, 3.8 GiB RAM, Linux 7.0.0-38-generic x86_64, no display, no GPU, software Vulkan <code>llvmpipe (LLVM 20.1.2, 256 bits)</code> through Mesa lavapipe, Rust 1.88.0, release profile.</b> Each value is a single run from one session on 18 December 2026, not an average. An earlier run on the same VM gave 8.7 s for the 1024 hydraulic erosion row and 906 ms for 1280 x 800 colour, about 10 to 30 percent faster. Compare ranges and orders of magnitude, not single milliseconds. No FPS is derived, no hardware GPU value is claimed, and no speed comparison with another tool is claimed.</p>
+        </div>
+      </div>
+      <div class="mu-points">
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-wind"></use></svg></span>
+          <span class="label">Hydraulic erosion, CPU only</span>
+          <h3>1024 / 150k 11,407 ms; 2048 / 300k 54,731 ms</h3>
+          <p>VM: Freebuff cloud VM <code>tl9amwnysw</code>, 2 vCPU AMD Ryzen 7 3800X, 3.8 GiB RAM, Linux 7.0.0 x86_64, no GPU. Command <code>scripts/bench-core.sh</code>; base terrain fBm, defaults except seed 3 and droplet counts; each row includes loading the input and saving the output with its four maps. Large erosion jobs are slow, and there is no GPU compute erosion in v0.1.0.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-camera"></use></svg></span>
+          <span class="label">Offscreen render, software Vulkan</span>
+          <h3>1280 x 800 colour 1,132.5 ms; 1920 x 1080 colour 1,676.0 ms</h3>
+          <p>VM: same VM, no hardware GPU. Command <code>scripts/bench-render.sh</code>; input island preset 1024 x 1024, default camera and sun; adapter <code>llvmpipe (LLVM 20.1.2, 256 bits)</code>, Vulkan backend. Shaded 1280 x 800 took 1,209.8 ms and wireframe 122.5 ms. Hardware GPU timing is unverified and these are not GPU performance numbers.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-sparkles"></use></svg></span>
+          <span class="label">Generation, thermal, maps and meshes</span>
+          <h3>domain_warp 1024 196 ms; thermal 1024 1,330 ms; 7 PNG maps 1024 2,142 ms; OBJ 223 ms</h3>
+          <p>VM: same VM. Generate domain_warp 1024 196 ms / 2048 788 ms; flat 4096 116 ms; fbm 4096 1,797 ms with peak RSS 132 MB and a 67,109,051-byte file. Thermal 1024 1,330 ms / 2048 5,191 ms. Load / save 1024 31 / 56 ms; 2048 122 / 232 ms (file 83,886,220 bytes). 7 PNG maps 2048 8,308 ms. OBJ 16,444,345 bytes and binary STL 45 ms, 11,628,184 bytes.</p>
+        </div>
+      </div>
+      <p class="cap" style="margin-top:10px">Commands, method and limits: <a href="https://github.com/opencodepers/terrane/blob/v0.1.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md</a>. Also in the <a href="./index.html#speed">overview Speed section</a> and the <a href="./features.html#speed">features Speed section</a>.</p>
+    </div>
+  </section>
+
+  <section class="oe-band" id="not-yet" aria-labelledby="gaps-title">
+    <div class="wrap">
+      <div class="oe-head-split rv">
+        <div>
+          <span class="label">03 - What Terrane does not have yet</span>
+          <h2 id="gaps-title">Not there yet. Named.</h2>
+        </div>
+        <div class="oe-head-copy">
+          <p>The 9 open Terrane items above are listed here in plain words. Only v0.1.0 is in the v0.1.0 download; everything below is planned for later roadmap milestones or is not built at all yet.</p>
+        </div>
+      </div>
+      <div class="mu-points">
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-box"></use></svg></span>
+          <span class="label">No editor or node graph</span>
+          <h3>v0.2.0, the first roadmap item</h3>
+          <p>Terrane 0.1.0 is a CLI and MCP tool with offscreen rendering. There is no window, no live viewport, no node graph, no brush tools and no undo history. The v0.2.0 plan is a new <code>terrane-app</code> crate with a native window, orbit camera, live preview, a node graph with typed ports, undo and redo, brush tools, and graph and brush edits exposed to CLI, batch and MCP.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
+          <span class="label">No masks, splat maps, textures or colour splatting</span>
+          <h3>v0.3.0 and v0.4.0</h3>
+          <p>Masks and splat maps are v0.3.0: slope, height, curvature, flow, wetness, noise and painted masks, mask operations, mask inputs on generators and erosion, and 8-bit PNG splat maps. Texture and colour splatting is v0.4.0: an albedo layer stack, PNG texture import with tiling and triplanar projection, albedo/roughness/normal channels and colour-map bake.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-workflow"></use></svg></span>
+          <span class="label">No road, river or mesh carving, and no prompt to heightmap</span>
+          <h3>v0.5.0 and v0.6.0</h3>
+          <p>v0.5.0 plans a road tool (width, cut and fill, smoothing, guard slopes), a river tool (width, depth, bank angle, flow-aligned carving), imported OBJ or STL mesh objects, erosion masking and export with road and river geometry baked in. v0.6.0 plans optional local model support plus an offline keyword fallback for prompt to heightmap. None is in 0.1.0.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-file-output"></use></svg></span>
+          <span class="label">No EXR, TIFF or GeoTIFF</span>
+          <h3>Output is PNG16, PNG8, RAW R16/R32, OBJ and binary STL only</h3>
+          <p>Terrane 0.1.0 writes 16-bit PNG heightmaps, 8-bit PNG maps, RAW R16 and R32, OBJ text and binary STL. EXR, TIFF and GeoTIFF are on the v1.0.0 roadmap, alongside tiled builds, tile split/combine and a batch render farm through CLI and MCP.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-box"></use></svg></span>
+          <span class="label">No GPU compute, tiled builds, mesh import or plugins</span>
+          <h3>CPU only, single tile, no import, no plugin API</h3>
+          <p>Generation and erosion run on the CPU only; there is no GPU compute path. Builds are single-tile. Heightfield import (PNG16, RAW, OBJ height extraction) and mesh import are not implemented. There is no plugin or script interface; v1.0.0 targets a WASM plugin or script interface. v1.0.0 also targets a stable <code>.terrane</code> v2 with backwards-compatible loading of v1, and v1 is the only format version in 0.1.0.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg></span>
+          <span class="label">Unverified and unsigned builds</span>
+          <h3>macOS and Windows never executed; no hardware GPU timing</h3>
+          <p>The Linux x86_64 archive was unpacked and checked on the build VM: <code>terrane</code> prints <code>terrane 0.1.0</code>. The macOS arm64 and Windows x86_64 archives were built by CI but never executed; only their archive contents were checked, and they are not code-signed or notarised. The build VM has no GPU, so all render timings are software Vulkan (llvmpipe) and no hardware GPU timing was measured. Single runs vary by about 10 to 30 percent on the shared VM.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="oe-band" id="leads" aria-labelledby="leads-title">
+    <div class="wrap">
+      <div class="oe-head-split rv">
+        <div>
+          <span class="label">04 - Where Terrane leads</span>
+          <h2 id="leads-title">Open, free, headless and scriptable.</h2>
+        </div>
+        <div class="oe-head-copy">
+          <p>The compare table is not all losses. Terrane 0.1.0 has real advantages today, and they are the reason it exists as a free engine core while the editor and the rest of the roadmap are built.</p>
+        </div>
+      </div>
+      <div class="mu-points">
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span>
+          <span class="label">Free and MIT</span>
+          <h3>No paid tier, no limit on grid size, no account</h3>
+          <p>The whole of v0.1.0 is MIT licensed, copyright 2026 Cudic (opencodepers). There is no free tier with a 1K cap, no personal-use restriction, no thread cap and no paid edition. World Machine Basic and Gaea Community have 1K limits and non-commercial terms; World Creator lists no free tier.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-file-code"></use></svg></span>
+          <span class="label">Open source</span>
+          <h3>Full source, docs, decisions and format are public</h3>
+          <p>The repository at tag v0.1.0 is public under MIT. SPEC, CLI, MCP, ROADMAP, CHANGELOG, DECISIONS, PERFORMANCE and BRAND are in the repo, and the format, generators, erosion, maps and renderer are documented there. World Machine, Gaea and World Creator are proprietary.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-terminal"></use></svg></span>
+          <span class="label">Built-in headless CLI</span>
+          <h3>12 commands, JSON on every command, batch plans</h3>
+          <p>The <code>terrane</code> binary runs with no display: <code>new</code>, <code>gen</code>, <code>erode</code>, <code>thermal</code>, <code>info</code>, <code>maps</code>, <code>export</code>, <code>render</code>, <code>set-meta</code>, <code>batch</code>, <code>mcp</code> and <code>presets</code>. <code>--json</code> works on every command except <code>mcp</code>, and <code>batch --file plan.json</code> runs a list of jobs in one process. Gaea has Build Swarm in Professional and Enterprise; World Creator has a CLI in WC4; a fully headless CLI for World Machine was not confirmed.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-server"></use></svg></span>
+          <span class="label">Built-in MCP server</span>
+          <h3>9 tools over local stdio JSON-RPC 2.0</h3>
+          <p>Run <code>terrane mcp</code> or <code>terrane-mcp</code> and a client can list presets, generate, erode, run thermal erosion, read info, set metadata, write maps, export and render. <code>terrane_render</code> returns JSON plus a base64 PNG. World Creator 4 has an MCP server; World Machine lists MCP as planned; Gaea has no official MCP server and its licence page requires prior written permission for unauthorised MCP or AI agent use.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-box"></use></svg></span>
+          <span class="label">Single native binary, no license server</span>
+          <h3>No installer, no activation, no network port</h3>
+          <p>Each archive carries <code>terrane</code> (and <code>terrane-mcp</code>) plus LICENSE and README.md. There is no license server, no online activation, no account and no telemetry. The MCP server opens no network port and does not authenticate; run it only from a client you trust. Gaea lists licensing or internet activation for most editions, and World Machine and World Creator are commercial licences.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg></span>
+          <span class="label">Binary STL and offline renders</span>
+          <h3>STL export confirmed; headless render path confirmed</h3>
+          <p>Terrane writes binary STL and OBJ (STL was not confirmed in the public format lists of World Machine, Gaea or World Creator), and its offscreen wgpu renderer runs with no display on llvmpipe. Those are confirmed for Terrane 0.1.0; a separate no-window render path was not confirmed for the other three, so those cells are marked open.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="oe-band" id="sources" aria-labelledby="sources-title">
+    <div class="wrap">
+      <div class="oe-head-split rv">
+        <div>
+          <span class="label">05 - Sources and date</span>
+          <h2 id="sources-title">Checked 18 December 2026.</h2>
+        </div>
+        <div class="oe-head-copy">
+          <p>Terrane facts were checked against the repository at tag <code>v0.1.0</code> (commit <code>428a60a</code>), the release archives downloaded and hashed for this site, and <code>docs/</code>. Competitor facts come only from these official pages and public docs. No competitor was downloaded or run. Prices quoted in the licence row are the public list prices shown on those pages on the check date; check the vendor pages for current prices and terms.</p>
+        </div>
+      </div>
+      <div class="oe2-open-grid">
+        <div class="oe2-open-card">
+          <span class="label">World Machine</span>
+          <h3>Official pages checked</h3>
+          <div class="oe2-open-links">
+            <a href="https://world-machine.com/features/" target="_blank" rel="noopener noreferrer">Features and devices <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://world-machine.com/purchase/" target="_blank" rel="noopener noreferrer">Purchase and editions <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://world-machine.com/download/" target="_blank" rel="noopener noreferrer">Download and platforms <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://world-machine.com/roadmap/" target="_blank" rel="noopener noreferrer">Roadmap (MCP planned) <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://help.world-machine.com/" target="_blank" rel="noopener noreferrer">Public documentation <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          </div>
+        </div>
+        <div class="oe2-open-card">
+          <span class="label">Gaea</span>
+          <h3>Official pages checked</h3>
+          <div class="oe2-open-links">
+            <a href="https://quadspinner.com/Order/Editions" target="_blank" rel="noopener noreferrer">Editions and CLI availability <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://quadspinner.com/Download" target="_blank" rel="noopener noreferrer">Download and Windows requirement <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://quadspinner.com/License" target="_blank" rel="noopener noreferrer">Licence terms and AI/MCP permission <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://quadspinner.com/FAQ" target="_blank" rel="noopener noreferrer">FAQ <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://docs.gaea.app/" target="_blank" rel="noopener noreferrer">Public documentation <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          </div>
+        </div>
+        <div class="oe2-open-card">
+          <span class="label">World Creator</span>
+          <h3>Official pages checked</h3>
+          <div class="oe2-open-links">
+            <a href="https://www.world-creator.com/" target="_blank" rel="noopener noreferrer">Product site <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://bitethebytes.com/products/world-creator/features/" target="_blank" rel="noopener noreferrer">Features and formats <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://bitethebytes.com/pricing/" target="_blank" rel="noopener noreferrer">Pricing and licence <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://docs.world-creator.com/" target="_blank" rel="noopener noreferrer">Public documentation, CLI and MCP <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          </div>
+        </div>
+        <div class="oe2-open-card">
+          <span class="label">Terrane</span>
+          <h3>Repository and release checked</h3>
+          <div class="oe2-open-links">
+            <a href="https://github.com/opencodepers/terrane" target="_blank" rel="noopener noreferrer">opencodepers/terrane <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://github.com/opencodepers/terrane/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">Release v0.1.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://github.com/opencodepers/terrane/blob/v0.1.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://github.com/opencodepers/terrane/blob/v0.1.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://github.com/opencodepers/terrane/blob/v0.1.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="mu-note"><b>Open items stay open:</b> where this table marks a competitor cell with an amber circle, the official public source did not confirm the capability. It is not a claim that the tool lacks it. Where a Terrane cell is a red cross or an amber circle, it is a real gap in v0.1.0 and is listed on <a href="https://github.com/opencodepers/terrane/blob/v0.1.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> for a later milestone.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>cudic (@opencodepers) - England - Meridian design system</span>
+    <div class="f-links">
+      <a href="./index.html">Overview</a>
+      <a href="./features.html">Features</a>
+      <a href="./docs.html">Docs</a>
+      <a href="./compare.html">Compare</a>
+      <a href="../index.html">Portfolio</a>
+      <a href="https://github.com/opencodepers/terrane" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://discord.com/users/1553117800543821969" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://www.reddit.com/user/STRIUDER/" target="_blank" rel="noopener noreferrer">Reddit</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toasts" aria-live="polite"></div>
+<div class="oe-lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image" hidden>
+  <div class="oe-lightbox-inner">
+    <div class="oe-lightbox-bar"><b id="lb-title"></b><button class="oe-lightbox-close" id="lb-close" type="button">Close [Esc]</button></div>
+    <div class="oe-lightbox-body"><img id="lb-img" alt=""></div>
+  </div>
+</div>
+
+<script src="./assets/site.js" defer></script>
+<script src="./assets/terrane.js" defer></script>
+</body>
+</html>

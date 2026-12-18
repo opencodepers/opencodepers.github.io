@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>opencodepers — Portfolio</title>
-<meta name="description" content="Portfolio for cudic (opencodepers): procedural 3D tooling, real-time Rust graphics, and interactive web motion across Stream, Grove, OpenEmber, Muslin, and Gouge.">
+<meta name="description" content="Portfolio for cudic (opencodepers): procedural 3D tooling, real-time Rust graphics, and interactive web motion across Stream, Grove, OpenEmber, Muslin, Gouge, and Terrane.">
 <meta property="og:title" content="opencodepers — Portfolio">
-<meta property="og:description" content="Portfolio for cudic (opencodepers): procedural 3D tooling, real-time Rust graphics, and interactive web motion across Stream, Grove, OpenEmber, Muslin, and Gouge.">
+<meta property="og:description" content="Portfolio for cudic (opencodepers): procedural 3D tooling, real-time Rust graphics, and interactive web motion across Stream, Grove, OpenEmber, Muslin, Gouge, and Terrane.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,7 +104,7 @@
       <div class="rail">
         <span class="label">01 · Overview</span>
         <h2>Two axes, live status.</h2>
-        <p>Scroll vertically for narrative and live commit history, then turn sideways to inspect Stream, Grove, OpenEmber, Muslin, and Gouge.</p>
+        <p>Scroll vertically for narrative and live commit history, then turn sideways to inspect Stream, Grove, OpenEmber, Muslin, Gouge, and Terrane.</p>
       </div>
       <div class="body">
         <p class="lede rv">From native Rust compute shaders to 3D web choreography—built openly with <span>verifiable code.</span></p>
@@ -114,6 +114,7 @@
           <div><span class="n" style="color:var(--accent-ember)">03</span><b>GPU Simulation</b><p>OpenEmber is a free, open-source real-time smoke and fire simulator powered by Rust and wgpu compute slabs—live now at v0.21.0.</p></div>
           <div><span class="n" style="color:var(--accent-muslin)">04</span><b>Cloth Simulation</b><p>Muslin is a free, MIT-licensed 3D clothing design studio for the core garment loop—live now at v1.0.0. The core-loop release ships a written 33-task matrix against Marvelous Designer (29 yes, 3 partial, 1 no) with a gap list, validation with piece and segment IDs and an editor highlight, an unsaved-changes prompt, millimetre rulers with 5 mm snap, a pattern library with Save As, piece delete and rename, a Line/Cubic toggle, cubic handle drag, internal line and sewing removal, a fit readout, and a full draft-to-export loop through the app, CLI, batch and 25 MCP tools without hand-edited JSON. Plus layered cloth physics, seam-aware UVs, QEM decimation, ASCII FBX, OBJ and glTF/GLB export, a 3D studio with procedural fabric previews and turntables, custom measurements and pose blend, an offline rule-based design assistant and a deterministic 8-scene regression pack.</p></div>
           <div><span class="n" style="color:var(--accent-gouge)">05</span><b>Sculpting &amp; SDF Meshing</b><p>Gouge is a free, MIT-licensed sculpting engine for tens of millions of polygons in Rust and wgpu—live now at v1.0.0 "Parity". This release adds non-destructive morph layers on the active multires level of the active subtool (add, select, strength, mute, remove, bake; CLI, 7 MCP tools and editor Morph layers rows at the bottom of the Subtools tab) stored in `.gouge` format version 5, with v1 to v4 files still opening and rewriting as v5. Split by polygroup is rebuilt on the voxel grids of every level: it keeps all levels, masks, polygroups and polypaint and takes 2.08 s at res 192 instead of 58.0 s. Join remesh keeps masks, polygroups, colour and higher levels, and low-level multires propagation takes 0.24 to 0.28 s instead of about 10 s. Retopology pairs triangles along a tangent direction field and reports loop count, mean loop length, loop quad share, the plain pairing baseline and surface distance before and after (83.62% quads against 87.44% plain at target 2000 on the stone head). Adaptive remesh density is not shipped: the block grid, resampler, extraction, multires, split, retopo and file format all assume one resolution per level, so it was left out rather than half-built. CLI and MCP parity covers 47 commands and 55 tools, and 106 tests pass across six crates. Remaining limits: the hosted provider is mock-tested only; the prompt grammar is curated; image blockout is single-view; split cut walls are still stepped at voxel size; layers are level-local and linear; loop-guided retopo is still triangle pairing on a decimated mesh; and live windowed interaction and GPU speed are unverified.</p></div>
+          <div><span class="n" style="color:var(--accent-terrane)">06</span><b>Terrain Engine &amp; Erosion</b><p>Terrane is a free, MIT-licensed terrain studio in Rust and wgpu—live now at v0.1.0 "Heightfield core and erosion". Dense float32 heightfields from 16 x 16 to 8192 x 8192, 7 generators and 10 JSON ops, deterministic hydraulic and thermal erosion, erosion/deposition/flow/wetness maps, 16-bit PNG, 8-bit maps, RAW R16/R32, OBJ and binary STL, an offscreen wgpu renderer, 5 presets, batch jobs, 12 CLI commands, 9 MCP tools and 157 tests. No interactive editor or window yet (the first v0.2.0 roadmap item); no masks, splat maps, textures, road or river carving, prompt-to-heightmap, EXR/TIFF/GeoTIFF, GPU compute erosion, tiled builds, mesh import or plugins yet. All render timings are software Vulkan (llvmpipe), with no hardware GPU timing; macOS and Windows binaries were built by CI but never executed and are not code-signed or notarised; v1 is the only .terrane format version.</p></div>
         </div>
       </div>
     </div>
@@ -126,11 +127,11 @@
         <div class="h-pin-top">
           <div>
             <span class="label">02 · Selected Work</span>
-            <h2>Five active projects.</h2>
+            <h2>Six active projects.</h2>
           </div>
           <div class="h-pin-controls">
             <button class="icon-btn" type="button" data-pin-prev aria-label="Previous project">←</button>
-            <span class="h-pin-counter" data-pin-counter>01 / 05</span>
+            <span class="h-pin-counter" data-pin-counter>01 / 06</span>
             <button class="icon-btn" type="button" data-pin-next aria-label="Next project">→</button>
           </div>
         </div>
@@ -315,6 +316,34 @@
                 </div>
               </div>
             </article>
+
+            <!-- Project 6: Terrane -->
+            <article class="h-project-card" data-repo-status="terrane">
+              <div class="h-project-media is-shot">
+                <img class="h-project-shot" src="./terrane/assets/showcase/colour.webp" width="1440" height="900" alt="Real Terrane v0.1.0 render: an island heightfield in colour on open sea, with snow on the peak, grass on the lower slopes and rock on steep faces." decoding="async">
+                <span class="h-project-shot-tag"><span class="sq-mark sq-terrane"></span>Release showcase · terrane v0.1.0</span>
+              </div>
+              <div class="h-project-body">
+                <div>
+                  <div class="h-project-meta">
+                    <span class="label">06 · Terrain Engine &amp; Erosion</span>
+                    <span class="status-tag terrane"><span class="sq"></span>Live · v0.1.0</span>
+                  </div>
+                  <h3 class="h-project-title"><span class="sq-mark sq-terrane"></span>Terrane</h3>
+                  <p class="h-project-desc">Free, MIT-licensed terrain studio in Rust and wgpu—v0.1.0 "Heightfield core and erosion". Dense float32 heightfields from 16 x 16 to 8192 x 8192; 7 generators and 10 JSON ops; deterministic hydraulic and thermal erosion; erosion, deposition, flow and wetness maps; 16-bit PNG, 8-bit maps, RAW R16/R32, OBJ and binary STL; an offscreen wgpu renderer; 5 presets, batch jobs, 12 CLI commands, 9 MCP tools and 157 tests. No interactive editor or window yet (the first v0.2.0 roadmap item); no masks, splat maps, textures, road or river carving, prompt-to-heightmap, EXR/TIFF/GeoTIFF, GPU compute erosion, tiled builds, mesh import or plugins yet. All render timings are software Vulkan (llvmpipe), with no hardware GPU timing; macOS and Windows binaries were built by CI but never executed and are not code-signed or notarised; v1 is the only .terrane format version.</p>
+                  <div class="h-project-status">
+                    <div class="st-row"><span class="st-key">Language · Stars</span><span class="st-val"><span data-st-lang>Rust</span> · <span data-st-stars>0 ★</span></span></div>
+                    <div class="st-row"><span class="st-key">Last push</span><span class="st-val" data-st-pushed>recent</span></div>
+                    <div class="st-row"><span class="st-key">Latest commit</span><span class="st-val" data-st-head style="max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">loading…</span></div>
+                  </div>
+                </div>
+                <div class="h-project-foot">
+                  <a class="btn btn-terrane btn-sm" href="https://opencodepers.github.io/terrane/">See details</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/terrane/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">Downloads ↗</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/terrane" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
 
@@ -331,7 +360,7 @@
       <div class="rail">
         <span class="label">03 · Live Activity</span>
         <h2>Latest commits, explained.</h2>
-        <p>Pulled dynamically from GitHub across OpenEmber, Muslin, Gouge, Stream, and Grove—with plain-language notes on what each commit changed.</p>
+        <p>Pulled dynamically from GitHub across OpenEmber, Muslin, Gouge, Terrane, Stream, and Grove—with plain-language notes on what each commit changed.</p>
       </div>
       <div class="body">
         <div class="commit-explainer rv" data-commit-feed="all">
@@ -364,6 +393,7 @@
         <div class="m-item"><span class="sq-mark sq-ember"></span>wgpu &amp; Compute Shaders <span>OpenEmber</span></div>
         <div class="m-item"><span class="sq-mark sq-muslin"></span>Cloth Simulation &amp; MCP <span>Muslin</span></div>
         <div class="m-item"><span class="sq-mark sq-gouge"></span>Sculpting &amp; SDF Meshing <span>Gouge</span></div>
+        <div class="m-item"><span class="sq-mark sq-terrane"></span>Heightfields &amp; Erosion <span>Terrane</span></div>
         <div class="m-item"><span class="sq-mark sq-grove"></span>egui &amp; Node Graphs <span>Grove</span></div>
         <div class="m-item"><span class="sq-mark sq-stream"></span>SOP / TOP Procedural 3D <span>Stream</span></div>
         <div class="m-item"><span class="sq-mark sq-amber"></span>3D Web Motion &amp; CSS <span>Kinetic</span></div>
@@ -373,6 +403,7 @@
         <div class="m-item" aria-hidden="true"><span class="sq-mark sq-ember"></span>wgpu &amp; Compute Shaders <span>OpenEmber</span></div>
         <div class="m-item" aria-hidden="true"><span class="sq-mark sq-muslin"></span>Cloth Simulation &amp; MCP <span>Muslin</span></div>
         <div class="m-item" aria-hidden="true"><span class="sq-mark sq-gouge"></span>Sculpting &amp; SDF Meshing <span>Gouge</span></div>
+        <div class="m-item" aria-hidden="true"><span class="sq-mark sq-terrane"></span>Heightfields &amp; Erosion <span>Terrane</span></div>
         <div class="m-item" aria-hidden="true"><span class="sq-mark sq-grove"></span>egui &amp; Node Graphs <span>Grove</span></div>
         <div class="m-item" aria-hidden="true"><span class="sq-mark sq-stream"></span>SOP / TOP Procedural 3D <span>Stream</span></div>
         <div class="m-item" aria-hidden="true"><span class="sq-mark sq-amber"></span>3D Web Motion &amp; CSS <span>Kinetic</span></div>

@@ -94,6 +94,7 @@
       ['OpenEmber — Real-time Smoke & Fire Simulator', 'https://opencodepers.github.io/openember/', 'live · v0.21.0'],
       ['Muslin — 3D Clothing Design & Cloth Simulation', 'https://opencodepers.github.io/muslin/', 'live · v1.0.0'],
       ['Gouge — 3D Sculpting Engine for Tens of Millions of Polygons', 'https://opencodepers.github.io/gouge/', 'live · v1.0.0'],
+      ['Terrane — Free MIT Terrain Studio with Erosion, Maps, Meshes & Headless Renders', 'https://opencodepers.github.io/terrane/', 'live · v0.1.0'],
       ['About — cudic · Story, skills & timeline', basePath + 'about.html', 'page'],
       ['Connect — GitHub, Discord & Reddit', basePath + 'connect.html', 'page'],
       ['GitHub — github.com/opencodepers', 'https://github.com/opencodepers', 'external'],
@@ -819,6 +820,44 @@
           },
         ],
       },
+      terrane: {
+        repo: 'opencodepers/terrane',
+        label: 'Terrane',
+        pageUrl: 'https://opencodepers.github.io/terrane/',
+        badgeClass: 'terrane',
+        statusText: 'Live · v0.1.0',
+        accentVar: 'var(--accent-terrane)',
+        fallbackMeta: { language: 'Rust', stargazers_count: 0, pushed_at: '2026-12-18T16:33:43Z', license: { spdx_id: 'MIT' } },
+        fallbackCommits: [
+          {
+            sha: '428a60a',
+            date: '2026-12-18T16:33:43Z',
+            message: 'Fix release smoke test archive folder and derive release title from ROADMAP',
+            stats: { additions: 10, deletions: 4 },
+            files: [
+              { filename: '.github/workflows/release.yml', status: 'modified', additions: 10, deletions: 4 },
+            ],
+          },
+          {
+            sha: '607dd08',
+            date: '2026-12-18T16:17:18Z',
+            message: 'Make the Windows release asset a real zip and add smoke diagnostics',
+            stats: { additions: 4, deletions: 1 },
+            files: [
+              { filename: '.github/workflows/release.yml', status: 'modified', additions: 4, deletions: 1 },
+            ],
+          },
+          {
+            sha: 'b0e1efe',
+            date: '2026-12-18T16:11:22Z',
+            message: 'Use macos-latest runner for the macOS arm64 release build',
+            stats: { additions: 1, deletions: 1 },
+            files: [
+              { filename: '.github/workflows/release.yml', status: 'modified', additions: 1, deletions: 1 },
+            ],
+          },
+        ],
+      },
     };
 
   function escapeHtml(s) {
@@ -1275,7 +1314,7 @@
     // 2. Render Animated Commit Explainers + Tactile Inspector Hook
     commitFeeds.forEach((feed) => {
       const scope = feed.getAttribute('data-commit-feed');
-      const keys = scope === 'all' ? ['openember', 'muslin', 'gouge', 'Stream', 'grove'] : [scope];
+      const keys = scope === 'all' ? ['openember', 'muslin', 'gouge', 'terrane', 'Stream', 'grove'] : [scope];
       const combined = [];
 
       keys.forEach((k) => {
@@ -1525,6 +1564,7 @@
         neededKeys.add('openember');
         neededKeys.add('muslin');
         neededKeys.add('gouge');
+        neededKeys.add('terrane');
       } else if (scope) {
         neededKeys.add(scope);
       }
