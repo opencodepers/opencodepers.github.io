@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feature tour - Terrane</title>
-<meta name="description" content="Terrane v0.3.0 feature tour: editable mask layers (slope, height, curvature, flow, wetness, noise, painted; combine, invert, blur, erode, dilate, levels), mask inputs on generators, operations, hydraulic and thermal erosion, per-cell splat maps with 8-bit PNG export, terrane-app editor Mask and Splat tools and views, MASKS / SPLATS panel, .terrane v3 format, node graph, brushes, float32 heightfields, 7 generators, 10 ops, PNG maps, RAW, OBJ, binary STL, offscreen renderer, 16 CLI commands, 18 MCP tools, 213 tests, 22 real renders and timings on Freebuff cloud VM host tl9amwnysw.">
+<meta name="description" content="Terrane v0.4.0 feature tour: albedo layer stack (colour, slope, height, noise, splat_mask, texture; 5 blend modes; mask and splat layer masks), PNG texture import with tiling, scale, rotation and triplanar sampling, roughness and normal material channels, deterministic colour-map bake and PNG export, terrane-app editor COLOUR / TEXTURE panel and Texture view, .terrane v4 format, mask layers, splat maps, node graph, brushes, float32 heightfields, 7 generators, 10 ops, PNG maps, RAW, OBJ, binary STL, offscreen renderer, 19 CLI commands, 26 MCP tools, 236 tests, 28 real renders and timings on Freebuff cloud VM host tl9amwnysw.">
 <link rel="canonical" href="https://opencodepers.github.io/terrane/features.html">
 <meta property="og:title" content="Feature tour - Terrane">
-<meta property="og:description" content="Terrane v0.3.0 feature tour: editable mask layers (slope, height, curvature, flow, wetness, noise, painted; combine, invert, blur, erode, dilate, levels), mask inputs on generators, operations, hydraulic and thermal erosion, per-cell splat maps with 8-bit PNG export, terrane-app editor Mask and Splat tools and views, MASKS / SPLATS panel, .terrane v3 format, node graph, brushes, float32 heightfields, 7 generators, 10 ops, PNG maps, RAW, OBJ, binary STL, offscreen renderer, 16 CLI commands, 18 MCP tools, 213 tests, 22 real renders and timings on Freebuff cloud VM host tl9amwnysw.">
+<meta property="og:description" content="Terrane v0.4.0 feature tour: albedo layer stack (colour, slope, height, noise, splat_mask, texture; 5 blend modes; mask and splat layer masks), PNG texture import with tiling, scale, rotation and triplanar sampling, roughness and normal material channels, deterministic colour-map bake and PNG export, terrane-app editor COLOUR / TEXTURE panel and Texture view, .terrane v4 format, mask layers, splat maps, node graph, brushes, float32 heightfields, 7 generators, 10 ops, PNG maps, RAW, OBJ, binary STL, offscreen renderer, 19 CLI commands, 26 MCP tools, 236 tests, 28 real renders and timings on Freebuff cloud VM host tl9amwnysw.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opencodepers.github.io/terrane/features.html">
 <meta property="og:image" content="https://opencodepers.github.io/terrane/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Real Terrane v0.3.0 editor render: the desktop editor window in splat view with the MASKS / SPLATS panel and a splat-weighted terrain viewport.">
+<meta property="og:image:alt" content="Real Terrane v0.4.0 editor render: the desktop editor window in Texture view with the COLOUR / TEXTURE panel and a textured terrain viewport.">
 <meta property="og:site_name" content="Terrane">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Feature tour - Terrane">
-<meta name="twitter:description" content="Terrane v0.3.0 features: mask layers, mask inputs on erosion, splat maps as 8-bit PNGs, editor Mask/Splat tools, .terrane v3, 16 CLI commands, 18 MCP tools, 213 tests.">
+<meta name="twitter:description" content="Terrane v0.4.0 features: albedo layer stack, PNG texture import, roughness and normal channels, deterministic colour-map bake, editor COLOUR / TEXTURE panel and Texture view, .terrane v4, 19 CLI commands, 26 MCP tools, 236 tests.">
 <meta name="twitter:image" content="https://opencodepers.github.io/terrane/assets/img/og-image.jpg">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
@@ -105,12 +105,12 @@
       <div class="hero-kicker">
         <a class="label" href="./index.html">Terrane</a>
         <span class="label">/ Feature tour</span>
-        <span class="status-tag"><span class="sq" style="background:var(--accent-terrane)"></span>Terrane v0.3.0 - 18 Dec 2026</span>
+        <span class="status-tag"><span class="sq" style="background:var(--accent-terrane)"></span>Terrane v0.4.0 - 18 Dec 2026</span>
       </div>
-      <h1 id="page-title">Masks shape the land. <i>Splats bind the material.</i></h1>
-      <p class="oe-page-lede">Version 0.3.0 "Masks and splat maps" is a free, MIT, native terrain studio in the class of World Machine, Gaea and World Creator. It is a Rust workspace of <b>5 crates</b> (<code>terrane-core</code>, <code>terrane-render</code>, <code>terrane-app</code>, <code>terrane-cli</code>, <code>terrane-mcp</code>), a CLI with <b>16 commands</b>, a built-in MCP server with <b>18 tools</b> and <b>213 tests</b>. New in 0.3.0: editable mask layers (seven deterministic generators and six operations), mask inputs on generators, operations, hydraulic erosion and thermal erosion, per-cell splat maps exported as 8-bit PNGs, editor Mask and Splat tools and views, a <code>MASKS / SPLATS</code> panel, and the <code>.terrane</code> v3 format. <b>The editor is not in the prebuilt archives</b>: build it from source with <code>cargo build --release -p terrane-app</code>. Not in 0.3.0 yet: textures, colour splatting, road or river carving, prompt tools and EXR/TIFF. All render, preview and snapshot timings are software Vulkan (llvmpipe), with no hardware GPU timing. macOS and Windows binaries were built by CI but never executed and are not code-signed; editor window behaviour was verified only by the Xvfb smoke test on one machine.</p>
+      <h1 id="page-title">Masks bind the material. <i>Colour and texture finish it.</i></h1>
+      <p class="oe-page-lede">Version 0.4.0 "Texture and colour splatting" is a free, MIT, native terrain studio in the class of World Machine, Gaea and World Creator. It is a Rust workspace of <b>5 crates</b> (<code>terrane-core</code>, <code>terrane-render</code>, <code>terrane-app</code>, <code>terrane-cli</code>, <code>terrane-mcp</code>), a CLI with <b>19 commands</b>, a built-in MCP server with <b>26 tools</b> and <b>236 tests</b>. New in 0.4.0: an albedo layer stack (colour, slope, height, noise, splat-mask and PNG texture layers, with opacity, blend modes, layer masks and enable flags), PNG texture import as RGBA8 with tiling, scale, rotation and planar or triplanar sampling, roughness and normal material channels blended in the renderer and editor, a deterministic grid-resolution colour-map bake, a <code>COLOUR / TEXTURE</code> panel and Texture view (key V) in the editor, and the <code>.terrane</code> v4 format. <b>The editor is not in the prebuilt archives</b>: build it from source with <code>cargo build --release -p terrane-app</code>. Not in 0.4.0 yet: road or river carving, mesh objects, prompt tools and EXR/TIFF. All render, preview and snapshot timings are software Vulkan (llvmpipe), with no hardware GPU timing. macOS and Windows binaries were built by CI but never executed and are not code-signed; editor window behaviour was verified only by the CI Xvfb smoke test and offscreen snapshots.</p>
       <div class="btn-row" style="margin-top:18px">
-        <a class="btn btn-terrane" href="./index.html#download">Download v0.3.0</a>
+        <a class="btn btn-terrane" href="./index.html#download">Download v0.4.0</a>
         <a class="btn btn-secondary" href="./compare.html">Compare the gap <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-right"></use></svg></a>
       </div>
     </div>
@@ -118,8 +118,8 @@
 
   <section class="sec tt-feature-hero" aria-label="Real Terrane editor render">
     <div class="oe2-hero-shot">
-      <img src="./assets/showcase/editor-splat.webp" width="1440" height="900" alt="Real Terrane v0.3.0 editor render: the desktop editor window in splat view with the MASKS / SPLATS panel and a splat-weighted terrain viewport." fetchpriority="high" decoding="async">
-      <div class="oe2-hero-shot-bar"><b>editor-splat.png - real output: terrane-app --snapshot --view splat on the default project</b><span>1440 x 900 - software Vulkan (llvmpipe) - v0.3.0</span></div>
+      <img src="./assets/showcase/editor-texture.webp" width="1440" height="900" alt="Real Terrane v0.4.0 editor render: the desktop editor window in Texture view with the COLOUR / TEXTURE panel and a textured terrain viewport." fetchpriority="high" decoding="async">
+      <div class="oe2-hero-shot-bar"><b>editor-texture.png - real output: terrane-app --snapshot --view texture --open on a textured project</b><span>1440 x 900 - software Vulkan (llvmpipe) - v0.4.0</span></div>
     </div>
   </section>
 
@@ -127,7 +127,7 @@
     <div class="oe2-section-head">
       <div>
         <span class="label">01 - Interactive editor</span>
-        <h2 id="editor-title">One native window. Viewport, graph and a MASKS / SPLATS panel.</h2>
+        <h2 id="editor-title">One native window. Viewport, graph and a COLOUR / TEXTURE panel.</h2>
       </div>
       <p><code>terrane-app</code> is a native winit 0.30 + wgpu 0.20 desktop window with a custom immediate-mode Meridian UI: dark panels, a built-in 5x7 bitmap font and drawn icons. The default window is <b>1440 x 900</b>; the minimum is <b>960 x 640</b>, with no overlapping panels. <b>The editor is not in the prebuilt release archives.</b> The archives keep the 0.1.0 layout with <code>terrane</code> and <code>terrane-mcp</code>; build the editor from source with <code>cargo build --release -p terrane-app</code>.</p>
     </div>
@@ -135,42 +135,242 @@
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
           <span class="label">Layout</span>
-          <h3>Top bar, left panel, viewport with MASKS / SPLATS panel, right graph panel</h3>
-          <p>A 48 px top bar with New, Open, Save, Clear, Undo, Redo, Shade and Eval. The left tool and parameter panel is up to 292 px; the right node graph panel is up to 420 px and takes a wider fraction on narrow windows. The nine-node default graph fits the canvas at 960 x 640.</p>
+          <h3>Top bar, left panel, viewport with MASKS / SPLATS and COLOUR / TEXTURE panels, right graph panel</h3>
+          <p>A 48 px top bar with New, Open, Save, Clear, Undo, Redo, Shade and Eval. The left tool and parameter panel is up to 292 px; the right node graph panel is up to 420 px and takes a wider fraction on narrow windows. The default nine-node graph fits the canvas at 960 x 640.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-camera"></use></svg></span>
           <span class="label">Viewport and views</span>
-          <h3>Orbit camera, tools 1 to 7, Terrain/Mask/Splat views (key V)</h3>
-          <p>Orbit with the Orbit tool (key 1), right-drag pan with Shift, and wheel zoom. With any brush tool, left-drag paints and right-drag orbits. Tools are Orbit, Raise, Lower, Smooth, Flatten, Mask and Splat (keys 1 to 7). V cycles Terrain, Mask and Splat views; mask view shades the active mask as grayscale albedo and splat view shades weighted material preview colours. Both overlay views hide water. R resets the camera and M switches clay or colour shading.</p>
+          <h3>Orbit camera, tools 1 to 7, Terrain/Mask/Splat/Texture views (key V)</h3>
+          <p>Orbit with the Orbit tool (key 1), right-drag pan with Shift, and wheel zoom. With any brush tool, left-drag paints and right-drag orbits. Tools are Orbit, Raise, Lower, Smooth, Flatten, Mask and Splat (keys 1 to 7). V cycles Terrain, Mask, Splat and Texture views: mask view shades the active mask as grayscale albedo, splat view shades weighted material preview colours, and the new Texture view shows the baked albedo colour map. Overlay views hide water. R resets the camera and M switches clay or colour shading.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-image"></use></svg></span>
+          <span class="label">Colour and texture panel</span>
+          <h3>Add, cycle, blend, opacity, enable, remove, texture layer, roughness</h3>
+          <p>The new <code>COLOUR / TEXTURE</code> panel adds a colour layer (cycling a palette), cycles the active layer, cycles its blend mode, adjusts opacity and roughness base, toggles and removes the active layer, and adds a texture layer from the stored albedo textures (cycling a layer's texture). Edits are stored in the project, included in undo snapshots and in the save. Terrain and Shaded views use the baked material channels when the project has them. The editor has no PNG file picker: import textures with <code>terrane texture import</code> or MCP first, then open the project.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-workflow"></use></svg></span>
           <span class="label">Masks, splats and history</span>
-          <h3>Editable masks and splats with undo; 32-step history</h3>
-          <p>The <code>MASKS / SPLATS</code> panel cycles view, active mask and active material; assigns the active material from the active mask; creates noise or height masks; inverts or blurs a mask; and adds mask generator or mask operation nodes. Mask and splat edits are stored in the project and included in undo snapshots. Undo is Ctrl+Z; redo is Ctrl+Shift+Z or Ctrl+Y. Clear fills the active heightfield with 0.5 and clears maps. Open and Save use a path text prompt, not a native file dialog.</p>
+          <h3>Editable masks, splats and colour layers with undo; 32-step history</h3>
+          <p>The <code>MASKS / SPLATS</code> panel cycles view, active mask and active material; assigns the active material from the active mask; creates noise or height masks; inverts or blurs a mask; and adds mask generator or mask operation nodes. Mask, splat and colour/texture edits are stored in the project and included in undo snapshots. Undo is Ctrl+Z; redo is Ctrl+Shift+Z or Ctrl+Y. Clear fills the active heightfield with 0.5 and clears maps. Open and Save use a path text prompt, not a native file dialog.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-terminal"></use></svg></span>
           <span class="label">Headless modes</span>
           <h3>--snapshot, --bench-preview, --smoke</h3>
-          <p><code>--snapshot out.png --width 1440 --height 900 --backend vulkan</code> renders the whole UI offscreen, with no display, and produced the editor images on this page. Add <code>--view terrain|mask|splat</code>, <code>--mask-name NAME</code>, <code>--material NAME</code> and <code>--tool mask|splat</code> to choose the state. <code>--bench-preview</code> measures the preview path plus mask and splat painting. <code>--smoke --frames 3</code> opens the real window under Xvfb, renders frames, tests a brush dab and undo, and prints JSON. <code>terrane-app --version</code> prints <code>terrane-app 0.3.0</code>.</p>
+          <p><code>--snapshot out.png --width 1440 --height 900 --backend vulkan</code> renders the whole UI offscreen, with no display, and produced the editor images on this page. Add <code>--view terrain|mask|splat|texture</code>, <code>--colour-layer NAME</code>, <code>--mask-name NAME</code>, <code>--material NAME</code>, <code>--tool mask|splat</code> and <code>--open project.terrane</code> to choose the state. <code>--bench-preview</code> measures the preview path plus mask and splat painting. <code>--smoke --frames 3</code> opens the real window under Xvfb, renders frames, tests a brush dab and undo, and prints JSON. <code>terrane-app --version</code> prints <code>terrane-app 0.4.0</code>.</p>
         </div>
       </div>
       <div class="tt-pair" style="margin-top:16px">
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/editor-mask.webp" width="1440" height="900" alt="Real Terrane v0.3.0 editor render in mask view with the active mask shown on the terrain." loading="lazy" decoding="async">
-            <div class="mu-shot-bar"><b>editor-mask.png - editor in mask view</b><span>1440 x 900 - terrane-app snapshot - llvmpipe</span></div>
+            <img src="./assets/showcase/editor-texture.webp" width="1440" height="900" alt="Real Terrane v0.4.0 editor render: Texture view of a textured terrain with the COLOUR / TEXTURE panel open." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>editor-texture.png - editor in Texture view</b><span>1440 x 900 - terrane-app snapshot - llvmpipe</span></div>
           </div>
-          <figcaption>Mask view shows the active mask as grayscale over the terrain. The default project has three masks: <code>highlands</code>, <code>slope</code> and <code>valley</code>.</figcaption>
+          <figcaption>The Texture view shows the baked albedo colour map on the terrain. The <code>COLOUR / TEXTURE</code> panel below the <code>MASKS / SPLATS</code> panel edits the layer stack and roughness. This snapshot was taken on a 1024 x 1024 project with a two-node graph and imported textures.</figcaption>
         </figure>
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/editor-min.webp" width="960" height="640" alt="Real Terrane v0.3.0 editor render at the 960 x 640 minimum window size." loading="lazy" decoding="async">
-            <div class="mu-shot-bar"><b>editor-min.png - editor at the 960x640 minimum</b><span>960 x 640 - terrane-app snapshot - llvmpipe</span></div>
+            <img src="./assets/showcase/editor-textured.webp" width="1440" height="900" alt="Real Terrane v0.4.0 editor render: Terrain view of a textured terrain with baked material channels and the COLOUR / TEXTURE panel." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>editor-textured.png - editor in Terrain view with material channels</b><span>1440 x 900 - terrane-app snapshot - llvmpipe</span></div>
           </div>
-          <figcaption>The minimum window size is 960 x 640, with no overlapping panels. Graph nodes have fixed parameter rows and no scrolling, so long lists show the rows that fit above the status line. The MASKS / SPLATS panel is mouse-only for cycling and actions.</figcaption>
+          <figcaption>Terrain and Shaded views use the baked albedo, roughness and normal channels when the project has them. Here the source layer is <code>snow</code>; the panel shows <code>rough 0.55</code> and the layer count. Projects without material data render exactly as before.</figcaption>
+        </figure>
+      </div>
+  </section>
+
+  <section class="sec" id="albedo" aria-labelledby="albedo-title">
+    <div class="oe2-section-head">
+      <div>
+        <span class="label">02 - Albedo layer stack</span>
+        <h2 id="albedo-title">Six layer kinds. Five blend modes. Cells bake independently.</h2>
+      </div>
+      <p>An albedo stack is an ordered list of colour layers stored in the project, bottom to top. Every layer is evaluated per cell, and each cell depends only on the heightfield, masks, splat map, textures and layer settings, so the bake is deterministic for any thread count. Albedo and material channels live in <code>terrane-core::albedo</code> and are shared by the editor, CLI, batch and MCP.</p>
+    </div>
+      <div class="mu-points">
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
+          <span class="label">6 layer kinds</span>
+          <h3>colour, slope, height, noise, splat_mask, texture</h3>
+          <p><b>colour</b>: one RGB colour, coverage 1. <b>slope</b>: coverage <code>clamp((slope_deg - min_deg) / (max_deg - min_deg), 0, 1)</code> with <code>0 &lt;= min_deg &lt; max_deg &lt;= 90</code> (defaults 0 and 60). <b>height</b>: coverage <code>clamp((h - low) / (high - low), 0, 1)</code> with <code>low &lt; high</code> (defaults 0 and 1). <b>noise</b>: colour <code>mix(color_a, color_b, 0.5 + 0.5 * fbm2(...))</code>, coverage 1, with seed, frequency, octaves, lacunarity and gain. <b>splat_mask</b>: one splat material's weight times a colour (the material must exist in the splat map). <b>texture</b>: sampled RGB from a stored albedo texture, coverage 1.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-sparkles"></use></svg></span>
+          <span class="label">Opacity, blend modes and layer masks</span>
+          <h3>normal, multiply, add, screen, overlay; mask layer or splat weight; enable flag</h3>
+          <p>Each layer has <code>opacity</code> in 0 to 1 (default 1), <code>blend</code> in normal, multiply, add, screen, overlay (default normal), an optional <code>mask</code> that is either a stored mask layer or a splat material weight, and an <code>enabled</code> flag (default true; disabled layers are kept but skipped in bakes). The layer alpha is <code>opacity * coverage * layer_mask_value</code> (layer mask defaults to 1). Normal replaces the destination; multiply, add, screen and overlay blend with the destination, then the result mixes linearly by alpha and clamps to 0 to 1.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-image"></use></svg></span>
+          <span class="label">Base colour beneath the stack</span>
+          <h3>Normalised splat preview colours, or a neutral grey</h3>
+          <p>Before layers are applied, the base colour is the normalised splat material preview colours when a splat map exists, otherwise <code>(0.55, 0.53, 0.50)</code>. So a project with splat maps and no albedo layers still shows its material preview; a project with no albedo layers and no splat map bakes a flat base.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span>
+          <span class="label">Deterministic and validated</span>
+          <h3>Cells are independent; invalid layers are rejected before save</h3>
+          <p>The stack is computed in parallel with rayon and gives identical output for any thread count. Validation checks names, opacity and strength ranges, slope and height bounds, noise octaves (1 to 24), lacunarity above 1, gain in 0 to 1, and that every referenced mask, splat material and texture exists and has the right kind. <code>terrane albedo layer --name NAME</code> with an existing name replaces the layer in place.</p>
+        </div>
+      </div>
+      <div class="tt-pair" style="margin-top:16px">
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/bake-colour.webp" width="1024" height="1024" alt="Real Terrane v0.4.0 output: the baked albedo colour map of a mountain terrain with grass, rock and snow." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>bake-colour.png - baked albedo colour map</b><span>1024 x 1024 - terrane bake - PNG8 RGB</span></div>
+          </div>
+          <figcaption>The baked albedo map at grid resolution: snow on high ground, rock on steep slopes and grass on lower ground from the six-layer stack, with the noise and texture layers over it.</figcaption>
+        </figure>
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/splat-terrain.webp" width="1440" height="900" alt="Real Terrane v0.4.0 render: the terrain shaded with the four-material splat map." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>splat-terrain.png - splat-weighted 3D terrain</b><span>1440 x 900 - terrane-app snapshot - llvmpipe</span></div>
+          </div>
+          <figcaption>Splat weights still act as the base for albedo layers and can mask any layer. This earlier render uses the four-material splat map without albedo or texture data.</figcaption>
+        </figure>
+      </div>
+      <div class="mu-note"><b>Commands:</b> <code>terrane albedo layer</code> adds, replaces or removes a layer, <code>terrane albedo list</code> lists the stack and channel settings, and <code>terrane albedo clear [--all]</code> empties the stack. Batch jobs accept <code>albedo</code> actions <code>layer</code>, <code>list</code>, <code>roughness</code>, <code>normal</code> and <code>clear</code>. <a href="https://github.com/opencodepers/terrane/blob/v0.4.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md section 2.4 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+  </section>
+
+  <section class="sec" id="textures" aria-labelledby="textures-title">
+    <div class="oe2-section-head">
+      <div>
+        <span class="label">03 - PNG textures</span>
+        <h2 id="textures-title">Import once. Store RGBA8. Sample with tiling, rotation and triplanar.</h2>
+      </div>
+      <p>Textures are PNG images imported into the project as RGBA8 and stored in the <code>.terrane</code> file, so no external file is needed later. Each texture has a unique name and a kind: <code>albedo</code>, <code>roughness</code> or <code>normal</code>. Texture layers and material channels reference textures by name.</p>
+    </div>
+      <div class="mu-points">
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-image"></use></svg></span>
+          <span class="label">Import as RGBA8</span>
+          <h3>gray, RGB, RGBA and palette PNGs; 8 or 16 bit; 6 to 16384 px per side</h3>
+          <p><code>terrane texture import --in project.terrane ground.png --name ground --kind albedo --json</code> decodes the PNG once and stores raw RGBA8 pixels in the project. 16-bit PNGs use the high byte. Kinds are <code>albedo</code>, <code>roughness</code> and <code>normal</code> (default albedo). A duplicate name is an error unless <code>--replace</code> is given. Names cannot contain a colon. <code>terrane texture list</code> shows name, kind, width and height.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-camera"></use></svg></span>
+          <span class="label">Mapping</span>
+          <h3>tiling, scale, rotation_deg, planar or triplanar</h3>
+          <p>Frequency is <code>tiling * scale</code>. Coordinates are <code>u = x / (width - 1)</code>, <code>v = y / (height - 1)</code>, rotated by <code>rotation_deg</code> about (0.5, 0.5). Sampling is bilinear with repeat wrapping across tile edges and clamp within a texel. Planar projection samples <code>(u, v)</code>; triplanar blends the top projection with two side projections using <code>1 - y_norm</code> vertically, where <code>y_norm = h * height_scale_m / world_size_m</code>, weighted by <code>|n|^4</code> of the cell normal from central height differences (top weight is <code>|n_y|^4</code>). <code>--planar</code> disables triplanar.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-box"></use></svg></span>
+          <span class="label">Stored uncompressed in the project</span>
+          <h3>Three 1024 x 1024 textures make a 1024 project roughly 55 MB</h3>
+          <p>Textures are stored at their imported PNG size as raw RGBA8 pixels after the float channels in the <code>.terrane</code> v4 payload, in header order. They are not compressed. The benchmark project with three 1024 x 1024 textures is 55,576,268 bytes on disk, which is why saving it is slower than a project with no textures.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-download"></use></svg></span>
+          <span class="label">Measured import on the named VM</span>
+          <h3>162 / 175 / 166 ms</h3>
+          <p>On Freebuff cloud VM host tl9amwnysw: 2 vCPU AMD Ryzen 7 3800X, 3.8 GiB RAM, Linux 7.0.0 x86_64, no display, no GPU, software Vulkan llvmpipe LLVM 20.1.2, single runs, 1024 x 1024: import albedo texture 162 ms, import roughness texture 175 ms, 512 x 512 albedo texture 166 ms. Each row includes loading the project and saving it again. Single runs. Texture import at 2048 or larger was not measured.</p>
+        </div>
+      </div>
+      <div class="mu-note"><b>Plain limits:</b> 0.4.0 has no normal-map generator. Roughness and normal textures are imported PNGs you supply. Triplanar is a weighted normal blend between three projections, not a full tangent-space normal reconstruction. The editor has no PNG file picker: import with <code>terrane texture import</code> or <code>terrane_texture_import</code>, then open the project. <a href="https://github.com/opencodepers/terrane/blob/v0.4.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md section 2.4 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+  </section>
+
+  <section class="sec" id="channels" aria-labelledby="channels-title">
+    <div class="oe2-section-head">
+      <div>
+        <span class="label">04 - Material channels</span>
+        <h2 id="channels-title">Albedo, roughness and normal baked at grid resolution and blended in the renderer.</h2>
+      </div>
+      <p>Baking turns the albedo stack and two channel settings into three grid-resolution maps: albedo RGB8, roughness float32 and normal RGB8. The offscreen renderer and the editor's live terrain shader blend them. A project with no albedo layers, no splat map and default channel settings renders exactly as before.</p>
+    </div>
+      <div class="mu-points">
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-sparkles"></use></svg></span>
+          <span class="label">Roughness channel</span>
+          <h3>base 0.55, optional roughness texture, strength 0.5</h3>
+          <p><code>roughness</code> is <code>{base (0.55), texture?: TextureRef, strength (0.5)}</code>. The texture must be a <code>roughness</code> texture and strength is 0 to 4. The result is <code>clamp(base + (luma(sample) - 0.5) * strength, 0, 1)</code> with <code>luma = 0.2126 r + 0.7152 g + 0.0722 b</code>. Command: <code>terrane albedo roughness --in ... --base 0.55 --texture rough --strength 0.6</code>, with <code>--clear-texture</code> to remove the texture.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
+          <span class="label">Normal channel</span>
+          <h3>optional normal texture, strength 1.0</h3>
+          <p><code>normal</code> is <code>{texture?: TextureRef, strength (1.0)}</code>. The texture must be a <code>normal</code> texture and strength is 0 to 4. Each channel is <code>clamp(0.5 + (sample - 0.5) * strength, 0, 1)</code>; with no texture the map is flat (128, 128, 255). Command: <code>terrane albedo normal --in ... --texture normal --strength 1.2</code>, with <code>--clear-texture</code> to remove the texture.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-image"></use></svg></span>
+          <span class="label">How the renderer uses them</span>
+          <h3>Albedo as surface colour, roughness on specular, normal on shading normal</h3>
+          <p>Baked albedo is the surface colour in colour mode. Roughness scales specular strength and power. The normal map perturbs the shading normal; 0.5 is neutral and leaves it unchanged. The editor's Terrain and Shaded views use the same channels when the project has them. <code>terrane render --json</code> adds <code>material: true</code> when baked channels were passed to the renderer.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-download"></use></svg></span>
+          <span class="label">Measured on the named VM</span>
+          <h3>Roughness 222 ms, normal 197 ms, material render 1,390 ms</h3>
+          <p>On Freebuff cloud VM host tl9amwnysw: 2 vCPU AMD Ryzen 7 3800X, 3.8 GiB RAM, Linux 7.0.0 x86_64, no display, no GPU, software Vulkan llvmpipe LLVM 20.1.2, single runs: set roughness with a roughness texture 222 ms (includes save); set the normal channel 197 ms; <code>render --mode colour</code> at 1280 x 800 with baked albedo, roughness and normal 1,390 ms wall, JSON elapsed 947.42 ms, <code>material: true</code>, adapter llvmpipe. The material render wall time includes the bake and PNG write. Normal-map shading with an imported normal texture and triplanar versus planar speed were not measured separately.</p>
+        </div>
+      </div>
+      <div class="tt-pair" style="margin-top:16px">
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/textured-terrain.webp" width="1440" height="900" alt="Real Terrane v0.4.0 render: textured alpine terrain with baked albedo, roughness and normal channels applied." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>textured-terrain.png - textured alpine terrain</b><span>1440 x 900 - terrane render - llvmpipe</span></div>
+          </div>
+          <figcaption>Colour render with baked material channels: snow, rock and grass colours come from the albedo stack and imported PNG textures, with roughness and normal feeding the shading.</figcaption>
+        </figure>
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/textured-closeup.webp" width="1280" height="800" alt="Real Terrane v0.4.0 render: close-up of textured mountain terrain with snow, rock and grass material channels." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>textured-closeup.png - textured close-up</b><span>1280 x 800 - terrane render - llvmpipe</span></div>
+          </div>
+          <figcaption>A close-up of the same textured terrain, showing the sampled texture detail on the slopes and the shading response.</figcaption>
+        </figure>
+      </div>
+  </section>
+
+  <section class="sec" id="bake" aria-labelledby="bake-title">
+    <div class="oe2-section-head">
+      <div>
+        <span class="label">05 - Colour-map bake</span>
+        <h2 id="bake-title">Bake once. Same bytes every time. Export albedo, roughness and normal.</h2>
+      </div>
+      <p><code>bake_color(heightfield, masks, splat, textures, config)</code> returns <code>BakedColor { width, height, albedo: RGB8, roughness: f32, normal: RGB8 }</code> at grid resolution. Every cell is independent and runs in parallel with rayon, so bakes are byte-identical for any thread count. The same pipeline is available from the CLI, batch jobs and MCP.</p>
+    </div>
+      <div class="mu-points">
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-terminal"></use></svg></span>
+          <span class="label">The bake command</span>
+          <h3>terrane bake --in ... --out colour.png [--roughness ...] [--normal ...]</h3>
+          <p><code>terrane bake</code> writes the albedo colour map to <code>--out</code> as an 8-bit RGB PNG. Optional <code>--roughness</code> writes an 8-bit grayscale PNG and <code>--normal</code> writes an 8-bit RGB tangent-space normal map. JSON reports <code>input</code>, <code>output</code>, <code>width</code>, <code>height</code>, <code>albedo</code>, <code>roughness</code> (path or null), <code>normal</code> (path or null), <code>layers</code>, <code>bytes</code> and <code>elapsed_ms</code>. The project file is not modified.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-image"></use></svg></span>
+          <span class="label">Albedo map in maps and export</span>
+          <h3>maps --maps albedo and export --format png8 --map albedo</h3>
+          <p>The colour map is also available through the existing paths: <code>terrane maps --maps albedo</code> (aliases <code>baked</code> and <code>material</code>) writes <code>albedo.png</code>, and default <code>maps</code> includes it when the project has albedo layers or a splat map, so map counts stay the same for projects without them. <code>terrane export --format png8 --map albedo</code> writes the same baked colour map.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-workflow"></use></svg></span>
+          <span class="label">Batch and MCP</span>
+          <h3>Top-level bake jobs; terrane_bake tool</h3>
+          <p>Batch plans accept top-level <code>bake</code> jobs with <code>in</code>, <code>out</code> and optional <code>roughness</code> and <code>normal</code>. MCP exposes <code>terrane_bake</code> with the same paths and result fields.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span>
+          <span class="label">Deterministic output</span>
+          <h3>Two bakes produced identical albedo PNG bytes</h3>
+          <p>On the benchmark project (1024 x 1024, six-layer stack, three textures) two separate bakes gave byte-identical albedo PNGs (<code>cmp</code>). Each value is a single run on Freebuff cloud VM host tl9amwnysw: 2 vCPU AMD Ryzen 7 3800X, 3.8 GiB RAM, Linux 7.0.0 x86_64, no display, no GPU, software Vulkan llvmpipe LLVM 20.1.2, single runs: bake albedo plus roughness plus normal 781 ms (albedo 1,144,304 B, roughness 686,549 B, normal 5,202 B; JSON elapsed 774.83 ms); bake albedo only 753 ms; <code>maps --maps albedo</code> 730 ms; <code>info</code> load of the 55,576,268-byte project 113 ms.</p>
+        </div>
+      </div>
+      <div class="tt-pair" style="margin-top:16px">
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/bake-colour.webp" width="1024" height="1024" alt="Real Terrane v0.4.0 output: baked albedo colour map written by terrane bake." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>bake-colour.png - baked albedo map</b><span>1024 x 1024 - terrane bake - PNG8 RGB</span></div>
+          </div>
+          <figcaption>The albedo output at grid resolution, grass on the lower slopes, rock on steep faces and snow on high ground, with texture and noise layers over the base.</figcaption>
+        </figure>
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/bake-roughness.webp" width="1024" height="1024" alt="Real Terrane v0.4.0 output: baked roughness map written by terrane bake." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>bake-roughness.png - baked roughness map</b><span>1024 x 1024 - terrane bake - PNG8 grey</span></div>
+          </div>
+          <figcaption>The roughness channel at grid resolution: <code>base + (luma(sample) - 0.5) * strength</code> from the roughness texture, written as 8-bit grayscale.</figcaption>
         </figure>
       </div>
   </section>
@@ -178,10 +378,10 @@
   <section class="sec" id="masks" aria-labelledby="masks-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">02 - Mask layers</span>
+        <span class="label">06 - Mask layers</span>
         <h2 id="masks-title">Seven generators. Six operations. Stored in the project.</h2>
       </div>
-      <p>A mask layer is a named float32 grid in 0 to 1 stored in the project and the editor. Masks are editable project data: they are saved and loaded, not recomputed. Mask work lives in <code>terrane-core::mask</code> and in the node graph, and is shared by the editor, CLI, batch and MCP.</p>
+      <p>A mask layer is a named float32 grid in 0 to 1 stored in the project and the editor. Masks are editable project data: they are saved and loaded, not recomputed. Mask work lives in <code>terrane-core::mask</code> and in the node graph, and is shared by the editor, CLI, batch and MCP. Albedo layers can use any mask as a layer mask.</p>
     </div>
       <div class="mu-points">
         <div class="mu-point">
@@ -206,43 +406,43 @@
       <div class="tt-four" style="margin-top:16px">
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/mask-slope.webp" width="1024" height="1024" alt="Real Terrane v0.3.0 output: an 8-bit grayscale slope mask." loading="lazy" decoding="async">
+            <img src="./assets/showcase/mask-slope.webp" width="1024" height="1024" alt="Real Terrane v0.4.0 output: an 8-bit grayscale slope mask." loading="lazy" decoding="async">
             <div class="mu-shot-bar"><b>mask-slope.png - slope mask</b><span>1024 x 1024 - terrane mask export - PNG8</span></div>
           </div>
           <figcaption>An 8-bit grayscale slope mask exported from the project with <code>terrane mask export</code>.</figcaption>
         </figure>
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/mask-wetness.webp" width="1024" height="1024" alt="Real Terrane v0.3.0 output: an 8-bit grayscale wetness mask." loading="lazy" decoding="async">
+            <img src="./assets/showcase/mask-wetness.webp" width="1024" height="1024" alt="Real Terrane v0.4.0 output: an 8-bit grayscale wetness mask." loading="lazy" decoding="async">
             <div class="mu-shot-bar"><b>mask-wetness.png - wetness mask</b><span>1024 x 1024 - terrane mask export - PNG8</span></div>
           </div>
           <figcaption>A wetness mask built from the stored wetness map, exported as 8-bit grayscale PNG.</figcaption>
         </figure>
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/mask-snowline.webp" width="1024" height="1024" alt="Real Terrane v0.3.0 output: an 8-bit grayscale height mask of high ground." loading="lazy" decoding="async">
+            <img src="./assets/showcase/mask-snowline.webp" width="1024" height="1024" alt="Real Terrane v0.4.0 output: an 8-bit grayscale height mask of high ground." loading="lazy" decoding="async">
             <div class="mu-shot-bar"><b>mask-snowline.png - snowline height mask</b><span>1024 x 1024 - terrane mask export - PNG8</span></div>
           </div>
           <figcaption>A height mask that isolates high ground, exported as 8-bit grayscale PNG.</figcaption>
         </figure>
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/mask-flow.webp" width="1024" height="1024" alt="Real Terrane v0.3.0 output: an 8-bit grayscale flow accumulation mask." loading="lazy" decoding="async">
+            <img src="./assets/showcase/mask-flow.webp" width="1024" height="1024" alt="Real Terrane v0.4.0 output: an 8-bit grayscale flow accumulation mask." loading="lazy" decoding="async">
             <div class="mu-shot-bar"><b>mask-flow.png - flow mask</b><span>1024 x 1024 - terrane mask export - PNG8</span></div>
           </div>
           <figcaption>A flow mask built from the stored erosion flow map, exported as 8-bit grayscale PNG.</figcaption>
         </figure>
       </div>
-      <div class="mu-note"><b>Mask inputs:</b> a mask input on a generator blends as <code>0.5 + (h - 0.5) * m</code>; on an operation it blends as <code>before + (after - before) * m</code>; in hydraulic erosion it multiplies erosion and deposition per cell while flow still records everywhere; in thermal erosion it multiplies the relaxation delta per cell. Mask 0 leaves heights unchanged and mask 1 matches the unmasked run. Graph port type <code>mask_field</code> carries a full grid mask. <a href="https://github.com/opencodepers/terrane/blob/v0.3.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md section 2.3 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note"><b>Mask inputs:</b> a mask input on a generator blends as <code>0.5 + (h - 0.5) * m</code>; on an operation it blends as <code>before + (after - before) * m</code>; in hydraulic erosion it multiplies erosion and deposition per cell while flow still records everywhere; in thermal erosion it multiplies the relaxation delta per cell. Mask 0 leaves heights unchanged and mask 1 matches the unmasked run. Graph port type <code>mask_field</code> carries a full grid mask. In an albedo layer, a mask scales the layer alpha. <a href="https://github.com/opencodepers/terrane/blob/v0.4.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md section 2.3 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
   </section>
 
   <section class="sec" id="splats" aria-labelledby="splats-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">03 - Splat maps</span>
-        <h2 id="splats-title">Per-cell material weights. One 8-bit PNG per material.</h2>
+        <span class="label">07 - Splat maps</span>
+        <h2 id="splats-title">Per-cell material weights. The base for colour layers and the 8-bit PNG export.</h2>
       </div>
-      <p>A splat map holds per-material float32 weight planes, normalised so each cell sums to 1 (empty cells go to material 0). Assign weights from a stored mask or a constant, paint weights with a soft dab, and export each material as an 8-bit grayscale PNG plus a combined 8-bit RGB preview through <code>terrane splat export</code>.</p>
+      <p>A splat map holds per-material float32 weight planes, normalised so each cell sums to 1 (empty cells go to material 0). Assign weights from a stored mask or a constant, paint weights with a soft dab, and export each material as an 8-bit grayscale PNG plus a combined 8-bit RGB preview through <code>terrane splat export</code>. Splat weights are also the base colour under an albedo stack and can mask any albedo layer.</p>
     </div>
       <div class="mu-points">
         <div class="mu-point">
@@ -267,24 +467,24 @@
       <div class="tt-three" style="margin-top:16px">
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/splat-terrain.webp" width="1440" height="900" alt="Real Terrane v0.3.0 render: the terrain shaded with the four-material splat map." loading="lazy" decoding="async">
-            <div class="mu-shot-bar"><b>splat-terrain.png - splat-weighted 3D terrain</b><span>1440 x 900 - terrane-app snapshot - llvmpipe</span></div>
+            <img src="./assets/showcase/splat-preview.webp" width="1024" height="1024" alt="Real Terrane v0.4.0 output: the combined RGB splat preview." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>splat-preview.png - combined splat preview</b><span>1024 x 1024 - terrane splat export - PNG8</span></div>
           </div>
-          <figcaption>The terrain shaded with the four-material splat map.</figcaption>
+          <figcaption>The combined RGB splat preview: a weighted sum of the fixed material palette.</figcaption>
         </figure>
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/splat-rock.webp" width="1024" height="1024" alt="Real Terrane v0.3.0 output: the 8-bit grayscale rock splat plane." loading="lazy" decoding="async">
+            <img src="./assets/showcase/splat-rock.webp" width="1024" height="1024" alt="Real Terrane v0.4.0 output: the 8-bit grayscale rock splat plane." loading="lazy" decoding="async">
             <div class="mu-shot-bar"><b>splat-rock.png - rock material plane</b><span>1024 x 1024 - terrane splat export - PNG8</span></div>
           </div>
           <figcaption>The rock weight plane, assigned from the slope mask.</figcaption>
         </figure>
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/splat-preview.webp" width="1024" height="1024" alt="Real Terrane v0.3.0 output: the combined RGB splat preview." loading="lazy" decoding="async">
-            <div class="mu-shot-bar"><b>splat-preview.png - combined splat preview</b><span>1024 x 1024 - terrane splat export - PNG8</span></div>
+            <img src="./assets/showcase/splat-snow.webp" width="1024" height="1024" alt="Real Terrane v0.4.0 output: the 8-bit grayscale snow splat plane." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>splat-snow.png - snow material plane</b><span>1024 x 1024 - terrane splat export - PNG8</span></div>
           </div>
-          <figcaption>The combined RGB splat preview: a weighted sum of the fixed material palette.</figcaption>
+          <figcaption>The snow weight plane, assigned from the snowline height mask.</figcaption>
         </figure>
       </div>
   </section>
@@ -292,17 +492,17 @@
   <section class="sec" id="brushes" aria-labelledby="brushes-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">04 - Node graph and brushes</span>
+        <span class="label">08 - Node graph and brushes</span>
         <h2 id="brushes-title">Typed ports. One evaluator. Undoable brushes.</h2>
       </div>
-      <p>The node graph and the brush tools both live in <code>terrane-core</code>, so the editor, CLI and MCP share the same deterministic code. The graph is stored in the <code>.terrane</code> v3 header and evaluated by <code>terrane_core::graph::NodeGraph::run</code>. Brushes are applied by <code>terrane_core::brush::apply_brush</code>.</p>
+      <p>The node graph and the brush tools both live in <code>terrane-core</code>, so the editor, CLI and MCP share the same deterministic code. The graph is stored in the <code>.terrane</code> v4 header and evaluated by <code>terrane_core::graph::NodeGraph::run</code>. Brushes are applied by <code>terrane_core::brush::apply_brush</code>.</p>
     </div>
       <div class="mu-points">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-workflow"></use></svg></span>
           <span class="label">Node kinds and typed ports</span>
           <h3>Generator, scalar, mask, operation, erosion, thermal, mask_generator, mask_operation, output</h3>
-          <p>Port types are <code>heightfield</code>, <code>scalar</code>, <code>mask</code> and <code>mask_field</code>, drawn as typed port dots with bezier links. New in 0.3.0: <b>mask_generator</b> (slope, height, curvature, flow, wetness, noise, painted) and <b>mask_operation</b> (combine, invert, blur, erode, dilate, levels) nodes, and an optional <code>mask</code> input on generator, operation, erosion and thermal nodes. The graph schema version stays <code>1</code> because all 0.2.0 graphs remain valid.</p>
+          <p>Port types are <code>heightfield</code>, <code>scalar</code>, <code>mask</code> and <code>mask_field</code>, drawn as typed port dots with bezier links. <b>mask_generator</b> (slope, height, curvature, flow, wetness, noise, painted) and <b>mask_operation</b> (combine, invert, blur, erode, dilate, levels) nodes were added in 0.3.0, as was an optional <code>mask</code> input on generator, operation, erosion and thermal nodes. The graph schema version stays <code>1</code> because all 0.2.0 and 0.3.0 graphs remain valid.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-terminal"></use></svg></span>
@@ -323,16 +523,16 @@
           <p>Terrain brushes use smoothstep falloff inside the brush ellipse with weight <code>falloff * strength</code>. Raise adds <code>weight * 0.25</code>; lower subtracts it; smooth moves toward the 3x3 neighbourhood average of the pre-stroke heights; flatten moves toward <code>target</code> (or the weighted mean under the brush when no target is given). Results clamp to 0 to 1. The Mask and Splat tools paint the active mask or material with the same dab falloff. One drag in the editor is one undo step; one CLI or MCP call is one dab.</p>
         </div>
       </div>
-      <div class="mu-note"><b>Default project:</b> the editor opens on a built-in nine-node alpine graph at 512 x 512: fBm and ridged generators, blend, curve, autolevel, a height mask limiting hydraulic erosion (30,000 droplets), thermal erosion (12 iterations, strata 9) and output. It carries masks <code>highlands</code>, <code>slope</code> and <code>valley</code> and a four-material splat map (<code>grass</code>, <code>rock</code>, <code>sand</code>, <code>snow</code>). Undo and redo cover graph edits, node moves, brush, mask and splat edits and Clear, capped at 32 snapshots. <a href="https://github.com/opencodepers/terrane/blob/v0.3.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md sections 2.1 to 2.3 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note"><b>Default project:</b> the editor opens on a built-in nine-node alpine graph at 512 x 512: fBm and ridged generators, blend, curve, autolevel, a height mask limiting hydraulic erosion (30,000 droplets), thermal erosion (12 iterations, strata 9) and output. It carries masks <code>highlands</code>, <code>slope</code> and <code>valley</code> and a four-material splat map (<code>grass</code>, <code>rock</code>, <code>sand</code>, <code>snow</code>). Undo and redo cover graph edits, node moves, brush, mask, splat and colour/texture edits and Clear, capped at 32 snapshots. <a href="https://github.com/opencodepers/terrane/blob/v0.4.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md sections 2.1 to 2.4 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
   </section>
 
   <section class="sec" id="heightfields" aria-labelledby="heightfields-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">05 - Heightfields and .terrane v3</span>
-        <h2 id="heightfields-title">Dense float32 grids. Masks and splat channels in the payload.</h2>
+        <span class="label">09 - Heightfields and .terrane v4</span>
+        <h2 id="heightfields-title">Dense float32 grids. Mask, splat and texture data in the payload.</h2>
       </div>
-      <p>A heightfield is a dense grid of float32 values clamped to 0 to 1, from 16 x 16 to 8192 x 8192, with deterministic seeds and metadata: name, world size in metres, height scale in metres, sea level in metres and seed. The <code>.terrane</code> v3 format keeps the v1 layout and adds optional <code>masks</code> and <code>splat</code> metadata plus float32 payload channels.</p>
+      <p>A heightfield is a dense grid of float32 values clamped to 0 to 1, from 16 x 16 to 8192 x 8192, with deterministic seeds and metadata: name, world size in metres, height scale in metres, sea level in metres and seed. The <code>.terrane</code> v4 format keeps the v1 layout and adds optional <code>textures</code> and <code>albedo</code> metadata in the JSON header, plus raw RGBA8 texture pixels after the float channels.</p>
     </div>
       <div class="mu-points">
         <div class="mu-point">
@@ -343,24 +543,24 @@
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-box"></use></svg></span>
-          <span class="label">.terrane v3 layout</span>
-          <h3>Same magic, header, payload and CRC32; mask:&lt;name&gt; and splat:&lt;material&gt; channels</h3>
-          <p>Magic <code>TERRANE</code> plus a NUL byte (8 bytes), <code>u32</code> format version (1, 2 or 3), <code>u32</code> header length, UTF-8 JSON header, float32 payload in channel order, then CRC32 over every byte from offset 0 to the end of the payload. Channels start with <code>height</code>, then all four erosion maps or none (<code>erosion</code>, <code>deposition</code>, <code>flow</code>, <code>wetness</code>), then <code>mask:&lt;name&gt;</code> channels in <code>masks</code> order, then <code>splat:&lt;material&gt;</code> channels in <code>splat.materials</code> order.</p>
+          <span class="label">.terrane v4 layout</span>
+          <h3>Header metadata plus float channels and raw RGBA8 texture bytes</h3>
+          <p>Magic <code>TERRANE</code> plus a NUL byte (8 bytes), <code>u32</code> format version (1, 2, 3 or 4), <code>u32</code> header length, UTF-8 JSON header, float32 payload in channel order, then each texture's raw RGBA8 bytes in header order, then CRC32 over every byte from offset 0 to the end of the payload. Channels start with <code>height</code>, then all four erosion maps or none (<code>erosion</code>, <code>deposition</code>, <code>flow</code>, <code>wetness</code>), then <code>mask:&lt;name&gt;</code> channels in <code>masks</code> order, then <code>splat:&lt;material&gt;</code> channels in <code>splat.materials</code> order. The header can add <code>textures</code> (name, kind, width, height) and <code>albedo</code> (layers, roughness, normal).</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span>
-          <span class="label">v1 and v2 still open</span>
-          <h3>Readers accept v1, v2 and v3; writers always write v3</h3>
-          <p>Version 1 and 2 files open unchanged (with no masks or splat) and are rewritten as v3 on the next save. The editor gives a v1 file a minimal fBm-to-output starter graph and says so in the status line. Version 4 and newer are rejected with a clear newer-version error; version 0 is rejected as older. Every writer in 0.3.0 writes v3.</p>
+          <span class="label">v1, v2 and v3 still open</span>
+          <h3>Readers accept v1 to v4; writers always write v4</h3>
+          <p>Version 1, 2 and 3 files open unchanged and are rewritten as v4 on the next save; a v3 file keeps its masks and splat planes and gains empty textures and albedo settings. The editor gives a v1 file a minimal fBm-to-output starter graph and says so in the status line. Version 5 and newer are rejected with a clear newer-version error; version 0 is rejected as older. Every writer in 0.4.0 writes v4.</p>
         </div>
       </div>
-      <div class="mu-note"><b>Errors on bad files:</b> bad magic, unknown version, header length that does not fit, invalid UTF-8 or JSON, missing, unknown or duplicate channels, bad size, wrong payload length, non-finite values, invalid metadata, invalid embedded graph, duplicate or malformed mask/splat names, missing or extra mask/splat channels, splat channels without <code>splat</code> metadata and CRC32 mismatch all return <code>TerraneError::Format</code> with a plain message. Loading or saving a file whose embedded graph fails validation returns an invalid-node-graph error and writes nothing. <a href="https://github.com/opencodepers/terrane/blob/v0.3.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note"><b>Errors on bad files:</b> bad magic, unknown version, header length that does not fit, invalid UTF-8 or JSON, missing, unknown or duplicate channels, bad size, wrong payload length, non-finite values, invalid metadata, invalid embedded graph, duplicate or malformed mask/splat/texture names, missing or extra mask/splat channels or texture bytes, splat channels without <code>splat</code> metadata, invalid albedo layers and CRC32 mismatch all return a format error with a plain message. Loading or saving a file whose embedded graph fails validation returns an invalid-node-graph error and writes nothing. <a href="https://github.com/opencodepers/terrane/blob/v0.4.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
   </section>
 
   <section class="sec" id="generators" aria-labelledby="generators-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">06 - Generators and operations</span>
+        <span class="label">10 - Generators and operations</span>
         <h2 id="generators-title">Seven generators. Ten operations. Typed graph inputs.</h2>
       </div>
       <p>Generators take the grid dimensions, the seed and parameters, and output a heightfield normalized to 0 to 1. Noise is gradient noise with a seeded hash, a specified number of octaves, lacunarity and gain. Parallel loops write disjoint cells and each cell depends only on its coordinates, seed and parameters, so output is bit-identical for every thread count.</p>
@@ -381,20 +581,20 @@
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-workflow"></use></svg></span>
           <span class="label">Graph port overrides and masks</span>
-          <h3>Scalar, mask and mask_field inputs; new gen --mask-png</h3>
-          <p>For <code>add</code> and <code>multiply</code>, the <code>scale</code> scalar and <code>layer</code> inputs override stored parameters. For <code>blend</code>, the <code>amount</code> mask and <code>layer</code> do the same; for <code>clamp</code>, the <code>min</code> and <code>max</code> masks; for <code>min</code> and <code>max</code>, the <code>layer</code>. New in 0.3.0: generator and operation nodes accept an optional <code>mask</code> (<code>mask_field</code>) input, and <code>terrane gen --mask-png PATH</code> blends the generated heights toward 0.5 with a grayscale mask PNG.</p>
+          <h3>Scalar, mask and mask_field inputs; gen --mask-png</h3>
+          <p>For <code>add</code> and <code>multiply</code>, the <code>scale</code> scalar and <code>layer</code> inputs override stored parameters. For <code>blend</code>, the <code>amount</code> mask and <code>layer</code> do the same; for <code>clamp</code>, the <code>min</code> and <code>max</code> masks; for <code>min</code> and <code>max</code>, the <code>layer</code>. Generator and operation nodes accept an optional <code>mask</code> (<code>mask_field</code>) input, and <code>terrane gen --mask-png PATH</code> blends the generated heights toward 0.5 with a grayscale mask PNG.</p>
         </div>
       </div>
-      <div class="mu-note"><b>Measured generation on the named VM</b> (Freebuff cloud VM host tl9amwnysw: 2 vCPU AMD Ryzen 7 3800X, 3.8 GiB RAM, Linux 7.0.0 x86_64, no display, no GPU, software Vulkan llvmpipe LLVM 20.1.2, single runs): earlier v0.1.0 table on the same VM - <code>domain_warp</code> 1024 196 ms, 2048 788 ms; flat 4096 116 ms; <code>fbm</code> 4096 1,797 ms with peak RSS 132 MB and a 67,109,051-byte file. These are single runs and vary. <a href="https://github.com/opencodepers/terrane/blob/v0.3.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note"><b>Measured generation on the named VM</b> (Freebuff cloud VM host tl9amwnysw: 2 vCPU AMD Ryzen 7 3800X, 3.8 GiB RAM, Linux 7.0.0 x86_64, no display, no GPU, software Vulkan llvmpipe LLVM 20.1.2, single runs): earlier v0.1.0 table on the same VM - <code>domain_warp</code> 1024 196 ms, 2048 788 ms; flat 4096 116 ms; <code>fbm</code> 4096 1,797 ms with peak RSS 132 MB and a 67,109,051-byte file. These are single runs and vary. <a href="https://github.com/opencodepers/terrane/blob/v0.4.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
   </section>
 
   <section class="sec" id="hydraulic" aria-labelledby="hydraulic-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">07 - Hydraulic erosion</span>
+        <span class="label">11 - Hydraulic erosion</span>
         <h2 id="hydraulic-title">Wave-batched droplets. Mask-limited. Four stored maps.</h2>
       </div>
-      <p>Hydraulic erosion runs droplets on the heightfield and writes erosion, deposition, flow accumulation and wetness. Droplets spawn at seeded random positions, read height and gradient with bilinear interpolation, carry water and sediment, erode or deposit with a smooth brush, and are processed in waves of <code>wave_size</code>. In the graph it is an <code>erosion</code> node; the output node producer maps become the project maps. New in 0.3.0: an optional mask input and <code>terrane erode --mask NAME_OR_PNG</code>.</p>
+      <p>Hydraulic erosion runs droplets on the heightfield and writes erosion, deposition, flow accumulation and wetness. Droplets spawn at seeded random positions, read height and gradient with bilinear interpolation, carry water and sediment, erode or deposit with a smooth brush, and are processed in waves of <code>wave_size</code>. In the graph it is an <code>erosion</code> node; the output node producer maps become the project maps. An optional mask input and <code>terrane erode --mask NAME_OR_PNG</code> limit where it applies.</p>
     </div>
       <div class="mu-points">
         <div class="mu-point">
@@ -416,16 +616,16 @@
           <p>A mask input (a stored mask name in the project or a grayscale mask PNG) limits where erosion and deposition apply. Mask 0 leaves heights unchanged and mask 1 matches the unmasked run; masked erosion uses the same wave order, so it is deterministic for any thread count at a fixed <code>wave_size</code>. On the named VM, 150,000 droplets with a height mask took 12,252 ms at 1024 x 1024 (981,341 eroded cells, 977,739 deposited cells) against 12,988 ms for the unmasked prep run.</p>
         </div>
       </div>
-      <div class="mu-note"><b>Masked erosion in the graph:</b> an <code>erosion</code> node accepts a <code>mask</code> (<code>mask_field</code>) port, and a <code>mask_generator</code> node supplies it from slope, height, curvature, flow, wetness, noise or painted. On the CPU only: earlier 2-vCPU VM runs took 11,407 ms for 1024 x 1024 with 150,000 droplets and 54,731 ms for 2048 x 2048 with 300,000 droplets. There is no GPU compute erosion in 0.3.0. <a href="https://github.com/opencodepers/terrane/blob/v0.3.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note"><b>Masked erosion in the graph:</b> an <code>erosion</code> node accepts a <code>mask</code> (<code>mask_field</code>) port, and a <code>mask_generator</code> node supplies it from slope, height, curvature, flow, wetness, noise or painted. On the CPU only: earlier v0.1.0 table on the same VM took 11,407 ms for 1024 x 1024 with 150,000 droplets and 54,731 ms for 2048 x 2048 with 300,000 droplets. There is no GPU compute erosion in 0.4.0. <a href="https://github.com/opencodepers/terrane/blob/v0.4.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
   </section>
 
   <section class="sec" id="thermal" aria-labelledby="thermal-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">08 - Thermal erosion</span>
+        <span class="label">12 - Thermal erosion</span>
         <h2 id="thermal-title">Talus relaxation. Hard beds become cliffs. Mask-limited.</h2>
       </div>
-      <p>Thermal erosion relaxes slopes above the talus angle. Each iteration, every cell compares its height with its four neighbours; when the slope exceeds the effective talus limit, a share of the excess moves from the higher neighbour to the lower one. Per-cell updates are accumulated in parallel and applied in a fixed order, so output is deterministic for any thread count. In the graph it is a <code>thermal</code> node with optional <code>strata</code> and an optional <code>mask</code> input. New in 0.3.0: <code>terrane thermal --mask NAME_OR_PNG</code>.</p>
+      <p>Thermal erosion relaxes slopes above the talus angle. Each iteration, every cell compares its height with its four neighbours; when the slope exceeds the effective talus limit, a share of the excess moves from the higher neighbour to the lower one. Per-cell updates are accumulated in parallel and applied in a fixed order, so output is deterministic for any thread count. In the graph it is a <code>thermal</code> node with optional <code>strata</code> and an optional <code>mask</code> input; <code>terrane thermal --mask NAME_OR_PNG</code> does the same from the CLI.</p>
     </div>
       <div class="mu-points">
         <div class="mu-point">
@@ -452,17 +652,17 @@
   <section class="sec" id="maps" aria-labelledby="maps-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">09 - Maps and exports</span>
-        <h2 id="maps-title">16-bit PNG, 8-bit maps and masks, RAW, OBJ and binary STL.</h2>
+        <span class="label">13 - Maps and exports</span>
+        <h2 id="maps-title">16-bit PNG, 8-bit maps, masks, splats and albedo, RAW, OBJ and binary STL.</h2>
       </div>
-      <p>Maps and exports write heightfields and derived maps as PNG, raw arrays and meshes. Flow, erosion, deposition and wetness require a hydraulic erosion run; asking for them before that returns a clear error telling you to run hydraulic erosion first. Mask and splat exports write 8-bit PNGs directly from the project.</p>
+      <p>Maps and exports write heightfields and derived maps as PNG, raw arrays and meshes. Flow, erosion, deposition and wetness require a hydraulic erosion run; asking for them before that returns a clear error telling you to run hydraulic erosion first. Mask and splat exports write 8-bit PNGs directly from the project, and the baked albedo colour map is available as a map too.</p>
     </div>
       <div class="mu-points">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-image"></use></svg></span>
-          <span class="label">PNG maps and mask/splat PNGs</span>
-          <h3>16-bit heightmap, 8-bit maps, per-mask and per-material planes</h3>
-          <p>Heightmap PNG is 16-bit grayscale with big-endian samples as PNG requires, <code>round(h * 65535)</code>. 8-bit PNG maps cover shaded, colour, flow, erosion, deposition and wetness. <code>terrane maps</code> writes <code>heightmap.png</code>, <code>shaded.png</code>, <code>colour.png</code>, <code>flow.png</code>, <code>erosion.png</code>, <code>deposition.png</code> and <code>wetness.png</code>. <code>terrane mask export</code> writes one 8-bit grayscale mask PNG; <code>terrane splat export</code> writes one 8-bit grayscale plane per material plus an 8-bit RGB preview. There is no EXR, TIFF or GeoTIFF output in 0.3.0.</p>
+          <span class="label">PNG maps, albedo and mask/splat PNGs</span>
+          <h3>16-bit heightmap, 8-bit maps and albedo, per-mask and per-material planes</h3>
+          <p>Heightmap PNG is 16-bit grayscale with big-endian samples as PNG requires, <code>round(h * 65535)</code>. 8-bit PNG maps cover shaded, colour, albedo, flow, erosion, deposition and wetness. <code>terrane maps</code> writes <code>heightmap.png</code>, <code>shaded.png</code>, <code>colour.png</code>, <code>flow.png</code>, <code>erosion.png</code>, <code>deposition.png</code> and <code>wetness.png</code>, and adds <code>albedo.png</code> by default when the project has albedo layers or a splat map. <code>--maps albedo</code> (aliases <code>baked</code>, <code>material</code>) writes it on demand. <code>terrane mask export</code> writes one 8-bit grayscale mask PNG; <code>terrane splat export</code> writes one 8-bit grayscale plane per material plus an 8-bit RGB preview. There is no EXR, TIFF or GeoTIFF output in 0.4.0.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-box"></use></svg></span>
@@ -473,28 +673,28 @@
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-download"></use></svg></span>
           <span class="label">Measured exports on the named VM</span>
-          <h3>Mask PNG 203 ms; splat export 4 PNG8 563 ms; earlier maps 2,142 / 8,308 ms</h3>
-          <p>v0.3.0 on {VM}, 1024 x 1024: mask export <code>flow</code> as 8-bit PNG 203 ms; splat export 3 planes plus combined preview 563 ms (grass 673,150 B, rock 673,028 B, snow 40,495 B, preview 900,528 B). Earlier v0.1.0 table: 7 PNG maps 1024 2,142 ms, 2048 8,308 ms; OBJ 1024 with <code>--max-vertices 512</code> (stride 3) 223 ms and 16,444,345 bytes; binary STL 45 ms and 11,628,184 bytes. A 2048 x 2048 file with four maps is 83,886,220 bytes on disk.</p>
+          <h3>Albedo maps 730 ms; mask PNG 203 ms; splat export 563 ms; earlier maps 2,142 / 8,308 ms</h3>
+          <p>v0.4.0 on Freebuff cloud VM host tl9amwnysw: 2 vCPU AMD Ryzen 7 3800X, 3.8 GiB RAM, Linux 7.0.0 x86_64, no display, no GPU, software Vulkan llvmpipe LLVM 20.1.2, single runs, 1024 x 1024: <code>maps --maps albedo</code> 730 ms; <code>export --format png8 --map albedo</code> writes the same baked colour map. Earlier v0.3.0 table on the same VM: mask export <code>flow</code> as 8-bit PNG 203 ms; splat export 3 planes plus combined preview 563 ms (grass 673,150 B, rock 673,028 B, snow 40,495 B, preview 900,528 B). Earlier v0.1.0 table: 7 PNG maps 1024 2,142 ms, 2048 8,308 ms; OBJ 1024 with <code>--max-vertices 512</code> (stride 3) 223 ms and 16,444,345 bytes; binary STL 45 ms and 11,628,184 bytes. A 2048 x 2048 file with four maps is 83,886,220 bytes on disk.</p>
         </div>
       </div>
       <div class="tt-three" style="margin-top:16px">
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/flow.webp" width="768" height="768" alt="Real Terrane v0.3.0 output: a top-down flow accumulation map in shades of teal on a dark background." loading="lazy" decoding="async">
+            <img src="./assets/showcase/flow.webp" width="768" height="768" alt="Real Terrane v0.4.0 output: a top-down flow accumulation map in shades of teal on a dark background." loading="lazy" decoding="async">
             <div class="mu-shot-bar"><b>flow.png - top-down flow accumulation map</b><span>768 x 768 - terrane maps - teal ramp</span></div>
           </div>
           <figcaption>A real top-down flow accumulation map written by <code>terrane maps</code> after hydraulic erosion, in the default teal ramp.</figcaption>
         </figure>
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/shaded.webp" width="1280" height="800" alt="Real Terrane v0.3.0 render: shaded relief of a heightfield with hillshade lighting and self-shadow." loading="lazy" decoding="async">
+            <img src="./assets/showcase/shaded.webp" width="1280" height="800" alt="Real Terrane v0.4.0 render: shaded relief of a heightfield with hillshade lighting and self-shadow." loading="lazy" decoding="async">
             <div class="mu-shot-bar"><b>shaded.png - shaded relief render</b><span>1280 x 800 - terrane render - llvmpipe</span></div>
           </div>
           <figcaption>Shaded relief mode: a single warm clay ramp with a contour line every few percent of height, plus sun, shadow and ambient occlusion.</figcaption>
         </figure>
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/wireframe.webp" width="1280" height="800" alt="Real Terrane v0.3.0 render: a terrain heightfield drawn as a wireframe mesh over a dark render." loading="lazy" decoding="async">
+            <img src="./assets/showcase/wireframe.webp" width="1280" height="800" alt="Real Terrane v0.4.0 render: a terrain heightfield drawn as a wireframe mesh over a dark render." loading="lazy" decoding="async">
             <div class="mu-shot-bar"><b>wireframe.png - wireframe render mode</b><span>1280 x 800 - terrane render - llvmpipe</span></div>
           </div>
           <figcaption>Wireframe mode draws mesh lines with a vertex stride from the same camera and lighting on an ink background.</figcaption>
@@ -505,8 +705,8 @@
   <section class="sec" id="render" aria-labelledby="render-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">10 - Renderer and realtime preview</span>
-        <h2 id="render-title">wgpu 0.20. Reduced preview, then progressive refine.</h2>
+        <span class="label">14 - Renderer and realtime preview</span>
+        <h2 id="render-title">wgpu colour mode with baked material channels. Reduced preview, then progressive refine.</h2>
       </div>
       <p><code>terrane-render</code> builds a wgpu 0.20 device and renders a full-screen triangle with a WGSL fragment shader into an offscreen texture, then reads it back and encodes a PNG. It runs headless on Mesa lavapipe (<code>llvmpipe (LLVM 20.1.2, 256 bits)</code>, Vulkan) with no display. The editor uses the same shader for its live viewport. The <code>auto</code> backend tries Vulkan, Metal and DX12 first, then OpenGL.</p>
     </div>
@@ -514,8 +714,8 @@
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-camera"></use></svg></span>
           <span class="label">Lighting and materials</span>
-          <h3>Hillshade, self-shadow, horizon AO, six materials</h3>
-          <p>Hillshade lighting, raymarched terrain self-shadow, and horizon-based ambient occlusion at 12 azimuths. Colour mode materials come from elevation, slope, curvature and maps: rock, grass, sand, snow, sediment, erosion scars, wet darkening and a faint flow sheen.</p>
+          <h3>Hillshade, self-shadow, horizon AO, six materials, baked channels</h3>
+          <p>Hillshade lighting, raymarched terrain self-shadow, and horizon-based ambient occlusion at 12 azimuths. Colour mode materials come from elevation, slope, curvature and maps: rock, grass, sand, snow, sediment, erosion scars, wet darkening and a faint flow sheen. New in 0.4.0: <code>terrane render</code> bakes the albedo, roughness and normal channels and passes them to the renderer; baked albedo is the surface colour, roughness scales specular strength and power, and the normal map perturbs the shading normal. Projects without material data render exactly as before. <code>render --json</code> adds <code>material</code> (true when baked channels were passed).</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-image"></use></svg></span>
@@ -533,42 +733,42 @@
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-terminal"></use></svg></span>
           <span class="label">Modes and camera</span>
           <h3>colour, shaded, wireframe; orbit camera; haze and exposure</h3>
-          <p>Modes are <code>colour</code>, <code>shaded</code> and <code>wireframe</code>. Camera controls: <code>azimuth</code> (default 205 degrees), <code>elevation</code> (default 30), <code>zoom</code> (default 1), <code>target_x</code>, <code>target_z</code>, <code>target_height</code>, <code>fov</code> (default 40). Sun: <code>sun_azimuth</code> (default 295), <code>sun_altitude</code> (default 30). <code>exaggeration</code>, <code>exposure</code> and <code>haze</code> adjust the image. <code>render --json</code> reports <code>output</code>, <code>width</code>, <code>height</code>, <code>mode</code>, <code>elapsed_ms</code>, <code>adapter</code> and <code>backend</code>.</p>
+          <p>Modes are <code>colour</code>, <code>shaded</code> and <code>wireframe</code>. Camera controls: <code>azimuth</code> (default 205 degrees), <code>elevation</code> (default 30), <code>zoom</code> (default 1), <code>target_x</code>, <code>target_z</code>, <code>target_height</code>, <code>fov</code> (default 40). Sun: <code>sun_azimuth</code> (default 295), <code>sun_altitude</code> (default 30). <code>exaggeration</code>, <code>exposure</code> and <code>haze</code> adjust the image. <code>render --json</code> reports <code>output</code>, <code>width</code>, <code>height</code>, <code>mode</code>, <code>elapsed_ms</code>, <code>adapter</code>, <code>backend</code> and <code>material</code>.</p>
         </div>
       </div>
       <div class="tt-pair" style="margin-top:16px">
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/colour.webp" width="1440" height="900" alt="Real Terrane v0.3.0 render: an island heightfield in colour on open sea, with snow on the peak, grass on the lower slopes and rock on steep faces." loading="lazy" decoding="async">
+            <img src="./assets/showcase/colour.webp" width="1440" height="900" alt="Real Terrane v0.4.0 render: an island heightfield in colour on open sea, with snow on the peak, grass on the lower slopes and rock on steep faces." loading="lazy" decoding="async">
             <div class="mu-shot-bar"><b>colour.png - island colour render on open sea</b><span>1440 x 900 - terrane render - llvmpipe</span></div>
           </div>
           <figcaption>Colour mode on the island preset: snow on the high peak, grass on lower slopes, rock on steep faces, sediment in valleys, and an open sea plane with shore foam.</figcaption>
         </figure>
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/overview-large.webp" width="1600" height="900" alt="Real Terrane v0.3.0 render: a wide overview of an island heightfield in colour on open sea." loading="lazy" decoding="async">
+            <img src="./assets/showcase/overview-large.webp" width="1600" height="900" alt="Real Terrane v0.4.0 render: a wide overview of an island heightfield in colour on open sea." loading="lazy" decoding="async">
             <div class="mu-shot-bar"><b>overview-large.png - island overview render</b><span>1600 x 900 - terrane render - llvmpipe</span></div>
           </div>
           <figcaption>A wider island overview from <code>examples/renders</code>, rendered headless on software Vulkan.</figcaption>
         </figure>
       </div>
-      <div class="mu-note"><b>Software Vulkan only:</b> every render, preview and snapshot timing on this site is from <code>llvmpipe (LLVM 20.1.2, 256 bits)</code> on Mesa lavapipe. No hardware GPU timing was measured. On the earlier 2-vCPU VM table (Freebuff cloud VM host tl9amwnysw: 2 vCPU AMD Ryzen 7 3800X, 3.8 GiB RAM, Linux 7.0.0 x86_64, no display, no GPU, software Vulkan llvmpipe LLVM 20.1.2, single runs): 1280 x 800 colour 1,132.5 ms, shaded 1,209.8 ms, wireframe 122.5 ms; 1920 x 1080 colour 1,676.0 ms. The editor preview on llvmpipe is about 70 to 80 ms per 0.4-scale frame after warm-up in 0.3.0: usable, not smooth. <a href="https://github.com/opencodepers/terrane/blob/v0.3.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note"><b>Software Vulkan only:</b> every render, preview and snapshot timing on this site is from <code>llvmpipe (LLVM 20.1.2, 256 bits)</code> on Mesa lavapipe. No hardware GPU timing was measured. On Freebuff cloud VM host tl9amwnysw: 2 vCPU AMD Ryzen 7 3800X, 3.8 GiB RAM, Linux 7.0.0 x86_64, no display, no GPU, software Vulkan llvmpipe LLVM 20.1.2, single runs in v0.4.0: <code>render --mode colour</code> at 1280 x 800 with baked albedo, roughness and normal 1,390 ms wall (JSON elapsed 947.42 ms, <code>material: true</code>). Earlier v0.1.0 table on the same VM without material data: 1280 x 800 colour 1,132.5 ms, shaded 1,209.8 ms, wireframe 122.5 ms; 1920 x 1080 colour 1,676.0 ms. The editor preview on llvmpipe averaged 82.7 ms per frame in v0.4.0: usable, not smooth. <a href="https://github.com/opencodepers/terrane/blob/v0.4.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
   </section>
 
   <section class="sec" id="presets" aria-labelledby="presets-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">11 - Presets, batch, CLI and MCP</span>
-        <h2 id="presets-title">Five presets. JSON on every command. Sixteen commands and eighteen MCP tools.</h2>
+        <span class="label">15 - Presets, batch, CLI and MCP</span>
+        <h2 id="presets-title">Five presets. JSON on every command. Nineteen commands and twenty-six MCP tools.</h2>
       </div>
-      <p>The CLI binary <code>terrane</code> has <b>16 top-level commands</b>: <code>new</code>, <code>gen</code>, <code>erode</code>, <code>thermal</code>, <code>info</code>, <code>maps</code>, <code>export</code>, <code>render</code>, <code>set-meta</code>, <code>graph</code> (with subcommands <code>validate</code> and <code>run</code>), <code>brush</code>, <code>mask</code> (with <code>generate</code>, <code>op</code>, <code>paint</code>, <code>export</code>, <code>list</code>), <code>splat</code> (with <code>assign</code>, <code>paint</code>, <code>export</code>, <code>list</code>), <code>batch</code>, <code>mcp</code> and <code>presets</code>. The MCP server (<code>terrane mcp</code> or <code>terrane-mcp</code>) exposes <b>18 tools</b> over newline-delimited JSON-RPC 2.0 on stdio, protocol <code>2024-11-05</code>, server version 0.3.0.</p>
+      <p>The CLI binary <code>terrane</code> has <b>19 top-level commands</b>: <code>new</code>, <code>gen</code>, <code>erode</code>, <code>thermal</code>, <code>info</code>, <code>maps</code>, <code>export</code>, <code>render</code>, <code>set-meta</code>, <code>graph</code> (<code>validate</code>, <code>run</code>), <code>brush</code>, <code>mask</code> (<code>generate</code>, <code>op</code>, <code>paint</code>, <code>export</code>, <code>list</code>), <code>splat</code> (<code>assign</code>, <code>paint</code>, <code>export</code>, <code>list</code>), <code>texture</code> (<code>import</code>, <code>list</code>), <code>albedo</code> (<code>layer</code>, <code>list</code>, <code>roughness</code>, <code>normal</code>, <code>clear</code>), <code>bake</code>, <code>batch</code>, <code>mcp</code> and <code>presets</code>. The MCP server (<code>terrane mcp</code> or <code>terrane-mcp</code>) exposes <b>26 tools</b> over newline-delimited JSON-RPC 2.0 on stdio, protocol <code>2024-11-05</code>, server version 0.4.0.</p>
     </div>
       <div class="mu-points">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-workflow"></use></svg></span>
-          <span class="label">Mask and splat commands</span>
-          <h3>mask generate/op/paint/export/list; splat assign/paint/export/list</h3>
-          <p>Every <code>mask</code> and <code>splat</code> subcommand takes <code>--in project.terrane</code> and saves the project to <code>--out</code> (default: the input path), preserving graph, masks and splat data. <code>gen --mask-png PATH</code> blends generated heights toward 0.5; <code>erode --mask</code> and <code>thermal --mask</code> take a stored mask name or a grayscale mask PNG. Batch plans accept <code>mask</code> and <code>splat</code> jobs with an <code>action</code> matching the subcommand.</p>
+          <span class="label">Texture, albedo and bake commands</span>
+          <h3>texture import/list; albedo layer/list/roughness/normal/clear; bake</h3>
+          <p>Every <code>texture</code>, <code>albedo</code>, <code>mask</code> and <code>splat</code> subcommand takes <code>--in project.terrane</code> and saves the project to <code>--out</code> (default: the input path), preserving graph, masks, splat, textures and albedo data. <code>render</code> bakes material channels before drawing, and <code>info</code> reports format version 4, texture metadata and the albedo stack. Batch plans accept <code>texture</code>, <code>albedo</code> and top-level <code>bake</code> jobs.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-sparkles"></use></svg></span>
@@ -578,31 +778,31 @@
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-server"></use></svg></span>
-          <span class="label">MCP server: 18 tools</span>
+          <span class="label">MCP server: 26 tools</span>
           <h3>Local stdio, no network port, no auth</h3>
-          <p>Tools: <code>terrane_list_presets</code>, <code>terrane_generate</code>, <code>terrane_erode</code>, <code>terrane_thermal</code>, <code>terrane_info</code>, <code>terrane_set_meta</code>, <code>terrane_maps</code>, <code>terrane_export</code>, <code>terrane_render</code>, <code>terrane_graph_validate</code>, <code>terrane_graph_run</code>, <code>terrane_brush</code>, <code>terrane_mask_generate</code>, <code>terrane_mask_op</code>, <code>terrane_mask_paint</code>, <code>terrane_splat_assign</code>, <code>terrane_splat_paint</code> and <code>terrane_splat_export</code>. Graph runs, erosion, thermal and brush tools preserve masks and splat data. <code>terrane_info</code> reports <code>format_version</code> (3), masks, splat and graph summaries. Tool failures return <code>isError: true</code>.</p>
+          <p>All 18 earlier tools plus eight new ones: <code>terrane_texture_import</code>, <code>terrane_texture_list</code>, <code>terrane_albedo_layer</code>, <code>terrane_albedo_list</code>, <code>terrane_albedo_roughness</code>, <code>terrane_albedo_normal</code>, <code>terrane_albedo_clear</code> and <code>terrane_bake</code>. Graph runs, erosion, thermal and brush tools preserve masks, splat and material data. <code>terrane_info</code> reports <code>format_version</code> (4), textures, albedo, masks, splat and graph summaries. Tool failures return <code>isError: true</code>.</p>
         </div>
       </div>
-      <div class="tt-cli-list" aria-label="All 16 CLI commands">
-        <span>new</span><span>gen</span><span>erode</span><span>thermal</span><span>info</span><span>maps</span><span>export</span><span>render</span><span>set-meta</span><span>graph validate</span><span>graph run</span><span>brush</span><span>mask generate</span><span>mask op</span><span>mask paint</span><span>mask export</span><span>mask list</span><span>splat assign</span><span>splat paint</span><span>splat export</span><span>splat list</span><span>batch</span><span>mcp</span><span>presets</span>
+      <div class="tt-cli-list" aria-label="All 19 CLI commands">
+        <span>new</span><span>gen</span><span>erode</span><span>thermal</span><span>info</span><span>maps</span><span>export</span><span>render</span><span>set-meta</span><span>graph validate</span><span>graph run</span><span>brush</span><span>mask generate</span><span>mask op</span><span>mask paint</span><span>mask export</span><span>mask list</span><span>splat assign</span><span>splat paint</span><span>splat export</span><span>splat list</span><span>texture import</span><span>texture list</span><span>albedo layer</span><span>albedo list</span><span>albedo roughness</span><span>albedo normal</span><span>albedo clear</span><span>bake</span><span>batch</span><span>mcp</span><span>presets</span>
       </div>
-      <div class="mu-note"><b>Quick start:</b> <code>terrane mask generate --in alpine.terrane --name slope --kind slope --min-deg 5 --max-deg 55 --json</code>, <code>terrane splat assign --in alpine.terrane --material rock --mask slope --weight 0.9 --json</code>, <code>terrane splat export --in alpine.terrane --out-dir splats --prefix splat --json</code>, then <code>terrane maps</code>, <code>terrane export</code> and <code>terrane render</code>. Full commands, batch plan, MCP config and the <code>.terrane</code> v3 layout are on the <a href="./docs.html">Docs page</a>.</div>
+      <div class="mu-note"><b>Quick start:</b> <code>terrane texture import --in alpine.terrane --png ground.png --name ground --kind albedo --json</code>, <code>terrane albedo layer --in alpine.terrane --name ground --kind texture --texture ground --tiling 2 --rotation 15 --opacity 0.55 --json</code>, <code>terrane albedo roughness --in alpine.terrane --base 0.55 --texture rough --strength 0.6 --json</code>, then <code>terrane bake --in alpine.terrane --out colour.png --roughness rough.png --normal normal.png --json</code>. Full commands, batch plan, MCP config and the <code>.terrane</code> v4 layout are on the <a href='./docs.html'>Docs page</a>.</div>
   </section>
 
   <section class="sec" id="tests" aria-labelledby="tests-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">12 - Tests and build</span>
-        <h2 id="tests-title">213 tests. fmt and clippy clean. CI green.</h2>
+        <span class="label">16 - Tests and build</span>
+        <h2 id="tests-title">236 tests. fmt and clippy clean. CI and Release green.</h2>
       </div>
-      <p>CI run <code>50369569245</code> completed with success on commit <code>2567a08</code>: fmt, clippy with <code>-D warnings</code>, 213 tests, headless render and editor snapshot checks, and the windowed editor smoke test under Xvfb on ubuntu-24.04 with lavapipe. The workspace has 213 tests: core 121, CLI 34, MCP 33, render 11 and app 14.</p>
+      <p>CI run <code>50381859086</code> (workflow_dispatch) completed with success on commit <code>6b03729</code>: fmt, clippy with <code>-D warnings</code>, 236 tests, headless render and editor snapshot checks, and the windowed editor smoke test under Xvfb on ubuntu-24.04 with lavapipe. The workspace has 236 tests: core 130, CLI 39, MCP 36, render 14 and app 17.</p>
     </div>
       <div class="mu-points">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span>
-          <span class="label">213 tests across five crates</span>
-          <h3>Core 121, CLI 34, MCP 33, render 11, app 14</h3>
-          <p>23 tests are new in 0.3.0: every mask generator and operation, mask inputs on generator, operation, erosion and thermal, splat normalisation and 8-bit PNG export, v2 to v3 round trips, graph mask nodes, editor mask/splat editing and view modes, CLI and MCP. Existing suites cover core determinism, format corruption, erosion, maps and meshes, CLI, MCP protocol, graphs, brushes and the renderer.</p>
+          <span class="label">236 tests across five crates</span>
+          <h3>Core 130, CLI 39, MCP 36, render 14, app 17</h3>
+          <p>23 tests are new in 0.4.0 (213 existing plus 23 new, with existing version assertions updated): texture import and sampling, layer validation, every layer kind, blend modes, layer masks, roughness and normal channels, bake determinism, PNG export, v3 to v4 rewrite, CLI and MCP commands, and editor colour/texture editing with undo. Existing suites cover core determinism, format corruption, erosion, maps and meshes, CLI, MCP protocol, graphs, brushes, masks, splats and the renderer.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-workflow"></use></svg></span>
@@ -613,8 +813,14 @@
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-server"></use></svg></span>
           <span class="label">CI and Release</span>
-          <h3>Runs 50369569245 and 50370390502</h3>
-          <p>CI run <code>50369569245</code> success (fmt, clippy, 213 tests, headless render, editor snapshot and Xvfb smoke). Release run <code>50370390502</code> success (Linux x86_64, macOS arm64, Windows x86_64 archives, source archive, <code>.sha256</code> files and <code>terrane-v0.3.0-SHA256SUMS.txt</code>). macOS and Windows binaries were built by CI but never executed, and are not code-signed or notarised.</p>
+          <h3>Runs 50381859086 and 50382985519</h3>
+          <p>CI run <code>50381859086</code> success at 20:31:18 UTC (fmt, clippy, 236 tests, headless render, editor snapshot and Xvfb smoke). Release run <code>50382985519</code> success at 20:53:41 UTC (Linux x86_64, macOS arm64, Windows x86_64 archives, source archive, <code>.sha256</code> files and <code>terrane-v0.4.0-SHA256SUMS.txt</code>); release published at 20:53:33 UTC. macOS and Windows binaries were built by CI but never executed, and are not code-signed or notarised.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-image"></use></svg></span>
+          <span class="label">28 showcase renders</span>
+          <h3>6 new: bake-colour, bake-roughness, textured-terrain, textured-closeup, editor-texture, editor-textured</h3>
+          <p>All 28 renders in <code>examples/renders</code> were produced by <code>scripts/build-showcase.sh</code> with the release binary: 6 new in 0.4.0 and all 22 earlier renders kept and regenerated. The gallery on the <a href='./index.html#gallery'>overview page</a> shows all 28.</p>
         </div>
       </div>
   </section>
@@ -622,16 +828,25 @@
   <section class="sec" id="speed" aria-labelledby="speed-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">13 - Speed on the named VM</span>
+        <span class="label">17 - Speed on the named VM</span>
         <h2 id="speed-title">Every number labelled. Single runs vary.</h2>
       </div>
-      <p>All numbers are from <code>docs/PERFORMANCE.md</code> at v0.3.0. <b>Test machine: Freebuff cloud VM host tl9amwnysw: 2 vCPU AMD Ryzen 7 3800X, 3.8 GiB RAM, Linux 7.0.0 x86_64, no display, no GPU, software Vulkan llvmpipe LLVM 20.1.2, single runs.</b> Each value is a single run, not an average. On this shared VM the earlier full run was about 10 to 30 percent faster on the slower rows. <b>All render, preview and snapshot timings are software Vulkan (llvmpipe); no hardware GPU timing was measured.</b> The windowed editor timing was not recorded; it runs only as the CI smoke test under Xvfb.</p>
+      <p>All numbers are from <code>docs/PERFORMANCE.md</code> at v0.4.0. <b>Test machine: Freebuff cloud VM host tl9amwnysw: 2 vCPU AMD Ryzen 7 3800X, 3.8 GiB RAM, Linux 7.0.0 x86_64, no display, no GPU, software Vulkan llvmpipe LLVM 20.1.2, single runs.</b> The v0.4.0 rows were measured with the release build of <code>terrane 0.4.0</code> and <code>terrane-app 0.4.0</code>; the v0.3.0, v0.2.0 and v0.1.0 rows are the earlier tables on the same VM. Each value is a single run, not an average. On this shared VM the earlier full run was about 10 to 30 percent faster on the slower rows. <b>All render, preview and snapshot timings are software Vulkan (llvmpipe); no hardware GPU timing was measured.</b> The windowed editor timing was not recorded; it runs only as the CI smoke test under Xvfb. Texture, albedo, bake and textured render rows measure 1024 x 1024 output (render 1280 x 800); 2048 or larger was not measured.</p>
     </div>
-      <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Terrane v0.3.0 timings on Freebuff cloud VM host tl9amwnysw. Scrolls sideways on small screens.">
-        <table class="tbl oe-perf" aria-label="Terrane v0.3.0 timings measured on Freebuff cloud VM host tl9amwnysw">
+      <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Terrane v0.4.0 timings on Freebuff cloud VM host tl9amwnysw. Scrolls sideways on small screens.">
+        <table class="tbl oe-perf" aria-label="Terrane v0.4.0 timings measured on Freebuff cloud VM host tl9amwnysw">
           <thead><tr><th scope="col">Step</th><th scope="col">Case</th><th scope="col" class="hl">Time on VM tl9amwnysw</th><th scope="col">VM and note (2 vCPU AMD Ryzen 7 3800X, 3.8 GiB RAM, Linux 7.0.0 x86_64, no GPU)</th></tr></thead>
           <tbody>
-            <tr><td class="res">Base preparation</td><td>fBm 1024 plus hydraulic 150k droplets</td><td class="num hl">12,988 ms</td><td>v0.3.0 - VM tl9amwnysw: 2 vCPU, 3.8 GiB RAM, llvmpipe (LLVM 20.1.2), 1024 x 1024 - single run</td></tr>
+            <tr><td class="res">Texture import</td><td>1024 x 1024 albedo / roughness; 512 x 512 albedo</td><td class="num hl">162 / 175 / 166 ms</td><td>v0.4.0 - VM tl9amwnysw: 2 vCPU, 3.8 GiB RAM, llvmpipe (LLVM 20.1.2), 1024 x 1024 - each includes load and save</td></tr>
+            <tr><td class="res">Albedo layers</td><td>colour / texture / splat_mask</td><td class="num hl">164 / 172 / 199 ms</td><td>v0.4.0 - same VM, CPU, 1024 x 1024 - each validates and saves the 55 MB project</td></tr>
+            <tr><td class="res">Albedo layers</td><td>slope (masked by slope) / height / noise</td><td class="num hl">610 / 244 / 217 ms</td><td>v0.4.0 - same VM, CPU, 1024 x 1024 - each validates and saves the project</td></tr>
+            <tr><td class="res">Material channels</td><td>roughness with roughness texture / normal setting</td><td class="num hl">222 / 197 ms</td><td>v0.4.0 - same VM, CPU, 1024 x 1024 - each includes save</td></tr>
+            <tr><td class="res">Bake</td><td>albedo + roughness + normal PNG (six layers, three textures)</td><td class="num hl"><b>781 ms</b></td><td>v0.4.0 - same VM, CPU, 1024 x 1024 - albedo 1,144,304 B, roughness 686,549 B, normal 5,202 B; JSON 774.83 ms</td></tr>
+            <tr><td class="res">Bake / map / info</td><td>bake albedo only / maps --maps albedo / info load</td><td class="num hl">753 / 730 / 113 ms</td><td>v0.4.0 - same VM, CPU, 1024 x 1024 - project 55,576,268 B with three textures</td></tr>
+            <tr><td class="res">Colour render with material channels</td><td>1280 x 800, baked albedo, roughness and normal</td><td class="num hl"><b>1,390 ms</b></td><td>v0.4.0 - same VM, software Vulkan llvmpipe - JSON 947.42 ms, material true - includes bake and PNG write</td></tr>
+            <tr><td class="res">Editor preview</td><td>1440 x 900, default 512 project, 5 frames</td><td class="num hl">82.7 ms average</td><td>v0.4.0 - same VM, llvmpipe - frames 153.4, 62.0, 65.1, 61.5, 71.6 ms; graph evaluation 1,704.0 ms; refine 147.1 / 282.0 ms</td></tr>
+            <tr><td class="res">Editor paint</td><td>mask dabs / splat dabs, 10 dabs total</td><td class="num hl">0.29 ms / 3.00 ms per dab</td><td>v0.4.0 - same VM, CPU brush updates - 2.86 ms / 30.00 ms total; no GPU upload or display time</td></tr>
+            <tr><td class="res">Base preparation</td><td>fBm 1024 plus hydraulic 150k droplets</td><td class="num hl">12,988 ms</td><td>v0.3.0 - same VM, CPU, 1024 x 1024 - single run</td></tr>
             <tr><td class="res">Mask generate</td><td>slope / height / curvature</td><td class="num hl">98 / 101 / 131 ms</td><td>v0.3.0 - same VM, CPU, 1024 x 1024 - each saves the project</td></tr>
             <tr><td class="res">Mask generate</td><td>flow / wetness / noise / painted copy</td><td class="num hl">163 / 126 / 195 / 210 ms</td><td>v0.3.0 - same VM, CPU, 1024 x 1024</td></tr>
             <tr><td class="res">Mask paint / export</td><td>one painted dab / flow mask as 8-bit PNG</td><td class="num hl">175 / 203 ms</td><td>v0.3.0 - same VM, CPU, 1024 x 1024</td></tr>
@@ -641,16 +856,10 @@
             <tr><td class="res">Thermal erosion, masked</td><td>40 iterations, strata 9, with noise mask</td><td class="num hl">1,369 ms</td><td>v0.3.0 - same VM, CPU, 1024 x 1024 - 259,149 cells moved on the last iteration</td></tr>
             <tr><td class="res">Splat assign</td><td>grass / rock from slope / snow from height</td><td class="num hl">299 / 321 / 320 ms</td><td>v0.3.0 - same VM, CPU, 1024 x 1024</td></tr>
             <tr><td class="res">Splat export</td><td>3 planes plus combined preview (4 PNG8)</td><td class="num hl">563 ms</td><td>v0.3.0 - same VM, CPU, 1024 x 1024 - grass 673,150 B, rock 673,028 B, snow 40,495 B, preview 900,528 B</td></tr>
-            <tr><td class="res">Editor graph evaluation</td><td>9 nodes, 512 x 512 (height-masked 30k erosion)</td><td class="num hl">2,031.1 ms</td><td>v0.3.0 - VM tl9amwnysw: 2 vCPU, 3.8 GiB RAM, llvmpipe (LLVM 20.1.2)</td></tr>
-            <tr><td class="res">Preview frame 0.4 scale</td><td>1440 x 900, first / four warm frames</td><td class="num hl">465.1 ms / 68.3 to 80.4 ms</td><td>v0.3.0 - same VM, software Vulkan llvmpipe - no hardware GPU</td></tr>
-            <tr><td class="res">Preview frame 0.4 scale</td><td>1440 x 900, average of 5 frames</td><td class="num hl">150.9 ms</td><td>v0.3.0 - same VM, software Vulkan llvmpipe - not hardware GPU</td></tr>
-            <tr><td class="res">Refine</td><td>0.65 scale / full 1.0 scale</td><td class="num hl">148.2 ms / 318.6 ms</td><td>v0.3.0 - same VM, software Vulkan llvmpipe - no hardware GPU</td></tr>
-            <tr><td class="res">Editor paint dabs</td><td>10 mask dabs / 10 splat dabs total</td><td class="num hl">3.09 ms / 28.09 ms</td><td>v0.3.0 - same VM, CPU brush updates - 0.31 ms and 2.81 ms per dab; not GPU or display time</td></tr>
-            <tr><td class="res">Editor snapshot</td><td>1440 x 900 process wall time</td><td class="num hl">about 3.2 s</td><td>v0.3.0 - same VM, llvmpipe - showcase snapshots, splat-terrain.png JSON elapsed 3,213.9 ms</td></tr>
-            <tr><td class="res">Editor graph, preview, refine</td><td>8 nodes 512; first / average frame; refine 0.65 / 1.0</td><td class="num hl">1,559.99 ms; 160.5 / 82.34 ms; 139.24 / 286.01 ms</td><td>Earlier 2-vCPU VM, v0.2.0 table - software Vulkan llvmpipe - no hardware GPU</td></tr>
+            <tr><td class="res">Editor graph, preview, refine (v0.3.0)</td><td>9 nodes 512; first / warm frames; refine 0.65 / 1.0</td><td class="num hl">2,031.1 ms; 465.1 / 68.3 to 80.4 ms; 148.2 / 318.6 ms</td><td>v0.3.0 - same VM, software Vulkan llvmpipe - average 150.9 ms; no hardware GPU</td></tr>
+            <tr><td class="res">Editor graph, preview, refine (v0.2.0)</td><td>8 nodes 512; first / average frame; refine 0.65 / 1.0</td><td class="num hl">1,559.99 ms; 160.5 / 82.34 ms; 139.24 / 286.01 ms</td><td>Earlier 2-vCPU VM, v0.2.0 table - software Vulkan llvmpipe - no hardware GPU</td></tr>
             <tr><td class="res">CLI graph run / brush</td><td>8 nodes 512 / one raise dab 512</td><td class="num hl">1.766 s / 23 ms shell (1.64 ms core)</td><td>Earlier 2-vCPU VM, v0.2.0 table - 18,464 affected cells, 18,450 changed, max delta 0.049987, mean delta 0.015006</td></tr>
-            <tr><td class="res">Generate</td><td>domain_warp 1024 / 2048</td><td class="num hl">196 ms / 788 ms</td><td>Earlier 2-vCPU VM, v0.1.0 table - includes save</td></tr>
-            <tr><td class="res">Generate</td><td>flat 4096 / fbm 4096</td><td class="num hl">116 ms / 1,797 ms</td><td>Earlier 2-vCPU VM, v0.1.0 table - fbm peak RSS 132 MB, file 67,109,051 bytes</td></tr>
+            <tr><td class="res">Generate</td><td>domain_warp 1024 / 2048; flat 4096; fbm 4096</td><td class="num hl">196 / 788; 116; 1,797 ms</td><td>Earlier 2-vCPU VM, v0.1.0 table - includes save; fbm peak RSS 132 MB, file 67,109,051 bytes</td></tr>
             <tr><td class="res">Hydraulic erosion</td><td>1024 / 150k droplets; 2048 / 300k droplets</td><td class="num hl">11,407 ms; 54,731 ms</td><td>Earlier 2-vCPU VM, v0.1.0 table - earlier same-VM run 8.7 s</td></tr>
             <tr><td class="res">Thermal erosion</td><td>1024 / 2048, 40 iterations, strata</td><td class="num hl">1,330 ms / 5,191 ms</td><td>Earlier 2-vCPU VM, v0.1.0 table</td></tr>
             <tr><td class="res">Load / save</td><td>1024 / 2048 with 4 maps</td><td class="num hl">31 / 56 ms; 122 / 232 ms</td><td>Earlier 2-vCPU VM, v0.1.0 table - 2048 file 83,886,220 bytes</td></tr>
@@ -660,16 +869,16 @@
           </tbody>
         </table>
       </div>
-      <p class="cap" style="margin-top:10px">Method and limits: <a href="https://github.com/opencodepers/terrane/blob/v0.3.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>. Erosion, masks and splats run on the CPU only. Mask and splat benchmarks measure 1024 x 1024; the editor demo runs at 512 x 512. 8192 x 8192 is the supported grid limit; 2048 and larger mask runs were not measured. On llvmpipe a 0.4-scale preview frame is about 70 to 80 ms after warm-up, so interaction is usable but not smooth on software rendering. No speed comparison with another tool is claimed.</p>
+      <p class="cap" style="margin-top:10px">Method and limits: <a href="https://github.com/opencodepers/terrane/blob/v0.4.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>. Erosion, masks, splats, textures and bakes run on the CPU only. The editor preview benchmark runs the built-in default project (no stored textures); the Texture view and material-channel path were exercised by showcase snapshots, not timed as a separate editor table. 8192 x 8192 is the supported grid limit; 2048 and larger texture and bake runs were not measured. On llvmpipe a 0.4-scale preview frame averages about 83 ms (62 to 153 ms here), so interaction is usable but not smooth on software rendering. No speed comparison with another tool is claimed.</p>
   </section>
 
   <section class="sec" id="notyet" aria-labelledby="notyet-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">14 - Not in v0.3.0</span>
+        <span class="label">18 - Not in v0.4.0</span>
         <h2 id="notyet-title">What is not there yet. Said plainly.</h2>
       </div>
-      <p>Terrane 0.3.0 is the masks and splat maps release. These gaps are real and are listed on the roadmap for later versions. The <a href="./compare.html">compare page</a> shows the full row-by-row gap against World Machine, Gaea and World Creator.</p>
+      <p>Terrane 0.4.0 is the texture and colour splatting release. These gaps are real and are listed on the roadmap for later versions. The <a href="./compare.html">compare page</a> shows the full row-by-row gap against World Machine, Gaea and World Creator.</p>
     </div>
       <div class="oe2-limits-grid">
         <article class="oe2-limit">
@@ -678,24 +887,29 @@
           <p>The Linux, macOS and Windows archives keep the 0.1.0 layout with <code>terrane</code> and <code>terrane-mcp</code>. Build <code>terrane-app</code> from source with <code>cargo build --release -p terrane-app</code>; the source archive includes it.</p>
         </article>
         <article class="oe2-limit">
-          <span class="label">v0.4.0 onward</span>
-          <h3>No textures, colour splatting, road or river carving, or prompt tools.</h3>
-          <p>0.3.0 has mask layers, mask inputs and per-cell splat maps. Texture and colour splatting is v0.4.0; mesh, road and river carving is v0.5.0; prompt to heightmap is v0.6.0. None is in the v0.3.0 download.</p>
+          <span class="label">v0.5.0 onward</span>
+          <h3>No road or river carving, mesh objects, or prompt tools.</h3>
+          <p>0.4.0 has masks, splat maps, an albedo layer stack, PNG textures and material channels. Mesh, road and river carving is v0.5.0; prompt to heightmap is v0.6.0. None is in the v0.4.0 download.</p>
+        </article>
+        <article class="oe2-limit">
+          <span class="label">Textures and normal maps</span>
+          <h3>No normal-map generator; textures are stored uncompressed; no PNG picker in the editor.</h3>
+          <p>Roughness and normal textures are imported PNGs you supply. Triplanar is a weighted blend between three projections, not a full tangent-space normal reconstruction. Textures are stored uncompressed as RGBA8 in <code>.terrane</code> files (three 1024 x 1024 textures make a 1024 project roughly 55 MB). The editor has no PNG file picker: import textures with the CLI or MCP, then open the project.</p>
         </article>
         <article class="oe2-limit">
           <span class="label">Output and compute</span>
-          <h3>No EXR/TIFF/GeoTIFF, GPU compute erosion, tiled builds, mesh import or plugins.</h3>
-          <p>Maps and exports are PNG16, PNG8, RAW R16/R32, OBJ and binary STL, plus 8-bit mask and splat PNGs only. Erosion, masks and splats run on the CPU only. Tiled builds, mesh import, a plugin or script interface and EXR/TIFF/GeoTIFF are planned for later versions.</p>
+          <h3>No EXR/TIFF/GeoTIFF, GPU compute erosion, tiled builds or plugins.</h3>
+          <p>Maps and exports are PNG16, PNG8 (including the baked albedo colour map), RAW R16/R32, OBJ and binary STL, plus 8-bit mask and splat PNGs only. Erosion, masks, splats, textures and bakes run on the CPU only. Tiled builds, a plugin or script interface and EXR/TIFF/GeoTIFF are planned for later versions.</p>
         </article>
         <article class="oe2-limit">
           <span class="label">Editor tested one way</span>
-          <h3>Editor window behaviour was verified only by the Xvfb smoke test on one machine, not by hand on a desktop.</h3>
-          <p>The editor ran on the headless VM through <code>--snapshot</code>, <code>--bench-preview</code> and llvmpipe; the real window runs only in CI under Xvfb. It was not tried on a physical GPU or on macOS or Windows. The <code>MASKS / SPLATS</code> panel is mouse-only for cycling and actions, Open and Save use a path text prompt, not a native file dialog, and parameter lists do not scroll at 960 x 640.</p>
+          <h3>Editor window behaviour was verified only by the CI Xvfb smoke test and offscreen snapshots, not by hand on a desktop.</h3>
+          <p>The editor ran on the headless VM through <code>--snapshot</code>, <code>--bench-preview</code> and llvmpipe; the real window runs only in CI under Xvfb. It was not tried on a physical GPU or on macOS or Windows. The <code>MASKS / SPLATS</code> and <code>COLOUR / TEXTURE</code> panels are mouse-only for cycling and actions, Open and Save use a path text prompt, not a native file dialog, and parameter lists do not scroll at 960 x 640.</p>
         </article>
         <article class="oe2-limit">
           <span class="label">Unverified and unsigned</span>
           <h3>macOS and Windows binaries were built by CI but never executed.</h3>
-          <p>Only their archive contents were checked. They are not code-signed or notarised, and they do not contain the editor. The Linux x86_64 archive was unpacked and checked: <code>terrane</code> prints <code>terrane 0.3.0</code>.</p>
+          <p>Only their archive contents were checked. They are not code-signed or notarised, and they do not contain the editor. The Linux x86_64 archive was unpacked and checked: <code>terrane</code> prints <code>terrane 0.4.0</code>.</p>
         </article>
         <article class="oe2-limit">
           <span class="label">Software Vulkan only</span>
@@ -708,10 +922,10 @@
   <section class="sec" id="roadmap" aria-labelledby="roadmap-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">15 - Roadmap</span>
-        <h2 id="roadmap-title">Three releases shipped. v0.4.0 is next.</h2>
+        <span class="label">19 - Roadmap</span>
+        <h2 id="roadmap-title">Four releases shipped. v0.5.0 is next.</h2>
       </div>
-      <p>Read from <code>docs/ROADMAP.md</code> at tag v0.3.0. Only v0.3.0 is in this download. Dates are not promised.</p>
+      <p>Read from <code>docs/ROADMAP.md</code> at tag v0.4.0. Only v0.4.0 is in this download. Dates are not promised.</p>
     </div>
       <div class="tt-road">
         <div class="tt-road-row tt-done">
@@ -726,17 +940,17 @@
           <span class="tt-rel">v0.3.0</span>
           <div><h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg>Masks and splat maps <span class="tt-pill">Shipped</span></h3><p>Shipped 2026-12-18. 5 crates, 16 CLI commands, 18 MCP tools, 213 tests, 22 renders. Mask layers (7 generators, 6 operations), mask inputs on generators, operations, erosion and thermal, splat maps exported as 8-bit PNGs, editor Mask/Splat tools, views and <code>MASKS / SPLATS</code> panel, <code>.terrane</code> v3.</p></div>
         </div>
-        <div class="tt-road-row tt-next">
+        <div class="tt-road-row tt-done">
           <span class="tt-rel">v0.4.0</span>
-          <div><h3>Texture and colour splatting <span class="tt-pill">Next</span></h3><p>Layer stack for albedo: colour, slope, height, noise and splat masks; PNG texture import with tiling, scale, rotation and triplanar projection; material channels (albedo, roughness, normal) blended in the renderer; colour-map bake and export at grid resolution; deterministic bake pipeline from CLI, batch and MCP.</p></div>
+          <div><h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg>Texture and colour splatting <span class="tt-pill">Shipped</span></h3><p>Shipped 2026-12-18. Commit <code>6b03729</code>, CI run <code>50381859086</code> success, Release run <code>50382985519</code> success, 236 tests, 28 renders. Albedo layer stack (colour, slope, height, noise, splat_mask, texture; 5 blend modes; mask/splat layer masks; enable flags), PNG texture import with tiling, scale, rotation and triplanar projection, roughness and normal channels blended in the renderer and editor, deterministic colour-map bake and export, 19 CLI commands, 26 MCP tools, <code>.terrane</code> v4, editor <code>COLOUR / TEXTURE</code> panel and Texture view.</p></div>
         </div>
-        <div class="tt-road-row tt-later">
+        <div class="tt-road-row tt-next">
           <span class="tt-rel">v0.5.0</span>
-          <div><h3>Mesh, road and river carving</h3><p>Road tool with width, cut and fill, smoothing and guard slopes; river tool with width, depth, bank angle and flow-aligned carving; mesh objects from imported OBJ or STL; erosion masking; export with road and river geometry baked in.</p></div>
+          <div><h3>Mesh, road and river carving <span class="tt-pill">Next</span></h3><p>Road tool with width, cut and fill, smoothing and guard slopes; river tool with width, depth, bank angle and flow-aligned carving; mesh objects from imported OBJ or STL; erosion masking; export with road and river geometry baked in. Not in 0.4.0.</p></div>
         </div>
         <div class="tt-road-row tt-later">
           <span class="tt-rel">v0.6.0</span>
-          <div><h3>Prompt to heightmap</h3><p>Optional local model support to turn a text description into a node graph or parameters, offline keyword fallback, preview and accept or edit the proposed graph, and clear disclosure when a model is used. No prompt or AI feature is in 0.3.0.</p></div>
+          <div><h3>Prompt to heightmap</h3><p>Optional local model support to turn a text description into a node graph or parameters, offline keyword fallback, preview and accept or edit the proposed graph, and clear disclosure when a model is used. No prompt or AI feature is in 0.4.0.</p></div>
         </div>
         <div class="tt-road-row tt-later">
           <span class="tt-rel">v1.0.0</span>
