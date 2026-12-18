@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feature tour - Muslin</title>
-<meta name="description" content="Muslin v0.7.0 feature tour: seam-aware UV unwrap, seam-preserving QEM decimation and uniform remesh, ASCII FBX 7.4 export and import, OBJ and mesh JSON import, per-fabric PBR materials in glTF and GLB, Blender 4.2.9 load check, 22 MCP tools, plus the kept 3D studio, editor depth, solver and offline rule-based design assistant.">
+<meta name="description" content="Muslin v1.0.0 feature tour: core-loop release with a 33-row task matrix (29 yes, 3 partial, 1 no), validation with piece and segment IDs, dirty-state prompt, mm rulers and snap, pattern library and Save As, CLI/batch/MCP parity (25 tools), plus the v0.7.0 export pipeline, v0.6.0 3D studio, v0.5.0 solver and offline rule-based design assistant.">
 <link rel="canonical" href="https://opencodepers.github.io/muslin/features.html">
 <meta property="og:title" content="Feature tour - Muslin">
-<meta property="og:description" content="Muslin v0.7.0 features: retopology, seam-aware UVs, decimation and remesh, FBX/OBJ/JSON import-export, glTF/GLB fabric materials and a Blender load check. MIT licensed, Rust + wgpu.">
+<meta property="og:description" content="Muslin v1.0.0 features: core loop end to end without hand-edited JSON, validation highlighting, rulers and snap, pattern library, editor controls, 25 MCP tools and an honest gap list.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opencodepers.github.io/muslin/features.html">
 <meta property="og:image" content="https://opencodepers.github.io/muslin/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Wireframe comparison of the T-shirt: 1,092 source triangles on the left and 250 decimated triangles on the right.">
+<meta property="og:image:alt" content="Real headless editor capture of the Core loop tee in the Muslin 2D editor with millimetre rulers, a cubic curve, seam-length labels and the piece panel.">
 <meta property="og:site_name" content="Muslin">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Feature tour - Muslin">
-<meta name="twitter:description" content="Muslin v0.7.0 feature tour: seam-aware UV unwrap, QEM decimation, ASCII FBX, OBJ and mesh JSON import, glTF/GLB fabric materials, Blender load check and 22 MCP tools. MIT licensed.">
+<meta name="twitter:description" content="Muslin v1.0.0 feature tour: core loop end to end, 33-task matrix (29 yes, 3 partial, 1 no), validation, rulers, pattern library, 25 MCP tools. MIT licensed.">
 <meta name="twitter:image" content="https://opencodepers.github.io/muslin/assets/img/og-image.jpg">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
@@ -58,6 +58,10 @@
     <symbol id="ic-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></symbol>
     <symbol id="ic-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
     <symbol id="ic-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
+    <symbol id="ic-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
+    <symbol id="ic-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="ic-magnet" viewBox="0 0 24 24"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/><path d="m5 8 4 4"/><path d="m12 15 4 4"/></symbol>
+    <symbol id="ic-library" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol>
     <symbol id="ic-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></symbol>
     <symbol id="ic-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol>
     <symbol id="ic-file-code" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 12.5 8 15l2 2.5"/><path d="m14 12.5 2 2.5-2 2.5"/></symbol>
@@ -101,22 +105,106 @@
       <div class="hero-kicker">
         <a class="label" href="./index.html">Muslin</a>
         <span class="label">/ Feature tour</span>
-        <span class="status-tag"><span class="sq" style="background:var(--accent-amber)"></span>Muslin v0.7.0 - 18 Dec 2026</span>
+        <span class="status-tag"><span class="sq" style="background:var(--accent-amber)"></span>Muslin v1.0.0 - 18 Dec 2026</span>
       </div>
-      <h1 id="page-title">Unwrap. Decimate. <i>Export.</i></h1>
-      <p class="oe-page-lede">v0.7.0 is the retopology, UVs and export release. Seam-aware UV unwrap, seam-preserving QEM decimation and uniform remesh, ASCII FBX 7.4 export and import, OBJ and mesh JSON import, per-fabric PBR materials in glTF and GLB, and a Blender 4.2.9 load check. The v0.6.0 3D studio, v0.5.0 editor depth and solver hardening, and the v0.4.0 offline rule-based design assistant remain. No API keys, no network, no neural model.</p>
+      <h1 id="page-title">Draft it. Drape it. <i>Export it.</i></h1>
+      <p class="oe-page-lede">v1.0.0 is the core-loop release. A written 33-task matrix against Marvelous Designer (29 yes, 3 partial, 1 no) with a gap list, validation with piece and segment IDs and an editor highlight, an unsaved-changes prompt, millimetre rulers and 5 mm snap, a pattern library and Save As, editor controls, CLI/batch/MCP parity (25 MCP tools), and a garment loop that runs end to end without hand-edited JSON. The v0.7.0 export pipeline, v0.6.0 3D studio, v0.5.0 solver and v0.4.0 offline rule-based design assistant remain. No API keys, no network, no neural model.</p>
       <div class="btn-row" style="margin-top:18px">
-        <a class="btn btn-muslin" href="./index.html#download">Download v0.7.0</a>
+        <a class="btn btn-muslin" href="./index.html#download">Download v1.0.0</a>
         <a class="btn btn-secondary" href="./compare.html">Compare the gap <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-right"></use></svg></a>
       </div>
     </div>
   </section>
 
-  <!-- FORMATS / EXPORT (NEW) -->
+  <!-- CORE LOOP AND MATRIX (NEW) -->
+  <section class="sec" id="coreloop" aria-labelledby="coreloop-title">
+    <div class="oe2-section-head">
+      <div>
+        <span class="label">01 - Core loop and task matrix (new in v1.0.0)</span>
+        <h2 id="coreloop-title">The loop runs end to end. The gaps are named.</h2>
+      </div>
+      <p>v1.0.0 is the core-loop release. <a href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/MATRIX.md" target="_blank" rel="noopener noreferrer">docs/MATRIX.md</a> judges 33 core-loop tasks against Marvelous Designer: 29 yes, 3 partial, 1 no. Every partial and missing task has a gap-list entry with its closest workaround, and "60%" is a judgement against those rows, not a measured percentage. The garment loop - draft a T-shirt from a template, edit curves, seams, internal lines, pieces, layers, tacks, pleats and sewing, validate, save and reopen in the library, set measurements and pose, simulate, review fit, render, decimate and export - runs through the CLI, batch, MCP and the headless editor UI without hand-editing JSON. Windowed interaction was not tested because the build VM has no display server.</p>
+    </div>
+    <div class="mu-points" style="margin-bottom:14px">
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-workflow"></use></svg></span>
+          <span class="label">Core loop without hand-edited JSON</span>
+          <h3>CLI, batch, MCP and headless editor</h3>
+          <p>Covered by <code>v10_core_loop_without_json_edits_works</code> (CLI, batch and 14 MCP stdio requests), <code>scripts/core-loop.sh</code> with its recorded output in <a href='{BLOB}/docs/CORE_LOOP.md' target='_blank' rel='noopener noreferrer'>docs/CORE_LOOP.md</a>, and headless editor screenshots. The loop uses real edits: a cubic bottom curve with moved handles, added and removed points, guide lines, seams, a pocket piece, tacks, pleats, a sewing relation, validation, library save and open, 172/92/74/98 cm measurements, an A-pose to T-pose blend at 0.2, denim front and knit-jersey back, 10 Pa implicit pressure, PBD, decimate 150 and a 640 x 800 studio render.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg></span>
+          <span class="label">Validation, dirty state, rulers and snap</span>
+          <h3>What blocked the loop is closed</h3>
+          <p>Validation returns every issue with <code>piece_id</code> and <code>segment_id</code>, and the editor shows a banner with clickable issues, a red piece outline and a red segment ring with alert icon for a zero-length segment. New, Open and window close prompt Save / Discard changes / Cancel. Millimetre rulers sit on the top and left of the 2D canvas with a magnet toggle for a 5 mm snap grid (<code>N</code> key) on point drags, cubic handles, internal line drags and tack/pleat handles.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
+          <span class="label">Pattern library, Save As and editor controls</span>
+          <h3>Flat folder, plain .muslin files</h3>
+          <p>Patterns save to a flat library folder (default <code>~/.muslin/patterns</code>, override with <code>MUSLIN_LIBRARY</code> or <code>--dir</code>) with list, save, open and remove. The editor adds the Pattern library and Save As modals, piece rename and delete, layer minus/plus, segment Line/Cubic toggle, cubic c1/c2 handle dragging, internal line delete, remove sewing, the fit readout and FBX in the export modal. No thumbnails or block libraries.</p>
+        </div>
+    </div>
+    <div class="mu-points" style="margin-bottom:14px">
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-terminal"></use></svg></span>
+          <span class="label">CLI, batch and MCP parity</span>
+          <h3>25 MCP tools; new commands</h3>
+          <p>CLI adds <code>validate</code>, <code>remove-sewing</code> and <code>library</code>; batch adds <code>validate</code>, <code>library</code> and every pattern-edit command, plus measurements, <code>pose_blend</code>, <code>piece_fabrics</code>, <code>pressure_mode</code>, <code>solver</code> and <code>no_avatar</code>/<code>no_floor</code>. MCP adds <code>remove_sewing</code>, <code>validate_pattern</code> and <code>pattern_library</code>, for 25 tools total. A Windows batch tokenizer path bug was fixed.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-ruler"></use></svg></span>
+          <span class="label">The task matrix and gap list</span>
+          <h3>29 yes, 3 partial, 1 no</h3>
+          <p>Partial: darts (straight internal line only), fit (measured and reported, no auto-resize), retopology (quad pairing plus decimation/remesh, not a true quad remesher). No: sewing order (all relations solve together). Each gap has a workaround in the matrix.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-magnet"></use></svg></span>
+          <span class="label">What stays unverified</span>
+          <h3>Stated in the matrix and release notes</h3>
+          <p>Windowed editor interaction (live dragging, keyboard shortcuts, modal clicks, resizing) and hardware GPU performance were not measured in this VM. All timings use llvmpipe on CPU. Caveats also list no image textures, ASCII FBX only, no manual UV editor, no trim or hardware, no animation editor, no imported avatars and a flat pattern library.</p>
+        </div>
+    </div>
+    <div class="mu-pair" style="margin-bottom:8px">
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/v10-core-loop-2d.webp" width="1600" height="1000" alt="Headless Muslin editor capture of the Core loop tee with four pattern pieces, millimetre rulers and the piece and sewing panels." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>v10-core-loop-2d.png - Core loop tee in the 2D editor</b><span>1600 x 1000 - headless muslin-editor - llvmpipe</span></div>
+          </div>
+          <figcaption>The reopened Core loop tee: mm rulers, cubic bottom curve, live seam-length hints, piece controls, Line/Cubic toggle and sewing list. Real headless egui capture, not edited.</figcaption>
+        </figure>
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/v10-validation.webp" width="1600" height="1000" alt="Headless Muslin editor with a red piece outline and red ring on a zero-length segment next to a validation banner." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>v10-validation.png - validation highlight</b><span>1600 x 1000 - --ui-demo validation</span></div>
+          </div>
+          <figcaption>A real zero-length segment edit: red piece outline, red ring and alert icon on the offending segment, and a banner naming front - segment bottom.</figcaption>
+        </figure>
+    </div>
+    <div class="mu-pair" style="margin-bottom:8px">
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/v10-library.webp" width="1600" height="1000" alt="Headless Muslin editor showing the Pattern library modal with two saved patterns." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>v10-library.png - Pattern library modal</b><span>1600 x 1000 - --ui-demo library</span></div>
+          </div>
+          <figcaption>Pattern library modal over the 2D editor: flat library folder, Save current pattern, and saved patterns with Open and Remove buttons.</figcaption>
+        </figure>
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/v07-wireframe-before-after.webp" width="1500" height="820" alt="Wireframe before and after of the T-shirt: 1,092 triangles on the left, 250 triangles on the right." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>v07-wireframe-before-after.png - v0.7.0 export kept</b><span>1500 x 820 - --decimate 250 - llvmpipe</span></div>
+          </div>
+          <figcaption>The export pipeline from v0.7.0 remains: 1,092 source triangles against 250 decimated triangles, 132 seam edges kept.</figcaption>
+        </figure>
+    </div>
+    <div class="mu-note"><b>Read the whole matrix:</b> the 33 rows with status, UI path, CLI command, MCP tool, evidence and Marvelous Designer comparison are in <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/MATRIX.md" target="_blank" rel="noopener noreferrer">docs/MATRIX.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>; the recorded loop is in <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/CORE_LOOP.md" target="_blank" rel="noopener noreferrer">docs/CORE_LOOP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>; decisions D-58 to D-61 are in <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer">docs/DECISIONS.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</div>
+  </section>
+
+  <!-- FORMATS / EXPORT (KEPT) -->
   <section class="sec" id="formats" aria-labelledby="formats-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">01 - Export, UVs and import (new in v0.7.0)</span>
+        <span class="label">02 - Export, UVs and import (shipped in v0.7.0, kept in v1.0.0)</span>
         <h2 id="formats-title">A draped garment becomes a usable mesh.</h2>
       </div>
       <p>OBJ, retopo OBJ, FBX, glTF and GLB share one export path: seam-aware UVs by default, optional QEM decimation and uniform remesh, per-fabric materials where the format allows them, and a JSON quality report. All numbers here are from the v0.7.0 T-shirt avatar result (648 vertices, 1,092 triangles) on host <code>w9cpnext4o</code>.</p>
@@ -195,14 +283,14 @@ muslin export tshirt.sim.json --decimate 250 --remesh uniform \
   --remesh-edge-mm 50 --obj tshirt-remesh.obj --mesh-report remesh-report.json
 muslin import-mesh tshirt.obj --output tshirt-roundtrip.fbx</code></pre>
       </div>
-      <div class="mu-note"><b>Measured on host w9cpnext4o, llvmpipe, 3 runs:</b> simulate + exports + report 132 ms; export OBJ, FBX, glTF, GLB + report 30 ms; with decimate 250 971 ms; decimate 250 + remesh 50 mm 943 ms; <code>import-mesh</code> OBJ -> ASCII FBX 4 ms. UVs: shelf mean stretch 0.3084 / area 0.2831, seam-aware 0.1464 / 0.1609, max stretch 4.2336 vs 3.6432, coverage 0.4337 vs 0.6830. Decimate 250: 1,092 -> 250 triangles, 648 -> 207 vertices, area ratio 0.9658, 132 seam edges kept, boundary 196 -> 156 (not preserved). No speedup over v0.6.0 is claimed. <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v0.7.0/docs/EXPORT.md" target="_blank" rel="noopener noreferrer">docs/EXPORT.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v0.7.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note"><b>Measured on host w9cpnext4o, llvmpipe, 3 runs:</b> simulate + exports + report 132 ms; export OBJ, FBX, glTF, GLB + report 30 ms; with decimate 250 971 ms; decimate 250 + remesh 50 mm 943 ms; <code>import-mesh</code> OBJ -> ASCII FBX 4 ms. UVs: shelf mean stretch 0.3084 / area 0.2831, seam-aware 0.1464 / 0.1609, max stretch 4.2336 vs 3.6432, coverage 0.4337 vs 0.6830. Decimate 250: 1,092 -> 250 triangles, 648 -> 207 vertices, area ratio 0.9658, 132 seam edges kept, boundary 196 -> 156 (not preserved). No speedup over v0.6.0 is claimed. <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/EXPORT.md" target="_blank" rel="noopener noreferrer">docs/EXPORT.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
   </section>
 
   <!-- STUDIO -->
   <section class="sec" id="studio" aria-labelledby="studio-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">02 - 3D studio (shipped in v0.6.0, kept)</span>
+        <span class="label">03 - 3D studio (shipped in v0.6.0, kept in v1.0.0)</span>
         <h2 id="studio-title">Materials, overlays, cameras and studio look.</h2>
       </div>
       <p>v0.6.0 added the studio layer and v0.7.0 keeps it. Every studio option is shared by the app, CLI, MCP and batch. Windowed pointer and live camera dragging remain unverified because the build VM has no display server.</p>
@@ -249,10 +337,10 @@ muslin import-mesh tshirt.obj --output tshirt-roundtrip.fbx</code></pre>
   <section class="sec" id="editor" aria-labelledby="editor-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">03 - Editor (v0.5.0 depth, kept)</span>
+        <span class="label">04 - Editor (v0.5.0 depth and v1.0.0 controls, kept)</span>
         <h2 id="editor-title">Draw, measure, pin, pleat, export.</h2>
       </div>
-      <p>The 2D and 3D editor keeps the v0.5.0 depth: live seam-length hints, custom measurements, pose blending, per-piece fabrics, drag-edited tacks and pleats, and the multi-format Export dialog. The Export dialog's OBJ, retopo OBJ, glTF and GLB outputs now use the v0.7.0 writers with seam-aware UVs by default.</p>
+      <p>The 2D and 3D editor keeps the v0.5.0 depth (live seam-length hints, custom measurements, pose blending, per-piece fabrics, drag-edited tacks and pleats, the multi-format Export dialog) and adds the v1.0.0 controls: validation banner with clickable issues and red piece and segment highlights, unsaved-changes prompt, millimetre rulers with 5 mm snap, Pattern library and Save As modals, piece rename and delete, layer minus/plus, segment Line/Cubic toggle, cubic handle dragging, internal line delete, remove sewing, the fit readout and FBX in the export dialog. Export outputs use seam-aware UVs by default.</p>
     </div>
     <div class="mu-pair">
         <figure>
@@ -276,7 +364,7 @@ muslin import-mesh tshirt.obj --output tshirt-roundtrip.fbx</code></pre>
   <section class="sec" id="solver" aria-labelledby="solver-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">04 - Solver (v0.5.0 hardening, kept)</span>
+        <span class="label">05 - Solver (v0.5.0 hardening, kept)</span>
         <h2 id="solver-title">Layered cloth, bounded pressure, regression pack.</h2>
       </div>
       <p>Deterministic PBD with stretch, bend, stitch, gravity, drag, pins, ground collision and friction; layered physics and per-piece fabric. Direct pressure and PBD stay the defaults. Implicit pressure is a CFL-capped normal-velocity update, not a closed-volume gas model. XPBD is an opt-in evaluation and is not recommended for general use. The 8-scene regression pack checks FNV-1a 64 hashes on this machine and build.</p>
@@ -310,7 +398,7 @@ muslin import-mesh tshirt.obj --output tshirt-roundtrip.fbx</code></pre>
   <section class="sec" id="pattern" aria-labelledby="pattern-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">05 - Patterns</span>
+        <span class="label">06 - Patterns</span>
         <h2 id="pattern-title">Pieces, curves, seams, darts, grain.</h2>
       </div>
       <p>Patterns are JSON schema 1: pieces with closed line and cubic Bezier outlines, seam lines, internal guide, dart and grain lines, sewing relations with reversal, pin groups and strict validation. Schema 1 is unchanged in v0.7.0, so v0.1 to v0.6 patterns still load. Templates include drape, panel and the layered outfit; examples include the T-shirt, layered outfit and pleated skirt.</p>
@@ -337,7 +425,7 @@ muslin import-mesh tshirt.obj --output tshirt-roundtrip.fbx</code></pre>
   <section class="sec" id="viewport" aria-labelledby="viewport-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">06 - Viewport and renders</span>
+        <span class="label">07 - Viewport and renders</span>
         <h2 id="viewport-title">Headless wgpu renders and the desktop viewport.</h2>
       </div>
       <p>The wgpu viewport and headless renderer share one path. The build VM has no display server, so renders and screenshots use software Vulkan (llvmpipe) and the headless screenshot path; a hardware GPU and windowed frame rate were not measured.</p>
@@ -364,7 +452,7 @@ muslin import-mesh tshirt.obj --output tshirt-roundtrip.fbx</code></pre>
   <section class="sec" id="design" aria-labelledby="design-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">07 - Design assistant (v0.4.0, kept)</span>
+        <span class="label">08 - Design assistant (v0.4.0, kept)</span>
         <h2 id="design-title">Offline prompt, sketch and spec drafts.</h2>
       </div>
       <p>An offline, deterministic rule-based assistant: garment-prompt grammar, parametric block templates, a geometric sketch tracer, a sewing-plan matcher and a heuristic fit loop. Not a neural model. Drafts preview by default; nothing is written or simulated until you accept. <code>design-to-mesh --accept</code> writes the pattern, result, report and mesh exports with the v0.7.0 writers.</p>
@@ -391,7 +479,7 @@ muslin import-mesh tshirt.obj --output tshirt-roundtrip.fbx</code></pre>
   <section class="sec" id="examples" aria-labelledby="examples-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">08 - Examples</span>
+        <span class="label">09 - Examples</span>
         <h2 id="examples-title">Start from a real pattern.</h2>
       </div>
       <p>Each archive carries the examples folder: <code>tshirt.muslin</code>, <code>layered.muslin</code>, <code>pleated-skirt.muslin</code>, <code>sketch-dress.svg</code>, <code>sketch-dress.png</code>, <code>pleated-skirt.spec.json</code> and <code>regression/</code> with 8 scene JSON files and a README.</p>
@@ -425,36 +513,35 @@ muslin import-mesh tshirt.obj --output tshirt-roundtrip.fbx</code></pre>
   <section class="sec" id="cli" aria-labelledby="cli-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">09 - CLI and batch</span>
+        <span class="label">10 - CLI and batch</span>
         <h2 id="cli-title">One binary for the whole loop.</h2>
       </div>
-      <p><code>muslin</code> covers new, open, design, sketch, sewing-proposal, design-to-mesh, simulate, regression, export, import-mesh, render, render-3d, 17 pattern-edit commands, batch and <code>mcp</code>. v0.7.0 adds <code>--fbx --uv-mode seam-aware|shelf --decimate N --remesh uniform --remesh-edge-mm L --mesh-report PATH --no-materials</code> and <code>import-mesh FILE --output OUT</code>. Batch adds <code>import</code>. Studio, solver, avatar and editor flags from v0.4.0 to v0.6.0 remain.</p>
+      <p><code>muslin</code> covers new, open, validate, library list|save|open|remove, design, sketch, sewing-proposal, design-to-mesh, simulate, regression, export, import-mesh, render, render-3d, 18 pattern-edit commands (including <code>remove-sewing</code>), batch and <code>mcp</code>. v1.0.0 adds <code>validate [--json]</code>, <code>remove-sewing</code> and <code>library</code>, and batch gains <code>validate</code>, <code>library</code>, every pattern-edit command, avatar measurements, <code>pose_blend</code>, <code>piece_fabrics</code>, <code>pressure_mode</code>, <code>solver</code> and <code>no_avatar</code>/<code>no_floor</code>. The v0.7.0 export flags (<code>--fbx --uv-mode --decimate --remesh --remesh-edge-mm --mesh-report --no-materials</code>) and studio, solver and avatar flags remain.</p>
     </div>
     <div class="oe-code">
       <div class="oe-code-bar">
-        <span class="label">v0.7.0 export, decimate and import</span>
-        <button type="button" data-copy="muslin export result.json --obj out.obj --fbx out.fbx --gltf out.gltf --glb out.glb --mesh-report report.json&#10;muslin export result.json --decimate 250 --remesh uniform --remesh-edge-mm 50 --obj low.obj --mesh-report low.json&#10;muslin export result.json --uv-mode shelf --obj shelf.obj&#10;muslin import-mesh out.obj --output roundtrip.fbx">Copy</button>
+        <span class="label">v1.0.0 validate, library and remove-sewing</span>
+        <button type="button" data-copy="muslin validate tshirt.muslin --json&#10;muslin library save tshirt.muslin --name &quot;Core loop tee&quot;&#10;muslin library list&#10;muslin library open &quot;Core loop tee&quot; --output reopened.muslin&#10;muslin remove-sewing tshirt.muslin --id extra">Copy</button>
       </div>
-      <pre><code>muslin export result.json --obj out.obj --fbx out.fbx \
-  --gltf out.gltf --glb out.glb --mesh-report report.json
-muslin export result.json --decimate 250 --remesh uniform \
-  --remesh-edge-mm 50 --obj low.obj --mesh-report low.json
-muslin export result.json --uv-mode shelf --obj shelf.obj
-muslin import-mesh out.obj --output roundtrip.fbx</code></pre>
+      <pre><code>muslin validate tshirt.muslin --json
+muslin library save tshirt.muslin --name "Core loop tee"
+muslin library list
+muslin library open "Core loop tee" --output reopened.muslin
+muslin remove-sewing tshirt.muslin --id extra</code></pre>
     </div>
-    <div class="mu-note"><a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v0.7.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">CLI reference <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v0.7.0/docs/EXPORT.md" target="_blank" rel="noopener noreferrer">Export and import reference <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+    <div class="mu-note"><a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">CLI reference <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - <a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/EXPORT.md" target="_blank" rel="noopener noreferrer">Export and import reference <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
   </section>
 
   <!-- MCP -->
   <section class="sec" id="mcp" aria-labelledby="mcp-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">10 - MCP server</span>
-        <h2 id="mcp-title">22 tools over local stdio.</h2>
+        <span class="label">11 - MCP server</span>
+        <h2 id="mcp-title">25 tools over local stdio.</h2>
       </div>
-      <p><code>muslin mcp</code> serves newline-delimited JSON-RPC 2.0 on stdin/stdout: the original 13 tools, 7 design tools, <code>run_regression</code> and the new <code>import_mesh</code>, 22 tools in total. <code>export_mesh</code> adds <code>format: "fbx"</code>, <code>include_materials</code>, <code>uv_mode</code>, <code>decimate</code>, <code>remesh</code> and <code>remesh_edge_mm</code>, and returns <code>uv_shelf</code>, <code>uv</code> and <code>mesh</code> diagnostics in <code>detail</code>. <code>import_mesh</code> reads OBJ, ASCII FBX and mesh JSON and can rewrite the mesh. It does not open network ports or authenticate; run it only from a client you trust.</p>
+      <p><code>muslin mcp</code> serves newline-delimited JSON-RPC 2.0 on stdin/stdout with 25 tools: the original 13, 7 design tools, <code>run_regression</code>, <code>import_mesh</code> and the new <code>remove_sewing</code>, <code>validate_pattern</code> and <code>pattern_library</code> (list, save, open, remove). <code>run_simulation</code> returns <code>avatar_measurements</code>, <code>pose_blend</code> and <code>piece_fabrics</code> alongside <code>summary</code>. <code>export_mesh</code> keeps <code>format: "fbx"</code>, <code>include_materials</code>, <code>uv_mode</code>, <code>decimate</code>, <code>remesh</code> and <code>remesh_edge_mm</code> with <code>uv_shelf</code>, <code>uv</code> and <code>mesh</code> diagnostics in <code>detail</code>. It does not open network ports or authenticate; run it only from a client you trust.</p>
     </div>
-    <div class="mu-note"><a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v0.7.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">MCP guide <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - <a class="oe-inline-link" href="./compare.html" target="_blank" rel="noopener noreferrer">Every capability, row by row <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+    <div class="mu-note"><a class="oe-inline-link" href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">MCP guide <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - <a class="oe-inline-link" href="./compare.html" target="_blank" rel="noopener noreferrer">Every capability, row by row <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
   </section>
 </main>
 
