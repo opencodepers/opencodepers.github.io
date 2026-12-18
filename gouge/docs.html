@@ -181,7 +181,7 @@
           <section class="oe-step" id="download" aria-labelledby="step-1-title">
             <div class="oe-step-head"><span class="oe-step-n">01</span><h2 id="step-1-title">Download the build</h2></div>
             <div class="oe-step-body">
-              <p>Download the archive for Linux x86_64, Windows x86_64 or macOS arm64 from the v1.0.0 release, or take the source archive. Each archive has a <code>.sha256</code> file and the release attaches <code>gouge-v1.0.0-SHA256SUMS.txt</code> (388 bytes) for all four - nine release assets in total. Every archive was downloaded and checked against its own <code>.sha256</code> file and against the hashes below; the Linux archive was unpacked and run on the build VM. Unpack the archive, then run <code>./gouge --help</code> or <code>./gouge-editor</code>.</p>
+              <p>Download the archive for Linux x86_64, Windows x86_64 or macOS arm64 from the v1.0.0 release, or take the source archive. Each archive has a <code>.sha256</code> file and the release attaches <code>gouge-v1.0.0-SHA256SUMS.txt</code> (388 bytes) for all four - nine release assets in total. Every archive was downloaded and checked with <code>sha256sum -c</code> against <code>gouge-v1.0.0-SHA256SUMS.txt</code> and each archive's own <code>.sha256</code> file; all four match <code>gouge-v1.0.0-SHA256SUMS.txt</code> and the hashes below. These are the current assets, rebuilt after the tag moved to <code>c8d3428</code>. The Linux archive was unpacked and run on the build VM. Unpack the archive, then run <code>./gouge --help</code> or <code>./gouge-editor</code>.</p>
               <div class="btn-row">
                 <a class="btn btn-gouge btn-sm" href="https://github.com/opencodepers/gouge/releases/download/v1.0.0/gouge-v1.0.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">Linux x86_64 archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
                 <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/gouge/releases/download/v1.0.0/gouge-v1.0.0-windows-x86_64.zip" target="_blank" rel="noopener noreferrer">Windows x86_64 zip <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
@@ -191,15 +191,15 @@
               </div>
               <dl class="defs oe-defs">
                 <dt>Linux</dt>
-                <dd><code>gouge-v1.0.0-linux-x86_64.tar.gz</code> (12,439,646 bytes - 12.44 MB). Holds <code>gouge</code>, <code>gouge-editor</code>, README, LICENSE and examples. Needs Vulkan and the X11 or Wayland client libraries used by the editor. For headless rendering without a GPU, Mesa lavapipe works (<code>mesa-vulkan-drivers</code>). This archive was built from tag v1.0.0 and checked on the build VM: <code>gouge --version</code> prints <code>gouge 1.0.0</code> and <code>gouge-editor --version</code> prints <code>gouge-editor 1.0.0</code>, and the v1.0.0 layer, split, remesh and retopo commands were run from this binary with <code>scripts/bench-v10.sh</code>.</dd>
+                <dd><code>gouge-v1.0.0-linux-x86_64.tar.gz</code> (12,439,584 bytes - 12.44 MB). Holds <code>gouge</code>, <code>gouge-editor</code>, README, LICENSE and examples. Needs Vulkan and the X11 or Wayland client libraries used by the editor. For headless rendering without a GPU, Mesa lavapipe works (<code>mesa-vulkan-drivers</code>). This archive was built from tag v1.0.0 and checked on the build VM: <code>gouge --version</code> prints <code>gouge 1.0.0</code> and <code>gouge-editor --version</code> prints <code>gouge-editor 1.0.0</code>, and the v1.0.0 layer, split, remesh and retopo commands were run from this binary with <code>scripts/bench-v10.sh</code>.</dd>
                 <dt>Windows</dt>
-                <dd><code>gouge-v1.0.0-windows-x86_64.zip</code> (10,998,378 bytes - 11.00 MB). Holds <code>gouge.exe</code>, <code>gouge-editor.exe</code>, README, LICENSE and examples. Built by the Release workflow on a GitHub runner; not run on real Windows hardware here or on the build VM.</dd>
+                <dd><code>gouge-v1.0.0-windows-x86_64.zip</code> (10,998,374 bytes - 11.00 MB). Holds <code>gouge.exe</code>, <code>gouge-editor.exe</code>, README, LICENSE and examples. Built by the Release workflow on a GitHub runner; not run on real Windows hardware here or on the build VM.</dd>
                 <dt>macOS</dt>
-                <dd><code>gouge-v1.0.0-macos-arm64.tar.gz</code> (9,166,421 bytes - 9.17 MB). Holds <code>gouge</code>, <code>gouge-editor</code>, README, LICENSE and examples. Built by the Release workflow on a GitHub runner; not run on real macOS hardware here or on the build VM.</dd>
+                <dd><code>gouge-v1.0.0-macos-arm64.tar.gz</code> (9,166,414 bytes - 9.17 MB). Holds <code>gouge</code>, <code>gouge-editor</code>, README, LICENSE and examples. Built by the Release workflow on a GitHub runner; not run on real macOS hardware here or on the build VM.</dd>
                 <dt>Source</dt>
                 <dd><code>gouge-v1.0.0-source.tar.gz</code> (13,590,023 bytes - 13.59 MB). The source tree at tag <code>v1.0.0</code> (commit <code>c8d3428</code>).</dd>
                 <dt>Checksums</dt>
-                <dd>Linux x86_64 SHA-256 <code>9e35da121db1fb7aa1a599732ab33389b52118cbba6207a6b75df70373ca71ac</code>; Windows x86_64 <code>b3e7865e21e0bbeb10bca71c8ef095dcaa18e861edd3ed4281793f12d7bf6373</code>; macOS arm64 <code>b6a43eedc88483853f244866ad51e4c754409507a2daca9ea52cb305b20f1a8a</code>; source <code>c82175ad6154a27603037623268b989eeacbf9d87b9a428a6c34e641f33ee6a0</code>. The per-archive <code>.sha256</code> files are 99, 98, 98 and 93 bytes; <code>gouge-v1.0.0-SHA256SUMS.txt</code> is 388 bytes (SHA-256 <code>2cc283450ecfaa72f041b6c0bedd32a3932051f34fd537eb56f3539239632815</code>).</dd>
+                <dd>Linux x86_64 SHA-256 <code>fc1989fe76c1cd128f48b153fb0bf9d6d2b96c9bfa297a272c1a8a486bed3405</code>; Windows x86_64 <code>7816393fcf9ed7c53430d57b59c3a4c0d231a5c0072cadc2635260c6c79d0bfd</code>; macOS arm64 <code>ae5bf5faa2d500f2fdede50d7aa4a4404f06d361e1d51e0be44b44a8d65b2605</code>; source <code>c82175ad6154a27603037623268b989eeacbf9d87b9a428a6c34e641f33ee6a0</code>. The per-archive <code>.sha256</code> files are 99, 98, 98 and 93 bytes; <code>gouge-v1.0.0-SHA256SUMS.txt</code> is 388 bytes (SHA-256 <code>bcce86edbe3a7a96a82059a0308fb38d5dbaa96af6451c045a20e35110c635df</code>).</dd>
               </dl>
               <div class="oe2-docs-verify" id="verify">
                 <div class="oe2-verify">
@@ -237,12 +237,12 @@
               </div>
               <div class="oe-code">
                 <div class="oe-code-bar">
-                  <span class="label">All four at once (see the note on the source archive)</span>
+                  <span class="label">All four at once</span>
                   <button type="button" data-copy="sha256sum -c gouge-v1.0.0-SHA256SUMS.txt">Copy</button>
                 </div>
                 <pre><code>sha256sum -c gouge-v1.0.0-SHA256SUMS.txt</code></pre>
               </div>
-                    <p class="oe2-source" style="margin-top:8px"><b>Note on the release checksum list:</b> in the v1.0.0 release, <code>gouge-v1.0.0-SHA256SUMS.txt</code> lists an older source archive hash (<code>858a642f...</code>), so the all-at-once command currently fails for the source archive only. The source archive's own <code>.sha256</code> file and the hash on this page match the file (<code>c82175ad...</code>). The Linux, Windows and macOS rows match in both places.</p>
+                    <p class="oe2-source" style="margin-top:8px"><b>Checksums:</b> all four archives match <code>gouge-v1.0.0-SHA256SUMS.txt</code> and each archive's own <code>.sha256</code> file; <code>sha256sum -c gouge-v1.0.0-SHA256SUMS.txt</code> passes for all four.</p>
                   </div>
 
                   <div class="oe2-panel" data-hash-app>
@@ -250,9 +250,9 @@
                     <h3>Drop the archive here.</h3>
                     <p>This page reads the file with the Web Crypto API. It does not upload the file. Pick the archive, then drop it or choose it.</p>
                     <div class="oe2-hash-target" aria-label="Choose the published archive">
-                      <button type="button" data-hash-platform data-hash="9e35da121db1fb7aa1a599732ab33389b52118cbba6207a6b75df70373ca71ac" data-name="gouge-v1.0.0-linux-x86_64.tar.gz" data-size="12439646" data-url="https://github.com/opencodepers/gouge/releases/download/v1.0.0/gouge-v1.0.0-linux-x86_64.tar.gz.sha256">Linux archive</button>
-                      <button type="button" data-hash-platform data-hash="b3e7865e21e0bbeb10bca71c8ef095dcaa18e861edd3ed4281793f12d7bf6373" data-name="gouge-v1.0.0-windows-x86_64.zip" data-size="10998378" data-url="https://github.com/opencodepers/gouge/releases/download/v1.0.0/gouge-v1.0.0-windows-x86_64.zip.sha256">Windows archive</button>
-                      <button type="button" data-hash-platform data-hash="b6a43eedc88483853f244866ad51e4c754409507a2daca9ea52cb305b20f1a8a" data-name="gouge-v1.0.0-macos-arm64.tar.gz" data-size="9166421" data-url="https://github.com/opencodepers/gouge/releases/download/v1.0.0/gouge-v1.0.0-macos-arm64.tar.gz.sha256">macOS archive</button>
+                      <button type="button" data-hash-platform data-hash="fc1989fe76c1cd128f48b153fb0bf9d6d2b96c9bfa297a272c1a8a486bed3405" data-name="gouge-v1.0.0-linux-x86_64.tar.gz" data-size="12439584" data-url="https://github.com/opencodepers/gouge/releases/download/v1.0.0/gouge-v1.0.0-linux-x86_64.tar.gz.sha256">Linux archive</button>
+                      <button type="button" data-hash-platform data-hash="7816393fcf9ed7c53430d57b59c3a4c0d231a5c0072cadc2635260c6c79d0bfd" data-name="gouge-v1.0.0-windows-x86_64.zip" data-size="10998374" data-url="https://github.com/opencodepers/gouge/releases/download/v1.0.0/gouge-v1.0.0-windows-x86_64.zip.sha256">Windows archive</button>
+                      <button type="button" data-hash-platform data-hash="ae5bf5faa2d500f2fdede50d7aa4a4404f06d361e1d51e0be44b44a8d65b2605" data-name="gouge-v1.0.0-macos-arm64.tar.gz" data-size="9166414" data-url="https://github.com/opencodepers/gouge/releases/download/v1.0.0/gouge-v1.0.0-macos-arm64.tar.gz.sha256">macOS archive</button>
                       <button type="button" data-hash-platform data-hash="c82175ad6154a27603037623268b989eeacbf9d87b9a428a6c34e641f33ee6a0" data-name="gouge-v1.0.0-source.tar.gz" data-size="13590023" data-url="https://github.com/opencodepers/gouge/releases/download/v1.0.0/gouge-v1.0.0-source.tar.gz.sha256">Source archive</button>
                     </div>
                     <div class="oe2-drop" data-hash-drop>
@@ -261,7 +261,7 @@
                       <input type="file" data-hash-file aria-label="Choose the downloaded archive">
                     </div>
                     <div class="oe2-hash-result" data-hash-result aria-live="polite">Choose the archive, then drop it here.</div>
-                    <p class="oe2-source" style="margin-top:8px">Expected: <code data-hash-expected>9e35da12...</code> - <span data-hash-name>Linux archive</span> - <span data-hash-size>12.44 MB</span> - <a data-hash-link href="https://github.com/opencodepers/gouge/releases/download/v1.0.0/gouge-v1.0.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+                    <p class="oe2-source" style="margin-top:8px">Expected: <code data-hash-expected>fc1989fe...</code> - <span data-hash-name>Linux archive</span> - <span data-hash-size>12.44 MB</span> - <a data-hash-link href="https://github.com/opencodepers/gouge/releases/download/v1.0.0/gouge-v1.0.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
                   </div>
                 </div>
               </div>
