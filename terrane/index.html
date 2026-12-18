@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Terrane - Free, MIT terrain studio with texture and colour splatting, albedo layers, editor and node graph</title>
-<meta name="description" content="Terrane v0.4.0 "Texture and colour splatting": free, MIT, native terrain studio in Rust + wgpu. Albedo layer stack (colour, slope, height, noise, splat-mask and PNG texture layers), PNG texture import as RGBA8 with tiling, scale, rotation and triplanar sampling, roughness and normal channels, deterministic bake to albedo, roughness and normal PNGs, editor COLOUR / TEXTURE panel and Texture view, .terrane v4 format, 19 CLI commands, 26 MCP tools, 236 tests. Editor built from source, not in the prebuilt archives. Real renders, VM-labelled timings and honest limits.">
+<title>Terrane - Free, MIT terrain studio with river and road carving, mesh objects, editor and node graph</title>
+<meta name="description" content="Terrane v0.5.0 "Mesh, road and river carving": free, MIT, native terrain studio in Rust + wgpu. River carving with polyline paths, width, depth, bed slope, meander noise, bank falloff, flow-aligned bed detail and masks; road carving with width, shoulder, cut/fill/both mode, max slopes, crown, profile smoothing and masks; mesh objects (box, cylinder, cone and imported OBJ), depth-composited object rendering, OBJ/STL scene export, editor River and Road tools, Objects panel, River/Road/Objects views, .terrane v5 format, 22 CLI commands, 36 MCP tools, 268 tests. Editor built from source, not in the prebuilt archives. Real renders, VM-labelled timings and honest limits.">
 <link rel="canonical" href="https://opencodepers.github.io/terrane/">
-<meta property="og:title" content="Terrane - Free, MIT terrain studio with texture and colour splatting, albedo layers, editor and node graph">
-<meta property="og:description" content="Terrane v0.4.0 "Texture and colour splatting": albedo layer stack, PNG textures, roughness and normal channels, deterministic bake, material channels in the renderer, editor COLOUR / TEXTURE panel and Texture view, .terrane v4, 19 CLI commands, 26 MCP tools, 236 tests. MIT, Rust + wgpu. Editor built from source.">
+<meta property="og:title" content="Terrane - Free, MIT terrain studio with river and road carving, mesh objects, editor and node graph">
+<meta property="og:description" content="Terrane v0.5.0 "Mesh, road and river carving": river and road carving, mesh objects with depth-composited rendering and OBJ/STL scene export, editor River/Road tools and Objects panel, .terrane v5, 22 CLI commands, 36 MCP tools, 268 tests. MIT, Rust + wgpu. Editor built from source.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opencodepers.github.io/terrane/">
 <meta property="og:image" content="https://opencodepers.github.io/terrane/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Real Terrane v0.4.0 editor render: the desktop editor window in Texture view with the COLOUR / TEXTURE panel and a textured terrain viewport.">
+<meta property="og:image:alt" content="Real Terrane v0.5.0 render: a crowned road with pale shoulders cut and filled across a green and grey alpine hill under a blue sky.">
 <meta property="og:site_name" content="Terrane">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Terrane - Free, MIT terrain studio with texture and colour splatting, albedo layers, editor and node graph">
-<meta name="twitter:description" content="Terrane v0.4.0: albedo layers, PNG textures, colour splatting, baked material channels, editor Texture view, .terrane v4, 19 CLI commands, 26 MCP tools, 236 tests. Free and MIT.">
+<meta name="twitter:title" content="Terrane - Free, MIT terrain studio with river and road carving, mesh objects, editor and node graph">
+<meta name="twitter:description" content="Terrane v0.5.0: river and road carving, mesh objects (box, cylinder, cone, OBJ), object renders and scene export, editor River/Road tools and Objects panel, .terrane v5, 22 CLI commands, 36 MCP tools, 268 tests. Free and MIT.">
 <meta name="twitter:image" content="https://opencodepers.github.io/terrane/assets/img/og-image.jpg">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
@@ -105,41 +105,41 @@
     <div class="oe2-hero-inner">
       <div class="oe2-hero-copy">
         <div class="oe2-kicker">
-          <a class="label" href="https://github.com/opencodepers/terrane/releases/tag/v0.4.0" target="_blank" rel="noopener noreferrer">Terrane - v0.4.0</a>
+          <a class="label" href="https://github.com/opencodepers/terrane/releases/tag/v0.5.0" target="_blank" rel="noopener noreferrer">Terrane - v0.5.0</a>
           <span class="oe2-chip"><i></i>MIT - Rust + wgpu</span>
         </div>
-        <h1 id="hero-title">Masks bind the material. <i>Colour and texture finish it.</i></h1>
-        <p class="oe2-hero-line">A free, MIT, native terrain studio in the class of World Machine, Gaea and World Creator. Version 0.4.0 "Texture and colour splatting" adds an <b>albedo layer stack</b> (colour, slope, height, noise, splat-mask and PNG texture layers, with opacity, blend modes, mask or splat layer masks and enable flags), <b>PNG texture import</b> as RGBA8 with kind, tiling, scale, rotation and planar or triplanar sampling, <b>roughness and normal material channels</b>, and a <b>deterministic grid-resolution bake</b> to albedo RGB8, roughness and normal PNGs. The renderer and the editor's Terrain and Shaded views blend the baked channels; projects without material data render unchanged. The editor gains a <code>COLOUR / TEXTURE</code> panel and a Texture view (key V). It is a Rust workspace of <b>5 crates</b>, a CLI with <b>19 top-level commands</b>, a built-in MCP server with <b>26 tools</b> and <b>236 tests</b>. The <code>.terrane</code> format is v4; v1, v2 and v3 files still open and rewrite as v4. <b>The editor is not in the prebuilt archives</b>: build it with <code>cargo build --release -p terrane-app</code>. Not in 0.4.0 yet: road and river carving, mesh objects, prompt tools and EXR/TIFF exports.</p>
+        <h1 id="hero-title">Roads cut the slope. <i>Rivers carve the bed. Objects stand on the terrain.</i></h1>
+        <p class="oe2-hero-line">A free, MIT, native terrain studio in the class of World Machine, Gaea and World Creator. Version 0.5.0 "Mesh, road and river carving" adds <b>river carving</b> (polyline paths with width, depth, bed slope, meander noise, bank falloff, flow-aligned bed detail, multiple rivers and an optional carved-river mask), <b>road carving</b> (polyline paths with width, shoulder, cut/fill/both mode, max cut and fill slopes, crown, profile smoothing and an optional road mask) and <b>mesh objects</b> (box, cylinder, cone and imported OBJ with position, yaw rotation, uniform scale, snap-to-terrain and offset; listed, moved and removed). The offscreen renderer composites objects with depth against the ray-marched terrain, and OBJ and STL scene export writes the terrain plus objects. The editor gains River and Road path tools, an Objects panel, River/Road/Objects views, undo/redo and snapshot flags. It is a Rust workspace of <b>5 crates</b>, a CLI with <b>22 top-level commands</b> (23 help lines), a built-in MCP server with <b>36 tools</b> and <b>268 tests</b>. The <code>.terrane</code> format is v5; v1 to v4 files still open and rewrite as v5. <b>The editor is not in the prebuilt archives</b>: build it with <code>cargo build --release -p terrane-app</code>. Not in 0.5.0 yet: prompt-to-heightmap tools (v0.6.0 next), EXR/TIFF exports, CSG union/subtract, erosion masks for roads and rivers, a normal-map generator and STL import.</p>
         <div class="oe2-hero-actions">
-          <a class="btn btn-terrane btn-lg" href="#download">Download v0.4.0</a>
-          <a class="btn btn-secondary btn-lg" href="#gallery">See the real renders <span class="oe2-btn-note">28 images - no mockups</span></a>
+          <a class="btn btn-terrane btn-lg" href="#download">Download v0.5.0</a>
+          <a class="btn btn-secondary btn-lg" href="#gallery">See the real renders <span class="oe2-btn-note">36 images - no mockups</span></a>
         </div>
         <div class="oe2-hero-meta">
-          <span><i></i>Measured on Freebuff cloud VM host tl9amwnysw: 2 vCPU AMD Ryzen 7 3800X, 3.8 GiB RAM, Linux 7.0.0 x86_64, no display, no GPU, software Vulkan llvmpipe LLVM 20.1.2, single runs: texture import 1024 x 1024 albedo 162 ms; albedo layers 164 to 610 ms; bake albedo + roughness + normal 781 ms; colour render 1280 x 800 with baked material channels 1,390 ms; editor preview average 82.7 ms; all timings are software Vulkan (llvmpipe), no hardware GPU timing</span>
-          <span><i></i>Textures + colour splatting + baked material channels + editor + node graph + masks + splat maps + brushes + CLI (19 commands) + MCP server (26 tools) - 236 tests - Linux x86_64, macOS arm64 and Windows x86_64 archives; the editor is built from source, not in the archives</span>
+          <span><i></i>Measured on Freebuff cloud VM host tl9amwnysw: 2 vCPU AMD Ryzen 7 3800X, 3.8 GiB RAM, Linux 7.0.0 x86_64, no display, no GPU, software Vulkan llvmpipe LLVM 20.1.2, single runs: river carve main 685 ms, tributary 351 ms; road carve both 2,786 ms, fill-only 1,345 ms; object add box / cylinder / cone / OBJ 60 / 60 / 57 / 86 ms; object render 1280 x 800 with 4 objects 1,923 ms; all timings are software Vulkan (llvmpipe), no hardware GPU timing</span>
+          <span><i></i>River and road carving + mesh objects + object renders + scene export + textures + colour splatting + baked channels + editor + node graph + masks + splat maps + brushes + CLI (22 commands) + MCP server (36 tools) - 268 tests - Linux x86_64, macOS arm64 and Windows x86_64 archives; the editor is built from source, not in the archives</span>
           <span><i></i>Free and MIT - no license server - macOS and Windows binaries built by CI, never executed; editor window tested only by the CI smoke test under Xvfb</span>
         </div>
       </div>
 
       <div class="oe2-hero-side">
         <div class="oe2-hero-viewport">
-          <img src="./assets/showcase/editor-texture.webp" width="1440" height="900" alt="Real Terrane v0.4.0 editor render: the desktop window in Texture view with the COLOUR / TEXTURE panel, a baked albedo colour map on the terrain viewport and a two-node graph." fetchpriority="high" decoding="async">
-          <div class="oe2-hero-viewport-bar"><span>editor-texture.png - real output</span><span>1440 x 900 - terrane-app snapshot - software Vulkan</span></div>
+          <img src="./assets/showcase/road-over-hill.webp" width="1440" height="900" alt="Real Terrane v0.5.0 render: a crowned road with pale shoulders cut and filled across a green and grey alpine hill under a blue sky." fetchpriority="high" decoding="async">
+          <div class="oe2-hero-viewport-bar"><span>road-over-hill.png - real output</span><span>1440 x 900 - terrane render - software Vulkan</span></div>
         </div>
         <aside class="oe2-hud" aria-label="Hero image details">
-          <div class="oe2-hud-top"><span class="label">v0.4.0 editor - Texture view</span><span class="oe2-live"><i></i>Real output</span></div>
-          <div class="oe2-hud-frame"><b>The Terrane editor in Texture view</b><span>The native editor window at 1440 x 900 on a 1024 x 1024 project named <code>alpine-textured.terrane</code>. The viewport shows the baked albedo colour map (the panel reads <code>View: Texture</code>). The <code>COLOUR / TEXTURE</code> panel shows the active layer <code>snow</code>, roughness base 0.55, three layers, and controls for Add colour, Blend normal, Opacity, Remove layer, Add texture and roughness. The right panel holds a two-node graph (Generator to Output). The image is rendered by <code>terrane-app --snapshot</code> on llvmpipe with the same layout and draw code as the window; the flags <code>--view texture</code> and <code>--colour-layer NAME</code> choose this state.</span></div>
+          <div class="oe2-hud-top"><span class="label">v0.5.0 render - Road over a hill</span><span class="oe2-live"><i></i>Real output</span></div>
+          <div class="oe2-hud-frame"><b>A crowned road carved over a hill</b><span>The image is real <code>terrane render</code> output at 1440 x 900 on a 1024 x 1024 fBm project with a stored road spec. The road was carved by <code>terrane road carve</code>: a polyline path with a smoothed centreline profile, a crowned road surface across the width, blended shoulders and slope-limited cut and fill side slopes. A narrow light road strip with pale shoulders runs from the foreground over the ridge. The render ran on llvmpipe with no display; the same stored objects and terrain are passed to the renderer from the project.</span></div>
           <div class="oe2-hud-extra">
-            <span>winit + wgpu - software Vulkan</span>
+            <span>wgpu offscreen renderer - software Vulkan</span>
             <span>VM: 2 vCPU - 3.8 GiB RAM - no GPU</span>
           </div>
-          <div class="oe2-hud-meta">Real output of <code>terrane-app --snapshot</code> on Mesa lavapipe / llvmpipe with no display. The editor is not in the prebuilt archives. No hardware GPU timing exists.<br><a href="https://github.com/opencodepers/terrane/blob/v0.4.0/examples/renders/editor-texture.png" target="_blank" rel="noopener noreferrer">editor-texture.png <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - <a href="#gallery">all 28 showcase images</a></div>
+          <div class="oe2-hud-meta">Real output of <code>terrane render</code> on Mesa lavapipe / llvmpipe with no display. No hardware GPU timing exists.<br><a href="https://github.com/opencodepers/terrane/blob/v0.5.0/examples/renders/road-over-hill.png" target="_blank" rel="noopener noreferrer">road-over-hill.png <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - <a href="#gallery">all 36 showcase images</a></div>
         </aside>
       </div>
     </div>
     <div class="oe2-hero-bottom">
       <span>Scroll to inspect</span>
-      <span>Showcase frames from <a href="https://github.com/opencodepers/terrane/tree/v0.4.0/examples/renders" target="_blank" rel="noopener noreferrer">examples/renders at v0.4.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - no mockups, no repainted images</span>
+      <span>Showcase frames from <a href="https://github.com/opencodepers/terrane/tree/v0.5.0/examples/renders" target="_blank" rel="noopener noreferrer">examples/renders at v0.5.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - no mockups, no repainted images</span>
     </div>
   </section>
 
@@ -148,122 +148,168 @@
       <div class="oe2-section-head">
         <div>
           <span class="label">01 - What it is</span>
-          <h2 id="what-title">Albedo layers, PNG textures, baked channels and real colour.</h2>
+          <h2 id="what-title">Rivers, roads and mesh objects join the terrain stack.</h2>
         </div>
-        <p>Terrane 0.4.0 is 5 Rust crates: <code>terrane-core</code> for heightfields, formats, graphs, brushes, masks, splats, textures, albedo layers, generators, erosion and maps, <code>terrane-render</code> for the wgpu renderer and live preview, <code>terrane-app</code> for the native editor, <code>terrane-cli</code> for the <code>terrane</code> binary and <code>terrane-mcp</code> for the MCP server. There is no web wrapper and no Python. <b>It is not a finished replacement for World Machine, Gaea or World Creator.</b> v0.4.0 adds textures and colour splatting; road and river carving, mesh objects, prompt tools and EXR/TIFF exports are later milestones.</p>
+        <p>Terrane 0.5.0 is 5 Rust crates: <code>terrane-core</code> for heightfields, formats, graphs, brushes, masks, splats, textures, albedo layers, river and road carving, mesh objects, generators, erosion and maps, <code>terrane-render</code> for the wgpu renderer and live preview, <code>terrane-app</code> for the native editor, <code>terrane-cli</code> for the <code>terrane</code> binary and <code>terrane-mcp</code> for the MCP server. There is no web wrapper and no Python. <b>It is not a finished replacement for World Machine, Gaea or World Creator.</b> v0.5.0 adds river and road carving and mesh objects; prompt-to-heightmap tools (v0.6.0 next) and EXR/TIFF exports are later milestones.</p>
       </div>
       <div class="mu-points">
         <div class="mu-point">
-          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
-          <span class="label">Editable albedo layer stack</span>
-          <h3>Six layer kinds, five blend modes, layer masks, enable flags</h3>
-          <p>Ordered colour layers stored in the project, bottom to top. Kinds: <b>colour</b>, <b>slope</b> (min and max angle in degrees), <b>height</b> (low and high bounds), <b>noise</b> (fBm with two colours), <b>splat_mask</b> (one splat material's weight times a colour) and <b>texture</b> (a stored albedo PNG). Each layer has opacity 0 to 1, a blend mode (<b>normal, multiply, add, screen, overlay</b>), an optional mask (a mask layer or a splat material weight) that scales opacity, and an enabled flag. Each layer is evaluated per cell, so bakes are deterministic for any thread count.</p>
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-wind"></use></svg></span>
+          <span class="label">River carving</span>
+          <h3>Polyline path, width, depth, bed slope, meander noise, bank falloff, flow-aligned bed detail</h3>
+          <p>A river spec is a polyline of normalized 0 to 1 points with <b>width</b>, <b>depth</b>, <b>bed slope</b> (metres per metre), <b>meander</b> amplitude and frequency with a seed, <b>bank falloff</b> and <b>flow-detail</b> bed ripple strength. The channel is carved smoothly from the terrain height at the first point, with deterministic flow-aligned ripples on the bed and smoothstep banks. Rivers only cut: a cell never rises. Multiple rivers carve in order; disabled rivers stay stored and are skipped. An optional combined carved-river mask (1 inside the channel, fading across the banks) is stored as a mask layer.</p>
         </div>
         <div class="mu-point">
-          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-image"></use></svg></span>
-          <span class="label">PNG texture import</span>
-          <h3>RGBA8, kind, tiling, scale, rotation, planar or triplanar</h3>
-          <p>PNG images (gray, RGB, RGBA and palette, 8 or 16 bit; 16-bit uses the high byte) are stored in the project as RGBA8 with a name and a kind: <b>albedo</b>, <b>roughness</b> or <b>normal</b>. Mapping uses <code>tiling</code> (repeats across the tile), <code>scale</code> (extra zoom) and <code>rotation_deg</code>. Triplanar projection blends the top projection with X and Z side projections on slopes by normal weight; planar projection disables it. Sampling is bilinear, with repeat wrapping across tiles and clamp at texel edges.</p>
-        </div>
-        <div class="mu-point">
-          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-ruler"></use></svg></span>
-          <span class="label">Material channels</span>
-          <h3>Roughness and normal settings, baked at grid resolution</h3>
-          <p>Roughness has a base value (default 0.55), an optional roughness texture and a strength 0 to 4; the result is <code>clamp(base + (luma(sample) - 0.5) * strength, 0, 1)</code>. Normal has an optional normal texture and a strength 0 to 4; each channel is <code>clamp(0.5 + (sample - 0.5) * strength, 0, 1)</code>, and 0.5 is neutral. The bake produces RGB8 albedo, float roughness and RGB8 normal at grid resolution; PNG export writes 8-bit RGB albedo, 8-bit grayscale roughness and 8-bit RGB normal.</p>
-        </div>
-        <div class="mu-point">
-          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-sparkles"></use></svg></span>
-          <span class="label">Renderer material channels</span>
-          <h3>Baked albedo, roughness and normal blended in the shader</h3>
-          <p>The offscreen renderer and the editor's live terrain shader blend the baked channels: baked albedo is the surface colour, roughness scales specular strength and power, and the normal map perturbs the shading normal (0.5 neutral leaves it unchanged). Projects without material data render exactly as before. Terrain and Shaded views use the material channels when the project has them; Texture view shows the baked albedo colour map.</p>
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-workflow"></use></svg></span>
+          <span class="label">Road carving</span>
+          <h3>Polyline, width, shoulder, cut/fill/both, max slopes, crown, profile smoothing</h3>
+          <p>A road spec is a polyline with <b>width</b>, <b>shoulder</b>, <b>mode</b> (cut, fill or both), <b>max cut slope</b> and <b>max fill slope</b>, <b>crown</b> and <b>profile smoothing</b>. The centreline profile is smoothed by a triangular weighted moving average; across the road the target is the profile plus the crown term, shoulders blend smoothly to the terrain, and outside the shoulder terrain is cut or filled at the slope limit. <code>cut</code> never raises, <code>fill</code> never lowers, <code>both</code> does both. An optional road mask (1 on the road surface, fading over the shoulder) is stored.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-box"></use></svg></span>
-          <span class="label">.terrane format v4</span>
-          <h3>Textures and albedo metadata; v1, v2 and v3 still open</h3>
-          <p>Version 4 adds optional <code>textures</code> metadata (name, kind, width, height) and an <code>albedo</code> config (layers, roughness, normal) to the JSON header, with each texture's raw RGBA8 bytes after the float channels in header order. Readers accept v1, v2 and v3; writers always write v4. Older files open unchanged and rewrite as v4 on the next save.</p>
+          <span class="label">Mesh objects</span>
+          <h3>Box, cylinder, cone and imported Wavefront OBJ</h3>
+          <p>Objects are stored in the project with normalized <b>position</b>, yaw <b>rotation</b>, uniform <b>scale</b>, <b>snap-to-terrain</b> and vertical <b>offset</b>. A box has 24 vertices and 12 triangles; a cylinder has side quads and cap fans; a cone has side triangles and a base fan; an OBJ import reads <code>v</code> and <code>f</code> faces (UV and normal tokens, negative indices, polygon fans) and embeds vertices and triangles in the project. Objects are listed, moved and removed from the CLI, MCP and editor.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-sparkles"></use></svg></span>
+          <span class="label">Object rendering and scene export</span>
+          <h3>Depth-composited offscreen render; OBJ and STL include terrain plus objects</h3>
+          <p>The offscreen renderer composites mesh objects with correct depth against the ray-marched terrain: the terrain shader writes fragment depth and objects draw in the same pass with flat face normals, sun and ambient shading, haze, ACES tone mapping and gamma. <code>export</code> writes the terrain plus every stored object in OBJ (<code>o terrain</code> then one <code>o &lt;name&gt;</code> group per object) and STL by default, with <code>--no-objects</code> to omit them. Wireframe mode and the editor's live viewport do not draw object geometry.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
+          <span class="label">.terrane format v5</span>
+          <h3>Rivers, roads and objects in the header; v1 to v4 still open</h3>
+          <p>Version 5 adds optional <code>rivers</code>, <code>roads</code> and <code>objects</code> arrays to the JSON header with no payload change from v4. Readers accept v1 to v4; writers always write v5. Older files open unchanged and rewrite as v5 on the next save; headers older than v5 that carry the new arrays are rejected and all new fields are validated.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-terminal"></use></svg></span>
           <span class="label">CLI, MCP, batch and editor</span>
-          <h3>19 top-level commands, 26 MCP tools, COLOUR / TEXTURE panel</h3>
-          <p>New <code>texture</code> (<code>import</code>, <code>list</code>), <code>albedo</code> (<code>layer</code>, <code>list</code>, <code>roughness</code>, <code>normal</code>, <code>clear</code>) and <code>bake</code> commands, new batch actions, and eight new MCP tools. <code>render</code> bakes material channels before drawing; <code>info</code> reports format version 4, textures and the albedo stack; <code>maps</code> and <code>export</code> can write the albedo map. The editor adds a <code>COLOUR / TEXTURE</code> panel and Texture view (key V). Heights, masks, splats, textures and bakes run through the same deterministic <code>terrane-core</code> code as the editor.</p>
+          <h3>22 top-level commands, 36 MCP tools, River/Road tools and Objects panel</h3>
+          <p>New <code>river</code> (<code>carve</code>, <code>list</code>, <code>remove</code>), <code>road</code> (<code>carve</code>, <code>list</code>, <code>remove</code>) and <code>object</code> (<code>add</code>, <code>list</code>, <code>move</code>, <code>remove</code>) commands, new batch jobs, new presets and ten new MCP tools. <code>info</code> reports format version 5, rivers, roads and objects; <code>export</code> and <code>render</code> include stored objects. The editor adds River and Road path tools with carve rows, an Objects panel, River/Road/Objects views and snapshot flags <code>--view river|road|objects</code>, <code>--tool river|road|object</code> and <code>--objects-panel</code>. Heights, masks, splats, textures, bakes, carving and objects run through the same deterministic <code>terrane-core</code> code as the editor.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 0.4.0 HIGHLIGHTS -->
+  <!-- 0.5.0 HIGHLIGHTS -->
   <section class="oe2-section" id="highlights" aria-labelledby="highlights-title">
     <div class="oe2-wrap">
       <div class="oe2-section-head">
         <div>
-          <span class="label">02 - 0.4.0 highlights</span>
-          <h2 id="highlights-title">Textures and colour splatting, in real output.</h2>
+          <span class="label">02 - 0.5.0 highlights</span>
+          <h2 id="highlights-title">Carved rivers, carved roads and real mesh objects.</h2>
         </div>
-        <p>Every image below is a real PNG from <code>examples/renders</code> at tag v0.4.0, converted to WebP for this page. None was repainted, retouched or generated for the website. The editor images come from <code>terrane-app --snapshot</code>; the textured terrain images come from <code>terrane render</code>, which bakes the material channels before drawing. All ran on software Vulkan (llvmpipe) on the build VM.</p>
+        <p>Every image below is a real PNG from <code>examples/renders</code> at tag v0.5.0, converted to WebP for this page. None was repainted, retouched or generated for the website. The editor images come from <code>terrane-app --snapshot</code>; the terrain and object images come from <code>terrane render</code>. All ran on software Vulkan (llvmpipe) on the build VM.</p>
       </div>
       <div class="tt-four">
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/editor-texture.webp" width="1440" height="900" alt="Real Terrane v0.4.0 editor render in Texture view with the COLOUR / TEXTURE panel and the baked colour map on the terrain." loading="lazy" decoding="async">
-            <div class="mu-shot-bar"><b>editor-texture.png - editor in Texture view</b><span>1440 x 900 - terrane-app snapshot - llvmpipe</span></div>
+            <img src="./assets/showcase/road-over-hill.webp" width="1440" height="900" alt="Real Terrane v0.5.0 render: a crowned road cut and filled across an alpine hill." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>road-over-hill.png - road carved over a hill</b><span>1440 x 900 - terrane render - llvmpipe</span></div>
           </div>
-          <figcaption>Texture view shows the baked albedo colour map on the viewport, with the COLOUR / TEXTURE panel for layers, blend, opacity and roughness. The status bar reads Colour layer: snow, rough 0.55, layers 3 on a 1024 x 1024 project.</figcaption>
+          <figcaption>A crowned road with pale shoulders runs from the foreground over an alpine hill. A smoothed centreline profile lays the crowned surface, blended shoulders and slope-limited cut and fill side slopes carve it into the terrain.</figcaption>
         </figure>
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/textured-terrain.webp" width="1440" height="900" alt="Real Terrane v0.4.0 render: alpine terrain with baked albedo, roughness and normal material channels." loading="lazy" decoding="async">
-            <div class="mu-shot-bar"><b>textured-terrain.png - textured 3D alpine terrain</b><span>1440 x 900 - terrane render - llvmpipe</span></div>
+            <img src="./assets/showcase/river-carved.webp" width="1440" height="900" alt="Real Terrane v0.5.0 render: a pale carved river channel crossing a green terrain tile." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>river-carved.png - river-carved landscape</b><span>1440 x 900 - terrane render - llvmpipe</span></div>
           </div>
-          <figcaption>Alpine terrain shaded with baked albedo, roughness and normal channels from the six-layer colour stack and three imported PNG textures of the test project. Projects without material data render exactly as before.</figcaption>
+          <figcaption>A river channel carved from a polyline path across a low green terrain tile, with a pale bed, meander and smoothstep banks. The carved-river mask is exported separately as <code>mask-river.png</code>.</figcaption>
         </figure>
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/editor-textured.webp" width="1440" height="900" alt="Real Terrane v0.4.0 editor render in Terrain view with baked material channels on the terrain." loading="lazy" decoding="async">
-            <div class="mu-shot-bar"><b>editor-textured.png - editor Terrain view with material channels</b><span>1440 x 900 - terrane-app snapshot - llvmpipe</span></div>
+            <img src="./assets/showcase/objects-terrain.webp" width="1440" height="900" alt="Real Terrane v0.5.0 render: box, cylinder, cone and imported OBJ objects placed on green terrain." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>objects-terrain.png - terrain with mesh objects</b><span>1440 x 900 - terrane render - llvmpipe</span></div>
           </div>
-          <figcaption>Terrain view on a textured project. Terrain and Shaded views use the baked material channels when the project has them; here the COLOUR / TEXTURE panel shows layer snow, roughness base 0.55 and three layers.</figcaption>
+          <figcaption>Four mesh objects on rolling terrain: a beige box, a red cylinder, a light cone and a small imported OBJ object. The offscreen renderer composites them with depth against the ray-marched terrain.</figcaption>
         </figure>
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/textured-closeup.webp" width="1280" height="800" alt="Real Terrane v0.4.0 render: close-up of textured alpine peaks." loading="lazy" decoding="async">
-            <div class="mu-shot-bar"><b>textured-closeup.png - textured alpine close-up</b><span>1280 x 800 - terrane render - llvmpipe</span></div>
+            <img src="./assets/showcase/editor-river.webp" width="1440" height="900" alt="Real Terrane v0.5.0 editor render in River view with the RIVER TOOL panel and a river corridor on the terrain." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>editor-river.png - editor with the River tool and view</b><span>1440 x 900 - terrane-app snapshot - llvmpipe</span></div>
           </div>
-          <figcaption>A close-up of the same textured terrain, showing grass, rock and snow colour from the albedo stack with roughness and normal shading applied in the renderer.</figcaption>
+          <figcaption>The editor in River view with the RIVER TOOL carve rows and Finish, Undo point and Cancel actions, the river corridor overlaid on the terrain, and the two-node graph on the right.</figcaption>
         </figure>
       </div>
-      <div class="mu-note"><b>What the editor is:</b> a native winit 0.30 + wgpu 0.20 window with a custom immediate-mode UI and built-in bitmap font. The viewport uses the same terrain shader as <code>terrane render</code> through <code>terrane-render::LiveTerrain</code>. Headless modes are <code>--snapshot</code> (with <code>--view terrain|mask|splat|texture</code>, <code>--mask-name</code>, <code>--material</code>, <code>--colour-layer</code> and <code>--tool mask|splat</code>), <code>--bench-preview</code> and <code>--smoke</code>. The windowed path is exercised only by the CI smoke test under Xvfb on one runner; it was not tried by hand on a desktop or on a hardware GPU. The editor has no PNG file picker: import textures with the CLI or MCP, then open the project. <a href="https://github.com/opencodepers/terrane/blob/v0.4.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note"><b>What the editor is:</b> a native winit 0.30 + wgpu 0.20 window with a custom immediate-mode UI and built-in bitmap font. The viewport uses the same terrain shader as <code>terrane render</code> through <code>terrane-render::LiveTerrain</code>. Headless modes are <code>--snapshot</code> (with <code>--view terrain|mask|splat|texture|river|road|objects</code>, <code>--mask-name</code>, <code>--material</code>, <code>--colour-layer</code>, <code>--tool river|road|object|mask|splat</code> and <code>--objects-panel</code>), <code>--bench-preview</code> and <code>--smoke</code>. The windowed path is exercised only by the CI smoke test under Xvfb on one runner; it was not tried by hand on a desktop or on a hardware GPU. The live 3D viewport does not draw object geometry: the Objects view shows footprint overlays, and object renders come from <code>terrane render</code>. <a href="https://github.com/opencodepers/terrane/blob/v0.5.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
     </div>
   </section>
 
-  <!-- ALBEDO, TEXTURE AND BAKE -->
-  <section class="oe2-section" id="colour" aria-labelledby="colour-title">
+  <!-- RIVER AND ROAD CARVING -->
+  <section class="oe2-section" id="carve" aria-labelledby="carve-title">
     <div class="oe2-wrap">
       <div class="oe2-section-head">
         <div>
-          <span class="label">03 - Albedo layers, textures and bake</span>
-          <h2 id="colour-title">A stack of layers. One deterministic bake.</h2>
+          <span class="label">03 - River and road carving</span>
+          <h2 id="carve-title">Two path tools. One heightfield edit each.</h2>
         </div>
-        <p>Layers combine bottom to top. Base colour is the normalised splat material preview colours when a splat map exists, otherwise a warm grey. Each layer's alpha is <code>opacity * coverage * layer_mask_value</code>; the blend is computed against the destination, mixed linearly by alpha and clamped to 0 to 1. A layer mask can name a mask layer or a splat material weight. <code>terrane bake</code> writes the albedo colour map as an 8-bit RGB PNG and, on request, an 8-bit grayscale roughness PNG and an 8-bit RGB normal PNG at grid resolution. The same project always produces byte-identical PNGs: two bakes were compared with <code>cmp</code> and matched. Textures are stored uncompressed, so three 1024 x 1024 textures make a 1024 project roughly 55 MB (55,576,268 bytes in the benchmark).</p>
+        <p>Carving lives in <code>terrane-core::carve</code>, is deterministic and is applied sequentially per cell. Each enabled river is carved in list order, then each enabled road; all distances are metres and paths are normalized 0 to 1 tile points. The CLI, MCP and editor store each carved spec in <code>project.rivers</code> / <code>project.roads</code> (replacing an entry with the same name), carve the supplied spec once into the current heightfield, and store the mask layer when a mask name is given. Carving is a one-pass heightfield edit: carving again accumulates on the already carved terrain, and <code>remove</code> deletes only the stored spec.</p>
       </div>
       <div class="tt-pair">
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/bake-colour.webp" width="1024" height="1024" alt="Real Terrane v0.4.0 output: the baked albedo colour map, a top-down 8-bit RGB PNG." loading="lazy" decoding="async">
-            <div class="mu-shot-bar"><b>bake-colour.png - baked albedo colour map</b><span>1024 x 1024 - terrane bake - PNG8 RGB</span></div>
+            <img src="./assets/showcase/river-carved.webp" width="1440" height="900" alt="Real Terrane v0.5.0 render: a carved river channel crossing a green terrain tile." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>river-carved.png - river channel carved into terrain</b><span>1440 x 900 - terrane render - llvmpipe</span></div>
           </div>
-          <figcaption>The grid-resolution colour map from the test project's six-layer stack: grass colour, a triplanar albedo texture layer, rock on slope, snow on height and a masked noise mottle. Written as an 8-bit RGB PNG of 1,144,304 bytes.</figcaption>
+          <figcaption>The river path is resampled at about <code>max(0.175 * width, world/1024)</code> metres with lateral fBm meander offset. The bed at arc length <code>s</code> is <code>start_height - bed_slope * s - depth</code>; flow-aligned fBm ripples add up to <code>0.16 * depth * flow_detail</code>. Rivers only cut, and a smoothstep weight blends back to the terrain over the bank falloff.</figcaption>
         </figure>
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/bake-roughness.webp" width="1024" height="1024" alt="Real Terrane v0.4.0 output: the baked roughness map, a top-down 8-bit grayscale PNG." loading="lazy" decoding="async">
-            <div class="mu-shot-bar"><b>bake-roughness.png - baked roughness map</b><span>1024 x 1024 - terrane bake - PNG8 gray</span></div>
+            <img src="./assets/showcase/road-over-hill.webp" width="1440" height="900" alt="Real Terrane v0.5.0 render: a crowned road cut and filled over an alpine hill." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>road-over-hill.png - crowned road cut and filled over a hill</b><span>1440 x 900 - terrane render - llvmpipe</span></div>
           </div>
-          <figcaption>The roughness channel baked from base 0.55 and an imported roughness texture with strength 0.5: <code>clamp(base + (luma(sample) - 0.5) * strength, 0, 1)</code>, written as an 8-bit grayscale PNG. The normal PNG was 5,202 bytes because the test project had no normal texture.</figcaption>
+          <figcaption>The road path is resampled at about <code>max(0.25 * width, world/1024)</code> metres. The centreline terrain profile is smoothed by a triangular weighted moving average over <code>smoothing</code> metres; across the road the target is the profile plus <code>crown * (1 - (2d/width)^2)</code>; over the shoulder it blends to the terrain, then cut and fill slopes apply outside. Modes <code>cut</code>, <code>fill</code> and <code>both</code> are enforced exactly.</figcaption>
         </figure>
       </div>
-      <div class="mu-note"><b>Deterministic, CPU only:</b> each cell of the bake is independent and computed in parallel with rayon, so the bake output is identical for any thread count. The colour map is also available through <code>terrane maps --maps albedo</code> (included by default when the project has albedo layers or a splat map; aliases <code>baked</code> and <code>material</code>) and <code>terrane export --format png8 --map albedo</code>. There is no normal-map generator in v0.4.0: roughness and normal textures are imported PNGs, and triplanar blending is a weighted normal blend, not a full tangent-space normal reconstruction. The MCP bake tool does not modify the project file.</div>
+      <div class="tt-four" style="margin-top:16px">
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/mask-river.webp" width="1024" height="1024" alt="Real Terrane v0.5.0 output: 8-bit grayscale carved-river mask with a white channel on black." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>mask-river.png - carved river mask</b><span>1024 x 1024 - terrane mask export - PNG8</span></div>
+          </div>
+          <figcaption>The optional combined river mask: 1 inside the channel, fading across the banks. It is stored as an ordinary mask layer and can drive splats, albedo layer masks and later masks.</figcaption>
+        </figure>
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/mask-road.webp" width="1024" height="1024" alt="Real Terrane v0.5.0 output: 8-bit grayscale carved-road mask with a white road line on black." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>mask-road.png - carved road mask</b><span>1024 x 1024 - terrane mask export - PNG8</span></div>
+          </div>
+          <figcaption>The optional combined road mask: 1 on the road surface, fading over the shoulder. Carving stores at most one combined mask per call.</figcaption>
+        </figure>
+      </div>
+      <div class="mu-note"><b>Measured on Freebuff cloud VM host tl9amwnysw: 2 vCPU AMD Ryzen 7 3800X, 3.8 GiB RAM, Linux 7.0.0 x86_64, no display, no GPU, software Vulkan llvmpipe LLVM 20.1.2, single runs, 1024 x 1024 base, single runs:</b> <code>river carve</code> main (width 90 m, depth 30 m, meander 20 m, mask river) 685 ms, 13,515 cells carved, max cut 116.67 m, mean cut 37.18 m; tributary (width 45 m, depth 18 m, meander 8 m) 351 ms, 8,903 cells carved. <code>road carve</code> pass (width 28 m, shoulder 8 m, mode both, mask road) 2,786 ms, 18,679 cells changed (9,246 cut, 9,433 fill), max cut 20.39 m, max fill 19.49 m; fill-only causeway (width 24 m) 1,345 ms, 7,806 cells filled, max fill 90.62 m. Each CLI row includes loading and saving the project. <b>Limits:</b> no erosion masks that make carved roads and rivers resist later erosion; carving again accumulates; <code>remove</code> does not restore terrain; disabled rivers stay stored and are skipped. <a href="https://github.com/opencodepers/terrane/blob/v0.5.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md section 2.5 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+    </div>
+  </section>
+
+  <!-- MESH OBJECTS -->
+  <section class="oe2-section" id="objects" aria-labelledby="objects-title">
+    <div class="oe2-wrap">
+      <div class="oe2-section-head">
+        <div>
+          <span class="label">04 - Mesh objects and scene export</span>
+          <h2 id="objects-title">Primitives and OBJ in the project. Composited with depth.</h2>
+        </div>
+        <p>Mesh objects live in <code>terrane-core::objects</code>. They are local meshes with the base centre at the origin, +Y up and metres before scaling, placed by normalized position, yaw rotation, uniform scale, optional snap to the bilinear terrain height and vertical offset. OBJ imports embed their vertices and triangles in the project, so the <code>.terrane</code> file needs no external path.</p>
+      </div>
+      <div class="tt-pair">
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/objects-terrain.webp" width="1440" height="900" alt="Real Terrane v0.5.0 render: box, cylinder, cone and imported OBJ objects placed on green terrain." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>objects-terrain.png - four mesh objects on terrain</b><span>1440 x 900 - terrane render - llvmpipe</span></div>
+          </div>
+          <figcaption>A beige box, a red cylinder, a light cone and a small imported OBJ object placed on rolling terrain. The terrain shader writes perspective fragment depth; objects draw in the same pass with flat face normals, sun and ambient shading, haze, ACES tone mapping and gamma.</figcaption>
+        </figure>
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/editor-objects.webp" width="1440" height="900" alt="Real Terrane v0.5.0 editor render in Objects view with the OBJECTS panel and footprint markers." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>editor-objects.png - editor Objects panel and Objects view</b><span>1440 x 900 - terrane-app snapshot - llvmpipe</span></div>
+          </div>
+          <figcaption>The Objects view shows footprint overlays where objects stand; the live 3D viewport does not draw object geometry. The Objects panel lists stored objects, adds box, cylinder or cone primitives, imports an OBJ file by path, removes, toggles snap, and adjusts rotation, scale and offset.</figcaption>
+        </figure>
+      </div>
+      <div class="mu-note"><b>Scene export and measured numbers:</b> <code>export --format obj</code> and <code>--format stl</code> include stored objects by default (<code>--no-objects</code> omits them). OBJ writes <code>o terrain</code> then one <code>o &lt;name&gt;</code> group per object with world vertices and face normals; STL appends object triangles to the same binary mesh. On Freebuff cloud VM host tl9amwnysw: 2 vCPU AMD Ryzen 7 3800X, 3.8 GiB RAM, Linux 7.0.0 x86_64, no display, no GPU, software Vulkan llvmpipe LLVM 20.1.2, single runs with 4 objects and <code>--max-vertices 512</code>: OBJ 209 ms (stride 3, 16,455,480 B, JSON elapsed 176.53 ms), STL 57 ms (11,633,884 B, JSON elapsed 12.65 ms, 36 object triangles added); <code>object add</code> box / cylinder / cone / OBJ 60 / 60 / 57 / 86 ms, <code>object list</code> 32 ms, <code>object move</code> 59 ms; colour render 1280 x 800 with the 4 objects 1,923 ms wall (JSON elapsed 1,877.88 ms, llvmpipe); <code>info</code> load of the 16,779,312 B v5 project 42 ms. <b>Limits:</b> box, cylinder, cone and imported OBJ only; no CSG subtract or union, no STL import, no object material or texture editing, no per-object delete inside the renderer; wireframe renders and the editor's live 3D viewport do not draw object geometry. <a href="https://github.com/opencodepers/terrane/blob/v0.5.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md section 2.6 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
     </div>
   </section>
 
@@ -272,33 +318,69 @@
     <div class="oe2-wrap">
       <div class="oe2-section-head">
         <div>
-          <span class="label">04 - Quick start</span>
-          <h2 id="quickstart-title">Import textures. Stack layers. Bake the channels.</h2>
+          <span class="label">05 - Quick start</span>
+          <h2 id="quickstart-title">Carve a river and a road. Place mesh objects. Export and render.</h2>
         </div>
-        <p>These commands are from the README and <code>docs/CLI.md</code> at tag v0.4.0. The editor is not in the prebuilt archives: build it from source with Rust 1.88.0, which is pinned in <code>rust-toolchain.toml</code>. Every command supports <code>--json</code> except <code>mcp</code>. The MCP server speaks newline-delimited JSON-RPC 2.0 on stdin/stdout; it opens no network port and does not authenticate.</p>
+        <p>These commands are from the README and <code>docs/CLI.md</code> at tag v0.5.0. The editor is not in the prebuilt archives: build it from source with Rust 1.88.0, which is pinned in <code>rust-toolchain.toml</code>. Every command supports <code>--json</code> except <code>mcp</code>. The MCP server speaks newline-delimited JSON-RPC 2.0 on stdin/stdout; it opens no network port and does not authenticate.</p>
       </div>
       <div class="tt-quick">
         <div class="oe2-panel">
           <span class="label">Editor - from source</span>
-          <h3>Build <code>terrane-app</code>, then open a textured project.</h3>
+          <h3>Build <code>terrane-app</code>, then open a carved project.</h3>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>Build the workspace and the editor</span><button type="button" data-copy="cargo build --release --locked\n./target/release/terrane --version       # terrane 0.4.0\n./target/release/terrane-app --version   # terrane-app 0.4.0\n./target/release/terrane-app             # open the editor on the demo graph">Copy</button></div>
-            <pre><code>cargo build --release --locked\n./target/release/terrane --version       # terrane 0.4.0\n./target/release/terrane-app --version   # terrane-app 0.4.0\n./target/release/terrane-app             # open the editor on the demo graph</code></pre>
+            <div class="oe2-codeblock-bar"><span>Build the workspace and the editor</span><button type="button" data-copy="cargo build --release --locked
+./target/release/terrane --version       # terrane 0.5.0
+./target/release/terrane-app --version   # terrane-app 0.5.0
+./target/release/terrane-app             # open the editor on the demo graph">Copy</button></div>
+            <pre><code>cargo build --release --locked
+./target/release/terrane --version       # terrane 0.5.0
+./target/release/terrane-app --version   # terrane-app 0.5.0
+./target/release/terrane-app             # open the editor on the demo graph</code></pre>
           </div>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>Textures, albedo layers, bake and render</span><button type="button" data-copy="terrane new --preset alpine --size 1024 --out alpine.terrane\nterrane erode --in alpine.terrane --out alpine.terrane --preset alpine --seed 7\nterrane texture import --in alpine.terrane --png ground.png --name ground --kind albedo --json\nterrane albedo layer --in alpine.terrane --name base --kind colour --color 0.22,0.34,0.18 --opacity 0.9 --json\nterrane albedo layer --in alpine.terrane --name ground --kind texture --texture ground --tiling 2 --rotation 15 --opacity 0.55 --json\nterrane albedo layer --in alpine.terrane --name slope --kind slope --min-deg 22 --max-deg 55 --color 0.45,0.42,0.38 --splat-mask rock --json\nterrane albedo roughness --in alpine.terrane --base 0.55 --texture rough --strength 0.6 --json\nterrane bake --in alpine.terrane --out colour.png --roughness rough.png --normal normal.png --json\nterrane render --in alpine.terrane --out albedo.png --mode colour --width 1440 --height 900 --json">Copy</button></div>
-            <pre><code>terrane new --preset alpine --size 1024 --out alpine.terrane\nterrane erode --in alpine.terrane --out alpine.terrane --preset alpine --seed 7\nterrane texture import --in alpine.terrane --png ground.png --name ground --kind albedo --json\nterrane albedo layer --in alpine.terrane --name base --kind colour --color 0.22,0.34,0.18 --opacity 0.9 --json\nterrane albedo layer --in alpine.terrane --name ground --kind texture --texture ground --tiling 2 --rotation 15 --opacity 0.55 --json\nterrane albedo layer --in alpine.terrane --name slope --kind slope --min-deg 22 --max-deg 55 --color 0.45,0.42,0.38 --splat-mask rock --json\nterrane albedo roughness --in alpine.terrane --base 0.55 --texture rough --strength 0.6 --json\nterrane bake --in alpine.terrane --out colour.png --roughness rough.png --normal normal.png --json\nterrane render --in alpine.terrane --out albedo.png --mode colour --width 1440 --height 900 --json</code></pre>
+            <div class="oe2-codeblock-bar"><span>Carve, place objects, export and render</span><button type="button" data-copy="terrane new --preset alpine --size 1024 --out alpine.terrane
+terrane erode --in alpine.terrane --out alpine.terrane --preset alpine --seed 7
+terrane river carve --in alpine.terrane --name main   --points &quot;0.06,0.28;0.3,0.42;0.54,0.38;0.76,0.58;0.94,0.74&quot;   --width 95 --depth 38 --bed-slope 0.012 --meander 26 --bank-falloff 65   --flow-detail 0.8 --mask river --json
+terrane road carve --in alpine.terrane --name pass   --points &quot;0.04,0.78;0.26,0.62;0.5,0.55;0.72,0.38;0.96,0.3&quot;   --width 32 --shoulder 9 --mode both --max-cut-slope 0.9 --max-fill-slope 0.9   --crown 0.12 --smoothing 34 --mask road --json
+terrane object add --in alpine.terrane --name lodge --kind box --position 0.43,0.52   --width 28 --depth 18 --height 12 --rotation 25 --json
+terrane object add --in alpine.terrane --name tower --kind cylinder --position 0.52,0.47   --radius 5 --height 30 --segments 16 --json
+terrane object add --in alpine.terrane --name shrine --kind obj --position 0.36,0.58   --obj shrine.obj --scale 1.6 --json
+terrane export --in alpine.terrane --out scene.obj --format obj --json
+terrane render --in alpine.terrane --out objects.png --mode colour --width 1440 --height 900 --json">Copy</button></div>
+            <pre><code>terrane new --preset alpine --size 1024 --out alpine.terrane
+terrane erode --in alpine.terrane --out alpine.terrane --preset alpine --seed 7
+terrane river carve --in alpine.terrane --name main   --points "0.06,0.28;0.3,0.42;0.54,0.38;0.76,0.58;0.94,0.74"   --width 95 --depth 38 --bed-slope 0.012 --meander 26 --bank-falloff 65   --flow-detail 0.8 --mask river --json
+terrane road carve --in alpine.terrane --name pass   --points "0.04,0.78;0.26,0.62;0.5,0.55;0.72,0.38;0.96,0.3"   --width 32 --shoulder 9 --mode both --max-cut-slope 0.9 --max-fill-slope 0.9   --crown 0.12 --smoothing 34 --mask road --json
+terrane object add --in alpine.terrane --name lodge --kind box --position 0.43,0.52   --width 28 --depth 18 --height 12 --rotation 25 --json
+terrane object add --in alpine.terrane --name tower --kind cylinder --position 0.52,0.47   --radius 5 --height 30 --segments 16 --json
+terrane object add --in alpine.terrane --name shrine --kind obj --position 0.36,0.58   --obj shrine.obj --scale 1.6 --json
+terrane export --in alpine.terrane --out scene.obj --format obj --json
+terrane render --in alpine.terrane --out objects.png --mode colour --width 1440 --height 900 --json</code></pre>
           </div>
-          <p class="tt-code-note">All 19 top-level commands: <code>new</code>, <code>gen</code>, <code>erode</code>, <code>thermal</code>, <code>info</code>, <code>graph</code>, <code>brush</code>, <code>mask</code>, <code>splat</code>, <code>texture</code>, <code>albedo</code>, <code>bake</code>, <code>maps</code>, <code>export</code>, <code>render</code>, <code>set-meta</code>, <code>batch</code>, <code>mcp</code> and <code>presets</code>. See <a href="./docs.html#steps">Docs</a> for all commands and the <code>.terrane</code> v4 layout.</p>
+          <p class="tt-code-note">All 22 top-level commands: <code>new</code>, <code>gen</code>, <code>erode</code>, <code>thermal</code>, <code>info</code>, <code>graph</code>, <code>brush</code>, <code>mask</code>, <code>splat</code>, <code>texture</code>, <code>albedo</code>, <code>bake</code>, <code>maps</code>, <code>export</code>, <code>render</code>, <code>set-meta</code>, <code>river</code>, <code>road</code>, <code>object</code>, <code>batch</code>, <code>mcp</code> and <code>presets</code>. See <a href="./docs.html#steps">Docs</a> for all commands and the <code>.terrane</code> v5 layout.</p>
         </div>
         <div class="oe2-panel">
-          <span class="label">MCP - 26 tools over stdio</span>
+          <span class="label">MCP - 36 tools over stdio</span>
           <h3>Let a local client drive the same engine.</h3>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>Client config (from docs/MCP.md)</span><button type="button" data-copy="{\n  &quot;mcpServers&quot;: {\n    &quot;terrane&quot;: {\n      &quot;command&quot;: &quot;/absolute/path/to/terrane&quot;,\n      &quot;args&quot;: [&quot;mcp&quot;]\n    }\n  }\n}">Copy</button></div>
-            <pre><code>{\n  "mcpServers": {\n    "terrane": {\n      "command": "/absolute/path/to/terrane",\n      "args": ["mcp"]\n    }\n  }\n}</code></pre>
+            <div class="oe2-codeblock-bar"><span>Client config (from docs/MCP.md)</span><button type="button" data-copy="{
+  &quot;mcpServers&quot;: {
+    &quot;terrane&quot;: {
+      &quot;command&quot;: &quot;/absolute/path/to/terrane&quot;,
+      &quot;args&quot;: [&quot;mcp&quot;]
+    }
+  }
+}">Copy</button></div>
+            <pre><code>{
+  "mcpServers": {
+    "terrane": {
+      "command": "/absolute/path/to/terrane",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre>
           </div>
-          <p class="tt-code-note">The 18 tools from 0.3.0 are <code>terrane_list_presets</code>, <code>terrane_generate</code>, <code>terrane_erode</code>, <code>terrane_thermal</code>, <code>terrane_info</code>, <code>terrane_set_meta</code>, <code>terrane_maps</code>, <code>terrane_export</code>, <code>terrane_render</code>, <code>terrane_graph_validate</code>, <code>terrane_graph_run</code>, <code>terrane_brush</code>, <code>terrane_mask_generate</code>, <code>terrane_mask_op</code>, <code>terrane_mask_paint</code>, <code>terrane_splat_assign</code>, <code>terrane_splat_paint</code> and <code>terrane_splat_export</code>. The eight new tools in 0.4.0 are <code>terrane_texture_import</code>, <code>terrane_texture_list</code>, <code>terrane_albedo_layer</code>, <code>terrane_albedo_list</code>, <code>terrane_albedo_roughness</code>, <code>terrane_albedo_normal</code>, <code>terrane_albedo_clear</code> and <code>terrane_bake</code>. Server version 0.4.0; protocol <code>2024-11-05</code>. <a href="./docs.html#mcp">Full MCP example <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-right"></use></svg></a></p>
+          <p class="tt-code-note">The 18 tools from 0.3.0 are <code>terrane_list_presets</code>, <code>terrane_generate</code>, <code>terrane_erode</code>, <code>terrane_thermal</code>, <code>terrane_info</code>, <code>terrane_set_meta</code>, <code>terrane_maps</code>, <code>terrane_export</code>, <code>terrane_render</code>, <code>terrane_graph_validate</code>, <code>terrane_graph_run</code>, <code>terrane_brush</code>, <code>terrane_mask_generate</code>, <code>terrane_mask_op</code>, <code>terrane_mask_paint</code>, <code>terrane_splat_assign</code>, <code>terrane_splat_paint</code> and <code>terrane_splat_export</code>. The eight tools from 0.4.0 are <code>terrane_texture_import</code>, <code>terrane_texture_list</code>, <code>terrane_albedo_layer</code>, <code>terrane_albedo_list</code>, <code>terrane_albedo_roughness</code>, <code>terrane_albedo_normal</code>, <code>terrane_albedo_clear</code> and <code>terrane_bake</code>. The ten new tools in 0.5.0 are <code>terrane_river_carve</code>, <code>terrane_river_list</code>, <code>terrane_river_remove</code>, <code>terrane_road_carve</code>, <code>terrane_road_list</code>, <code>terrane_road_remove</code>, <code>terrane_object_add</code>, <code>terrane_object_list</code>, <code>terrane_object_move</code> and <code>terrane_object_remove</code>. Server version 0.5.0; protocol <code>2024-11-05</code>. <a href="./docs.html#mcp">Full MCP example <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-right"></use></svg></a></p>
         </div>
       </div>
     </div>
@@ -309,10 +391,10 @@
     <div class="oe2-wrap">
       <div class="oe2-section-head">
         <div>
-          <span class="label">05 - Roadmap</span>
-          <h2 id="roadmap-title">Four releases shipped. Mesh, road and river carving is next.</h2>
+          <span class="label">06 - Roadmap</span>
+          <h2 id="roadmap-title">Five releases shipped. Prompt to heightmap is next.</h2>
         </div>
-        <p>Read from <code>docs/ROADMAP.md</code> at tag v0.4.0. Only v0.4.0 is in this download. Everything from v0.5.0 to v1.0.0 is planned work, not shipped code. <a href="https://github.com/opencodepers/terrane/blob/v0.4.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        <p>Read from <code>docs/ROADMAP.md</code> at tag v0.5.0. Only v0.5.0 is in this download. Everything from v0.6.0 to v1.0.0 is planned work, not shipped code. <a href="https://github.com/opencodepers/terrane/blob/v0.5.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
       </div>
       <div class="tt-road">
         <div class="tt-road-row tt-done">
@@ -340,28 +422,28 @@
           <span class="tt-rel">v0.4.0</span>
           <div>
             <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg>Texture and colour splatting <span class="tt-pill">Shipped</span></h3>
-            <p>Shipped 2026-12-18. Commit <code>6b03729</code>, CI run <code>50381859086</code> success, Release run <code>50382985519</code> success, 236 tests. 5 crates, 19 CLI commands, 26 MCP tools, 28 real renders. Albedo layer stack (colour, slope, height, noise, splat-mask and texture layers; opacity, five blend modes, mask or splat layer masks, enable flags), PNG texture import as RGBA8 with kind, tiling, scale, rotation and planar or triplanar sampling, roughness and normal channel settings, deterministic grid-resolution bake and PNG export, renderer and editor material channels, editor <code>COLOUR / TEXTURE</code> panel and Texture view, <code>.terrane</code> v4.</p>
+            <p>Shipped 2026-12-18. Commit <code>6b03729</code>, CI run <code>50381859086</code> success, Release run <code>50382985519</code> success, 236 tests. 5 crates, 19 CLI commands, 26 MCP tools, 28 real renders. Albedo layer stack, PNG texture import as RGBA8 with tiling, scale, rotation and planar or triplanar sampling, roughness and normal channel settings, deterministic grid-resolution bake and PNG export, renderer and editor material channels, editor <code>COLOUR / TEXTURE</code> panel and Texture view, <code>.terrane</code> v4.</p>
+          </div>
+        </div>
+        <div class="tt-road-row tt-done">
+          <span class="tt-rel">v0.5.0</span>
+          <div>
+            <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg>Mesh, road and river carving <span class="tt-pill">Shipped</span></h3>
+            <p>Shipped 2026-12-18. Commit <code>d9cb005</code>, CI run <code>50402121344</code> success, Showcase run <code>50401336913</code> success, Release run <code>50402901100</code> success, 268 tests. 5 crates, 22 CLI commands, 36 MCP tools, 36 real renders. River carving with polyline paths, width, depth, bed slope, meander noise, bank falloff, flow-aligned bed detail and an optional carved-river mask; road carving with polyline paths, width, shoulder, cut/fill/both, max cut and fill slopes, crown, profile smoothing and an optional road mask; mesh objects (box, cylinder, cone and imported OBJ) with position, yaw, uniform scale, snap-to-terrain and offset, depth-composited object rendering and OBJ/STL scene export; editor River/Road tools, Objects panel, River/Road/Objects views and snapshot flags; <code>.terrane</code> v5.</p>
           </div>
         </div>
         <div class="tt-road-row tt-next">
-          <span class="tt-rel">v0.5.0</span>
-          <div>
-            <h3>Mesh, road and river carving <span class="tt-pill">Next</span></h3>
-            <p>Next. Road tool with width, cut and fill, smoothing and guard slopes; river tool with width, depth, bank angle and flow-aligned carving; mesh objects from imported OBJ or STL; erosion masking so roads and rivers resist erosion; export with carved geometry baked in. Not in 0.4.0.</p>
-          </div>
-        </div>
-        <div class="tt-road-row tt-later">
           <span class="tt-rel">v0.6.0</span>
           <div>
-            <h3>Prompt to heightmap </h3>
-            <p>Later. Optional local model support to turn a text description into a node graph or parameters, offline keyword fallback, preview and accept or edit before anything is applied, and clear disclosure when a model is used. Not in 0.4.0.</p>
+            <h3>Prompt to heightmap <span class="tt-pill">Next</span></h3>
+            <p>Next. Optional local model support to turn a text description into a node graph or parameters, offline keyword rules that build a preset pipeline without a model, preview and accept or edit the proposed graph before anything is applied, and clear disclosure when a model is used with no network call unless enabled. Not in 0.5.0.</p>
           </div>
         </div>
         <div class="tt-road-row tt-later">
           <span class="tt-rel">v1.0.0</span>
           <div>
             <h3>Parity </h3>
-            <p>Later. Parity target against World Machine, Gaea and World Creator: full editor with masks, splats, textures and road/river/mesh tools, wider erosion suite, tiled builds, EXR/TIFF/GeoTIFF exports, batch render farm, WASM plugin interface, signed installers and public hardware GPU performance runs. Not in 0.4.0.</p>
+            <p>Later. Parity target against World Machine, Gaea and World Creator: full editor with masks, splats, textures and road/river/mesh tools, wider erosion suite beyond hydraulic and thermal, tiled builds, EXR/TIFF/GeoTIFF exports, split/combine tiles, batch render farm, WASM plugin interface, signed installers and public hardware GPU performance runs. Not in 0.5.0.</p>
           </div>
         </div>
       </div>
@@ -369,8 +451,8 @@
         <div class="tt-road-row tt-next">
           <span class="tt-rel">Next up</span>
           <div>
-            <h3>v0.5.0 "Mesh, road and river carving" is the next milestone.</h3>
-            <p>0.4.0 has mask layers, splat maps, PNG textures, an albedo layer stack, baked material channels and an editor colour panel. Road and river carving, mesh objects, prompt tools and EXR/TIFF exports are not built yet; they are listed for v0.5.0, v0.6.0 and v1.0.0.</p>
+            <h3>v0.6.0 "Prompt to heightmap" is the next milestone.</h3>
+            <p>0.5.0 has river and road carving, mesh objects, object rendering, OBJ/STL scene export and an editor with River and Road tools and an Objects panel. Prompt-to-heightmap tools, EXR/TIFF/GeoTIFF exports, CSG union/subtract for mesh objects, erosion masks that protect roads and rivers, a normal-map generator and STL import are not built yet; they are listed for v0.6.0 and v1.0.0 or in the unscheduled ideas.</p>
           </div>
         </div>
       </div>
@@ -382,66 +464,66 @@
     <div class="oe2-wrap">
       <div class="oe2-section-head">
         <div>
-          <span class="label">06 - Download</span>
-          <h2 id="download-title">Take v0.4.0. Check the bytes.</h2>
+          <span class="label">07 - Download</span>
+          <h2 id="download-title">Take v0.5.0. Check the bytes.</h2>
         </div>
-        <p>v0.4.0 has four archives (Linux x86_64, macOS arm64, Windows x86_64 and source), each with its own <code>.sha256</code> file (95 to 101 bytes), plus <code>terrane-v0.4.0-SHA256SUMS.txt</code> (396 bytes) which lists all four - <b>nine release assets</b> in total. The sizes and full SHA-256 values below were read from the downloaded assets and checked with <code>sha256sum -c</code> against <code>terrane-v0.4.0-SHA256SUMS.txt</code> and each archive's own <code>.sha256</code> file; all four pass. The Linux archive was unpacked and the binary prints <code>terrane 0.4.0</code>. <b>The prebuilt archives do not contain the editor.</b> They keep the 0.1.0 layout with <code>terrane</code> and <code>terrane-mcp</code>; build <code>terrane-app</code> from source with <code>cargo build --release -p terrane-app</code>. <b>macOS and Windows binaries were built by CI but never executed</b>; only their archive contents were checked. They are not code-signed or notarised. <a href="https://github.com/opencodepers/terrane/releases/tag/v0.4.0" target="_blank" rel="noopener noreferrer">Release page <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        <p>v0.5.0 has four archives (Linux x86_64, macOS arm64, Windows x86_64 and source), each with its own <code>.sha256</code> file (95 to 101 bytes), plus <code>terrane-v0.5.0-SHA256SUMS.txt</code> (396 bytes) which lists all four - <b>nine release assets</b> in total. The sizes and full SHA-256 values below were read from the downloaded assets and checked with <code>sha256sum -c</code> against <code>terrane-v0.5.0-SHA256SUMS.txt</code> and each archive's own <code>.sha256</code> file; all four pass. The Linux archive was unpacked and the binary prints <code>terrane 0.5.0</code>. <b>The prebuilt archives do not contain the editor.</b> They keep the 0.1.0 layout with <code>terrane</code> and <code>terrane-mcp</code>; build <code>terrane-app</code> from source with <code>cargo build --release -p terrane-app</code>. <b>macOS and Windows binaries were built by CI but never executed</b>; only their archive contents were checked. They are not code-signed or notarised. <a href="https://github.com/opencodepers/terrane/releases/tag/v0.5.0" target="_blank" rel="noopener noreferrer">Release page <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
       </div>
 
       <div class="oe2-assets">
         <article class="oe2-asset">
           <div class="oe2-asset-top"><span class="label">01 - Linux</span><span class="arch">x86_64</span></div>
           <h3>Linux</h3>
-          <div class="file">terrane-v0.4.0-linux-x86_64.tar.gz</div>
-          <div class="size">5,758,078 bytes - 5.76 MB</div>
-          <div class="oe2-hash"><b>SHA-256</b><br>6d6915251d20983bce7375bba55514ac1df7138d5733823248a491e9d83c72e9</div>
-          <p class="oe2-source" style="margin-top:8px">Built from this tag and checked: the binary prints <code>terrane 0.4.0</code>. The archive unpacks to <code>terrane-v0.4.0-linux-x86_64/</code> with <code>terrane</code>, <code>terrane-mcp</code>, LICENSE and README.md. It does <b>not</b> contain the editor; build <code>terrane-app</code> from source.</p>
+          <div class="file">terrane-v0.5.0-linux-x86_64.tar.gz</div>
+          <div class="size">5,999,961 bytes - 6.00 MB</div>
+          <div class="oe2-hash"><b>SHA-256</b><br>90d433cc8f82059f8c261c1a1c977296e4848d3fdd14e80a42cd8e2f72ac8811</div>
+          <p class="oe2-source" style="margin-top:8px">Built from this tag and checked: the binary prints <code>terrane 0.5.0</code>. The archive unpacks to <code>terrane-v0.5.0-linux-x86_64/</code> with <code>terrane</code>, <code>terrane-mcp</code>, LICENSE and README.md. It does <b>not</b> contain the editor; build <code>terrane-app</code> from source.</p>
           <div class="oe2-asset-actions">
-            <a class="btn btn-terrane" href="https://github.com/opencodepers/terrane/releases/download/v0.4.0/terrane-v0.4.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a class="btn btn-secondary" href="https://github.com/opencodepers/terrane/releases/download/v0.4.0/terrane-v0.4.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <button class="oe2-check" type="button" data-hash-platform data-hash="6d6915251d20983bce7375bba55514ac1df7138d5733823248a491e9d83c72e9" data-name="terrane-v0.4.0-linux-x86_64.tar.gz" data-size="5758078" data-url="https://github.com/opencodepers/terrane/releases/download/v0.4.0/terrane-v0.4.0-linux-x86_64.tar.gz.sha256">Use this hash</button>
+            <a class="btn btn-terrane" href="https://github.com/opencodepers/terrane/releases/download/v0.5.0/terrane-v0.5.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a class="btn btn-secondary" href="https://github.com/opencodepers/terrane/releases/download/v0.5.0/terrane-v0.5.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <button class="oe2-check" type="button" data-hash-platform data-hash="90d433cc8f82059f8c261c1a1c977296e4848d3fdd14e80a42cd8e2f72ac8811" data-name="terrane-v0.5.0-linux-x86_64.tar.gz" data-size="5999961" data-url="https://github.com/opencodepers/terrane/releases/download/v0.5.0/terrane-v0.5.0-linux-x86_64.tar.gz.sha256">Use this hash</button>
           </div>
         </article>
 
         <article class="oe2-asset">
           <div class="oe2-asset-top"><span class="label">02 - macOS</span><span class="arch">arm64</span></div>
           <h3>macOS</h3>
-          <div class="file">terrane-v0.4.0-macos-arm64.tar.gz</div>
-          <div class="size">4,245,692 bytes - 4.25 MB</div>
-          <div class="oe2-hash"><b>SHA-256</b><br>f87a526177b0c1993926eeffbb5948d27f1f4c98d1943125d0bb21cb41124378</div>
+          <div class="file">terrane-v0.5.0-macos-arm64.tar.gz</div>
+          <div class="size">4,462,153 bytes - 4.46 MB</div>
+          <div class="oe2-hash"><b>SHA-256</b><br>7d0606d719daba4bf96a6133064eaa478aff61f34523a309c3ba9043eedd7fa6</div>
           <p class="oe2-source" style="margin-top:8px">Built by CI on a GitHub runner; never executed. Only the archive contents were checked. Not code-signed or notarised. It does not contain the editor; build <code>terrane-app</code> from source.</p>
           <div class="oe2-asset-actions">
-            <a class="btn btn-terrane" href="https://github.com/opencodepers/terrane/releases/download/v0.4.0/terrane-v0.4.0-macos-arm64.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a class="btn btn-secondary" href="https://github.com/opencodepers/terrane/releases/download/v0.4.0/terrane-v0.4.0-macos-arm64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <button class="oe2-check" type="button" data-hash-platform data-hash="f87a526177b0c1993926eeffbb5948d27f1f4c98d1943125d0bb21cb41124378" data-name="terrane-v0.4.0-macos-arm64.tar.gz" data-size="4245692" data-url="https://github.com/opencodepers/terrane/releases/download/v0.4.0/terrane-v0.4.0-macos-arm64.tar.gz.sha256">Use this hash</button>
+            <a class="btn btn-terrane" href="https://github.com/opencodepers/terrane/releases/download/v0.5.0/terrane-v0.5.0-macos-arm64.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a class="btn btn-secondary" href="https://github.com/opencodepers/terrane/releases/download/v0.5.0/terrane-v0.5.0-macos-arm64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <button class="oe2-check" type="button" data-hash-platform data-hash="7d0606d719daba4bf96a6133064eaa478aff61f34523a309c3ba9043eedd7fa6" data-name="terrane-v0.5.0-macos-arm64.tar.gz" data-size="4462153" data-url="https://github.com/opencodepers/terrane/releases/download/v0.5.0/terrane-v0.5.0-macos-arm64.tar.gz.sha256">Use this hash</button>
           </div>
         </article>
 
         <article class="oe2-asset">
           <div class="oe2-asset-top"><span class="label">03 - Windows</span><span class="arch">x86_64</span></div>
           <h3>Windows</h3>
-          <div class="file">terrane-v0.4.0-windows-x86_64.zip</div>
-          <div class="size">6,017,066 bytes - 6.02 MB</div>
-          <div class="oe2-hash"><b>SHA-256</b><br>db073e77baf0859b99a070ac8e42a743c5641ab7498ee9197bfe46fb23e17a00</div>
+          <div class="file">terrane-v0.5.0-windows-x86_64.zip</div>
+          <div class="size">6,264,060 bytes - 6.26 MB</div>
+          <div class="oe2-hash"><b>SHA-256</b><br>3c72dc5a8fc66d2bca008f4f5e1373a074936a1aa41d4b757ce181e466d716dc</div>
           <p class="oe2-source" style="margin-top:8px">Built by CI on a GitHub runner; never executed. Only the archive contents were checked. Not code-signed. It does not contain the editor; build <code>terrane-app</code> from source.</p>
           <div class="oe2-asset-actions">
-            <a class="btn btn-terrane" href="https://github.com/opencodepers/terrane/releases/download/v0.4.0/terrane-v0.4.0-windows-x86_64.zip" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a class="btn btn-secondary" href="https://github.com/opencodepers/terrane/releases/download/v0.4.0/terrane-v0.4.0-windows-x86_64.zip.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <button class="oe2-check" type="button" data-hash-platform data-hash="db073e77baf0859b99a070ac8e42a743c5641ab7498ee9197bfe46fb23e17a00" data-name="terrane-v0.4.0-windows-x86_64.zip" data-size="6017066" data-url="https://github.com/opencodepers/terrane/releases/download/v0.4.0/terrane-v0.4.0-windows-x86_64.zip.sha256">Use this hash</button>
+            <a class="btn btn-terrane" href="https://github.com/opencodepers/terrane/releases/download/v0.5.0/terrane-v0.5.0-windows-x86_64.zip" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a class="btn btn-secondary" href="https://github.com/opencodepers/terrane/releases/download/v0.5.0/terrane-v0.5.0-windows-x86_64.zip.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <button class="oe2-check" type="button" data-hash-platform data-hash="3c72dc5a8fc66d2bca008f4f5e1373a074936a1aa41d4b757ce181e466d716dc" data-name="terrane-v0.5.0-windows-x86_64.zip" data-size="6264060" data-url="https://github.com/opencodepers/terrane/releases/download/v0.5.0/terrane-v0.5.0-windows-x86_64.zip.sha256">Use this hash</button>
           </div>
         </article>
 
         <article class="oe2-asset">
-          <div class="oe2-asset-top"><span class="label">04 - Source</span><span class="arch">tag v0.4.0</span></div>
+          <div class="oe2-asset-top"><span class="label">04 - Source</span><span class="arch">tag v0.5.0</span></div>
           <h3>Source</h3>
-          <div class="file">terrane-v0.4.0-source.tar.gz</div>
-          <div class="size">17,404,792 bytes - 17.40 MB</div>
-          <div class="oe2-hash"><b>SHA-256</b><br>0c58b1d4c0f0095f0959b2db74512b9ebdbeef1ad7b041d0d8b05f5dda36180e</div>
-          <p class="oe2-source" style="margin-top:8px">The full source tree at tag v0.4.0 (commit <code>6b03729</code>), including <code>terrane-app</code> and <code>Cargo.lock</code>, attached with its own <code>.sha256</code> file. Build the editor with <code>cargo build --release -p terrane-app</code>.</p>
+          <div class="file">terrane-v0.5.0-source.tar.gz</div>
+          <div class="size">20,701,691 bytes - 20.70 MB</div>
+          <div class="oe2-hash"><b>SHA-256</b><br>014d0929ce729e222c33a8ca8bf9bf3cb5057fdd27661d19a02a3e9ae2cdcd71</div>
+          <p class="oe2-source" style="margin-top:8px">The full source tree at tag v0.5.0 (commit <code>d9cb005</code>), including <code>terrane-app</code> and <code>Cargo.lock</code>, attached with its own <code>.sha256</code> file. Build the editor with <code>cargo build --release -p terrane-app</code>.</p>
           <div class="oe2-asset-actions">
-            <a class="btn btn-terrane" href="https://github.com/opencodepers/terrane/releases/download/v0.4.0/terrane-v0.4.0-source.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a class="btn btn-secondary" href="https://github.com/opencodepers/terrane/releases/download/v0.4.0/terrane-v0.4.0-source.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <button class="oe2-check" type="button" data-hash-platform data-hash="0c58b1d4c0f0095f0959b2db74512b9ebdbeef1ad7b041d0d8b05f5dda36180e" data-name="terrane-v0.4.0-source.tar.gz" data-size="17404792" data-url="https://github.com/opencodepers/terrane/releases/download/v0.4.0/terrane-v0.4.0-source.tar.gz.sha256">Use this hash</button>
+            <a class="btn btn-terrane" href="https://github.com/opencodepers/terrane/releases/download/v0.5.0/terrane-v0.5.0-source.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a class="btn btn-secondary" href="https://github.com/opencodepers/terrane/releases/download/v0.5.0/terrane-v0.5.0-source.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <button class="oe2-check" type="button" data-hash-platform data-hash="014d0929ce729e222c33a8ca8bf9bf3cb5057fdd27661d19a02a3e9ae2cdcd71" data-name="terrane-v0.5.0-source.tar.gz" data-size="20701691" data-url="https://github.com/opencodepers/terrane/releases/download/v0.5.0/terrane-v0.5.0-source.tar.gz.sha256">Use this hash</button>
           </div>
         </article>
       </div>
@@ -450,38 +532,38 @@
         <div class="oe2-panel">
           <span class="label">Verify it yourself</span>
           <h3>Run the published command.</h3>
-          <p>Linux and macOS: <code>sha256sum</code> or <code>shasum -a 256</code>. Windows PowerShell: <code>Get-FileHash</code>. Compare the output with the hash on this page or the <code>.sha256</code> file on the release. The release also attaches <code>terrane-v0.4.0-SHA256SUMS.txt</code> (396 bytes, SHA-256 <code>ade54dc480f37744451413d71a1042250f68749ceb9a1dc9167d11b08ee6ad2c</code>) for all four archives. It lists exactly the four archive lines above.</p>
+          <p>Linux and macOS: <code>sha256sum</code> or <code>shasum -a 256</code>. Windows PowerShell: <code>Get-FileHash</code>. Compare the output with the hash on this page or the <code>.sha256</code> file on the release. The release also attaches <code>terrane-v0.5.0-SHA256SUMS.txt</code> (396 bytes, SHA-256 <code>bda05b35638a7d1a506fb037f108136388d3de0e677667439331cd78a46ffbb3</code>) for all four archives. It lists exactly the four archive lines above.</p>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>Linux archive</span><button type="button" data-copy="sha256sum terrane-v0.4.0-linux-x86_64.tar.gz">Copy</button></div>
-            <pre><code>sha256sum terrane-v0.4.0-linux-x86_64.tar.gz</code></pre>
+            <div class="oe2-codeblock-bar"><span>Linux archive</span><button type="button" data-copy="sha256sum terrane-v0.5.0-linux-x86_64.tar.gz">Copy</button></div>
+            <pre><code>sha256sum terrane-v0.5.0-linux-x86_64.tar.gz</code></pre>
           </div>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>Windows archive</span><button type="button" data-copy="Get-FileHash terrane-v0.4.0-windows-x86_64.zip -Algorithm SHA256">Copy</button></div>
-            <pre><code>Get-FileHash terrane-v0.4.0-windows-x86_64.zip -Algorithm SHA256</code></pre>
+            <div class="oe2-codeblock-bar"><span>Windows archive</span><button type="button" data-copy="Get-FileHash terrane-v0.5.0-windows-x86_64.zip -Algorithm SHA256">Copy</button></div>
+            <pre><code>Get-FileHash terrane-v0.5.0-windows-x86_64.zip -Algorithm SHA256</code></pre>
           </div>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>macOS archive</span><button type="button" data-copy="shasum -a 256 terrane-v0.4.0-macos-arm64.tar.gz">Copy</button></div>
-            <pre><code>shasum -a 256 terrane-v0.4.0-macos-arm64.tar.gz</code></pre>
+            <div class="oe2-codeblock-bar"><span>macOS archive</span><button type="button" data-copy="shasum -a 256 terrane-v0.5.0-macos-arm64.tar.gz">Copy</button></div>
+            <pre><code>shasum -a 256 terrane-v0.5.0-macos-arm64.tar.gz</code></pre>
           </div>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>Source archive</span><button type="button" data-copy="sha256sum terrane-v0.4.0-source.tar.gz">Copy</button></div>
-            <pre><code>sha256sum terrane-v0.4.0-source.tar.gz</code></pre>
+            <div class="oe2-codeblock-bar"><span>Source archive</span><button type="button" data-copy="sha256sum terrane-v0.5.0-source.tar.gz">Copy</button></div>
+            <pre><code>sha256sum terrane-v0.5.0-source.tar.gz</code></pre>
           </div>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>All four at once</span><button type="button" data-copy="sha256sum -c terrane-v0.4.0-SHA256SUMS.txt">Copy</button></div>
-            <pre><code>sha256sum -c terrane-v0.4.0-SHA256SUMS.txt</code></pre>
+            <div class="oe2-codeblock-bar"><span>All four at once</span><button type="button" data-copy="sha256sum -c terrane-v0.5.0-SHA256SUMS.txt">Copy</button></div>
+            <pre><code>sha256sum -c terrane-v0.5.0-SHA256SUMS.txt</code></pre>
           </div>
         </div>
 
         <div class="oe2-panel" data-hash-app>
           <span class="label">In-browser check</span>
           <h3>Drop the archive here.</h3>
-          <p>This page reads the file with the Web Crypto API. It does not upload the file. Pick the archive, then drop it or choose it. The check was verified with the real Linux archive, whose SHA-256 starts with <code>6d691525</code>.</p>
+          <p>This page reads the file with the Web Crypto API. It does not upload the file. Pick the archive, then drop it or choose it. The check was verified with the real Linux archive, whose SHA-256 starts with <code>90d433cc</code>.</p>
           <div class="oe2-hash-target" aria-label="Choose the published archive">
-            <button type="button" data-hash-platform data-hash="6d6915251d20983bce7375bba55514ac1df7138d5733823248a491e9d83c72e9" data-name="terrane-v0.4.0-linux-x86_64.tar.gz" data-size="5758078" data-url="https://github.com/opencodepers/terrane/releases/download/v0.4.0/terrane-v0.4.0-linux-x86_64.tar.gz.sha256">Linux archive</button>
-            <button type="button" data-hash-platform data-hash="f87a526177b0c1993926eeffbb5948d27f1f4c98d1943125d0bb21cb41124378" data-name="terrane-v0.4.0-macos-arm64.tar.gz" data-size="4245692" data-url="https://github.com/opencodepers/terrane/releases/download/v0.4.0/terrane-v0.4.0-macos-arm64.tar.gz.sha256">macOS archive</button>
-            <button type="button" data-hash-platform data-hash="db073e77baf0859b99a070ac8e42a743c5641ab7498ee9197bfe46fb23e17a00" data-name="terrane-v0.4.0-windows-x86_64.zip" data-size="6017066" data-url="https://github.com/opencodepers/terrane/releases/download/v0.4.0/terrane-v0.4.0-windows-x86_64.zip.sha256">Windows archive</button>
-            <button type="button" data-hash-platform data-hash="0c58b1d4c0f0095f0959b2db74512b9ebdbeef1ad7b041d0d8b05f5dda36180e" data-name="terrane-v0.4.0-source.tar.gz" data-size="17404792" data-url="https://github.com/opencodepers/terrane/releases/download/v0.4.0/terrane-v0.4.0-source.tar.gz.sha256">Source archive</button>
+            <button type="button" data-hash-platform data-hash="90d433cc8f82059f8c261c1a1c977296e4848d3fdd14e80a42cd8e2f72ac8811" data-name="terrane-v0.5.0-linux-x86_64.tar.gz" data-size="5999961" data-url="https://github.com/opencodepers/terrane/releases/download/v0.5.0/terrane-v0.5.0-linux-x86_64.tar.gz.sha256">Linux archive</button>
+            <button type="button" data-hash-platform data-hash="7d0606d719daba4bf96a6133064eaa478aff61f34523a309c3ba9043eedd7fa6" data-name="terrane-v0.5.0-macos-arm64.tar.gz" data-size="4462153" data-url="https://github.com/opencodepers/terrane/releases/download/v0.5.0/terrane-v0.5.0-macos-arm64.tar.gz.sha256">macOS archive</button>
+            <button type="button" data-hash-platform data-hash="3c72dc5a8fc66d2bca008f4f5e1373a074936a1aa41d4b757ce181e466d716dc" data-name="terrane-v0.5.0-windows-x86_64.zip" data-size="6264060" data-url="https://github.com/opencodepers/terrane/releases/download/v0.5.0/terrane-v0.5.0-windows-x86_64.zip.sha256">Windows archive</button>
+            <button type="button" data-hash-platform data-hash="014d0929ce729e222c33a8ca8bf9bf3cb5057fdd27661d19a02a3e9ae2cdcd71" data-name="terrane-v0.5.0-source.tar.gz" data-size="20701691" data-url="https://github.com/opencodepers/terrane/releases/download/v0.5.0/terrane-v0.5.0-source.tar.gz.sha256">Source archive</button>
           </div>
           <div class="oe2-drop" data-hash-drop>
             <b>Drop the archive, or click to choose</b>
@@ -489,7 +571,7 @@
             <input type="file" data-hash-file aria-label="Choose the downloaded archive">
           </div>
           <div class="oe2-hash-result" data-hash-result aria-live="polite">Choose the archive, then drop it here.</div>
-          <p class="oe2-source" style="margin-top:8px">Expected: <code data-hash-expected>6d691525...</code> - <span data-hash-name>terrane-v0.4.0-linux-x86_64.tar.gz</span> - <span data-hash-size>5.76 MB</span> - <a data-hash-link href="https://github.com/opencodepers/terrane/releases/download/v0.4.0/terrane-v0.4.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <p class="oe2-source" style="margin-top:8px">Expected: <code data-hash-expected>90d433cc...</code> - <span data-hash-name>terrane-v0.5.0-linux-x86_64.tar.gz</span> - <span data-hash-size>6.00 MB</span> - <a data-hash-link href="https://github.com/opencodepers/terrane/releases/download/v0.5.0/terrane-v0.5.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </div>
       </div>
     </div>
@@ -500,34 +582,39 @@
     <div class="oe2-wrap">
       <div class="oe2-section-head">
         <div>
-          <span class="label">07 - Build record</span>
-          <h2 id="build-title">How v0.4.0 was built.</h2>
+          <span class="label">08 - Build record</span>
+          <h2 id="build-title">How v0.5.0 was built.</h2>
         </div>
         <p>Every entry links to the release, commit or workflow on GitHub. Times are UTC, read from the GitHub API and the tags on 18 December 2026.</p>
       </div>
       <ol class="oe2-timeline-list">
         <li class="oe2-timeline-item">
-          <div class="oe2-time"><b>18 Dec 2026</b>20:26 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
-          <div class="oe2-timeline-body"><h3>Tag v0.4.0 on main at commit 6b03729</h3><p>Commit <code>6b03729f3ed62c2ed82eb73ba25b9e03a506c274</code>: "Update lockfile and showcase renders from the release binary". The tag v0.4.0, main and the release point at the same commit.</p></div>
-          <a class="oe2-timeline-link" href="https://github.com/opencodepers/terrane/commit/6b03729f3ed62c2ed82eb73ba25b9e03a506c274" target="_blank" rel="noopener noreferrer">commit 6b03729 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <div class="oe2-time"><b>18 Dec 2026</b>22:28 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
+          <div class="oe2-timeline-body"><h3>Tag v0.5.0 on main at commit d9cb005</h3><p>Commit <code>d9cb005b2e6892eaef4ac774a865c79e5caf7f13</code>: "Update lockfile and showcase renders from the release binary", the child of <code>432f4bb</code> "Terrane v0.5.0: mesh, road and river carving". The tag v0.5.0, main and the release point at the same commit.</p></div>
+          <a class="oe2-timeline-link" href="https://github.com/opencodepers/terrane/commit/d9cb005b2e6892eaef4ac774a865c79e5caf7f13" target="_blank" rel="noopener noreferrer">commit d9cb005 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </li>
         <li class="oe2-timeline-item">
-          <div class="oe2-time"><b>18 Dec 2026</b>20:31 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
-          <div class="oe2-timeline-body"><h3>CI run 50381859086 succeeds</h3><p><code>ci.yml</code> was started with <code>workflow_dispatch</code> on commit <code>6b03729</code> (not on a push): fmt, clippy with <code>-D warnings</code>, 236 tests, headless render and editor snapshot checks, and the windowed editor smoke test under Xvfb on ubuntu-24.04 with lavapipe. Completed with success at 20:31:18 UTC.</p></div>
-          <a class="oe2-timeline-link" href="https://github.com/opencodepers/terrane/actions/runs/50381859086" target="_blank" rel="noopener noreferrer">run 50381859086 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <div class="oe2-time"><b>18 Dec 2026</b>22:28 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
+          <div class="oe2-timeline-body"><h3>Showcase run 50401336913 succeeds</h3><p><code>showcase</code> was started with <code>workflow_dispatch</code> on <code>main</code> at commit <code>432f4bb</code> and regenerated the 36 renders from the release binary. Completed with success at 22:28:59 UTC; the tag commit <code>d9cb005</code> adds the final editor renders and lockfile.</p></div>
+          <a class="oe2-timeline-link" href="https://github.com/opencodepers/terrane/actions/runs/50401336913" target="_blank" rel="noopener noreferrer">run 50401336913 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </li>
         <li class="oe2-timeline-item">
-          <div class="oe2-time"><b>18 Dec 2026</b>20:53 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
-          <div class="oe2-timeline-body"><h3>Release run 50382985519 succeeds</h3><p><code>release.yml</code> builds the Linux, macOS and Windows archives and attaches them with per-archive <code>.sha256</code> files and <code>terrane-v0.4.0-SHA256SUMS.txt</code>. Completed with success at 20:53:41 UTC on commit <code>6b03729</code>. Release published at 20:53 UTC as Terrane v0.4.0 "Texture and colour splatting"; the release notes are the <code>[0.4.0]</code> section of <code>docs/CHANGELOG.md</code>.</p></div>
-          <a class="oe2-timeline-link" href="https://github.com/opencodepers/terrane/actions/runs/50382985519" target="_blank" rel="noopener noreferrer">run 50382985519 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <div class="oe2-time"><b>18 Dec 2026</b>22:35 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
+          <div class="oe2-timeline-body"><h3>CI run 50402121344 succeeds</h3><p><code>ci.yml</code> was started with <code>workflow_dispatch</code> on <code>main</code> at commit <code>d9cb005</code>: fmt, clippy with <code>-D warnings</code>, 268 tests, headless render and editor snapshot checks, and the windowed editor smoke test under Xvfb on ubuntu-24.04 with lavapipe. Completed with success at 22:35:15 UTC.</p></div>
+          <a class="oe2-timeline-link" href="https://github.com/opencodepers/terrane/actions/runs/50402121344" target="_blank" rel="noopener noreferrer">run 50402121344 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        </li>
+        <li class="oe2-timeline-item">
+          <div class="oe2-time"><b>18 Dec 2026</b>22:49 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
+          <div class="oe2-timeline-body"><h3>Release run 50402901100 succeeds</h3><p><code>release.yml</code> was triggered by the v0.5.0 tag push on commit <code>d9cb005</code>, built the Linux, macOS and Windows archives and attached them with per-archive <code>.sha256</code> files and <code>terrane-v0.5.0-SHA256SUMS.txt</code>. Completed with success at 22:49:40 UTC. Release published at 22:49 UTC as Terrane v0.5.0 "Mesh, road and river carving"; the release notes are the <code>[0.5.0]</code> section of <code>docs/CHANGELOG.md</code>.</p></div>
+          <a class="oe2-timeline-link" href="https://github.com/opencodepers/terrane/actions/runs/50402901100" target="_blank" rel="noopener noreferrer">run 50402901100 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </li>
         <li class="oe2-timeline-item">
           <div class="oe2-time"><b>18 Dec 2026</b>checked</div><span class="oe2-dot" aria-hidden="true"></span>
-          <div class="oe2-timeline-body"><h3>All nine assets downloaded and hash-checked</h3><p><code>sha256sum -c terrane-v0.4.0-SHA256SUMS.txt</code> passes for all four archives and each archive's own <code>.sha256</code> file matches too. The Linux archive was unpacked: <code>terrane</code> prints <code>terrane 0.4.0</code> and the archive holds <code>terrane</code>, <code>terrane-mcp</code>, LICENSE and README.md. The editor is not in the archive; the macOS and Windows archives were listed, not executed.</p></div>
-          <a class="oe2-timeline-link" href="https://github.com/opencodepers/terrane/releases/tag/v0.4.0" target="_blank" rel="noopener noreferrer">release assets <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <div class="oe2-timeline-body"><h3>All nine assets downloaded and hash-checked</h3><p><code>sha256sum -c terrane-v0.5.0-SHA256SUMS.txt</code> passes for all four archives and each archive's own <code>.sha256</code> file matches too. The Linux archive was unpacked: <code>terrane</code> prints <code>terrane 0.5.0</code> and the archive holds <code>terrane</code>, <code>terrane-mcp</code>, LICENSE and README.md. The editor is not in the archive; the macOS and Windows archives were listed, not executed.</p></div>
+          <a class="oe2-timeline-link" href="https://github.com/opencodepers/terrane/releases/tag/v0.5.0" target="_blank" rel="noopener noreferrer">release assets <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </li>
       </ol>
-      <div class="mu-note"><b>Build facts:</b> version <code>0.4.0</code>, tag commit <code>6b03729</code> on main, 9 release assets, 236 tests (core 130, CLI 39, MCP 36, render 14, app 17), 5 crates, 19 top-level CLI commands, 26 MCP tools, 28 showcase renders (6 new, 22 kept and regenerated). CI run <code>50381859086</code> (workflow_dispatch) success, Release run <code>50382985519</code> success. macOS and Windows binaries were built by CI but never executed, and they are not code-signed or notarised.</div>
+      <div class="mu-note"><b>Build facts:</b> version <code>0.5.0</code>, tag commit <code>d9cb005</code> on main, 9 release assets, 268 tests (core 145, CLI 45, MCP 39, render 17, app 22), 5 crates, 22 top-level CLI commands (23 help lines including clap help), 36 MCP tools (10 new), 36 showcase renders (8 new, 28 kept and regenerated). CI run <code>50402121344</code> (workflow_dispatch) success, Showcase run <code>50401336913</code> success, Release run <code>50402901100</code> success. macOS and Windows binaries were built by CI but never executed, and they are not code-signed or notarised.</div>
     </div>
   </section>
 
@@ -536,109 +623,133 @@
     <div class="oe2-wrap">
       <div class="oe2-section-head">
         <div>
-          <span class="label">08 - Real renders</span>
-          <h2 id="gallery-title">28 real frames. No mockups.</h2>
+          <span class="label">09 - Real renders</span>
+          <h2 id="gallery-title">36 real frames. No mockups.</h2>
         </div>
-        <p>All 28 images are real output from <code>examples/renders</code> at tag v0.4.0, converted to WebP for this page. The first six are new in 0.4.0: <code>editor-texture.png</code>, <code>textured-terrain.png</code>, <code>editor-textured.png</code>, <code>textured-closeup.png</code>, <code>bake-colour.png</code> and <code>bake-roughness.png</code>. Across the set, 8 are <code>terrane-app --snapshot</code> editor frames, 9 are <code>terrane render</code> output, 2 are bakes written by <code>terrane bake</code>, 4 are 8-bit mask PNGs, 4 are 8-bit splat PNGs and <code>flow.png</code> is a map written by <code>terrane maps</code>. Every frame ran headless on software Vulkan (llvmpipe) on the build VM. Use the thumbnails or the arrow keys on the stage to change the frame; click the stage to enlarge.</p>
+        <p>All 36 images are real output from <code>examples/renders</code> at tag v0.5.0, converted to WebP for this page. The first eight are new in 0.5.0: <code>river-carved.png</code>, <code>road-over-hill.png</code>, <code>objects-terrain.png</code>, <code>mask-river.png</code>, <code>mask-road.png</code>, <code>editor-river.png</code>, <code>editor-road.png</code> and <code>editor-objects.png</code>; the other 28 are kept from 0.4.0 and earlier. Across the set, 11 are <code>terrane-app --snapshot</code> editor frames, 12 are <code>terrane render</code> output, 2 are bakes written by <code>terrane bake</code>, 6 are 8-bit mask PNGs, 4 are 8-bit splat PNGs and <code>flow.png</code> is a map written by <code>terrane maps</code>. Every frame ran headless on software Vulkan (llvmpipe) on the build VM. Use the thumbnails or the arrow keys on the stage to change the frame; click the stage to enlarge.</p>
       </div>
 
       <div data-gallery>
         <div class="oe2-stage">
-          <button class="oe2-stage-media" type="button" data-gallery-stage data-zoom="./assets/showcase/editor-texture.webp" data-title="Terrane editor in Texture view with the COLOUR / TEXTURE panel" aria-label="Enlarge the current gallery image">
-            <img src="./assets/showcase/editor-texture.webp" width="1440" height="900" alt="Real Terrane v0.4.0 editor render: the desktop window in Texture view, showing the baked albedo colour map on the viewport, the MASKS / SPLATS and COLOUR / TEXTURE panels, and a two-node graph on a 1024 x 1024 textured project." decoding="async">
+          <button class="oe2-stage-media" type="button" data-gallery-stage data-zoom="./assets/showcase/river-carved.webp" data-title="River-carved landscape" aria-label="Enlarge the current gallery image">
+            <img src="./assets/showcase/river-carved.webp" width="1440" height="900" alt="Real Terrane v0.5.0 render: a green terrain tile with a pale river channel carved across it from a polyline path, with a bed slope, meander and smooth planted banks." decoding="async">
           </button>
           <div class="oe2-stage-bar">
-            <span><b data-gallery-title>Terrane editor in Texture view with the COLOUR / TEXTURE panel</b> - <span data-gallery-meta>1440 x 900 - terrane-app snapshot - llvmpipe</span></span>
-            <span class="oe2-stage-count" data-gallery-count>01 / 28</span>
+            <span><b data-gallery-title>River-carved landscape</b> - <span data-gallery-meta>1440 x 900 - terrane render - llvmpipe</span></span>
+            <span class="oe2-stage-count" data-gallery-count>01 / 36</span>
           </div>
         </div>
         <div class="oe2-thumbs" role="list" aria-label="Showcase thumbnails">
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="true" data-gallery-thumb data-src="./assets/showcase/editor-texture.webp" data-title="Terrane editor in Texture view with the COLOUR / TEXTURE panel" data-meta="1440 x 900 - terrane-app snapshot - llvmpipe" data-alt="Real Terrane v0.4.0 editor render: the desktop window in Texture view, showing the baked albedo colour map on the viewport, the MASKS / SPLATS and COLOUR / TEXTURE panels, and a two-node graph on a 1024 x 1024 textured project." aria-label="Terrane editor in Texture view with the COLOUR / TEXTURE panel">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="true" data-gallery-thumb data-src="./assets/showcase/river-carved.webp" data-title="River-carved landscape" data-meta="1440 x 900 - terrane render - llvmpipe" data-alt="Real Terrane v0.5.0 render: a green terrain tile with a pale river channel carved across it from a polyline path, with a bed slope, meander and smooth planted banks." aria-label="River-carved landscape">
+            <img src="./assets/showcase/river-carved-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>River-carved landscape</span>
+          </button>
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/road-over-hill.webp" data-title="Road carved over a hill" data-meta="1440 x 900 - terrane render - llvmpipe" data-alt="Real Terrane v0.5.0 render: a crowned road with pale shoulders runs from the foreground over an alpine hill, cut and filled into the slope by the road carver." aria-label="Road carved over a hill">
+            <img src="./assets/showcase/road-over-hill-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Road over a hill</span>
+          </button>
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/objects-terrain.webp" data-title="Terrain with four mesh objects" data-meta="1440 x 900 - terrane render - llvmpipe" data-alt="Real Terrane v0.5.0 render: four mesh objects placed on green and grey terrain: a beige box, a red cylinder, a light cone and a small imported OBJ object, composited with depth against the ray-marched terrain." aria-label="Terrain with four mesh objects">
+            <img src="./assets/showcase/objects-terrain-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Mesh objects on terrain</span>
+          </button>
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/mask-river.webp" data-title="Carved river mask" data-meta="1024 x 1024 - terrane mask export - PNG8" data-alt="Real Terrane v0.5.0 output: the optional carved-river mask exported as 8-bit grayscale PNG, white inside the channel and fading across the banks." aria-label="Carved river mask">
+            <img src="./assets/showcase/mask-river-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>River mask</span>
+          </button>
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/mask-road.webp" data-title="Carved road mask" data-meta="1024 x 1024 - terrane mask export - PNG8" data-alt="Real Terrane v0.5.0 output: the optional road mask exported as 8-bit grayscale PNG, white on the road surface and fading over the shoulder." aria-label="Carved road mask">
+            <img src="./assets/showcase/mask-road-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Road mask</span>
+          </button>
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/editor-river.webp" data-title="Terrane editor with the River tool and view" data-meta="1440 x 900 - terrane-app snapshot - llvmpipe" data-alt="Real Terrane v0.5.0 editor render: the desktop window in River view with the RIVER TOOL carve rows (width, depth, bed slope, meander, bank falloff, flow detail), Finish, Undo point and Cancel actions, and a river corridor overlaid on the terrain." aria-label="Terrane editor with the River tool and view">
+            <img src="./assets/showcase/editor-river-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Editor River tool</span>
+          </button>
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/editor-road.webp" data-title="Terrane editor with the Road tool and view" data-meta="1440 x 900 - terrane-app snapshot - llvmpipe" data-alt="Real Terrane v0.5.0 editor render: the desktop window in Road view with the ROAD TOOL rows (width, shoulder, mode, max cut slope, max fill slope, crown, smoothing) and a yellow road corridor drawn across the viewport." aria-label="Terrane editor with the Road tool and view">
+            <img src="./assets/showcase/editor-road-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Editor Road tool</span>
+          </button>
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/editor-objects.webp" data-title="Terrane editor with the Objects panel" data-meta="1440 x 900 - terrane-app snapshot - llvmpipe" data-alt="Real Terrane v0.5.0 editor render: the desktop window in Objects view with the OBJECTS panel for adding primitives, importing OBJ, moving, rotating, scaling and removing objects, and footprint markers in the viewport." aria-label="Terrane editor with the Objects panel">
+            <img src="./assets/showcase/editor-objects-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Editor Objects panel</span>
+          </button>
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/editor-texture.webp" data-title="Terrane editor in Texture view with the COLOUR / TEXTURE panel" data-meta="1440 x 900 - terrane-app snapshot - llvmpipe" data-alt="Real Terrane v0.5.0 editor render: the desktop window in Texture view, showing the baked albedo colour map on the viewport, the MASKS / SPLATS and COLOUR / TEXTURE panels, and a two-node graph on a 1024 x 1024 textured project." aria-label="Terrane editor in Texture view with the COLOUR / TEXTURE panel">
             <img src="./assets/showcase/editor-texture-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Editor colour and texture</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/textured-terrain.webp" data-title="Textured 3D alpine terrain" data-meta="1440 x 900 - terrane render - llvmpipe" data-alt="Real Terrane v0.4.0 render: alpine terrain shaded with the baked albedo, roughness and normal material channels from the colour layer stack and imported PNG textures." aria-label="Textured 3D alpine terrain">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/textured-terrain.webp" data-title="Textured 3D alpine terrain" data-meta="1440 x 900 - terrane render - llvmpipe" data-alt="Real Terrane v0.5.0 render: alpine terrain shaded with the baked albedo, roughness and normal material channels from the colour layer stack and imported PNG textures." aria-label="Textured 3D alpine terrain">
             <img src="./assets/showcase/textured-terrain-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Textured terrain</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/editor-textured.webp" data-title="Terrane editor in Terrain view with material channels" data-meta="1440 x 900 - terrane-app snapshot - llvmpipe" data-alt="Real Terrane v0.4.0 editor render: the desktop window in Terrain view on a textured project. Terrain and Shaded views use the baked material channels when the project has them, with the COLOUR / TEXTURE panel on the viewport." aria-label="Terrane editor in Terrain view with material channels">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/editor-textured.webp" data-title="Terrane editor in Terrain view with material channels" data-meta="1440 x 900 - terrane-app snapshot - llvmpipe" data-alt="Real Terrane v0.5.0 editor render: the desktop window in Terrain view on a textured project. Terrain and Shaded views use the baked material channels when the project has them, with the COLOUR / TEXTURE panel on the viewport." aria-label="Terrane editor in Terrain view with material channels">
             <img src="./assets/showcase/editor-textured-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Editor textured terrain</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/textured-closeup.webp" data-title="Textured alpine close-up" data-meta="1280 x 800 - terrane render - llvmpipe" data-alt="Real Terrane v0.4.0 render: close-up of textured alpine peaks, with grass, rock and snow colour from the albedo stack and roughness and normal material channels applied in the renderer." aria-label="Textured alpine close-up">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/textured-closeup.webp" data-title="Textured alpine close-up" data-meta="1280 x 800 - terrane render - llvmpipe" data-alt="Real Terrane v0.5.0 render: close-up of textured alpine peaks, with grass, rock and snow colour from the albedo stack and roughness and normal material channels applied in the renderer." aria-label="Textured alpine close-up">
             <img src="./assets/showcase/textured-closeup-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Textured close-up</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/bake-colour.webp" data-title="Baked albedo colour map" data-meta="1024 x 1024 - terrane bake - PNG8 RGB" data-alt="Real Terrane v0.4.0 output: the grid-resolution albedo colour map written by terrane bake, an 8-bit RGB PNG baked from the six-layer stack and three textures of the test project." aria-label="Baked albedo colour map">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/bake-colour.webp" data-title="Baked albedo colour map" data-meta="1024 x 1024 - terrane bake - PNG8 RGB" data-alt="Real Terrane v0.5.0 output: the grid-resolution albedo colour map written by terrane bake, an 8-bit RGB PNG baked from the six-layer stack and three textures of the test project." aria-label="Baked albedo colour map">
             <img src="./assets/showcase/bake-colour-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Baked colour map</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/bake-roughness.webp" data-title="Baked roughness map" data-meta="1024 x 1024 - terrane bake - PNG8 gray" data-alt="Real Terrane v0.4.0 output: the grid-resolution roughness map written by terrane bake, an 8-bit grayscale PNG from the roughness base and the imported roughness texture." aria-label="Baked roughness map">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/bake-roughness.webp" data-title="Baked roughness map" data-meta="1024 x 1024 - terrane bake - PNG8 gray" data-alt="Real Terrane v0.5.0 output: the grid-resolution roughness map written by terrane bake, an 8-bit grayscale PNG from the roughness base and the imported roughness texture." aria-label="Baked roughness map">
             <img src="./assets/showcase/bake-roughness-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Baked roughness map</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/editor-splat.webp" data-title="Terrane editor in splat view" data-meta="1440 x 900 - terrane-app snapshot - llvmpipe" data-alt="Real Terrane v0.4.0 editor render: the desktop window in splat view with the MASKS / SPLATS panel, a splat-weighted terrain viewport and the nine-node graph on the right." aria-label="Terrane editor in splat view">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/editor-splat.webp" data-title="Terrane editor in splat view" data-meta="1440 x 900 - terrane-app snapshot - llvmpipe" data-alt="Real Terrane v0.5.0 editor render: the desktop window in splat view with the MASKS / SPLATS panel, a splat-weighted terrain viewport and the nine-node graph on the right." aria-label="Terrane editor in splat view">
             <img src="./assets/showcase/editor-splat-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Editor splat view</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/editor-mask.webp" data-title="Terrane editor in mask view" data-meta="1440 x 900 - terrane-app snapshot - llvmpipe" data-alt="Real Terrane v0.4.0 editor render in mask view: the active mask is shaded as grayscale across the terrain, with the MASKS / SPLATS panel on the viewport." aria-label="Terrane editor in mask view">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/editor-mask.webp" data-title="Terrane editor in mask view" data-meta="1440 x 900 - terrane-app snapshot - llvmpipe" data-alt="Real Terrane v0.5.0 editor render in mask view: the active mask is shaded as grayscale across the terrain, with the MASKS / SPLATS panel on the viewport." aria-label="Terrane editor in mask view">
             <img src="./assets/showcase/editor-mask-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Editor mask view</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/splat-terrain.webp" data-title="Splat-weighted 3D terrain" data-meta="1440 x 900 - terrane-app snapshot - llvmpipe" data-alt="Real Terrane v0.4.0 render: the terrain shaded with the four-material splat map, so grass, rock, sand and snow follow the material weights." aria-label="Splat-weighted 3D terrain">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/splat-terrain.webp" data-title="Splat-weighted 3D terrain" data-meta="1440 x 900 - terrane-app snapshot - llvmpipe" data-alt="Real Terrane v0.5.0 render: the terrain shaded with the four-material splat map, so grass, rock, sand and snow follow the material weights." aria-label="Splat-weighted 3D terrain">
             <img src="./assets/showcase/splat-terrain-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Splat terrain</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/splat-preview.webp" data-title="Combined splat preview" data-meta="1024 x 1024 - terrane splat export - PNG8" data-alt="Real Terrane v0.4.0 output: the combined RGB splat preview PNG written by terrane splat export, a weighted sum of the material palette." aria-label="Combined splat preview">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/splat-preview.webp" data-title="Combined splat preview" data-meta="1024 x 1024 - terrane splat export - PNG8" data-alt="Real Terrane v0.5.0 output: the combined RGB splat preview PNG written by terrane splat export, a weighted sum of the material palette." aria-label="Combined splat preview">
             <img src="./assets/showcase/splat-preview-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Splat preview</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/mask-slope.webp" data-title="Slope mask" data-meta="1024 x 1024 - terrane mask export - PNG8" data-alt="Real Terrane v0.4.0 output: an 8-bit grayscale slope mask exported from the project with terrane mask export." aria-label="Slope mask">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/mask-slope.webp" data-title="Slope mask" data-meta="1024 x 1024 - terrane mask export - PNG8" data-alt="Real Terrane v0.5.0 output: an 8-bit grayscale slope mask exported from the project with terrane mask export." aria-label="Slope mask">
             <img src="./assets/showcase/mask-slope-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Slope mask</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/mask-flow.webp" data-title="Flow mask" data-meta="1024 x 1024 - terrane mask export - PNG8" data-alt="Real Terrane v0.4.0 output: an 8-bit grayscale flow mask built from the stored erosion flow map." aria-label="Flow mask">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/mask-flow.webp" data-title="Flow mask" data-meta="1024 x 1024 - terrane mask export - PNG8" data-alt="Real Terrane v0.5.0 output: an 8-bit grayscale flow mask built from the stored erosion flow map." aria-label="Flow mask">
             <img src="./assets/showcase/mask-flow-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Flow mask</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/mask-wetness.webp" data-title="Wetness mask" data-meta="1024 x 1024 - terrane mask export - PNG8" data-alt="Real Terrane v0.4.0 output: an 8-bit grayscale wetness mask built from the stored wetness map." aria-label="Wetness mask">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/mask-wetness.webp" data-title="Wetness mask" data-meta="1024 x 1024 - terrane mask export - PNG8" data-alt="Real Terrane v0.5.0 output: an 8-bit grayscale wetness mask built from the stored wetness map." aria-label="Wetness mask">
             <img src="./assets/showcase/mask-wetness-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Wetness mask</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/mask-snowline.webp" data-title="Snowline height mask" data-meta="1024 x 1024 - terrane mask export - PNG8" data-alt="Real Terrane v0.4.0 output: an 8-bit grayscale height mask that isolates high ground for snow and rock." aria-label="Snowline height mask">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/mask-snowline.webp" data-title="Snowline height mask" data-meta="1024 x 1024 - terrane mask export - PNG8" data-alt="Real Terrane v0.5.0 output: an 8-bit grayscale height mask that isolates high ground for snow and rock." aria-label="Snowline height mask">
             <img src="./assets/showcase/mask-snowline-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Snowline mask</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/splat-grass.webp" data-title="Grass material plane" data-meta="1024 x 1024 - terrane splat export - PNG8" data-alt="Real Terrane v0.4.0 output: the grass weight plane from terrane splat export, one 8-bit grayscale PNG per material." aria-label="Grass material plane">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/splat-grass.webp" data-title="Grass material plane" data-meta="1024 x 1024 - terrane splat export - PNG8" data-alt="Real Terrane v0.5.0 output: the grass weight plane from terrane splat export, one 8-bit grayscale PNG per material." aria-label="Grass material plane">
             <img src="./assets/showcase/splat-grass-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Grass plane</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/splat-rock.webp" data-title="Rock material plane" data-meta="1024 x 1024 - terrane splat export - PNG8" data-alt="Real Terrane v0.4.0 output: the rock weight plane, assigned from the slope mask." aria-label="Rock material plane">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/splat-rock.webp" data-title="Rock material plane" data-meta="1024 x 1024 - terrane splat export - PNG8" data-alt="Real Terrane v0.5.0 output: the rock weight plane, assigned from the slope mask." aria-label="Rock material plane">
             <img src="./assets/showcase/splat-rock-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Rock plane</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/splat-snow.webp" data-title="Snow material plane" data-meta="1024 x 1024 - terrane splat export - PNG8" data-alt="Real Terrane v0.4.0 output: the snow weight plane, assigned from the snowline height mask." aria-label="Snow material plane">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/splat-snow.webp" data-title="Snow material plane" data-meta="1024 x 1024 - terrane splat export - PNG8" data-alt="Real Terrane v0.5.0 output: the snow weight plane, assigned from the snowline height mask." aria-label="Snow material plane">
             <img src="./assets/showcase/splat-snow-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Snow plane</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/editor.webp" data-title="Terrane editor at 1440x900" data-meta="1440 x 900 - terrane-app snapshot - llvmpipe" data-alt="Real Terrane v0.4.0 editor render: the desktop window with the shaded terrain viewport, tool and parameter panel on the left and the node graph on the right." aria-label="Terrane editor at 1440x900">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/editor.webp" data-title="Terrane editor at 1440x900" data-meta="1440 x 900 - terrane-app snapshot - llvmpipe" data-alt="Real Terrane v0.5.0 editor render: the desktop window with the shaded terrain viewport, tool and parameter panel on the left and the node graph on the right." aria-label="Terrane editor at 1440x900">
             <img src="./assets/showcase/editor-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Editor 1440x900</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/editor-graph.webp" data-title="Editor with the erosion node selected" data-meta="1440 x 900 - terrane-app snapshot - llvmpipe" data-alt="Real Terrane v0.4.0 editor render with the erosion node selected in the node graph and its parameters in the left panel." aria-label="Editor with the erosion node selected">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/editor-graph.webp" data-title="Editor with the erosion node selected" data-meta="1440 x 900 - terrane-app snapshot - llvmpipe" data-alt="Real Terrane v0.5.0 editor render with the erosion node selected in the node graph and its parameters in the left panel." aria-label="Editor with the erosion node selected">
             <img src="./assets/showcase/editor-graph-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Erosion node</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/editor-min.webp" data-title="Editor at the 960x640 minimum size" data-meta="960 x 640 - terrane-app snapshot - llvmpipe" data-alt="Real Terrane v0.4.0 editor render at the minimum window size of 960 x 640, with no overlapping panels and the demo graph on the canvas." aria-label="Editor at the 960x640 minimum size">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/editor-min.webp" data-title="Editor at the 960x640 minimum size" data-meta="960 x 640 - terrane-app snapshot - llvmpipe" data-alt="Real Terrane v0.5.0 editor render at the minimum window size of 960 x 640, with no overlapping panels and the demo graph on the canvas." aria-label="Editor at the 960x640 minimum size">
             <img src="./assets/showcase/editor-min-sm.webp" width="480" height="320" alt="" loading="lazy" decoding="async"><span>Minimum size</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/colour.webp" data-title="Island colour render on open sea" data-meta="1440 x 900 - terrane render - llvmpipe" data-alt="Real Terrane v0.4.0 output: an island heightfield in colour on open sea, with snow on the peak, grass on the lower slopes, rock on steep faces and sediment in the valleys." aria-label="Island colour render on open sea">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/colour.webp" data-title="Island colour render on open sea" data-meta="1440 x 900 - terrane render - llvmpipe" data-alt="Real Terrane v0.5.0 output: an island heightfield in colour on open sea, with snow on the peak, grass on the lower slopes, rock on steep faces and sediment in the valleys." aria-label="Island colour render on open sea">
             <img src="./assets/showcase/colour-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Island colour</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/overview-large.webp" data-title="Island overview render" data-meta="1600 x 900 - terrane render - llvmpipe" data-alt="Real Terrane v0.4.0 render: a wide overview of the island preset with the sea plane and open sea shading." aria-label="Island overview render">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/overview-large.webp" data-title="Island overview render" data-meta="1600 x 900 - terrane render - llvmpipe" data-alt="Real Terrane v0.5.0 render: a wide overview of the island preset with the sea plane and open sea shading." aria-label="Island overview render">
             <img src="./assets/showcase/overview-large-sm.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><span>Island overview</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/erosion-after.webp" data-title="Alpine tile after hydraulic erosion" data-meta="1280 x 800 - terrane render - llvmpipe" data-alt="Real Terrane v0.4.0 render: the alpine tile after the hydraulic erosion pass, with carved channels and deposited sediment, from the same terrain, camera, sun and exposure as erosion-before.png." aria-label="Alpine tile after hydraulic erosion">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/erosion-after.webp" data-title="Alpine tile after hydraulic erosion" data-meta="1280 x 800 - terrane render - llvmpipe" data-alt="Real Terrane v0.5.0 render: the alpine tile after the hydraulic erosion pass, with carved channels and deposited sediment, from the same terrain, camera, sun and exposure as erosion-before.png." aria-label="Alpine tile after hydraulic erosion">
             <img src="./assets/showcase/erosion-after-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Erosion after</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/erosion-before.webp" data-title="Alpine tile before hydraulic erosion" data-meta="1280 x 800 - terrane render - llvmpipe" data-alt="Real Terrane v0.4.0 render: the alpine tile before hydraulic erosion, same camera, sun and exposure as erosion-after.png." aria-label="Alpine tile before hydraulic erosion">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/erosion-before.webp" data-title="Alpine tile before hydraulic erosion" data-meta="1280 x 800 - terrane render - llvmpipe" data-alt="Real Terrane v0.5.0 render: the alpine tile before hydraulic erosion, same camera, sun and exposure as erosion-after.png." aria-label="Alpine tile before hydraulic erosion">
             <img src="./assets/showcase/erosion-before-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Erosion before</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/ridges-closeup.webp" data-title="Eroded alpine ridges close-up" data-meta="1280 x 800 - terrane render - llvmpipe" data-alt="Real Terrane v0.4.0 render: close-up of eroded alpine ridges with sharp rock faces and sediment in the gullies." aria-label="Eroded alpine ridges close-up">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/ridges-closeup.webp" data-title="Eroded alpine ridges close-up" data-meta="1280 x 800 - terrane render - llvmpipe" data-alt="Real Terrane v0.5.0 render: close-up of eroded alpine ridges with sharp rock faces and sediment in the gullies." aria-label="Eroded alpine ridges close-up">
             <img src="./assets/showcase/ridges-closeup-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Ridges close-up</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/shaded.webp" data-title="Shaded relief render" data-meta="1280 x 800 - terrane render - llvmpipe" data-alt="Real Terrane v0.4.0 render: shaded relief mode with hillshade lighting and raymarched self-shadow." aria-label="Shaded relief render">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/shaded.webp" data-title="Shaded relief render" data-meta="1280 x 800 - terrane render - llvmpipe" data-alt="Real Terrane v0.5.0 render: shaded relief mode with hillshade lighting and raymarched self-shadow." aria-label="Shaded relief render">
             <img src="./assets/showcase/shaded-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Shaded relief</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/flow.webp" data-title="Top-down flow accumulation map" data-meta="768 x 768 - terrane maps - teal ramp" data-alt="Real Terrane v0.4.0 output: a top-down flow accumulation map in the default teal ramp, produced by terrane maps after a hydraulic erosion pass." aria-label="Top-down flow accumulation map">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/flow.webp" data-title="Top-down flow accumulation map" data-meta="768 x 768 - terrane maps - teal ramp" data-alt="Real Terrane v0.5.0 output: a top-down flow accumulation map in the default teal ramp, produced by terrane maps after a hydraulic erosion pass." aria-label="Top-down flow accumulation map">
             <img src="./assets/showcase/flow-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Flow map</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/wireframe.webp" data-title="Wireframe render mode" data-meta="1280 x 800 - terrane render - llvmpipe" data-alt="Real Terrane v0.4.0 render in wireframe mode, showing the triangle mesh of the heightfield." aria-label="Wireframe render mode">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/wireframe.webp" data-title="Wireframe render mode" data-meta="1280 x 800 - terrane render - llvmpipe" data-alt="Real Terrane v0.5.0 render in wireframe mode, showing the triangle mesh of the heightfield. Wireframe mode does not draw mesh objects." aria-label="Wireframe render mode">
             <img src="./assets/showcase/wireframe-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Wireframe</span>
           </button>
         </div>
-        <p class="oe2-source" style="margin-top:10px">Source: <a href="https://github.com/opencodepers/terrane/tree/v0.4.0/examples/renders" target="_blank" rel="noopener noreferrer">examples/renders at v0.4.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - PNG originals converted to WebP - editor frames from <code>terrane-app --snapshot</code>, terrain renders from <code>terrane render</code>, bakes from <code>terrane bake</code>, maps from <code>terrane maps</code>, mask and splat planes from <code>terrane mask export</code> and <code>terrane splat export</code> on software Vulkan (llvmpipe) - generated by <code>scripts/build-showcase.sh</code> and committed with the release binary.</p>
+        <p class="oe2-source" style="margin-top:10px">Source: <a href="https://github.com/opencodepers/terrane/tree/v0.5.0/examples/renders" target="_blank" rel="noopener noreferrer">examples/renders at v0.5.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - PNG originals converted to WebP - editor frames from <code>terrane-app --snapshot</code>, terrain and object renders from <code>terrane render</code>, bakes from <code>terrane bake</code>, maps from <code>terrane maps</code>, mask and splat planes from <code>terrane mask export</code> and <code>terrane splat export</code> on software Vulkan (llvmpipe) - generated by <code>scripts/build-showcase.sh</code> and committed with the release binary.</p>
       </div>
     </div>
   </section>
@@ -648,24 +759,34 @@
     <div class="oe2-wrap">
       <div class="oe2-section-head">
         <div>
-          <span class="label">09 - Speed</span>
+          <span class="label">10 - Speed</span>
           <h2 id="perf-title">Single runs, labelled with the VM.</h2>
         </div>
-        <p>These are the numbers in <code>docs/PERFORMANCE.md</code> at v0.4.0, not a benchmark against other software or hardware. <b>Every row was measured on one machine: Freebuff cloud VM host <code>tl9amwnysw</code>, 2 online vCPU AMD Ryzen 7 3800X, 3.8 GiB RAM, Linux 7.0.0-38-generic x86_64, no display, no GPU, software Vulkan <code>llvmpipe (LLVM 20.1.2, 256 bits)</code> through Mesa lavapipe, Rust 1.88.0.</b> The v0.1.0, v0.2.0 and v0.3.0 rows below are the earlier tables from the same VM in their own sessions. Each value is a single run, not an average; on this shared VM the earlier full run in the same session was faster on some rows. <b>All render, preview and editor snapshot timings are software Vulkan (llvmpipe). No hardware GPU timing was measured.</b> The windowed editor timing was not recorded: CI runs the smoke test under Xvfb, and the build VM has no X server.</p>
+        <p>These are the numbers in <code>docs/PERFORMANCE.md</code> at v0.5.0, not a benchmark against other software or hardware. <b>Every row was measured on one machine: Freebuff cloud VM host <code>tl9amwnysw</code>, 2 online vCPU AMD Ryzen 7 3800X, 3.8 GiB RAM, Linux 7.0.0-38-generic x86_64, no display, no GPU, software Vulkan <code>llvmpipe (LLVM 20.1.2, 256 bits)</code> through Mesa lavapipe, Rust 1.88.0.</b> The v0.4.0 and earlier rows below are the earlier tables from the same VM in their own sessions. Each value is a single run, not an average; on this shared VM timings vary with host load. <b>All render, preview and editor snapshot timings are software Vulkan (llvmpipe). No hardware GPU timing was measured.</b> The windowed editor timing was not recorded: CI runs the smoke test under Xvfb, and the build VM has no X server.</p>
       </div>
-      <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Terrane v0.4.0 timings on Freebuff cloud VM host tl9amwnysw. Scrolls sideways on small screens.">
-        <table class="tbl oe-perf" aria-label="Terrane v0.4.0 timings measured on Freebuff cloud VM host tl9amwnysw">
+      <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Terrane v0.5.0 timings on Freebuff cloud VM host tl9amwnysw. Scrolls sideways on small screens.">
+        <table class="tbl oe-perf" aria-label="Terrane v0.5.0 timings measured on Freebuff cloud VM host tl9amwnysw">
           <thead><tr><th scope="col">Step</th><th scope="col">Case</th><th scope="col" class="hl">Time on VM tl9amwnysw</th><th scope="col">VM and note (2 vCPU AMD Ryzen 7 3800X, 3.8 GiB RAM, Linux 7.0.0 x86_64, no GPU)</th></tr></thead>
           <tbody>
-            <tr><td class="res">Texture import</td><td>1024 x 1024 albedo / 1024 x 1024 roughness / 512 x 512 albedo</td><td class="num hl">162 / 175 / 166 ms</td><td>v0.4.0 - VM tl9amwnysw: 2 vCPU, 3.8 GiB RAM, llvmpipe (LLVM 20.1.2) - each loads a PNG, stores RGBA8 and saves</td></tr>
-            <tr><td class="res">Albedo layers</td><td>colour / texture (triplanar, tiling 2, rotation 15 deg) / splat_mask (grass)</td><td class="num hl">164 / 172 / 199 ms</td><td>v0.4.0 - same VM, CPU, 1024 x 1024 - each validates and saves the project</td></tr>
-            <tr><td class="res">Albedo layers</td><td>slope (masked by slope) / height / noise (overlay, masked by wet)</td><td class="num hl">610 / 244 / 217 ms</td><td>v0.4.0 - same VM, CPU, 1024 x 1024 - slope layer validates and serializes the 55 MB project with 3 textures</td></tr>
-            <tr><td class="res">Albedo channels</td><td>roughness with roughness texture / normal channel setting</td><td class="num hl">222 / 197 ms</td><td>v0.4.0 - same VM, CPU, 1024 x 1024 - single runs</td></tr>
-            <tr><td class="res">Bake</td><td>albedo + roughness + normal PNG / albedo only</td><td class="num hl"><b>781 / 753 ms</b></td><td>v0.4.0 - same VM, CPU, 1024 x 1024, six-layer stack, three textures - albedo 1,144,304 B, roughness 686,549 B, normal 5,202 B; JSON elapsed 774.83 ms for the full bake</td></tr>
-            <tr><td class="res">Bake via maps / info</td><td>maps --maps albedo / info load with 3 textures</td><td class="num hl">730 / 113 ms</td><td>v0.4.0 - same VM, CPU - 55,576,268 B project file; two bakes gave identical albedo PNG bytes (cmp)</td></tr>
-            <tr><td class="res">Material render</td><td>colour 1280 x 800 with baked albedo, roughness and normal</td><td class="num hl"><b>1,390 ms</b></td><td>v0.4.0 - same VM, software Vulkan llvmpipe - JSON elapsed 947.42 ms, material: true; baking is inside the wall time</td></tr>
-            <tr><td class="res">Editor preview</td><td>--bench-preview 1440 x 900, 5 frames, default 512 x 512 project</td><td class="num hl"><b>82.7 ms</b></td><td>v0.4.0 - same VM, llvmpipe - frames 153.4, 62.0, 65.1, 61.5, 71.6 ms; graph evaluation 1,704.0 ms; refine 147.1 / 282.0 ms</td></tr>
-            <tr><td class="res">Editor paint</td><td>mask 10 dabs / splat 10 dabs total</td><td class="num hl">2.86 / 30.00 ms</td><td>v0.4.0 - same VM, CPU brush updates - 0.29 ms per mask dab, 3.00 ms per splat dab; not GPU or display time</td></tr>
+            <tr><td class="res">Base preparation</td><td>fBm 1024 x 1024 (seed 7, frequency 2.6, 8 octaves, world 4096 m, height scale 1150 m)</td><td class="num hl">121 ms</td><td>v0.5.0 - VM tl9amwnysw: 2 vCPU, 3.8 GiB RAM, llvmpipe (LLVM 20.1.2) - later rows build on it; file 4,194,496 B</td></tr>
+            <tr><td class="res">River carve</td><td>main, width 90 m, depth 30 m, meander 20 m, mask river (1024 x 1024)</td><td class="num hl"><b>685 ms</b></td><td>v0.5.0 - same VM, CPU, includes load and save - 13,515 cells carved, max cut 116.67 m, mean cut 37.18 m; file 8,389,081 B</td></tr>
+            <tr><td class="res">River carve</td><td>tributary, width 45 m, depth 18 m, meander 8 m, mask river</td><td class="num hl">351 ms</td><td>v0.5.0 - same VM, CPU, includes load and save - 8,903 cells carved, max cut 100.54 m, mean cut 36.96 m; file 8,389,299 B</td></tr>
+            <tr><td class="res">Road carve</td><td>pass, width 28 m, shoulder 8 m, mode both, mask road</td><td class="num hl"><b>2,786 ms</b></td><td>v0.5.0 - same VM, CPU, includes load and save - 18,679 cells changed (9,246 cut, 9,433 fill), max cut 20.39 m, max fill 19.49 m; file 12,583,844 B</td></tr>
+            <tr><td class="res">Road carve</td><td>causeway, width 24 m, mode fill, mask road-fill</td><td class="num hl">1,345 ms</td><td>v0.5.0 - same VM, CPU, includes load and save - 7,806 cells filled, 0 cut, max fill 90.62 m; file 16,778,358 B</td></tr>
+            <tr><td class="res">Mesh objects</td><td>object add box / cylinder / cone / imported OBJ</td><td class="num hl">60 / 60 / 57 / 86 ms</td><td>v0.5.0 - same VM, CPU - each loads and saves the 16.8 MB project with embedded OBJ</td></tr>
+            <tr><td class="res">Mesh objects</td><td>object list (4 objects) / object move watchtower</td><td class="num hl">32 / 59 ms</td><td>v0.5.0 - same VM, CPU - single runs</td></tr>
+            <tr><td class="res">Scene export</td><td>OBJ / STL with 4 objects, 1024 x 1024, --max-vertices 512</td><td class="num hl">209 / 57 ms</td><td>v0.5.0 - same VM, CPU - OBJ stride 3, 16,455,480 B, JSON elapsed 176.53 ms, o terrain plus 4 object groups; STL 11,633,884 B, JSON elapsed 12.65 ms, 36 object triangles added</td></tr>
+            <tr><td class="res">Info load</td><td>v5 project with 3 masks and 4 objects</td><td class="num hl">42 ms</td><td>v0.5.0 - same VM, CPU - 16,779,312 B project file</td></tr>
+            <tr><td class="res">Object render</td><td>colour 1280 x 800 with 4 mesh objects (box, cylinder, cone, OBJ)</td><td class="num hl"><b>1,923 ms</b></td><td>v0.5.0 - same VM, software Vulkan llvmpipe - JSON elapsed 1,877.88 ms; adapter setup, draw, readback and PNG encode inside the wall time</td></tr>
+            <tr><td class="res">Texture import</td><td>1024 x 1024 albedo / 1024 x 1024 roughness / 512 x 512 albedo</td><td class="num hl">162 / 175 / 166 ms</td><td>Earlier same VM, v0.4.0 table - CPU - each loads a PNG, stores RGBA8 and saves</td></tr>
+            <tr><td class="res">Albedo layers</td><td>colour / texture (triplanar, tiling 2, rotation 15 deg) / splat_mask (grass)</td><td class="num hl">164 / 172 / 199 ms</td><td>Earlier same VM, v0.4.0 table - CPU, 1024 x 1024 - each validates and saves the project</td></tr>
+            <tr><td class="res">Albedo layers</td><td>slope (masked by slope) / height / noise (overlay, masked by wet)</td><td class="num hl">610 / 244 / 217 ms</td><td>Earlier same VM, v0.4.0 table - CPU, 1024 x 1024 - slope layer validates and serializes the 55 MB project with 3 textures</td></tr>
+            <tr><td class="res">Albedo channels</td><td>roughness with roughness texture / normal channel setting</td><td class="num hl">222 / 197 ms</td><td>Earlier same VM, v0.4.0 table - CPU, 1024 x 1024 - single runs</td></tr>
+            <tr><td class="res">Bake</td><td>albedo + roughness + normal PNG / albedo only</td><td class="num hl">781 / 753 ms</td><td>Earlier same VM, v0.4.0 table - CPU, 1024 x 1024, six-layer stack, three textures - albedo 1,144,304 B, roughness 686,549 B, normal 5,202 B; JSON elapsed 774.83 ms for the full bake</td></tr>
+            <tr><td class="res">Bake via maps / info</td><td>maps --maps albedo / info load with 3 textures</td><td class="num hl">730 / 113 ms</td><td>Earlier same VM, v0.4.0 table - CPU - 55,576,268 B project file; two bakes gave identical albedo PNG bytes (cmp)</td></tr>
+            <tr><td class="res">Material render</td><td>colour 1280 x 800 with baked albedo, roughness and normal</td><td class="num hl">1,390 ms</td><td>Earlier same VM, v0.4.0 table - software Vulkan llvmpipe - JSON elapsed 947.42 ms, material: true; baking is inside the wall time</td></tr>
+            <tr><td class="res">Editor preview</td><td>--bench-preview 1440 x 900, 5 frames, default 512 x 512 project</td><td class="num hl">82.7 ms</td><td>Earlier same VM, v0.4.0 table - llvmpipe - frames 153.4, 62.0, 65.1, 61.5, 71.6 ms; graph evaluation 1,704.0 ms; refine 147.1 / 282.0 ms</td></tr>
+            <tr><td class="res">Editor paint</td><td>mask 10 dabs / splat 10 dabs total</td><td class="num hl">2.86 / 30.00 ms</td><td>Earlier same VM, v0.4.0 table - CPU brush updates - 0.29 ms per mask dab, 3.00 ms per splat dab; not GPU or display time</td></tr>
             <tr><td class="res">Base preparation</td><td>fBm 1024 plus hydraulic erosion 150,000 droplets (later runs build on it)</td><td class="num hl">12,988 ms</td><td>Earlier same VM, v0.3.0 table - software Vulkan llvmpipe (LLVM 20.1.2) - single run</td></tr>
             <tr><td class="res">Mask generate</td><td>slope / height / curvature (each saves the project)</td><td class="num hl">98 / 101 / 131 ms</td><td>Earlier same VM, v0.3.0 table - CPU, 1024 x 1024 - single runs</td></tr>
             <tr><td class="res">Mask generate</td><td>flow / wetness / noise / painted copy</td><td class="num hl">163 / 126 / 195 / 210 ms</td><td>Earlier same VM, v0.3.0 table - CPU, 1024 x 1024 - single runs</td></tr>
@@ -693,7 +814,7 @@
           </tbody>
         </table>
       </div>
-      <p class="cap" style="margin-top:10px">Full method and limits: <a href="https://github.com/opencodepers/terrane/blob/v0.4.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>. Erosion, generation, texture sampling and bakes run on the CPU only. Texture, albedo, bake and material render benchmarks measure a 1024 x 1024 project (1280 x 800 render) with three 1024 x 1024 textures; the editor demo runs at 512 x 512 and the default project has no stored textures. 8192 x 8192 is the supported grid limit. On llvmpipe an editor preview frame averaged 82.7 ms at 0.4 scale in 0.4.0, so interaction is usable but not smooth on software rendering; hardware GPU editor frame rate was not measured.</p>
+      <p class="cap" style="margin-top:10px">Full method and limits: <a href="https://github.com/opencodepers/terrane/blob/v0.5.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>. Carving and mesh objects run on the CPU only; erosion, generation, texture sampling and bakes do too. The v0.5.0 carving and object rows measure a 1024 x 1024 base and a 1280 x 800 render; each CLI row includes loading and saving the project (final 16,779,312 B with 3 masks, 2 roads and 4 objects). Carving, object export and object rendering at 2048 x 2048 or larger were not measured, and 8192 x 8192 was not benchmarked. The editor preview benchmark is the v0.4.0 default 512 x 512 project and averaged 82.7 ms at 0.4 scale, so interaction is usable but not smooth on software rendering; hardware GPU editor frame rate was not measured, and the live editor viewport was not timed with mesh objects.</p>
     </div>
   </section>
 
@@ -701,10 +822,10 @@
     <div class="oe2-wrap">
       <div class="oe2-section-head">
         <div>
-          <span class="label">10 - Limits</span>
-          <h2 id="limits-title">What v0.4.0 does not have. Said plainly.</h2>
+          <span class="label">11 - Limits</span>
+          <h2 id="limits-title">What v0.5.0 does not have. Said plainly.</h2>
         </div>
-        <p>These limits stay on the page and link to the repository text that states them. Terrane 0.4.0 is the texture and colour splatting release, not a finished replacement for World Machine, Gaea or World Creator. Read the <a href="./compare.html">compare page</a> for the full gap list.</p>
+        <p>These limits stay on the page and link to the repository text that states them. Terrane 0.5.0 is the mesh, road and river carving release, not a finished replacement for World Machine, Gaea or World Creator. Read the <a href="./compare.html">compare page</a> for the full gap list.</p>
       </div>
       <div class="oe2-limits-grid">
         <article class="oe2-limit">
@@ -715,40 +836,45 @@
         <article class="oe2-limit">
           <span class="label">One window, one machine</span>
           <h3>Editor window behaviour is verified only by the Xvfb smoke test on one machine, not by hand on a desktop.</h3>
-          <p>The editor was built and run on the headless VM through <code>--snapshot</code>, <code>--bench-preview</code> and the offscreen path on llvmpipe. The real window is exercised only by the CI smoke test under Xvfb (<code>terrane-app --smoke --frames 3 --backend vulkan</code>) on ubuntu-24.04 with lavapipe. It has not been tried on a physical GPU or on macOS or Windows. The <code>COLOUR / TEXTURE</code> and <code>MASKS / SPLATS</code> panels are mouse-only for cycling and actions, Open and Save use a path text prompt, not a native file dialog, and graph parameter rows have no scrolling, so at 960 x 640 long lists show the rows that fit.</p>
+          <p>The editor was built and run on the headless VM through <code>--snapshot</code>, <code>--bench-preview</code> and the offscreen path on llvmpipe. The real window is exercised only by the CI smoke test under Xvfb (<code>terrane-app --smoke --frames 3 --backend vulkan</code>) on ubuntu-24.04 with lavapipe. It has not been tried on a physical GPU or on macOS or Windows. Editor panels are mouse-only for cycling and actions, Open and Save use a path text prompt, not a native file dialog, and graph parameter rows have no scrolling, so at 960 x 640 long lists show the rows that fit.</p>
         </article>
         <article class="oe2-limit">
-          <span class="label">Not in v0.4.0</span>
-          <h3>No road or river carving, mesh objects, prompt tools or EXR/TIFF exports yet.</h3>
-          <p>Albedo layers, PNG textures, roughness and normal channels, baked material channels and colour-map export are in 0.4.0. Mesh, road and river carving is v0.5.0; prompt to heightmap is v0.6.0; parity is v1.0.0. EXR, TIFF and GeoTIFF are not written by <code>terrane maps</code>, <code>terrane bake</code> or <code>terrane export</code>.</p>
+          <span class="label">Not in v0.5.0</span>
+          <h3>No prompt-to-heightmap tools, EXR/TIFF exports, CSG, erosion masks for roads and rivers, normal-map generator or STL import yet.</h3>
+          <p>River and road carving, mesh objects, object rendering and OBJ/STL scene export are in 0.5.0. Prompt to heightmap is v0.6.0 and next on the roadmap; parity is v1.0.0. EXR, TIFF and GeoTIFF are not written by <code>terrane maps</code>, <code>terrane bake</code> or <code>terrane export</code>. There is no constructive solid geometry (union or subtract) for mesh objects and no erosion masks that make carved roads and rivers resist later erosion; those are listed as unscheduled ideas in <code>docs/ROADMAP.md</code>.</p>
+        </article>
+        <article class="oe2-limit">
+          <span class="label">Mesh objects and carving limits</span>
+          <h3>Objects are box, cylinder, cone and OBJ only; the live viewport and wireframe renders do not draw them.</h3>
+          <p>There is no STL import, no object material or texture editing and no per-object delete inside the renderer. The editor's live 3D viewport does not draw object geometry: its Objects view shows footprint overlays, and object renders come from <code>terrane render</code> and the offscreen snapshots. Wireframe renders do not draw objects. River and road carving are one-pass heightfield edits: carving again accumulates on the already carved terrain, <code>remove</code> deletes only the stored spec and does not restore terrain, disabled rivers stay stored and are skipped, and carving stores at most one combined mask per call.</p>
+        </article>
+        <article class="oe2-limit">
+          <span class="label">Textures and editor path inputs</span>
+          <h3>Textures are stored uncompressed, and the editor imports textures and OBJ files only by path.</h3>
+          <p>Textures are stored at their imported PNG size as RGBA8 pixels inside the <code>.terrane</code> file; three 1024 x 1024 textures make a 1024 project roughly 55 MB (55,576,268 bytes in the benchmark). Import textures with <code>terrane texture import</code> or the MCP tool, and objects with <code>terrane object add --obj</code> or the Objects panel by path: the editor has no native file picker. The source PNG must be 6 to 16384 px per side.</p>
         </article>
         <article class="oe2-limit">
           <span class="label">No normal-map generator</span>
           <h3>Roughness and normal textures are imported PNGs. Triplanar is a weighted normal blend.</h3>
-          <p>There is no normal-map generator in 0.4.0: roughness and normal textures must be supplied as PNGs. Triplanar blending is a weighted normal blend of top and side projections, not a full tangent-space normal reconstruction. Normal-map shading with an imported normal texture was not timed separately, and the test project had no normal texture, so its baked normal PNG was 5,202 bytes.</p>
-        </article>
-        <article class="oe2-limit">
-          <span class="label">Textures in the project file</span>
-          <h3>Textures are stored uncompressed, and the editor has no PNG file picker.</h3>
-          <p>Textures are stored at their imported PNG size as RGBA8 pixels inside the <code>.terrane</code> file; three 1024 x 1024 textures make a 1024 project roughly 55 MB (55,576,268 bytes in the benchmark). Import textures with <code>terrane texture import</code> or the MCP tool, then open the project in the editor: the editor cannot import a PNG directly. The source PNG must be 6 to 16384 px per side.</p>
+          <p>There is no normal-map generator in 0.5.0: roughness and normal textures must be supplied as PNGs. Triplanar blending is a weighted blend of top and side projections, not a full tangent-space normal reconstruction. Normal-map shading with an imported normal texture was not timed separately, and the 0.4.0 test project had no normal texture, so its baked normal PNG was 5,202 bytes.</p>
         </article>
         <article class="oe2-limit">
           <span class="label">Software Vulkan only</span>
           <h3>All render, preview and snapshot timings are software Vulkan (llvmpipe). No hardware GPU timing was measured.</h3>
-          <p>The build VM has no GPU. The renderer and editor use wgpu 0.20; every timing here is from <code>llvmpipe (LLVM 20.1.2, 256 bits)</code> on Mesa lavapipe. A hardware GPU speed number is not claimed. On llvmpipe the 0.4-scale editor preview averaged 82.7 ms per frame in the 0.4.0 benchmark, so interaction is usable but not smooth.</p>
+          <p>The build VM has no GPU. The renderer and editor use wgpu 0.20; every timing here is from <code>llvmpipe (LLVM 20.1.2, 256 bits)</code> on Mesa lavapipe. A hardware GPU speed number is not claimed. On the v0.4.0 table the 0.4-scale editor preview averaged 82.7 ms per frame, so interaction is usable but not smooth on this software rasteriser; object rendering on a hardware GPU was not measured.</p>
         </article>
         <article class="oe2-limit">
           <span class="label">Unverified binaries</span>
           <h3>macOS and Windows binaries were built by CI but never executed, and are not signed.</h3>
-          <p>Only the archive contents were checked for the macOS arm64 and Windows x86_64 archives. They were not run on real hardware or on the build VM, and they are not code-signed or notarised. They do not contain the editor. The Linux x86_64 archive was unpacked and checked: <code>terrane</code> prints <code>terrane 0.4.0</code>.</p>
+          <p>Only the archive contents were checked for the macOS arm64 and Windows x86_64 archives. They were not run on real hardware or on the build VM, and they are not code-signed or notarised. They do not contain the editor. The Linux x86_64 archive was unpacked and checked: <code>terrane</code> prints <code>terrane 0.5.0</code>.</p>
         </article>
         <article class="oe2-limit">
-          <span class="label">CPU bake and grid size</span>
-          <h3>Erosion, masks, splats, texture sampling and bakes run on the CPU only. Large jobs are slow.</h3>
-          <p>16 x 16 to 8192 x 8192 is the supported grid range. Bakes run at grid resolution and are deterministic for any thread count; there is no GPU compute path and no tiled build. Texture, albedo, bake and material render benchmarks measure 1024 x 1024; 2048 and larger were not measured, and 8192 was not benchmarked. Hydraulic erosion is CPU droplet simulation: earlier 2-vCPU VM runs took 54,731 ms for 300,000 droplets at 2048. Masks, splat planes and textures add data to the project file: one float32 channel per mask or material, and 4 bytes per pixel per texture.</p>
+          <span class="label">CPU only and grid size</span>
+          <h3>Carving, objects, erosion, masks, splats, texture sampling and bakes run on the CPU only.</h3>
+          <p>16 x 16 to 8192 x 8192 is the supported grid range. Hydraulic erosion is CPU droplet simulation; there is no GPU compute path and no tiled build. Carving and object benchmarks measure 1024 x 1024 and a 1280 x 800 render; 2048 and larger were not measured, and 8192 was not benchmarked. Masks, splat planes and textures add data to the project file: one float32 channel per mask or material, and 4 bytes per pixel per texture.</p>
         </article>
       </div>
-      <div class="mu-note"><b>Format note:</b> <code>.terrane</code> v4 is the current format; v1, v2 and v3 files still open with their data intact (no textures or albedo) and rewrite as v4 on the next save. A v1 file opened in the editor gets a minimal fBm-to-output starter graph; the status line says so. Mask, splat and Texture views hide the water plane. The MCP server is a local stdio process: it opens no network ports and does not authenticate, so run it only from a client you trust and grant only the filesystem access you intend. <a href="https://github.com/opencodepers/terrane/blob/v0.4.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note"><b>Format note:</b> <code>.terrane</code> v5 is the current format; v1 to v4 files still open with their data intact (no rivers, roads or objects) and rewrite as v5 on the next save. A v1 file opened in the editor gets a minimal fBm-to-output starter graph; the status line says so. Mask and splat views hide the water plane. The MCP server is a local stdio process: it opens no network ports and does not authenticate, so run it only from a client you trust and grant only the filesystem access you intend. <a href="https://github.com/opencodepers/terrane/blob/v0.5.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
     </div>
   </section>
 
@@ -757,19 +883,19 @@
     <div class="oe2-wrap">
       <div class="oe2-section-head">
         <div>
-          <span class="label">11 - Open source</span>
+          <span class="label">12 - Open source</span>
           <h2 id="open-title">MIT. Public source. No license server.</h2>
         </div>
-        <p>Terrane is MIT licensed, copyright 2026 Cudic (opencodepers). The full source, docs and decisions are public at tag v0.4.0. The binaries are single native executables with no license server, no account and no telemetry.</p>
+        <p>Terrane is MIT licensed, copyright 2026 Cudic (opencodepers). The full source, docs and decisions are public at tag v0.5.0. The binaries are single native executables with no license server, no account and no telemetry.</p>
       </div>
       <div class="oe2-open-grid">
         <div class="oe2-open-card">
           <span class="label">Release facts</span>
-          <h3>v0.4.0 - Texture and colour splatting</h3>
-          <p>Rust workspace of 5 crates: <code>terrane-core</code>, <code>terrane-render</code>, <code>terrane-app</code>, <code>terrane-cli</code> and <code>terrane-mcp</code>. The <code>terrane</code> binary has 19 top-level commands: <code>new</code>, <code>gen</code>, <code>erode</code>, <code>thermal</code>, <code>info</code>, <code>graph</code> (<code>validate</code>, <code>run</code>), <code>brush</code>, <code>mask</code> (<code>generate</code>, <code>op</code>, <code>paint</code>, <code>export</code>, <code>list</code>), <code>splat</code> (<code>assign</code>, <code>paint</code>, <code>export</code>, <code>list</code>), <code>texture</code> (<code>import</code>, <code>list</code>), <code>albedo</code> (<code>layer</code>, <code>list</code>, <code>roughness</code>, <code>normal</code>, <code>clear</code>), <code>bake</code>, <code>maps</code>, <code>export</code>, <code>render</code>, <code>set-meta</code>, <code>batch</code>, <code>mcp</code> and <code>presets</code>. The MCP server has 26 tools over newline-delimited JSON-RPC 2.0 on stdin/stdout, protocol <code>2024-11-05</code>, server version 0.4.0.</p>
-          <p><b>Release facts:</b> version <code>0.4.0</code>, tag commit <code>6b03729</code> on main, 9 release assets (4 archives, 4 per-archive <code>.sha256</code> files and <code>terrane-v0.4.0-SHA256SUMS.txt</code>). CI run 50381859086 (workflow_dispatch) and Release run 50382985519 completed with success; 236 tests pass; fmt and clippy clean.</p>
+          <h3>v0.5.0 - Mesh, road and river carving</h3>
+          <p>Rust workspace of 5 crates: <code>terrane-core</code>, <code>terrane-render</code>, <code>terrane-app</code>, <code>terrane-cli</code> and <code>terrane-mcp</code>. The <code>terrane</code> binary has 22 top-level commands: <code>new</code>, <code>gen</code>, <code>erode</code>, <code>thermal</code>, <code>info</code>, <code>graph</code> (<code>validate</code>, <code>run</code>), <code>brush</code>, <code>mask</code> (<code>generate</code>, <code>op</code>, <code>paint</code>, <code>export</code>, <code>list</code>), <code>splat</code> (<code>assign</code>, <code>paint</code>, <code>export</code>, <code>list</code>), <code>texture</code> (<code>import</code>, <code>list</code>), <code>albedo</code> (<code>layer</code>, <code>list</code>, <code>roughness</code>, <code>normal</code>, <code>clear</code>), <code>bake</code>, <code>maps</code>, <code>export</code>, <code>render</code>, <code>set-meta</code>, <code>river</code> (<code>carve</code>, <code>list</code>, <code>remove</code>), <code>road</code> (<code>carve</code>, <code>list</code>, <code>remove</code>), <code>object</code> (<code>add</code>, <code>list</code>, <code>move</code>, <code>remove</code>), <code>batch</code>, <code>mcp</code> and <code>presets</code>. The MCP server has 36 tools over newline-delimited JSON-RPC 2.0 on stdin/stdout, protocol <code>2024-11-05</code>, server version 0.5.0.</p>
+          <p><b>Release facts:</b> version <code>0.5.0</code>, tag commit <code>d9cb005</code> on main, 9 release assets (4 archives, 4 per-archive <code>.sha256</code> files and <code>terrane-v0.5.0-SHA256SUMS.txt</code>). CI run 50402121344 (workflow_dispatch), Showcase run 50401336913 (workflow_dispatch) and Release run 50402901100 completed with success; 268 tests pass; fmt and clippy clean.</p>
           <div class="oe2-open-links">
-            <a href="https://github.com/opencodepers/terrane/releases/tag/v0.4.0" target="_blank" rel="noopener noreferrer">Release v0.4.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://github.com/opencodepers/terrane/releases/tag/v0.5.0" target="_blank" rel="noopener noreferrer">Release v0.5.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
             <a href="https://github.com/opencodepers/terrane" target="_blank" rel="noopener noreferrer">Repository on GitHub <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
             <a href="./compare.html">Compare with World Machine, Gaea and World Creator <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-right"></use></svg></a>
             <a href="./features.html">Feature tour <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-right"></use></svg></a>
@@ -779,14 +905,14 @@
         <div class="oe2-open-card">
           <span class="label">Repository docs</span>
           <h3>Read the source of every claim.</h3>
-          <p>Every feature, flag, format detail and measurement on this site is taken from the repository at tag v0.4.0. The <code>LICENSE</code> is MIT. The roadmap and decisions file name the later work and the limits directly.</p>
+          <p>Every feature, flag, format detail and measurement on this site is taken from the repository at tag v0.5.0. The <code>LICENSE</code> is MIT. The roadmap and decisions file name the later work and the limits directly.</p>
           <div class="oe2-open-links">
-            <a href="https://github.com/opencodepers/terrane/blob/v0.4.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">SPEC.md - format v4, textures, albedo layers, masks and splats, graph schema, brush formulas <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a href="https://github.com/opencodepers/terrane/blob/v0.4.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">CLI.md - 19 commands and flags <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a href="https://github.com/opencodepers/terrane/blob/v0.4.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">MCP.md - 26 tools and client config <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a href="https://github.com/opencodepers/terrane/blob/v0.4.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">ROADMAP.md - v0.5.0 to v1.0.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a href="https://github.com/opencodepers/terrane/blob/v0.4.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">PERFORMANCE.md - VM, timings, method <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a href="https://github.com/opencodepers/terrane/blob/v0.4.0/docs/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG.md - 0.4.0 release notes <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://github.com/opencodepers/terrane/blob/v0.5.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">SPEC.md - format v5, carving, mesh objects, textures, albedo layers, masks and splats, graph schema, brush formulas <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://github.com/opencodepers/terrane/blob/v0.5.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">CLI.md - 22 commands and flags <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://github.com/opencodepers/terrane/blob/v0.5.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">MCP.md - 36 tools and client config <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://github.com/opencodepers/terrane/blob/v0.5.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">ROADMAP.md - v0.6.0 to v1.0.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://github.com/opencodepers/terrane/blob/v0.5.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">PERFORMANCE.md - VM, timings, method <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://github.com/opencodepers/terrane/blob/v0.5.0/docs/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG.md - 0.5.0 release notes <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
           </div>
         </div>
       </div>
