@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start guide - Gouge</title>
+<meta name="description" content="Gouge v0.1.0 start guide: download and verify the archives, open the desktop editor, sculpt with the CLI, import/export OBJ, PLY and STL, render PNG, run batch scripts, use the 14-tool MCP server, build from source and read every repository doc.">
+<link rel="canonical" href="https://opencodepers.github.io/gouge/docs.html">
+<meta property="og:title" content="Start guide - Gouge">
+<meta property="og:description" content="Gouge v0.1.0 start guide: download and verify the archives, open the desktop editor, sculpt with the CLI, import/export OBJ, PLY and STL, render PNG, run batch scripts, use the 14-tool MCP server, build from source and read every repository doc.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://opencodepers.github.io/gouge/docs.html">
+<meta property="og:image" content="https://opencodepers.github.io/gouge/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Real headless capture of the Gouge editor after the stone demo.">
+<meta property="og:site_name" content="Gouge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Start guide - Gouge">
+<meta name="twitter:description" content="Gouge v0.1.0 docs: download, editor, CLI, files and renders, batch, 14-tool MCP server, source build and repository docs.">
+<meta name="twitter:image" content="https://opencodepers.github.io/gouge/assets/img/og-image.jpg">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
+<link rel="stylesheet" href="../assets/css/meridian.css">
+<link rel="stylesheet" href="./assets/base.css">
+<link rel="stylesheet" href="./assets/v2.css">
+<link rel="stylesheet" href="./assets/gouge.css">
+</head>
+<body class="oe-page" data-page="gouge-docs">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="hz"><rect width="56" height="56" fill="#fff"/><rect y="26" width="56" height="4" fill="#000"/></mask>
+    <symbol id="mark" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="currentColor" mask="url(#hz)"/></symbol>
+    <!-- Lucide icons (https://lucide.dev), ISC licence. Inlined as SVG; no network requests. -->
+    <symbol id="ic-check-circle-2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
+    <symbol id="ic-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+    <symbol id="ic-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="ic-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="ic-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="ic-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+    <symbol id="ic-chevrons-left-right" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></symbol>
+    <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="ic-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></symbol>
+    <symbol id="ic-shirt" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23"/></symbol>
+    <symbol id="ic-pen-tool" viewBox="0 0 24 24"><path d="m18 13-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18"/><path d="M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704z"/><path d="m3 3 6.586 6.586"/><circle cx="11" cy="11" r="2"/></symbol>
+    <symbol id="ic-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+    <symbol id="ic-terminal" viewBox="0 0 24 24"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></symbol>
+    <symbol id="ic-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M15 8V2"/><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"/><path d="M9 8V2"/></symbol>
+    <symbol id="ic-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+    <symbol id="ic-file-output" viewBox="0 0 24 24"><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M4 9.344V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-1.821-1.172"/><path d="m7 12-3 3"/><path d="m7 18-3-3h8"/></symbol>
+    <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="ic-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
+    <symbol id="ic-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></symbol>
+    <symbol id="ic-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+    <symbol id="ic-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
+    <symbol id="ic-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
+    <symbol id="ic-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="ic-magnet" viewBox="0 0 24 24"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/><path d="m5 8 4 4"/><path d="m12 15 4 4"/></symbol>
+    <symbol id="ic-library" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol>
+    <symbol id="ic-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></symbol>
+    <symbol id="ic-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="ic-file-code" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 12.5 8 15l2 2.5"/><path d="m14 12.5 2 2.5-2 2.5"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <mask id="gscoop"><rect width="64" height="64" fill="#fff"/><circle cx="51.84" cy="14.08" r="22.4" fill="#000"/></mask>
+    <symbol id="gmark" viewBox="0 0 64 64"><g fill="currentColor" mask="url(#gscoop)"><circle cx="27.52" cy="35.2" r="25.6"/><circle cx="53.12" cy="45.44" r="5.44"/></g></symbol>
+    <symbol id="ic-brush" viewBox="0 0 24 24"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/> <path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></symbol>
+    <symbol id="ic-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/> <path d="M18 22V8a2 2 0 0 0-2-2H2"/></symbol>
+    <symbol id="ic-eraser" viewBox="0 0 24 24"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/> <path d="M22 21H7"/> <path d="m5 11 9 9"/></symbol>
+    <symbol id="ic-expand" viewBox="0 0 24 24"><path d="m21 21-6-6m6 6v-4.8m0 4.8h-4.8"/> <path d="M3 16.2V21m0 0h4.8M3 21l6-6"/> <path d="M21 7.8V3m0 0h-4.8M21 3l-6 6"/> <path d="M3 7.8V3m0 0h4.8M3 3l6 6"/></symbol>
+    <symbol id="ic-file-plus" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/> <path d="M14 2v4a2 2 0 0 0 2 2h4"/> <path d="M9 15h6"/> <path d="M12 18v-6"/></symbol>
+    <symbol id="ic-flip-horizontal-2" viewBox="0 0 24 24"><path d="m3 7 5 5-5 5V7"/> <path d="m21 7-5 5 5 5V7"/> <path d="M12 20v2"/> <path d="M12 14v2"/> <path d="M12 8v2"/> <path d="M12 2v2"/></symbol>
+    <symbol id="ic-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="ic-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/> <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/> <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/> <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+    <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/> <path d="M12 16v-4"/> <path d="M12 8h.01"/></symbol>
+    <symbol id="ic-maximize-2" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/> <polyline points="9 21 3 21 3 15"/> <line x1="21" x2="14" y1="3" y2="10"/> <line x1="3" x2="10" y1="21" y2="14"/></symbol>
+    <symbol id="ic-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="ic-mouse-pointer-2" viewBox="0 0 24 24"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/></symbol>
+    <symbol id="ic-move" viewBox="0 0 24 24"><path d="M12 2v20"/> <path d="m15 19-3 3-3-3"/> <path d="m19 9 3 3-3 3"/> <path d="M2 12h20"/> <path d="m5 9-3 3 3 3"/> <path d="m9 5 3-3 3 3"/></symbol>
+    <symbol id="ic-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol>
+    <symbol id="ic-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/> <path d="m15 5 4 4"/></symbol>
+    <symbol id="ic-redo-2" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/> <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/></symbol>
+    <symbol id="ic-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/> <path d="M21 3v5h-5"/> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/> <path d="M8 16H3v5"/></symbol>
+    <symbol id="ic-rotate-3d" viewBox="0 0 24 24"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"/> <path d="m15.194 13.707 3.814 1.86-1.86 3.814"/> <path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"/></symbol>
+    <symbol id="ic-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/> <path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol>
+    <symbol id="ic-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/> <circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="ic-shield-off" viewBox="0 0 24 24"><path d="m2 2 20 20"/> <path d="M5 5a1 1 0 0 0-1 1v7c0 5 3.5 7.5 7.67 8.94a1 1 0 0 0 .67.01c2.35-.82 4.48-1.97 5.9-3.71"/> <path d="M9.309 3.652A12.252 12.252 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a9.784 9.784 0 0 1-.08 1.264"/></symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="ic-shrink" viewBox="0 0 24 24"><path d="m15 15 6 6m-6-6v4.8m0-4.8h4.8"/> <path d="M9 19.8V15m0 0H4.2M9 15l-6 6"/> <path d="M15 4.2V9m0 0h4.8M15 9l6-6"/> <path d="M9 4.2V9m0 0H4.2M9 9 3 3"/></symbol>
+    <symbol id="ic-slice" viewBox="0 0 24 24"><path d="M11 16.586V19a1 1 0 0 1-1 1H2L18.37 3.63a1 1 0 1 1 3 3l-9.663 9.663a1 1 0 0 1-1.414 0L8 14"/></symbol>
+    <symbol id="ic-square-dashed" viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2"/> <path d="M19 3a2 2 0 0 1 2 2"/> <path d="M21 19a2 2 0 0 1-2 2"/> <path d="M5 21a2 2 0 0 1-2-2"/> <path d="M9 3h1"/> <path d="M9 21h1"/> <path d="M14 3h1"/> <path d="M14 21h1"/> <path d="M3 9v1"/> <path d="M21 9v1"/> <path d="M3 14v1"/> <path d="M21 14v1"/></symbol>
+    <symbol id="ic-trash-2" viewBox="0 0 24 24"><path d="M3 6h18"/> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/> <line x1="10" x2="10" y1="11" y2="17"/> <line x1="14" x2="14" y1="11" y2="17"/></symbol>
+    <symbol id="ic-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol>
+    <symbol id="ic-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/> <polyline points="17 8 12 3 7 8"/> <line x1="12" x2="12" y1="3" y2="15"/></symbol>
+    <symbol id="ic-waves" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/> <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/> <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol>
+    <symbol id="ic-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></symbol>
+    <symbol id="ic-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/> <line x1="21" x2="16.65" y1="21" y2="16.65"/> <line x1="11" x2="11" y1="8" y2="14"/> <line x1="8" x2="14" y1="11" y2="11"/></symbol>
+    <symbol id="ic-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/> <line x1="21" x2="16.65" y1="21" y2="16.65"/> <line x1="8" x2="14" y1="11" y2="11"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="opencodepers home"><svg aria-hidden="true"><use href="#mark"/></svg>opencodepers</a>
+    <nav aria-label="Gouge">
+      <a href="./index.html">Overview</a>
+      <a href="./features.html">Features</a>
+      <a href="./docs.html" class="on" aria-current="page">Docs</a>
+      <a href="./compare.html">Compare</a>
+      <a href="https://github.com/opencodepers/gouge" target="_blank" rel="noopener noreferrer">GitHub <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn btn-gouge oe-top-dl" href="./index.html#download">Download</a>
+      <button class="tbtn theme-btn" type="button" id="theme" aria-label="Toggle light or dark theme"><svg class="oe-lic theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-sun"></use></svg><svg class="oe-lic theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-moon"></use></svg><span>Light / Dark</span></button>
+      <button class="tbtn menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mnav">Menu</button>
+    </div>
+  </div>
+</header>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<nav class="mnav" id="mnav" aria-label="Mobile navigation">
+  <a href="./index.html">Overview <span>01</span></a>
+  <a href="./features.html">Features <span>02</span></a>
+  <a href="./docs.html" class="on">Docs <span>03</span></a>
+  <a href="./compare.html">Compare <span>04</span></a>
+  <a href="./index.html#download">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-chevron-right"></use></svg></a>
+  <a href="https://github.com/opencodepers/gouge" target="_blank" rel="noopener noreferrer">GitHub <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+  <a href="../index.html">Portfolio <span>05</span></a>
+</nav>
+
+<main id="main">
+  <section class="hero compact oe-page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <div class="hero-kicker">
+        <a class="label" href="./index.html">Gouge</a>
+        <span class="label">/ Docs</span>
+        <span class="status-tag"><span class="sq" style="background:var(--accent-amber)"></span>Gouge v0.1.0 - 18 Dec 2026</span>
+      </div>
+      <h1 id="page-title">Start from the <i>first cut.</i></h1>
+      <p class="oe-page-lede">Download a v0.1.0 archive, verify it, then sculpt: open the desktop editor, or drive the same engine from the CLI, batch scripts or the MCP server. Create a head or sphere, apply strokes from points or a JSON spec, remesh, export OBJ, PLY or STL, import an OBJ to voxelize, and render a PNG on the shared wgpu viewport renderer. The build VM has no display server and no GPU, so windowed interaction, hardware GPU speed and the macOS and Windows binaries are marked unverified. The feature list is v0.1.0 only.</p>
+      <div class="oe-facts">
+        <div class="oe-fact"><span class="label">Version</span><b>v0.1.0</b></div>
+        <div class="oe-fact"><span class="label">Licence</span><b>MIT</b></div>
+        <div class="oe-fact"><span class="label">Builds</span><b>Linux x86_64 - Windows x86_64 - macOS arm64 - Source</b></div>
+        <div class="oe-fact"><span class="label">Graphics</span><b>Vulkan via wgpu 24 (llvmpipe tested)</b></div>
+      </div>
+      <figure class="mu-doc-figure">
+        <img src="./assets/showcase/editor.webp" width="1440" height="900" alt="Real headless capture of the Gouge editor after the stone demo: the stone head in the viewport, brush rail on the left, inspector on the right." decoding="async">
+        <div class="mu-shot-bar"><b>Real app capture - Gouge editor, --demo stone</b><span>1440 x 900 - gouge-editor --screenshot - software Vulkan (llvmpipe) - v0.1.0</span></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="rail">
+        <span class="label">On this page</span>
+        <h2 id="start-title">Quick start.</h2>
+        <p>Nine short steps for the v0.1.0 download, the desktop editor, the CLI, files and renders, batch scripts, the MCP server, a source build and every repository doc in one place.</p>
+        <nav class="oe-docs-index" aria-label="On this page">
+          <a href="#download">Download the build <span>01</span></a>
+          <a href="#editor">Open the desktop editor <span>02</span></a>
+          <a href="#sculpt">Create and sculpt with the CLI <span>03</span></a>
+          <a href="#files">Import, export and render <span>04</span></a>
+          <a href="#batch">Run a batch script <span>05</span></a>
+          <a href="#mcp">MCP server (14 tools) <span>06</span></a>
+          <a href="#source">Build from source <span>07</span></a>
+          <a href="#repo-docs">Repository docs <span>08</span></a>
+        </nav>
+        <div class="oe-rail-meta">Full reference<br><a href="https://github.com/opencodepers/gouge/blob/v0.1.0/README.md" target="_blank" rel="noopener noreferrer">README.md at v0.1.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a><br><a href="https://github.com/opencodepers/gouge/blob/v0.1.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a><br><a href="https://github.com/opencodepers/gouge/blob/v0.1.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      </div>
+
+      <div class="body">
+        <div class="oe-steps">
+
+          <!-- 01 -->
+          <section class="oe-step" id="download" aria-labelledby="step-1-title">
+            <div class="oe-step-head"><span class="oe-step-n">01</span><h2 id="step-1-title">Download the build</h2></div>
+            <div class="oe-step-body">
+              <p>Download the archive for Linux x86_64, Windows x86_64 or macOS arm64 from the v0.1.0 release, or take the source archive. Each archive has a <code>.sha256</code> file and the release attaches <code>gouge-v0.1.0-SHA256SUMS.txt</code> (388 bytes) for all four - nine release assets in total. Every asset was downloaded and checked with <code>sha256sum -c</code>. Unpack the archive, then run <code>./gouge --help</code> or <code>./gouge-editor</code>.</p>
+              <div class="btn-row">
+                <a class="btn btn-gouge btn-sm" href="https://github.com/opencodepers/gouge/releases/download/v0.1.0/gouge-v0.1.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">Linux x86_64 archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/gouge/releases/download/v0.1.0/gouge-v0.1.0-windows-x86_64.zip" target="_blank" rel="noopener noreferrer">Windows x86_64 zip <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/gouge/releases/download/v0.1.0/gouge-v0.1.0-macos-arm64.tar.gz" target="_blank" rel="noopener noreferrer">macOS arm64 archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/gouge/releases/download/v0.1.0/gouge-v0.1.0-source.tar.gz" target="_blank" rel="noopener noreferrer">Source archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/gouge/releases/download/v0.1.0/gouge-v0.1.0-SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS.txt <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+              </div>
+              <dl class="defs oe-defs">
+                <dt>Linux</dt>
+                <dd><code>gouge-v0.1.0-linux-x86_64.tar.gz</code> (8,409,800 bytes - 8.41 MB). Holds <code>gouge</code>, <code>gouge-editor</code>, README, LICENSE and examples. Needs Vulkan and the X11 or Wayland client libraries used by the editor. For headless rendering without a GPU, Mesa lavapipe works (<code>mesa-vulkan-drivers</code>). This archive was built and checked on the build VM: <code>gouge --version</code> and <code>gouge-editor --version</code> print <code>0.1.0</code>.</dd>
+                <dt>Windows</dt>
+                <dd><code>gouge-v0.1.0-windows-x86_64.zip</code> (7,991,492 bytes - 7.99 MB). Holds <code>gouge.exe</code>, <code>gouge-editor.exe</code>, README, LICENSE and examples. Built by the Release workflow on a GitHub runner; not run on the build VM.</dd>
+                <dt>macOS</dt>
+                <dd><code>gouge-v0.1.0-macos-arm64.tar.gz</code> (6,492,912 bytes - 6.49 MB). Holds <code>gouge</code>, <code>gouge-editor</code>, README, LICENSE and examples. Built by the Release workflow on a GitHub runner; not run on the build VM.</dd>
+                <dt>Source</dt>
+                <dd><code>gouge-v0.1.0-source.tar.gz</code> (2,179,955 bytes - 2.18 MB). The source tree at tag <code>v0.1.0</code>.</dd>
+                <dt>Checksums</dt>
+                <dd>Linux x86_64 SHA-256 <code>692e7c105e63dea6597d8c1433c1adeb7f2adee7c77ae533208707ff2286fb28</code>; Windows x86_64 <code>ba8e16e862a89211b54078d838aa74769fb8a8d7ce8d244ed01461e7a665d258</code>; macOS arm64 <code>f7e230becf4ec3f98e85a51a5b50f9c0ebe313df20390858491828d03cebc547</code>; source <code>7d2c3d0c40dfb52ae1dc13445c3927b0b0414b765b4170f3a6d462247a299069</code>. The per-archive <code>.sha256</code> files are 99, 98, 98 and 93 bytes; <code>gouge-v0.1.0-SHA256SUMS.txt</code> is 388 bytes (SHA-256 <code>b0661df0a4e31a2ef666c3e43059dcd166aa2a39d3c56195e6736665ddb90fe1</code>).</dd>
+              </dl>
+              <div class="oe2-docs-verify" id="verify">
+                <div class="oe2-verify">
+                  <div class="oe2-panel">
+                    <span class="label">Verify the download</span>
+                    <h3>Run the published command.</h3>
+                    <p>Linux and macOS: <code>sha256sum</code> or <code>shasum -a 256</code>. Windows PowerShell: <code>Get-FileHash</code>. Compare the output with the hash on this page or the <code>.sha256</code> file on the release.</p>
+              <div class="oe-code">
+                <div class="oe-code-bar">
+                  <span class="label">Linux archive</span>
+                  <button type="button" data-copy="sha256sum gouge-v0.1.0-linux-x86_64.tar.gz">Copy</button>
+                </div>
+                <pre><code>sha256sum gouge-v0.1.0-linux-x86_64.tar.gz</code></pre>
+              </div>
+              <div class="oe-code">
+                <div class="oe-code-bar">
+                  <span class="label">Windows archive</span>
+                  <button type="button" data-copy="Get-FileHash gouge-v0.1.0-windows-x86_64.zip -Algorithm SHA256">Copy</button>
+                </div>
+                <pre><code>Get-FileHash gouge-v0.1.0-windows-x86_64.zip -Algorithm SHA256</code></pre>
+              </div>
+              <div class="oe-code">
+                <div class="oe-code-bar">
+                  <span class="label">macOS archive</span>
+                  <button type="button" data-copy="shasum -a 256 gouge-v0.1.0-macos-arm64.tar.gz">Copy</button>
+                </div>
+                <pre><code>shasum -a 256 gouge-v0.1.0-macos-arm64.tar.gz</code></pre>
+              </div>
+              <div class="oe-code">
+                <div class="oe-code-bar">
+                  <span class="label">All four at once</span>
+                  <button type="button" data-copy="sha256sum -c gouge-v0.1.0-SHA256SUMS.txt">Copy</button>
+                </div>
+                <pre><code>sha256sum -c gouge-v0.1.0-SHA256SUMS.txt</code></pre>
+              </div>
+                  </div>
+
+                  <div class="oe2-panel" data-hash-app>
+                    <span class="label">In-browser check</span>
+                    <h3>Drop the archive here.</h3>
+                    <p>This page reads the file with the Web Crypto API. It does not upload the file. Pick the archive, then drop it or choose it.</p>
+                    <div class="oe2-hash-target" aria-label="Choose the published archive">
+                      <button type="button" data-hash-platform data-hash="692e7c105e63dea6597d8c1433c1adeb7f2adee7c77ae533208707ff2286fb28" data-name="gouge-v0.1.0-linux-x86_64.tar.gz" data-size="8409800" data-url="https://github.com/opencodepers/gouge/releases/download/v0.1.0/gouge-v0.1.0-linux-x86_64.tar.gz.sha256">Linux archive</button>
+                      <button type="button" data-hash-platform data-hash="ba8e16e862a89211b54078d838aa74769fb8a8d7ce8d244ed01461e7a665d258" data-name="gouge-v0.1.0-windows-x86_64.zip" data-size="7991492" data-url="https://github.com/opencodepers/gouge/releases/download/v0.1.0/gouge-v0.1.0-windows-x86_64.zip.sha256">Windows archive</button>
+                      <button type="button" data-hash-platform data-hash="f7e230becf4ec3f98e85a51a5b50f9c0ebe313df20390858491828d03cebc547" data-name="gouge-v0.1.0-macos-arm64.tar.gz" data-size="6492912" data-url="https://github.com/opencodepers/gouge/releases/download/v0.1.0/gouge-v0.1.0-macos-arm64.tar.gz.sha256">macOS archive</button>
+                      <button type="button" data-hash-platform data-hash="7d2c3d0c40dfb52ae1dc13445c3927b0b0414b765b4170f3a6d462247a299069" data-name="gouge-v0.1.0-source.tar.gz" data-size="2179955" data-url="https://github.com/opencodepers/gouge/releases/download/v0.1.0/gouge-v0.1.0-source.tar.gz.sha256">Source archive</button>
+                    </div>
+                    <div class="oe2-drop" data-hash-drop>
+                      <b>Drop the archive, or click to choose</b>
+                      <span>SHA-256 is computed in this browser. No upload.</span>
+                      <input type="file" data-hash-file aria-label="Choose the downloaded archive">
+                    </div>
+                    <div class="oe2-hash-result" data-hash-result aria-live="polite">Choose the archive, then drop it here.</div>
+                    <p class="oe2-source" style="margin-top:8px">Expected: <code data-hash-expected>692e7c10...</code> - <span data-hash-name>Linux archive</span> - <span data-hash-size>8.41 MB</span> - <a data-hash-link href="https://github.com/opencodepers/gouge/releases/download/v0.1.0/gouge-v0.1.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 02 -->
+          <section class="oe-step" id="editor" aria-labelledby="step-2-title">
+            <div class="oe-step-head"><span class="oe-step-n">02</span><h2 id="step-2-title">Open the desktop editor</h2></div>
+            <div class="oe-step-body">
+              <p>Unpack the archive and run <code>./gouge-editor</code> (on Windows, <code>gouge-editor.exe</code>). With no arguments it opens an empty editor: pick <b>New</b> or <b>Open</b>. <code>--demo stone</code> loads the built-in showcase: a <code>head</code> at 144 voxels per unit plus the 11 stroke paths in <code>examples/strokes/stone.json</code>, the stone material and the showcase camera. <code>--open FILE</code> opens a <code>.gouge</code> document.</p>
+              <p>The top bar holds the mark, wordmark, document name, New, Open, Save, Import, Export, PLY, undo and redo. The left rail holds the eight brushes, each with a tooltip. The right inspector holds the brush name and hint, radius, strength, spacing, falloff (Smooth, Linear, Dome, Sharp), Mirror X, the remesh resolution slider and Remesh button, four material swatches with a live viewport preview, a studio floor and grid toggle, and document stats. The status bar shows one sentence for the last action and <code>RES - TRIS - memory - adapter</code> on the right.</p>
+              <p>In the viewport, left drag sculpts, right drag orbits, Shift + right drag or middle drag pans, and the wheel zooms. Shortcuts: Ctrl/Cmd+Z undo, Ctrl/Cmd+Shift+Z or Ctrl/Cmd+Y redo, Ctrl/Cmd+S save (save-as when no path is set), Ctrl/Cmd+O open, Ctrl/Cmd+N new, Escape closes dialogs. Dialogs for New, Open, Save As, Import OBJ, Export OBJ and Export PLY take a typed path; there is no native file picker in v0.1.0.</p>
+              <div class="oe-code">
+                <div class="oe-code-bar">
+                  <span class="label">Open the editor</span>
+                  <button type="button" data-copy="./gouge-editor&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x23; empty editor: pick New or Open
+./gouge-editor --demo stone   # head base with the showcase strokes
+./gouge-editor --open sculpt.gouge">Copy</button>
+                </div>
+                <pre><code>./gouge-editor&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x23; empty editor: pick New or Open
+./gouge-editor --demo stone   # head base with the showcase strokes
+./gouge-editor --open sculpt.gouge</code></pre>
+              </div>
+              <div class="oe-code">
+                <div class="oe-code-bar">
+                  <span class="label">Headless screenshots (offscreen wgpu, no display needed)</span>
+                  <button type="button" data-copy="./gouge-editor --screenshot editor.png --demo stone --width 1440 --height 900
+./gouge-editor --screenshot card.png --social-card --width 1280 --height 640">Copy</button>
+                </div>
+                <pre><code>./gouge-editor --screenshot editor.png --demo stone --width 1440 --height 900
+./gouge-editor --screenshot card.png --social-card --width 1280 --height 640</code></pre>
+              </div>
+              <div class="oe-callout"><span><b>Not verified on a physical display:</b> the build VM has no display server, so the windowed app was compiled and linked but never opened. Live mouse sculpting, keyboard shortcuts, dialog clicks and resizing were not tested. The editor image above is the real UI drawn through <code>--screenshot</code> on llvmpipe. Treat windowed interaction as unverified until you run it on your desktop.</span></div>
+            </div>
+          </section>
+
+          <!-- 03 -->
+          <section class="oe-step" id="sculpt" aria-labelledby="step-3-title">
+            <div class="oe-step-head"><span class="oe-step-n">03</span><h2 id="step-3-title">Create and sculpt with the CLI</h2></div>
+            <div class="oe-step-body">
+              <p><code>gouge new</code> builds a starter shape and saves a <code>.gouge</code> file. Starter shapes are <code>sphere</code>, <code>cube</code>, <code>head</code> and <code>blob</code>; resolution is in voxels per world unit; without <code>--force</code> an existing file is an error. <code>gouge brush</code> applies one stroke from inline points <code>"x,y,z;x,y,z"</code> or from a JSON stroke spec, then saves. <code>gouge remesh</code> resamples the field to a new resolution (8 to 8,192) and keeps the shape.</p>
+              <div class="oe-code">
+                <div class="oe-code-bar">
+                  <span class="label">Create a head base, carve the showcase strokes, render it</span>
+                  <button type="button" data-copy="gouge new head.gouge --shape head --res 224
+gouge brush head.gouge --stroke examples/strokes/stone.json
+gouge render head.gouge --out head.png --width 1200 --height 1200 \
+  --material stone --yaw 0.42">Copy</button>
+                </div>
+                <pre><code>gouge new head.gouge --shape head --res 224
+gouge brush head.gouge --stroke examples/strokes/stone.json
+gouge render head.gouge --out head.png --width 1200 --height 1200 \
+  --material stone --yaw 0.42</code></pre>
+              </div>
+              <div class="oe-code">
+                <div class="oe-code-bar">
+                  <span class="label">One inline stroke, X symmetry, remesh, numbers as JSON</span>
+                  <button type="button" data-copy="gouge brush sculpt.gouge --brush inflate --points "0.30,0.10,0.25;0.36,0.10,0.28" \
+  --radius 0.1 --strength -0.8 --falloff smooth --symmetry-x
+gouge remesh sculpt.gouge --res 256 --json
+gouge info sculpt.gouge --json">Copy</button>
+                </div>
+                <pre><code>gouge brush sculpt.gouge --brush inflate --points "0.30,0.10,0.25;0.36,0.10,0.28" \
+  --radius 0.1 --strength -0.8 --falloff smooth --symmetry-x
+gouge remesh sculpt.gouge --res 256 --json
+gouge info sculpt.gouge --json</code></pre>
+              </div>
+              <p>Brushes: <code>draw</code>, <code>inflate</code>, <code>smooth</code>, <code>flatten</code>, <code>pinch</code>, <code>grab</code>, <code>mask</code> and <code>unmask</code>. Strength runs from -1 to 1; negative strength carves with inflate, flatten, pinch and smooth. Falloff is <code>smooth</code>, <code>linear</code>, <code>dome</code> or <code>sharp</code>. Spacing is a fraction of the radius, with a minimum step of half a voxel. <code>grab</code> uses the first and last points. Each CLI call starts with an empty undo stack because history is not stored in the file; use <code>gouge batch</code> or the MCP server to undo across steps.</p>
+              <div class="oe-code">
+                <div class="oe-code-bar">
+                  <span class="label">Stroke spec JSON (examples/strokes/stone.json uses this shape)</span>
+                  <button type="button" data-copy="{
+  "brush": "draw",
+  "radius": 0.1,
+  "strength": 0.5,
+  "falloff": "smooth",
+  "spacing": 0.25,
+  "symmetry_x": true,
+  "strokes": [
+    {"points": [[0.30, 0.10, 0.25], [0.36, 0.10, 0.28]]},
+    {"brush": "inflate", "radius": 0.09, "strength": -0.8, "points": [[0.17, 0.05, 0.43]]}
+  ]
+}">Copy</button>
+                </div>
+                <pre><code>{
+  "brush": "draw",
+  "radius": 0.1,
+  "strength": 0.5,
+  "falloff": "smooth",
+  "spacing": 0.25,
+  "symmetry_x": true,
+  "strokes": [
+    {"points": [[0.30, 0.10, 0.25], [0.36, 0.10, 0.28]]},
+    {"brush": "inflate", "radius": 0.09, "strength": -0.8, "points": [[0.17, 0.05, 0.43]]}
+  ]
+}</code></pre>
+              </div>
+              <div class="mu-note"><b>Only the current state is saved:</b> a <code>.gouge</code> file stores the volume, resolution, symmetry flag and name. Undo history is in memory per process.</div>
+            </div>
+          </section>
+
+          <!-- 04 -->
+          <section class="oe-step" id="files" aria-labelledby="step-4-title">
+            <div class="oe-step-head"><span class="oe-step-n">04</span><h2 id="step-4-title">Import, export and render</h2></div>
+            <div class="oe-step-body">
+              <p><code>gouge import</code> reads an OBJ file (triangles and quads, positive or negative indices), rasterizes the surface into a narrow-band signed distance field and saves a new <code>.gouge</code> document ready for sculpting. Input larger than about two units across needs a lower <code>--res</code> to stay in memory. <code>gouge export</code> extracts the mesh and writes OBJ (optional vertex normals), binary PLY or binary STL; the format follows the extension or <code>--format</code>. <code>gouge render</code> extracts the mesh and renders a PNG with the shared wgpu renderer: four materials, studio floor, grid, contact shadow, supersample 1 to 3.</p>
+              <div class="oe-code">
+                <div class="oe-code-bar">
+                  <span class="label">Import, export and render</span>
+                  <button type="button" data-copy="gouge import model.obj model.gouge --res 128
+gouge export model.gouge model.ply
+gouge export model.gouge model.obj --no-normals
+gouge render model.gouge --out model.png --width 1024 --height 1024 \
+  --material clay --supersample 2 --json">Copy</button>
+                </div>
+                <pre><code>gouge import model.obj model.gouge --res 128
+gouge export model.gouge model.ply
+gouge export model.gouge model.obj --no-normals
+gouge render model.gouge --out model.png --width 1024 --height 1024 \
+  --material clay --supersample 2 --json</code></pre>
+              </div>
+              <p>Reporting commands accept <code>--json</code>: <code>info</code> returns triangles, vertices, bounds, resolution, voxel size, symmetry, undo depth, volume stats, history bytes, timings and peak RSS; <code>export</code> returns format, triangles, vertices, bytes and timings; <code>render</code> returns width, height, supersample, material, adapter name, extraction time, render time and peak RSS. <code>adapter</code> names the Vulkan device that ran the render, for example <code>llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, Cpu)</code>.</p>
+              <div class="oe-callout"><span><b>No hardware GPU numbers:</b> every render timing on this site was measured on llvmpipe, the software Vulkan device in the build VM. Hardware GPU speed is unmeasured.</span></div>
+            </div>
+          </section>
+
+          <!-- 05 -->
+          <section class="oe-step" id="batch" aria-labelledby="step-5-title">
+            <div class="oe-step-head"><span class="oe-step-n">05</span><h2 id="step-5-title">Run a batch script</h2></div>
+            <div class="oe-step-body">
+              <p><code>gouge batch SCRIPT</code> runs steps in order inside one process, so undo history spans steps. Relative paths resolve from the script's folder (or the current folder for stdin). Execution stops at the first failing step and names it. Two scripts ship in <code>examples/batch/</code>: <code>quickstart.json</code> (sphere 96, three strokes, remesh 128, OBJ, PLY, PNG 640 x 640; 1.1 s, 158,036 triangles after remesh) and <code>stone-head.json</code> (the showcase: head 224, 11 stroke paths, info, remesh 256, save, OBJ, PLY, two 1200 x 1200 renders; 8.2 s).</p>
+              <div class="oe-code">
+                <div class="oe-code-bar">
+                  <span class="label">Run the showcase pipeline</span>
+                  <button type="button" data-copy="gouge batch examples/batch/stone-head.json">Copy</button>
+                </div>
+                <pre><code>gouge batch examples/batch/stone-head.json</code></pre>
+              </div>
+              <div class="oe-code">
+                <div class="oe-code-bar">
+                  <span class="label">Batch step shape (from docs/CLI.md)</span>
+                  <button type="button" data-copy="{
+  "steps": [
+    {"cmd": "new", "shape": "head", "res": 224, "path": "out/head.gouge", "name": "Head"},
+    {"cmd": "stroke", "file": "../strokes/stone.json"},
+    {"cmd": "undo"},
+    {"cmd": "redo"},
+    {"cmd": "info"},
+    {"cmd": "remesh", "res": 256},
+    {"cmd": "save"},
+    {"cmd": "export", "out": "out/head.obj"},
+    {"cmd": "render", "out": "out/head.png", "width": 1200, "height": 1200, "material": "stone"}
+  ]
+}">Copy</button>
+                </div>
+                <pre><code>{
+  "steps": [
+    {"cmd": "new", "shape": "head", "res": 224, "path": "out/head.gouge", "name": "Head"},
+    {"cmd": "stroke", "file": "../strokes/stone.json"},
+    {"cmd": "undo"},
+    {"cmd": "redo"},
+    {"cmd": "info"},
+    {"cmd": "remesh", "res": 256},
+    {"cmd": "save"},
+    {"cmd": "export", "out": "out/head.obj"},
+    {"cmd": "render", "out": "out/head.png", "width": 1200, "height": 1200, "material": "stone"}
+  ]
+}</code></pre>
+              </div>
+              <p>Step types: <code>new</code>, <code>open</code>, <code>brush</code>, <code>stroke</code>, <code>remesh</code>, <code>symmetry</code>, <code>undo</code>, <code>redo</code>, <code>save</code>, <code>import</code>, <code>export</code>, <code>info</code>, <code>render</code>, <code>note</code>, <code>echo</code>. Every step prints one line <code>[n] ...</code>. Batch scripts do not have <code>--json</code>. Measured timings for both scripts are on the <a class="oe-inline-link" href="./index.html#performance">overview performance table</a>.</p>
+            </div>
+          </section>
+
+          <!-- 06 -->
+          <section class="oe-step" id="mcp" aria-labelledby="step-6-title">
+            <div class="oe-step-head"><span class="oe-step-n">06</span><h2 id="step-6-title">MCP server (14 tools)</h2></div>
+            <div class="oe-step-body">
+              <p><code>gouge mcp</code> serves newline-delimited JSON-RPC 2.0 on stdin and stdout with 14 tools: <code>create_document</code>, <code>open_document</code>, <code>save_document</code>, <code>apply_stroke</code>, <code>apply_stroke_spec</code>, <code>remesh</code>, <code>set_symmetry</code>, <code>undo</code>, <code>redo</code>, <code>sculpt_info</code>, <code>import_obj</code>, <code>export_mesh</code>, <code>render_viewport</code> and <code>list_brushes</code>. Server name <code>gouge</code>, server version <code>0.1.0</code>, default protocol <code>2025-03-26</code> (also accepts <code>2024-11-05</code>). It keeps one active document per process and starts empty. It does not open network ports or authenticate.</p>
+              <div class="oe2-open-grid" style="margin-top:12px">
+                <div class="oe2-open-card">
+                  <span class="label">Client config</span>
+                  <h3>Claude Desktop, Cursor and other stdio clients</h3>
+                  <pre style="margin-top:8px;overflow-x:auto;font-family:var(--font-mono);font-size:11.5px;line-height:1.6;color:var(--muted)"><code>{
+  "mcpServers": {
+    "gouge": {
+      "command": "/absolute/path/to/gouge",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre>
+                  <p style="margin-top:8px">On Windows use <code>gouge.exe</code>. From source, build first and point <code>command</code> at <code>target/release/gouge</code>.</p>
+                </div>
+                <div class="oe2-open-card">
+                  <span class="label">Try it from a shell</span>
+                  <h3>Create a sphere, then read the numbers</h3>
+                  <pre style="margin-top:8px;overflow-x:auto;font-family:var(--font-mono);font-size:11.5px;line-height:1.6;color:var(--muted)"><code>printf '%s\n' \
+  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":' \
+  '{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":' \
+  '{"name":"sh","version":"0"}}}' \
+  '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":' \
+  '{"name":"create_document","arguments":{"shape":"sphere","res":48}}}' \
+  '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":' \
+  '{"name":"sculpt_info","arguments":{}}}' \
+  | gouge mcp</code></pre>
+                </div>
+              </div>
+              <p style="margin-top:10px">Tool failures (no document open, unknown brush, bad points, unknown tool) return <code>isError: true</code> with a short message in the text content. Protocol problems use JSON-RPC error codes <code>-32700</code> (not valid JSON), <code>-32600</code> (no method), <code>-32601</code> (unknown method) and <code>-32602</code> (missing tool name). Every tool schema and result field is in <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.1.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">docs/MCP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</p>
+            </div>
+          </section>
+
+          <!-- 07 -->
+          <section class="oe-step" id="source" aria-labelledby="step-7-title">
+            <div class="oe-step-head"><span class="oe-step-n">07</span><h2 id="step-7-title">Build from source</h2></div>
+            <div class="oe-step-body">
+              <p>You need a stable Rust toolchain (tested with <code>rustc 1.100.1</code> and <code>cargo 1.100.1</code>) and the usual Cargo build tools. On Linux you also need the Vulkan loader, Mesa for the software renderer, and the X11 or Wayland client libraries used by <code>gouge-editor</code>.</p>
+              <div class="oe-code">
+                <div class="oe-code-bar">
+                  <span class="label">Build the release binaries</span>
+                  <button type="button" data-copy="cargo build --release --locked -p gouge-cli -p gouge-app
+./target/release/gouge --version        # gouge 0.1.0
+./target/release/gouge-editor --version # gouge-editor 0.1.0">Copy</button>
+                </div>
+                <pre><code>cargo build --release --locked -p gouge-cli -p gouge-app
+./target/release/gouge --version        # gouge 0.1.0
+./target/release/gouge-editor --version # gouge-editor 0.1.0</code></pre>
+              </div>
+              <div class="oe-code">
+                <div class="oe-code-bar">
+                  <span class="label">Run the checks from the build VM</span>
+                  <button type="button" data-copy="cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace">Copy</button>
+                </div>
+                <pre><code>cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace</code></pre>
+              </div>
+              <p>The build VM recorded 37 passing tests (16 core engine, 7 mesh, 6 MCP protocol, 8 CLI integration), clean format and clippy. On Linux without a GPU, install Mesa lavapipe (<code>mesa-vulkan-drivers</code>) and <code>libvulkan1</code> for headless rendering and screenshots. The full README with quick start, example commands and limitations is at <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.1.0/README.md" target="_blank" rel="noopener noreferrer">README.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</p>
+              <div class="oe2-docs-note"><b>Licence and source facts.</b> Gouge is MIT licensed, copyright 2026 Cudic (opencodepers); the full text is in <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.1.0/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>. The workspace at tag v0.1.0 has six crates (<code>gouge-core</code>, <code>gouge-mesh</code>, <code>gouge-render</code>, <code>gouge-app</code>, <code>gouge-cli</code>, <code>gouge-mcp</code>). There is no network access at runtime. The MCP server is local stdio only. Bundled fonts are Inter and JetBrains Mono under the SIL Open Font License; icons are Lucide under the ISC License. The tag <code>v0.1.0</code> is commit <code>76f33b7</code> on main. The release attaches nine assets: four archives, four per-archive <code>.sha256</code> files and <code>gouge-v0.1.0-SHA256SUMS.txt</code>.</div>
+            </div>
+          </section>
+
+          <!-- REPO DOCS -->
+          <div class="oe-subhead" id="repo-docs" style="margin-top:44px">
+            <span class="label">08 - Reference</span>
+            <h2 id="repo-docs-title">Repository docs</h2>
+            <p>Every feature, flag, format and measurement lives in the open repository at tag v0.1.0. The roadmap marks v0.1.0 done and names v0.2.0 "Speed and feel" as the next release. Decisions D-1 to D-20 record the design choices, including the verification boundary in D-20.</p>
+            <div class="oe-doclinks">
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.1.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer"><b>Specification</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>What v0.1.0 is: sparse volume invariants, brushes, strokes, symmetry, history, remesh, meshing, renderer, .gouge format, CLI, MCP, editor, determinism and tests</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.1.0/docs/CLI.md" target="_blank" rel="noopener noreferrer"><b>CLI reference</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Every command, flag, JSON shape, stroke spec and batch step for gouge and gouge-editor</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.1.0/docs/MCP.md" target="_blank" rel="noopener noreferrer"><b>MCP guide</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>All 14 tool schemas, result fields, errors, example session and client config</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.1.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer"><b>Performance</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>The 10M+ triangle proof, named build VM, method, showcase pipeline, scaling and limits</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.1.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer"><b>Roadmap</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>v0.1.0 done, v0.2.0 Speed and feel next, then multires, topology tools, paint and masks, AI to base sculpt, full parity push</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.1.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer"><b>Decisions</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>D-1 to D-20: sparse blocks, band clamp, solid columns, masks, dual contouring, determinism, snapshots, renderer, verification boundary</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.1.0/docs/BRAND.md" target="_blank" rel="noopener noreferrer"><b>Brand guide</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Meridian tokens, the scoop mark rules, typography, Lucide-only icons and voice</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.1.0/docs/CHANGELOG.md" target="_blank" rel="noopener noreferrer"><b>Changelog</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>v0.1.0 additions, measured numbers and known limitations</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.1.0/docs/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer"><b>Contributing</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Build, test, style and release steps</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.1.0/README.md" target="_blank" rel="noopener noreferrer"><b>README</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Quick start, showcase, measured numbers and verified / unverified list</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/tree/v0.1.0/examples" target="_blank" rel="noopener noreferrer"><b>Examples</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>examples/strokes/stone.json, examples/batch/quickstart.json and stone-head.json</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/tree/v0.1.0/assets/showcase" target="_blank" rel="noopener noreferrer"><b>Showcase images</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>stone-head.png, stone-head-clay.png, editor.png, ten-million.png, social-card.png</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="oe-cta-band" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div>
+        <span class="label">Gouge - v0.1.0 - MIT</span>
+        <h2 id="cta-title">Get the build.</h2>
+      </div>
+      <div class="oe-cta-actions">
+        <a class="btn btn-gouge btn-lg" href="https://github.com/opencodepers/gouge/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">Download v0.1.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        <a class="btn btn-secondary btn-lg" href="./features.html">Take the feature tour</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>cudic (@opencodepers) - England - Meridian design system</span>
+    <div class="f-links">
+      <a href="./index.html">Overview</a>
+      <a href="./features.html">Features</a>
+      <a href="./docs.html">Docs</a>
+      <a href="./compare.html">Compare</a>
+      <a href="../index.html">Portfolio</a>
+      <a href="https://github.com/opencodepers/gouge" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://discord.com/users/1553117800543821969" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://www.reddit.com/user/STRIUDER/" target="_blank" rel="noopener noreferrer">Reddit</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toasts" aria-live="polite"></div>
+<div class="oe-lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image" hidden>
+  <div class="oe-lightbox-inner">
+    <div class="oe-lightbox-bar"><b id="lb-title"></b><button class="oe-lightbox-close" id="lb-close" type="button">Close [Esc]</button></div>
+    <div class="oe-lightbox-body"><img id="lb-img" alt=""></div>
+  </div>
+</div>
+
+<script src="./assets/site.js" defer></script>
+<script src="./assets/gouge.js" defer></script>
+</body>
+</html>

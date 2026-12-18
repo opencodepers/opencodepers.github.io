@@ -93,6 +93,7 @@
       ['Grove — Procedural Tree & Plant Generator', basePath + 'projects/grove.html', 'active · v0.1.0'],
       ['OpenEmber — Real-time Smoke & Fire Simulator', 'https://opencodepers.github.io/openember/', 'live · v0.21.0'],
       ['Muslin — 3D Clothing Design & Cloth Simulation', 'https://opencodepers.github.io/muslin/', 'live · v1.0.0'],
+      ['Gouge — 3D Sculpting Engine for Tens of Millions of Polygons', 'https://opencodepers.github.io/gouge/', 'live · v0.1.0'],
       ['About — cudic · Story, skills & timeline', basePath + 'about.html', 'page'],
       ['Connect — GitHub, Discord & Reddit', basePath + 'connect.html', 'page'],
       ['GitHub — github.com/opencodepers', 'https://github.com/opencodepers', 'external'],
@@ -775,7 +776,49 @@
         },
       ],
     },
-  };
+      gouge: {
+        repo: 'opencodepers/gouge',
+        label: 'Gouge',
+        pageUrl: 'https://opencodepers.github.io/gouge/',
+        badgeClass: 'gouge',
+        statusText: 'Live · v0.1.0',
+        accentVar: 'var(--accent-gouge)',
+        fallbackMeta: { language: 'Rust', stargazers_count: 0, pushed_at: '2026-12-18T02:54:40Z', license: { spdx_id: 'MIT' } },
+        fallbackCommits: [
+          {
+            sha: '76f33b7',
+            date: '2026-12-18T02:54:40Z',
+            message: 'Add release and showcase workflows',
+            stats: { additions: 170, deletions: 0 },
+            files: [
+              { filename: '.github/workflows/release.yml', status: 'added', additions: 127, deletions: 0 },
+              { filename: '.github/workflows/showcase.yml', status: 'added', additions: 43, deletions: 0 },
+            ],
+          },
+          {
+            sha: 'ed08c6a',
+            date: '2026-12-18T02:54:21Z',
+            message: 'Add CI workflow',
+            stats: { additions: 109, deletions: 35 },
+            files: [
+              { filename: '.github/workflows/ci.yml', status: 'added', additions: 109, deletions: 0 },
+              { filename: '.github/workflows/bootstrap.yml', status: 'removed', additions: 0, deletions: 35 },
+            ],
+          },
+          {
+            sha: '3aae924',
+            date: '2026-12-18T02:53:13Z',
+            message: 'Import Gouge v0.1.0 source, docs, assets and scripts',
+            stats: { additions: 16748, deletions: 1 },
+            files: [
+              { filename: 'README.md', status: 'added', additions: 210, deletions: 0 },
+              { filename: 'Cargo.lock', status: 'added', additions: 3462, deletions: 0 },
+              { filename: 'docs/PERFORMANCE.md', status: 'added', additions: 0, deletions: 0 },
+            ],
+          },
+        ],
+      },
+    };
 
   function escapeHtml(s) {
     return String(s || '')
@@ -1231,7 +1274,7 @@
     // 2. Render Animated Commit Explainers + Tactile Inspector Hook
     commitFeeds.forEach((feed) => {
       const scope = feed.getAttribute('data-commit-feed');
-      const keys = scope === 'all' ? ['openember', 'muslin', 'Stream', 'grove'] : [scope];
+      const keys = scope === 'all' ? ['openember', 'muslin', 'gouge', 'Stream', 'grove'] : [scope];
       const combined = [];
 
       keys.forEach((k) => {
@@ -1480,6 +1523,7 @@
         neededKeys.add('grove');
         neededKeys.add('openember');
         neededKeys.add('muslin');
+        neededKeys.add('gouge');
       } else if (scope) {
         neededKeys.add(scope);
       }

@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare - Gouge</title>
+<meta name="description" content="Gouge v0.1.0 compared with ZBrush, Sculptris and Blender Sculpt: 46 capabilities, 34 yes, 2 partial or unverified and 10 not there yet for Gouge, with the real gaps named: no multires, no subtools, no polypaint, no retopology, windowed interaction unverified. No competitor numbers.">
+<link rel="canonical" href="https://opencodepers.github.io/gouge/compare.html">
+<meta property="og:title" content="Compare - Gouge">
+<meta property="og:description" content="Gouge v0.1.0 compared with ZBrush, Sculptris and Blender Sculpt: 46 capabilities, 34 yes, 2 partial or unverified and 10 not there yet for Gouge, with the real gaps named: no multires, no subtools, no polypaint, no retopology, windowed interaction unverified. No competitor numbers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://opencodepers.github.io/gouge/compare.html">
+<meta property="og:image" content="https://opencodepers.github.io/gouge/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Real headless editor capture of the Gouge editor.">
+<meta property="og:site_name" content="Gouge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compare - Gouge">
+<meta name="twitter:description" content="Gouge v0.1.0 compared with ZBrush, Sculptris and Blender Sculpt: 34 yes, 2 partial, 10 no. Gaps named, no competitor numbers.">
+<meta name="twitter:image" content="https://opencodepers.github.io/gouge/assets/img/og-image.jpg">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
+<link rel="stylesheet" href="../assets/css/meridian.css">
+<link rel="stylesheet" href="./assets/base.css">
+<link rel="stylesheet" href="./assets/v2.css">
+<link rel="stylesheet" href="./assets/gouge.css">
+</head>
+<body class="oe-page" data-page="gouge-compare">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="hz"><rect width="56" height="56" fill="#fff"/><rect y="26" width="56" height="4" fill="#000"/></mask>
+    <symbol id="mark" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="currentColor" mask="url(#hz)"/></symbol>
+    <!-- Lucide icons (https://lucide.dev), ISC licence. Inlined as SVG; no network requests. -->
+    <symbol id="ic-check-circle-2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
+    <symbol id="ic-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+    <symbol id="ic-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="ic-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="ic-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="ic-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+    <symbol id="ic-chevrons-left-right" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></symbol>
+    <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="ic-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></symbol>
+    <symbol id="ic-shirt" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23"/></symbol>
+    <symbol id="ic-pen-tool" viewBox="0 0 24 24"><path d="m18 13-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18"/><path d="M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704z"/><path d="m3 3 6.586 6.586"/><circle cx="11" cy="11" r="2"/></symbol>
+    <symbol id="ic-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+    <symbol id="ic-terminal" viewBox="0 0 24 24"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></symbol>
+    <symbol id="ic-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M15 8V2"/><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"/><path d="M9 8V2"/></symbol>
+    <symbol id="ic-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+    <symbol id="ic-file-output" viewBox="0 0 24 24"><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M4 9.344V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-1.821-1.172"/><path d="m7 12-3 3"/><path d="m7 18-3-3h8"/></symbol>
+    <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="ic-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
+    <symbol id="ic-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></symbol>
+    <symbol id="ic-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+    <symbol id="ic-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
+    <symbol id="ic-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
+    <symbol id="ic-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="ic-magnet" viewBox="0 0 24 24"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/><path d="m5 8 4 4"/><path d="m12 15 4 4"/></symbol>
+    <symbol id="ic-library" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol>
+    <symbol id="ic-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></symbol>
+    <symbol id="ic-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="ic-file-code" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 12.5 8 15l2 2.5"/><path d="m14 12.5 2 2.5-2 2.5"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <mask id="gscoop"><rect width="64" height="64" fill="#fff"/><circle cx="51.84" cy="14.08" r="22.4" fill="#000"/></mask>
+    <symbol id="gmark" viewBox="0 0 64 64"><g fill="currentColor" mask="url(#gscoop)"><circle cx="27.52" cy="35.2" r="25.6"/><circle cx="53.12" cy="45.44" r="5.44"/></g></symbol>
+    <symbol id="ic-brush" viewBox="0 0 24 24"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/> <path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></symbol>
+    <symbol id="ic-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/> <path d="M18 22V8a2 2 0 0 0-2-2H2"/></symbol>
+    <symbol id="ic-eraser" viewBox="0 0 24 24"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/> <path d="M22 21H7"/> <path d="m5 11 9 9"/></symbol>
+    <symbol id="ic-expand" viewBox="0 0 24 24"><path d="m21 21-6-6m6 6v-4.8m0 4.8h-4.8"/> <path d="M3 16.2V21m0 0h4.8M3 21l6-6"/> <path d="M21 7.8V3m0 0h-4.8M21 3l-6 6"/> <path d="M3 7.8V3m0 0h4.8M3 3l6 6"/></symbol>
+    <symbol id="ic-file-plus" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/> <path d="M14 2v4a2 2 0 0 0 2 2h4"/> <path d="M9 15h6"/> <path d="M12 18v-6"/></symbol>
+    <symbol id="ic-flip-horizontal-2" viewBox="0 0 24 24"><path d="m3 7 5 5-5 5V7"/> <path d="m21 7-5 5 5 5V7"/> <path d="M12 20v2"/> <path d="M12 14v2"/> <path d="M12 8v2"/> <path d="M12 2v2"/></symbol>
+    <symbol id="ic-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="ic-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/> <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/> <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/> <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+    <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/> <path d="M12 16v-4"/> <path d="M12 8h.01"/></symbol>
+    <symbol id="ic-maximize-2" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/> <polyline points="9 21 3 21 3 15"/> <line x1="21" x2="14" y1="3" y2="10"/> <line x1="3" x2="10" y1="21" y2="14"/></symbol>
+    <symbol id="ic-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="ic-mouse-pointer-2" viewBox="0 0 24 24"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/></symbol>
+    <symbol id="ic-move" viewBox="0 0 24 24"><path d="M12 2v20"/> <path d="m15 19-3 3-3-3"/> <path d="m19 9 3 3-3 3"/> <path d="M2 12h20"/> <path d="m5 9-3 3 3 3"/> <path d="m9 5 3-3 3 3"/></symbol>
+    <symbol id="ic-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol>
+    <symbol id="ic-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/> <path d="m15 5 4 4"/></symbol>
+    <symbol id="ic-redo-2" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/> <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/></symbol>
+    <symbol id="ic-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/> <path d="M21 3v5h-5"/> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/> <path d="M8 16H3v5"/></symbol>
+    <symbol id="ic-rotate-3d" viewBox="0 0 24 24"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"/> <path d="m15.194 13.707 3.814 1.86-1.86 3.814"/> <path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"/></symbol>
+    <symbol id="ic-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/> <path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol>
+    <symbol id="ic-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/> <circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="ic-shield-off" viewBox="0 0 24 24"><path d="m2 2 20 20"/> <path d="M5 5a1 1 0 0 0-1 1v7c0 5 3.5 7.5 7.67 8.94a1 1 0 0 0 .67.01c2.35-.82 4.48-1.97 5.9-3.71"/> <path d="M9.309 3.652A12.252 12.252 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a9.784 9.784 0 0 1-.08 1.264"/></symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="ic-shrink" viewBox="0 0 24 24"><path d="m15 15 6 6m-6-6v4.8m0-4.8h4.8"/> <path d="M9 19.8V15m0 0H4.2M9 15l-6 6"/> <path d="M15 4.2V9m0 0h4.8M15 9l6-6"/> <path d="M9 4.2V9m0 0H4.2M9 9 3 3"/></symbol>
+    <symbol id="ic-slice" viewBox="0 0 24 24"><path d="M11 16.586V19a1 1 0 0 1-1 1H2L18.37 3.63a1 1 0 1 1 3 3l-9.663 9.663a1 1 0 0 1-1.414 0L8 14"/></symbol>
+    <symbol id="ic-square-dashed" viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2"/> <path d="M19 3a2 2 0 0 1 2 2"/> <path d="M21 19a2 2 0 0 1-2 2"/> <path d="M5 21a2 2 0 0 1-2-2"/> <path d="M9 3h1"/> <path d="M9 21h1"/> <path d="M14 3h1"/> <path d="M14 21h1"/> <path d="M3 9v1"/> <path d="M21 9v1"/> <path d="M3 14v1"/> <path d="M21 14v1"/></symbol>
+    <symbol id="ic-trash-2" viewBox="0 0 24 24"><path d="M3 6h18"/> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/> <line x1="10" x2="10" y1="11" y2="17"/> <line x1="14" x2="14" y1="11" y2="17"/></symbol>
+    <symbol id="ic-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol>
+    <symbol id="ic-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/> <polyline points="17 8 12 3 7 8"/> <line x1="12" x2="12" y1="3" y2="15"/></symbol>
+    <symbol id="ic-waves" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/> <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/> <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol>
+    <symbol id="ic-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/> <path d="m6 6 12 12"/></symbol>
+    <symbol id="ic-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/> <line x1="21" x2="16.65" y1="21" y2="16.65"/> <line x1="11" x2="11" y1="8" y2="14"/> <line x1="8" x2="14" y1="11" y2="11"/></symbol>
+    <symbol id="ic-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/> <line x1="21" x2="16.65" y1="21" y2="16.65"/> <line x1="8" x2="14" y1="11" y2="11"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="opencodepers home"><svg aria-hidden="true"><use href="#mark"/></svg>opencodepers</a>
+    <nav aria-label="Gouge">
+      <a href="./index.html">Overview</a>
+      <a href="./features.html">Features</a>
+      <a href="./docs.html">Docs</a>
+      <a href="./compare.html" class="on" aria-current="page">Compare</a>
+      <a href="https://github.com/opencodepers/gouge" target="_blank" rel="noopener noreferrer">GitHub <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn btn-gouge oe-top-dl" href="./index.html#download">Download</a>
+      <button class="tbtn theme-btn" type="button" id="theme" aria-label="Toggle light or dark theme"><svg class="oe-lic theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-sun"></use></svg><svg class="oe-lic theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-moon"></use></svg><span>Light / Dark</span></button>
+      <button class="tbtn menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mnav">Menu</button>
+    </div>
+  </div>
+</header>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<nav class="mnav" id="mnav" aria-label="Mobile navigation">
+  <a href="./index.html">Overview <span>01</span></a>
+  <a href="./features.html">Features <span>02</span></a>
+  <a href="./docs.html">Docs <span>03</span></a>
+  <a href="./compare.html" class="on">Compare <span>04</span></a>
+  <a href="./index.html#download">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-chevron-right"></use></svg></a>
+  <a href="https://github.com/opencodepers/gouge" target="_blank" rel="noopener noreferrer">GitHub <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+  <a href="../index.html">Portfolio <span>05</span></a>
+</nav>
+
+<main id="main">
+  <!-- PAGE HERO -->
+  <section class="hero compact oe-page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <div class="hero-kicker">
+        <a class="label" href="./index.html">Gouge</a>
+        <span class="label">/ Compare</span>
+        <span class="status-tag"><span class="sq" style="background:var(--accent-amber)"></span>Gouge v0.1.0 - 18 Dec 2026</span>
+      </div>
+      <h1 id="page-title">The gap, <i>in full.</i></h1>
+      <p class="oe-page-lede">Gouge is not a finished replacement for ZBrush, Sculptris or Blender Sculpt. It is a free, MIT-licensed sculpting engine for tens of millions of polygons, and v0.1.0 is the first release. This table checks 46 capabilities against the repository at tag <code>v0.1.0</code>, the release archives and <code>docs/</code>: <b>34 yes, 2 partial, 10 no</b> for Gouge. The gaps are named plainly: no multires, no subtools, no polypaint, no retopology, no insert mesh, no native file dialogs or drag-and-drop, and windowed interaction is unverified. Competitor columns use only public, unambiguous facts about licence, platforms and marquee features. No competitor numbers are used.</p>
+      <div class="oe-stats">
+        <div class="oe-stat"><span class="label">Licence</span><b>MIT<em>.</em></b><span>Free to use, modify and redistribute, including commercially. The full source is public. ZBrush is proprietary and paid; Sculptris was a free closed-source tool and is discontinued; Blender is free and open source under the GPL.</span></div>
+        <div class="oe-stat"><span class="label">Gouge v0.1.0</span><b>34<em>/</em>46</b><span>Capabilities present in v0.1.0 with proof in the repository, source or release assets. 10 are not there yet and 2 are partial or unverified: 12 open items in all. Use <b>Gaps only</b> to see them.</span></div>
+        <div class="oe-stat"><span class="label">Measured on the build VM (2 vCPU, llvmpipe)</span><b>13.57M <em>triangles</em></b><span>Sphere at 1,200 voxels per unit: 9.27 s extraction, 907.7 MiB peak RSS, 458.5 MiB volume. A stroke on it raises the count to 13,939,780 and takes 13.3 s. Render at 1024 x 1024: 2.07 s. No FPS, hardware GPU value or speedup is claimed.</span></div>
+        <div class="oe-stat"><span class="label">Unverified for Gouge</span><b>2 <em>items</em></b><span>Windowed desktop interaction and real mouse sculpting (no display server on the build VM), and hardware GPU speed (no GPU, llvmpipe only). macOS and Windows binaries were built in CI and not run on real hardware there.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="oe-band" id="rows" aria-labelledby="rows-title">
+    <div class="wrap">
+      <div class="oe-head-split rv">
+        <div>
+          <span class="label">01 - Comparison table</span>
+          <h2 id="rows-title">Row by row.</h2>
+        </div>
+        <div class="oe-head-copy">
+          <p>A green tick means the capability is present. A red cross means it is not in v0.1.0 and an amber circle marks a partial or unverified item; the Gaps only filter shows both. A grey circle means the row was not compared for that tool. The Gouge column is checked against <code>docs/SPEC.md</code>, <code>docs/CLI.md</code>, <code>docs/MCP.md</code>, <code>docs/PERFORMANCE.md</code> and <code>docs/ROADMAP.md</code> at tag v0.1.0. The other columns carry only public facts that are clear and stable: licence, platforms and the marquee features each tool is known for. They were not installed, run or benchmarked for this page.</p>
+        </div>
+      </div>
+
+      <div class="oe2-compare-proof">
+        <span>Source: <a href="https://github.com/opencodepers/gouge/blob/v0.1.0/README.md" target="_blank" rel="noopener noreferrer">README.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
+        <span>Spec: <a href="https://github.com/opencodepers/gouge/blob/v0.1.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
+        <span>Roadmap: <a href="https://github.com/opencodepers/gouge/blob/v0.1.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
+        <span>Performance: <a href="https://github.com/opencodepers/gouge/blob/v0.1.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
+        <span>Release: <a href="https://github.com/opencodepers/gouge/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">v0.1.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
+        <span>Counted 18 December 2026</span>
+      </div>
+
+      <div class="gg-compare" data-compare>
+        <div class="oe-table-top">
+          <div class="oe-legend" aria-label="Legend">
+            <span><span class="oe-mark oe-yes" role="img" aria-label="Present"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span> Present</span>
+            <span><span class="oe-mark oe-no" role="img" aria-label="Not available"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span> Not there yet</span>
+            <span><span class="oe-mark oe-part" role="img" aria-label="Partial or unverified"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span> Partial / unverified</span>
+            <span><span class="oe-mark oe-na" role="img" aria-label="Not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span> Not compared</span>
+          </div>
+          <div class="oe-filter-wrap">
+            <div class="oe-filter" role="group" aria-label="Filter comparison rows">
+              <button type="button" data-filter="all" aria-pressed="true">All rows</button>
+              <button type="button" data-filter="gaps" aria-pressed="false">Gaps only</button>
+            </div>
+            <span class="oe-filter-count" data-compare-count aria-live="polite">Showing 46 rows</span>
+          </div>
+        </div>
+
+        <table class="oe-compare" aria-label="Gouge 0.1.0 compared with ZBrush, Sculptris and Blender Sculpt">
+          <colgroup>
+            <col class="c-cap"><col class="c-zb"><col class="c-sc"><col class="c-bl"><col class="c-gg"><col class="c-why">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Capability</th>
+              <th scope="col" class="oe-c">ZBrush</th>
+              <th scope="col" class="oe-c">Sculptris</th>
+              <th scope="col" class="oe-c">Blender Sculpt</th>
+              <th scope="col" class="oe-c">Gouge v0.1.0</th>
+              <th scope="col">Why / proof</th>
+            </tr>
+          </thead>
+
+          <tbody class="oe-group">
+            <tr><th colspan="6"><span>01</span>Licence and access</th></tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Free to use at no cost</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-no" role="img" aria-label="ZBrush: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-yes" role="img" aria-label="Sculptris: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge is free under the MIT licence. Blender is free and open source. Sculptris was released as a free tool by Pixologic and is discontinued. ZBrush is a proprietary, commercially licensed product.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Open source</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-no" role="img" aria-label="ZBrush: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-no" role="img" aria-label="Sculptris: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge is MIT licensed with the full source at <code>github.com/opencodepers/gouge</code>. Blender is GPL. ZBrush and Sculptris are closed source.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Linux native build</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-no" role="img" aria-label="ZBrush: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-no" role="img" aria-label="Sculptris: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge ships <code>gouge-v0.1.0-linux-x86_64.tar.gz</code>, built and checked on the build VM. Blender runs natively on Linux. ZBrush and Sculptris are Windows and macOS products.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Windows x86_64 build</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-yes" role="img" aria-label="ZBrush: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-yes" role="img" aria-label="Sculptris: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge: <code>gouge-v0.1.0-windows-x86_64.zip</code>, 7,991,492 bytes, built by the Release workflow on a GitHub runner. Not run on the build VM.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">macOS arm64 build</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-yes" role="img" aria-label="ZBrush: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-yes" role="img" aria-label="Sculptris: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge: <code>gouge-v0.1.0-macos-arm64.tar.gz</code>, 6,492,912 bytes, built by the Release workflow on a GitHub runner. Not run on the build VM.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">No account and no network at runtime</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-na" role="img" aria-label="Blender Sculpt: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge has no network access at runtime and no accounts. The MCP server is local stdio only. Competitor licence and sign-in flows are not compared here.</td>
+            </tr>
+          </tbody>
+
+          <tbody class="oe-group">
+            <tr><th colspan="6"><span>02</span>Sculpt engine</th></tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Sparse voxel/SDF storage</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-na" role="img" aria-label="Blender Sculpt: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge stores 8 x 8 x 8 cell blocks with 9 x 9 x 9 samples, active only near the surface: 159,968 active blocks and 458.5 MiB for a sphere at 1,200 voxels per unit. How the other tools store a sculpt is not compared here.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">13M+ triangle document measured</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-na" role="img" aria-label="Blender Sculpt: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge: 13,570,716 triangles at 1,200 voxels per unit, 907.7 MiB peak RSS, 9.27 s extraction on the build VM. No competitor triangle counts or timings are given: no competitor benchmark was run.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Dynamic remesh</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-yes" role="img" aria-label="ZBrush: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-yes" role="img" aria-label="Sculptris: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge resamples the field to a new resolution from 8 to 8,192 voxels per unit and keeps the shape; the step is undoable. ZBrush has DynaMesh; Sculptris uses dynamic tessellation; Blender has voxel remesh and dynamic topology.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">X mirror symmetry</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-yes" role="img" aria-label="ZBrush: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-yes" role="img" aria-label="Sculptris: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge: X mirror, skipped on the X = 0 plane. Y, Z and radial symmetry are planned for v0.2.0.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Undo and redo</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-yes" role="img" aria-label="ZBrush: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-yes" role="img" aria-label="Sculptris: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge: block snapshots, one step per stroke, up to 64 steps or 1 GiB. History is in memory only and is not saved in <code>.gouge</code> files.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Mask brush</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-yes" role="img" aria-label="ZBrush: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge: mask and unmask paint protection from 0 to 1 per cell; other brushes scale their effect by <code>1 - mask</code>. There is no mask overlay, invert or grow/shrink control yet (planned v0.5.0).</td>
+            </tr>
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Multires subdivision levels <span class="oe-gap-label">No</span></td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-yes" role="img" aria-label="ZBrush: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-no" role="img" aria-label="Sculptris: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-no" role="img" aria-label="Gouge v0.1.0: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof"><b>Not in Gouge v0.1.0.</b> Planned for v0.3.0. ZBrush has subdivision levels and Blender has the Multires modifier. Sculptris had no multires.</td>
+            </tr>
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Subtools <span class="oe-gap-label">No</span></td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-yes" role="img" aria-label="ZBrush: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-no" role="img" aria-label="Sculptris: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-no" role="img" aria-label="Blender Sculpt: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-no" role="img" aria-label="Gouge v0.1.0: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof"><b>Not in Gouge v0.1.0.</b> Planned for v0.4.0. ZBrush has subtools. Blender uses separate objects rather than a subtool panel. Sculptris had a single mesh.</td>
+            </tr>
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Polypaint / per-vertex colour <span class="oe-gap-label">No</span></td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-yes" role="img" aria-label="ZBrush: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-no" role="img" aria-label="Sculptris: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-no" role="img" aria-label="Gouge v0.1.0: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof"><b>Not in Gouge v0.1.0.</b> Planned for v0.5.0; the mesh struct has an optional colour slot. ZBrush has Polypaint; Blender has vertex paint and colour attributes.</td>
+            </tr>
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Retopology <span class="oe-gap-label">No</span></td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-yes" role="img" aria-label="ZBrush: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-no" role="img" aria-label="Sculptris: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-na" role="img" aria-label="Blender Sculpt: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-no" role="img" aria-label="Gouge v0.1.0: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof"><b>Not in Gouge v0.1.0.</b> ZRemesher-like retopology is planned for v0.4.0. ZBrush has ZRemesher. Blender retopology tools are not compared here.</td>
+            </tr>
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Insert mesh <span class="oe-gap-label">No</span></td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-yes" role="img" aria-label="ZBrush: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-no" role="img" aria-label="Sculptris: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-na" role="img" aria-label="Blender Sculpt: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-no" role="img" aria-label="Gouge v0.1.0: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof"><b>Not in Gouge v0.1.0.</b> Planned for v0.5.0: drop a saved mesh or starter shape into the document, mirror it and remesh the join. Blender object placement is not compared here.</td>
+            </tr>
+          </tbody>
+
+          <tbody class="oe-group">
+            <tr><th colspan="6"><span>03</span>Brushes and strokes</th></tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Draw brush</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-yes" role="img" aria-label="ZBrush: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-yes" role="img" aria-label="Sculptris: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge: smooth union with a sphere, with radius, strength, falloff and spacing.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Inflate, smooth, flatten, pinch and grab brushes</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-yes" role="img" aria-label="ZBrush: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">All five are in Gouge v0.1.0. Negative strength carves with inflate, flatten, pinch and smooth, so there is no separate carve brush. Sculptris brush set is not compared here.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Falloff curves</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-na" role="img" aria-label="Blender Sculpt: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge: four curves - smooth, linear, dome, sharp. Competitor falloff sets are not compared here.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Dab spacing along a stroke</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-na" role="img" aria-label="Blender Sculpt: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge: spacing is a fraction of the radius with a minimum step of half a voxel, so dense points never stack on one cell. Not compared for the other tools.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">One stroke, one undo step</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-na" role="img" aria-label="Blender Sculpt: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">A stroke is a polyline of world points snapped to the surface. Each path in a stroke spec is one undo step. Not compared for the other tools.</td>
+            </tr>
+          </tbody>
+
+          <tbody class="oe-group">
+            <tr><th colspan="6"><span>04</span>Mesh and files</th></tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Dual-contouring surface extraction</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-na" role="img" aria-label="Blender Sculpt: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">One regularised QEF vertex per sign-changing cell, clamped to the cell; one quad per sign-changing grid edge split into two triangles; gradient normals; deterministic vertex ids. Competitor meshing methods are not compared here.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Export OBJ</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-yes" role="img" aria-label="ZBrush: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-yes" role="img" aria-label="Sculptris: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge: OBJ with optional vertex normals (<code>--no-normals</code> omits them). ZBrush, Sculptris and Blender export OBJ.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Export PLY</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge: binary little-endian PLY with positions, normals and vertex indices. Blender exports PLY. ZBrush and Sculptris PLY support is not compared here.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Export STL</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge: binary STL. Blender exports STL (with the STL add-on). ZBrush and Sculptris STL support is not compared here.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Import OBJ</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-yes" role="img" aria-label="ZBrush: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-yes" role="img" aria-label="Sculptris: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge reads an OBJ (triangles, quads, negative indices) and voxelizes it into a new <code>.gouge</code> document ready for sculpting. The other tools import OBJ as a mesh.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Deterministic byte-identical output</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-na" role="img" aria-label="Blender Sculpt: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Tested in Gouge: the same script on two fresh MCP servers gives the same triangle count and byte-identical OBJ; the same inputs give byte-identical <code>.gouge</code> files. Not compared for the other tools.</td>
+            </tr>
+          </tbody>
+
+          <tbody class="oe-group">
+            <tr><th colspan="6"><span>05</span>Render and viewport</th></tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Software Vulkan render on CPU (lavapipe)</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-na" role="img" aria-label="Blender Sculpt: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge <code>render</code> and <code>render_viewport</code> run on Mesa lavapipe: a 13.9M-triangle sphere at 1024 x 1024 took 2.07 s, and the showcase renders use the same path.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Four materials and a studio floor</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-na" role="img" aria-label="Blender Sculpt: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Clay, stone, terracotta and graphite; key, fill and rim light, contact shadow, faint floor grid, floor toggle, supersample 1 to 3.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Headless PNG render from the command line</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-no" role="img" aria-label="Sculptris: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge <code>render</code> writes a PNG with no display. Blender renders in background mode through its CLI and Python. Sculptris has no headless CLI. ZBrush is not compared here.</td>
+            </tr>
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Windowed desktop viewport <span class="oe-gap-label">Partial</span></td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-yes" role="img" aria-label="ZBrush: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-yes" role="img" aria-label="Sculptris: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-part" role="img" aria-label="Gouge v0.1.0: partial"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof"><b>Unverified for Gouge.</b> <code>gouge-editor</code> is a native windowed app with a wgpu viewport, but the build VM has no display server, so no window was opened. The UI is shown only through the headless <code>--screenshot</code> path. ZBrush, Sculptris and Blender are windowed desktop apps.</td>
+            </tr>
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Hardware GPU rendering measured <span class="oe-gap-label">Partial</span></td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-yes" role="img" aria-label="ZBrush: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-part" role="img" aria-label="Gouge v0.1.0: partial"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof"><b>Unmeasured for Gouge.</b> The wgpu renderer compiles and runs, but only llvmpipe was available on the build VM, so hardware GPU speed is unmeasured. No competitor GPU numbers are given.</td>
+            </tr>
+          </tbody>
+
+          <tbody class="oe-group">
+            <tr><th colspan="6"><span>06</span>Desktop editor</th></tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Brush inspector and remesh controls</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-yes" role="img" aria-label="ZBrush: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge editor: brush rail, inspector for radius, strength, spacing, falloff and Mirror X, remesh resolution slider, document stats. Shown in a real headless capture; windowed interaction is unverified.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Material previews and floor toggle</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-na" role="img" aria-label="Blender Sculpt: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Four material swatches with a live viewport preview and a studio floor and grid toggle.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Dark Meridian UI with Lucide icons only</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-na" role="img" aria-label="Blender Sculpt: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Meridian dark studio tokens, bundled Inter and JetBrains Mono, Lucide icons parsed at build time. No emoji or typed glyphs.</td>
+            </tr>
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Native file dialogs <span class="oe-gap-label">No</span></td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-yes" role="img" aria-label="ZBrush: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-yes" role="img" aria-label="Sculptris: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-no" role="img" aria-label="Gouge v0.1.0: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof"><b>Not in Gouge v0.1.0.</b> Dialogs take a typed path. Native file dialogs are planned for v0.2.0.</td>
+            </tr>
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Drag-and-drop file open <span class="oe-gap-label">No</span></td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-no" role="img" aria-label="Gouge v0.1.0: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof"><b>Not in Gouge v0.1.0.</b> Editor drag-and-drop is requested but not yet written in <code>docs/ROADMAP.md</code>. Blender accepts drag-and-drop.</td>
+            </tr>
+          </tbody>
+
+          <tbody class="oe-group">
+            <tr><th colspan="6"><span>07</span>Automation</th></tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Headless CLI</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-no" role="img" aria-label="Sculptris: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-yes" role="img" aria-label="Blender Sculpt: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge: <code>new</code>, <code>open</code>, <code>info</code>, <code>brush</code>, <code>remesh</code>, <code>import</code>, <code>export</code>, <code>render</code>, <code>batch</code>, <code>mcp</code>. Blender has a background CLI; Sculptris has none; ZBrush is not compared here.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Batch script in one process</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-no" role="img" aria-label="Sculptris: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-na" role="img" aria-label="Blender Sculpt: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge: <code>gouge batch</code> runs steps in order in one process, so undo works across steps. Blender batch scripting is not compared here.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Built-in MCP server</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-no" role="img" aria-label="Sculptris: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-na" role="img" aria-label="Blender Sculpt: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge: <code>gouge mcp</code>, 14 tools over JSON-RPC 2.0 on local stdio, protocol <code>2025-03-26</code>. No MCP server is compared for the other tools.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">JSON output on report commands</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-na" role="img" aria-label="Blender Sculpt: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">Gouge: <code>info</code>, <code>brush</code>, <code>remesh</code>, <code>import</code>, <code>export</code> and <code>render</code> accept <code>--json</code>.</td>
+            </tr>
+            <tr class="oe-row" data-gap="false">
+              <td class="oe-cap" data-label="Capability">Local stdio only, no network ports</td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-na" role="img" aria-label="Blender Sculpt: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-yes" role="img" aria-label="Gouge v0.1.0: yes"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof">The MCP server does not open network ports or authenticate. Run it only from a client you trust.</td>
+            </tr>
+          </tbody>
+
+          <tbody class="oe-group">
+            <tr><th colspan="6"><span>08</span>Planned work</th></tr>
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Background mesh extraction and multithreaded edits <span class="oe-gap-label">No</span></td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-na" role="img" aria-label="Blender Sculpt: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-no" role="img" aria-label="Gouge v0.1.0: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof"><b>Not in Gouge v0.1.0.</b> Planned for v0.2.0 "Speed and feel". In v0.1.0 a 13M-triangle stroke takes about 13 s on the build VM and the editor re-extracts the whole mesh per stroke update.</td>
+            </tr>
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">AI prompt, sketch or image to base sculpt <span class="oe-gap-label">No</span></td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-na" role="img" aria-label="Blender Sculpt: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-no" role="img" aria-label="Gouge v0.1.0: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof"><b>Not in Gouge v0.1.0.</b> Planned for v0.6.0 with an offline path first.</td>
+            </tr>
+            <tr class="oe-row" data-gap="true">
+              <td class="oe-cap" data-label="Capability">Alphas and stamps <span class="oe-gap-label">No</span></td>
+              <td class="oe-c" data-label="ZBrush"><span class="oe-mark oe-na" role="img" aria-label="ZBrush: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Sculptris"><span class="oe-mark oe-na" role="img" aria-label="Sculptris: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Blender Sculpt"><span class="oe-mark oe-na" role="img" aria-label="Blender Sculpt: not compared"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span></td>
+              <td class="oe-c" data-label="Gouge v0.1.0"><span class="oe-mark oe-no" role="img" aria-label="Gouge v0.1.0: no"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg></span></td>
+              <td class="oe-why" data-label="Why / proof"><b>Not in Gouge v0.1.0.</b> Listed for v1.0.0.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="oe2-compare-note" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.6;color:var(--faint)">
+          <p><b>How to read the other columns.</b> ZBrush, Sculptris and Blender Sculpt were not installed, run or benchmarked for this page. Their marks reflect public facts as of 18 December 2026: licence, platforms, and marquee features each tool is known for. Grey rows were not assessed for that tool. No competitor timings, triangle counts, prices or performance claims are given. The Gouge column is checked against the repository at tag <code>v0.1.0</code>, the release assets downloaded and hashed for this site, and the measured runs in <code>docs/PERFORMANCE.md</code>. No speed comparison is claimed or implied.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="oe-band" id="timings" aria-labelledby="timings-title">
+    <div class="wrap">
+      <div class="oe-head-split rv">
+        <div>
+          <span class="label">02 - Measured timings</span>
+          <h2 id="timings-title">The numbers, with the machine.</h2>
+        </div>
+        <div class="oe-head-copy">
+          <p>Only numbers measured for Gouge are shown. They come from <code>docs/PERFORMANCE.md</code> at v0.1.0 and were not compared with ZBrush, Sculptris or Blender. <b>Machine (every number on this page was measured on the build VM):</b> Freebuff cloud VM, 2 vCPU (x86_64, shared), 3.9 GiB RAM, 7.8 GiB workspace, Linux 7.0.0-38-generic x86_64, rustc 1.100.1, cargo 1.100.1, release profile (opt-level 3, thin LTO, <code>codegen-units = 16</code>, debug info off), no display server, no GPU. Vulkan device: <code>llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, Cpu)</code> through Mesa lavapipe. Timings are single-run wall-clock or in-process measurements on an otherwise idle VM. No FPS is derived, no hardware GPU value is claimed, and no speedup is claimed.</p>
+        </div>
+      </div>
+      <div class="mu-points">
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span>
+          <span class="label">10M+ triangle document</span>
+          <h3>13,570,716 triangles</h3>
+          <p>Sphere at 1,200 voxels per unit: 6,785,360 vertices, 159,968 active blocks, 458.5 MiB volume, 469,039,324-byte file. <code>info</code>: load 814.9 ms, extraction 9,268.2 ms, peak RSS 907.7 MiB, wall 10.2 s.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-brush"></use></svg></span>
+          <span class="label">Stroke on that volume</span>
+          <h3>13,314.3 ms for 11 dabs</h3>
+          <p>Draw stroke: 76,699 blocks changed, 13,939,780 triangles after, extraction 9,298.4 ms, saved file 496,931,845 bytes, wall 24.1 s. Batch-speed, not live brush speed.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-image"></use></svg></span>
+          <span class="label">Headless render, 1024 x 1024</span>
+          <h3>2,069.8 ms</h3>
+          <p>13,939,780 triangles, supersample 1, clay, llvmpipe. Extraction 8,928.8 ms, peak RSS 1,657.8 MiB, wall 11.8 s, PNG 391,966 bytes.</p>
+        </div>
+      </div>
+      <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Gouge v0.1.0 measured timings. Scrolls sideways on small screens." style="margin-top:16px">
+        <table class="tbl oe-perf" aria-label="Gouge v0.1.0 measured timings">
+          <thead><tr><th scope="col">Workload</th><th scope="col">What was measured</th><th scope="col" class="hl">Result</th><th scope="col">Machine and note</th></tr></thead>
+          <tbody>
+            <tr><td class="res"><code>gouge new</code> sphere, res 1200</td><td>Wall time</td><td class="num hl">3.9 s</td><td>Build VM - build 3,287.7 ms - 469,039,324-byte file</td></tr>
+            <tr><td class="res"><code>gouge info --json</code></td><td>Extraction / peak RSS</td><td class="num hl">9.27 s / 907.7 MiB</td><td>Build VM - 13,570,716 triangles - wall 10.2 s</td></tr>
+            <tr><td class="res"><code>gouge brush</code> draw stroke</td><td>Field edits and snapshots</td><td class="num hl">13,314.3 ms</td><td>Build VM - 76,699 blocks changed - wall 24.1 s with load, save and extract</td></tr>
+            <tr><td class="res"><code>gouge render</code> 1024 x 1024</td><td>Render time</td><td class="num hl">2,069.8 ms</td><td>Build VM - llvmpipe - supersample 1 - clay - wall 11.8 s</td></tr>
+            <tr><td class="res"><code>gouge batch</code> stone-head.json</td><td>Whole batch</td><td class="num hl">8.2 s</td><td>Build VM - 757,472 triangles - OBJ 891.5 ms, PLY 494.2 ms, renders 896.8 / 843.8 ms</td></tr>
+            <tr><td class="res"><code>gouge batch</code> quickstart.json</td><td>Whole batch</td><td class="num hl">1.1 s</td><td>Build VM - 158,036 triangles after remesh</td></tr>
+            <tr><td class="res"><code>gouge-editor --screenshot</code> --demo stone</td><td>Whole run</td><td class="num hl">about 1.5 s</td><td>Build VM - llvmpipe - 237,580 triangles - headless, no window</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap" style="margin-top:10px">Commands, method and limits: <a href="https://github.com/opencodepers/gouge/blob/v0.1.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md</a>. Also on the <a href="./index.html#performance">overview performance section</a>.</p>
+    </div>
+  </section>
+
+  <section class="oe-band" id="not-yet" aria-labelledby="gaps-title">
+    <div class="wrap">
+      <div class="oe-head-split rv">
+        <div>
+          <span class="label">03 - What Gouge does not have yet</span>
+          <h2 id="gaps-title">Named, not hidden.</h2>
+        </div>
+        <div class="oe-head-copy">
+          <p>These rows are marked no or partial above. None of them is in the v0.1.0 download, and none is hidden behind a dead button in the editor.</p>
+        </div>
+      </div>
+      <div class="mu-points">
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
+          <span class="label">No multires, subtools or polypaint</span>
+          <h3>Planned for v0.3.0 to v0.5.0</h3>
+          <p>Multires subdivision levels and remesh polish are v0.3.0. Retopology, polygroups and subtools are v0.4.0. Polypaint, mask overlay controls and insert mesh are v0.5.0. AI prompt, sketch or image to base sculpt is v0.6.0.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-hand"></use></svg></span>
+          <span class="label">Windowed interaction unverified</span>
+          <h3>No display server on the build VM</h3>
+          <p><code>gouge-editor</code> builds, links and renders its real UI through the headless <code>--screenshot</code> path. No window was opened, so live mouse sculpting, shortcuts, dialog clicks and resizing were not tested. Treat windowed interaction as unverified until you run it on your desktop.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-refresh-cw"></use></svg></span>
+          <span class="label">No retopology or decimation yet</span>
+          <h3>Planned for v0.3.0 and v0.4.0</h3>
+          <p>The mesh is whatever dual contouring produces at the current resolution. There is no quad remesher, no decimation pass and no quad-dominant output in v0.1.0.</p>
+        </div>
+      </div>
+      <div class="mu-note" style="margin-top:14px"><b>Also not in v0.1.0:</b> native file dialogs and drag-and-drop (typed paths only), native file picker, Y/Z and radial symmetry, GPU compute brushes, alphas and stamps, mask overlay, light theme. Live sculpting is single-threaded and a 13M-triangle stroke takes about 13 s on the build VM; background extraction and multithreaded edits are the first v0.2.0 items. Full list: <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.1.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</div>
+      <div class="btn-row" style="margin-top:18px">
+        <a class="btn btn-gouge" href="./index.html#download">Download v0.1.0</a>
+        <a class="btn btn-secondary" href="./features.html">Take the feature tour <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-right"></use></svg></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>cudic (@opencodepers) - England - Meridian design system</span>
+    <div class="f-links">
+      <a href="./index.html">Overview</a>
+      <a href="./features.html">Features</a>
+      <a href="./docs.html">Docs</a>
+      <a href="./compare.html">Compare</a>
+      <a href="../index.html">Portfolio</a>
+      <a href="https://github.com/opencodepers/gouge" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://discord.com/users/1553117800543821969" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://www.reddit.com/user/STRIUDER/" target="_blank" rel="noopener noreferrer">Reddit</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-host" id="toasts" aria-live="polite"></div>
+<div class="oe-lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image" hidden>
+  <div class="oe-lightbox-inner">
+    <div class="oe-lightbox-bar"><b id="lb-title"></b><button class="oe-lightbox-close" id="lb-close" type="button">Close [Esc]</button></div>
+    <div class="oe-lightbox-body"><img id="lb-img" alt=""></div>
+  </div>
+</div>
+
+<script src="./assets/site.js" defer></script>
+<script src="./assets/gouge.js" defer></script>
+</body>
+</html>
