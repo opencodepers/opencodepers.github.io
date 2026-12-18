@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start guide - Gouge</title>
-<meta name="description" content="Gouge v0.3.0 start guide: download and verify the archives, open the desktop editor, sculpt with multires levels and remesh polish in the CLI, import and export OBJ, PLY and STL with decimation and quad output, render PNG, run batch scripts, use the 20-tool MCP server, build from source and read every repository doc.">
+<meta name="description" content="Gouge v0.4.0 start guide: download and verify the archives, open the desktop editor with the new Retopology, Polygroup and mask and Subtool sections, sculpt with multires, polygroups, masks and subtools in the CLI, run retopology, import and export OBJ, PLY and STL with decimation and quad output, render PNG with wireframe or retopo, run batch scripts, use the 39-tool MCP server, build from source and read every repository doc.">
 <link rel="canonical" href="https://opencodepers.github.io/gouge/docs.html">
 <meta property="og:title" content="Start guide - Gouge">
-<meta property="og:description" content="Gouge v0.3.0 start guide: download and verify the archives, open the desktop editor, sculpt with multires levels and remesh polish in the CLI, import and export OBJ, PLY and STL with decimation and quad output, render PNG, run batch scripts, use the 20-tool MCP server, build from source and read every repository doc.">
+<meta property="og:description" content="Gouge v0.4.0 start guide: download and verify the archives, open the desktop editor with the new Retopology, Polygroup and mask and Subtool sections, sculpt with multires, polygroups, masks and subtools in the CLI, run retopology, import and export OBJ, PLY and STL with decimation and quad output, render PNG with wireframe or retopo, run batch scripts, use the 39-tool MCP server, build from source and read every repository doc.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opencodepers.github.io/gouge/docs.html">
 <meta property="og:image" content="https://opencodepers.github.io/gouge/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Real headless capture of the Gouge v0.3.0 editor after the stone demo.">
+<meta property="og:image:alt" content="Real headless capture of the Gouge v0.4.0 editor after the stone demo.">
 <meta property="og:site_name" content="Gouge">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Start guide - Gouge">
-<meta name="twitter:description" content="Gouge v0.3.0 docs: download, editor, CLI with multires and remesh polish, files and renders, batch, 20-tool MCP server, source build and repository docs.">
+<meta name="twitter:description" content="Gouge v0.4.0 docs: download, editor with retopology, polygroups, masks and subtools, CLI with 33 commands, files and renders, batch, 39-tool MCP server, source build and repository docs.">
 <meta name="twitter:image" content="https://opencodepers.github.io/gouge/assets/img/og-image.jpg">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
@@ -138,19 +138,19 @@
       <div class="hero-kicker">
         <a class="label" href="./index.html">Gouge</a>
         <span class="label">/ Docs</span>
-        <span class="status-tag"><span class="sq" style="background:var(--accent-amber)"></span>Gouge v0.3.0 - 18 Dec 2026</span>
+        <span class="status-tag"><span class="sq" style="background:var(--accent-amber)"></span>Gouge v0.4.0 - 18 Dec 2026</span>
       </div>
-      <h1 id="page-title">Start from the <i>multires release.</i></h1>
-      <p class="oe-page-lede">Download a v0.3.0 archive, verify it, then sculpt: open the desktop editor, or drive the same engine from the CLI, batch scripts or the MCP server. Create a head or sphere, subdivide it into multires levels, apply strokes at a level, remesh in voxels per unit or millimetres with optional seam smoothing, grid snap, detail projection and small-hole fill, export OBJ, PLY or STL (with decimation and partial quad-dominant OBJ/PLY output), import an OBJ to voxelize, and render a PNG on the shared wgpu viewport renderer. The <code>.gouge</code> format is version 2; version 1 files still open as one-level documents. The build VM has no display server and no GPU, so live windowed interaction, native dialogs and drag-and-drop from a real desktop, hardware GPU speed and the macOS and Windows binaries are marked unverified. The feature list is v0.3.0 only.</p>
+      <h1 id="page-title">Start from the <i>topology release.</i></h1>
+      <p class="oe-page-lede">Download a v0.4.0 archive, verify it, then sculpt: open the desktop editor, or drive the same engine from the CLI, batch scripts or the MCP server. Create a head or sphere, subdivide it into multires levels, apply strokes, paint polygroups and mask by group, add subtools, split or merge them, build a quad-dominant retopology mesh of the active level, export OBJ, PLY or STL (the active subtool or <code>--all</code> visible subtools, with decimation and partial quad-dominant output), import an OBJ, and render a PNG (with <code>--wireframe</code> or <code>--retopo N</code>). The <code>.gouge</code> format is version 3; version 1 and 2 files still open. Retopology is <b>partial</b>: quad-dominant only, 59% to 61% quads on the stone head and 81% on a sphere, with no edge loops. The build VM has no display server and no GPU, so live windowed interaction, native dialogs and drag-and-drop from a real desktop, hardware GPU speed and the macOS and Windows binaries are marked unverified. The feature list is v0.4.0 only.</p>
       <div class="oe-facts">
-        <div class="oe-fact"><span class="label">Version</span><b>v0.3.0</b></div>
+        <div class="oe-fact"><span class="label">Version</span><b>v0.4.0</b></div>
         <div class="oe-fact"><span class="label">Licence</span><b>MIT</b></div>
         <div class="oe-fact"><span class="label">Builds</span><b>Linux x86_64 - Windows x86_64 - macOS arm64 - Source</b></div>
         <div class="oe-fact"><span class="label">Graphics</span><b>Vulkan via wgpu 24 (llvmpipe tested)</b></div>
       </div>
       <figure class="mu-doc-figure">
-        <img src="./assets/showcase/editor.webp" width="1440" height="900" alt="Real headless capture of the Gouge v0.3.0 editor after the stone demo: the stone head in the viewport, brush rail on the left, inspector on the right with the Multires section, remesh checkboxes and Export controls." decoding="async">
-        <div class="mu-shot-bar"><b>Real app capture - Gouge editor, --demo stone</b><span>1440 x 900 - gouge-editor --screenshot - software Vulkan (llvmpipe) - v0.3.0</span></div>
+        <img src="./assets/showcase/editor.webp" width="1440" height="900" alt="Real headless capture of the Gouge v0.4.0 editor after the stone demo: the stone head in the viewport, brush rail on the left, inspector on the right with brush settings, Multires and the start of Remesh. The new Retopology, Polygroup and mask and Subtool sections sit below the fold at 900 px." decoding="async">
+        <div class="mu-shot-bar"><b>Real app capture - Gouge editor, --demo stone</b><span>1440 x 900 - gouge-editor --screenshot - software Vulkan (llvmpipe) - v0.4.0 - new sections below the fold</span></div>
       </figure>
     </div>
   </section>
@@ -160,18 +160,18 @@
       <div class="rail">
         <span class="label">On this page</span>
         <h2 id="start-title">Quick start.</h2>
-        <p>Eight short steps for the v0.3.0 download, the desktop editor, the CLI with multires and remesh polish, files and renders, batch scripts, the MCP server, a source build and every repository doc in one place.</p>
+        <p>Eight short steps for the v0.4.0 download, the desktop editor, the CLI with retopology, polygroups, masks and subtools, files and renders, batch scripts, the 39-tool MCP server, a source build and every repository doc in one place.</p>
         <nav class="oe-docs-index" aria-label="On this page">
           <a href="#download">Download the build <span>01</span></a>
           <a href="#editor">Open the desktop editor <span>02</span></a>
-          <a href="#sculpt">Create, subdivide and sculpt with the CLI <span>03</span></a>
+          <a href="#sculpt">Create, subdivide, sculpt and retopologise with the CLI <span>03</span></a>
           <a href="#files">Import, export and render <span>04</span></a>
           <a href="#batch">Run a batch script <span>05</span></a>
-          <a href="#mcp">MCP server (20 tools) <span>06</span></a>
+          <a href="#mcp">MCP server (39 tools) <span>06</span></a>
           <a href="#source">Build from source <span>07</span></a>
           <a href="#repo-docs">Repository docs <span>08</span></a>
         </nav>
-        <div class="oe-rail-meta">Full reference<br><a href="https://github.com/opencodepers/gouge/blob/v0.3.0/README.md" target="_blank" rel="noopener noreferrer">README.md at v0.3.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a><br><a href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a><br><a href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+        <div class="oe-rail-meta">Full reference<br><a href="https://github.com/opencodepers/gouge/blob/v0.4.0/README.md" target="_blank" rel="noopener noreferrer">README.md at v0.4.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a><br><a href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a><br><a href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
       </div>
 
       <div class="body">
@@ -181,25 +181,25 @@
           <section class="oe-step" id="download" aria-labelledby="step-1-title">
             <div class="oe-step-head"><span class="oe-step-n">01</span><h2 id="step-1-title">Download the build</h2></div>
             <div class="oe-step-body">
-              <p>Download the archive for Linux x86_64, Windows x86_64 or macOS arm64 from the v0.3.0 release, or take the source archive. Each archive has a <code>.sha256</code> file and the release attaches <code>gouge-v0.3.0-SHA256SUMS.txt</code> (388 bytes) for all four - nine release assets in total. Every asset was downloaded and checked with <code>sha256sum -c</code>. Unpack the archive, then run <code>./gouge --help</code> or <code>./gouge-editor</code>.</p>
+              <p>Download the archive for Linux x86_64, Windows x86_64 or macOS arm64 from the v0.4.0 release, or take the source archive. Each archive has a <code>.sha256</code> file and the release attaches <code>gouge-v0.4.0-SHA256SUMS.txt</code> (388 bytes) for all four - nine release assets in total. Every asset was downloaded and checked with <code>sha256sum -c</code>. Unpack the archive, then run <code>./gouge --help</code> or <code>./gouge-editor</code>.</p>
               <div class="btn-row">
-                <a class="btn btn-gouge btn-sm" href="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">Linux x86_64 archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-windows-x86_64.zip" target="_blank" rel="noopener noreferrer">Windows x86_64 zip <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-macos-arm64.tar.gz" target="_blank" rel="noopener noreferrer">macOS arm64 archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-source.tar.gz" target="_blank" rel="noopener noreferrer">Source archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">gouge-v0.3.0-SHA256SUMS.txt <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-gouge btn-sm" href="https://github.com/opencodepers/gouge/releases/download/v0.4.0/gouge-v0.4.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">Linux x86_64 archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/gouge/releases/download/v0.4.0/gouge-v0.4.0-windows-x86_64.zip" target="_blank" rel="noopener noreferrer">Windows x86_64 zip <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/gouge/releases/download/v0.4.0/gouge-v0.4.0-macos-arm64.tar.gz" target="_blank" rel="noopener noreferrer">macOS arm64 archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/gouge/releases/download/v0.4.0/gouge-v0.4.0-source.tar.gz" target="_blank" rel="noopener noreferrer">Source archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/gouge/releases/download/v0.4.0/gouge-v0.4.0-SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">gouge-v0.4.0-SHA256SUMS.txt <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
               </div>
               <dl class="defs oe-defs">
                 <dt>Linux</dt>
-                <dd><code>gouge-v0.3.0-linux-x86_64.tar.gz</code> (9,805,787 bytes - 9.81 MB). Holds <code>gouge</code>, <code>gouge-editor</code>, README, LICENSE and examples. Needs Vulkan and the X11 or Wayland client libraries used by the editor. For headless rendering without a GPU, Mesa lavapipe works (<code>mesa-vulkan-drivers</code>). This archive was built from tag v0.3.0 and checked on the build VM: <code>gouge --version</code> and <code>gouge-editor --version</code> print <code>0.3.0</code>.</dd>
+                <dd><code>gouge-v0.4.0-linux-x86_64.tar.gz</code> (10,035,403 bytes - 10.04 MB). Holds <code>gouge</code>, <code>gouge-editor</code>, README, LICENSE and examples. Needs Vulkan and the X11 or Wayland client libraries used by the editor. For headless rendering without a GPU, Mesa lavapipe works (<code>mesa-vulkan-drivers</code>). This archive was built from tag v0.4.0 and checked on the build VM: <code>gouge --version</code> and <code>gouge-editor --version</code> print <code>0.4.0</code>, and the new commands were run from this binary (<code>retopo</code>, <code>group-paint</code>, <code>groups</code>, <code>mask-group/grow/invert/clear</code>, <code>subtool-split</code>, <code>subtool-add</code>, <code>subtools</code>, <code>subtool-select</code>, <code>export --all --decimate --quads</code>, <code>render --retopo --wireframe</code>, <code>info</code> and <code>batch examples/batch/topology.json</code>).</dd>
                 <dt>Windows</dt>
-                <dd><code>gouge-v0.3.0-windows-x86_64.zip</code> (8,300,088 bytes - 8.30 MB). Holds <code>gouge.exe</code>, <code>gouge-editor.exe</code>, README, LICENSE and examples. Built by the Release workflow on a GitHub runner; not run on real Windows hardware here or on the build VM.</dd>
+                <dd><code>gouge-v0.4.0-windows-x86_64.zip</code> (8,578,824 bytes - 8.58 MB). Holds <code>gouge.exe</code>, <code>gouge-editor.exe</code>, README, LICENSE and examples. Built by the Release workflow on a GitHub runner; not run on real Windows hardware here or on the build VM.</dd>
                 <dt>macOS</dt>
-                <dd><code>gouge-v0.3.0-macos-arm64.tar.gz</code> (6,766,478 bytes - 6.77 MB). Holds <code>gouge</code>, <code>gouge-editor</code>, README, LICENSE and examples. Built by the Release workflow on a GitHub runner; not run on real macOS hardware here or on the build VM.</dd>
+                <dd><code>gouge-v0.4.0-macos-arm64.tar.gz</code> (6,975,112 bytes - 6.98 MB). Holds <code>gouge</code>, <code>gouge-editor</code>, README, LICENSE and examples. Built by the Release workflow on a GitHub runner; not run on real macOS hardware here or on the build VM.</dd>
                 <dt>Source</dt>
-                <dd><code>gouge-v0.3.0-source.tar.gz</code> (5,988,249 bytes - 5.99 MB). The source tree at tag <code>v0.3.0</code> (commit <code>5266b5b</code>).</dd>
+                <dd><code>gouge-v0.4.0-source.tar.gz</code> (7,189,073 bytes - 7.19 MB). The source tree at tag <code>v0.4.0</code> (commit <code>24810e9</code>).</dd>
                 <dt>Checksums</dt>
-                <dd>Linux x86_64 SHA-256 <code>ee19601824f35c3184a5dc81ca5fc05b25b78f5be4462d3736efe09a7a453c2a</code>; Windows x86_64 <code>42b8e1982e5f4ba4a66bce79b0dedef27c1c0923a864583fd792142444699ca6</code>; macOS arm64 <code>487c9e5a2f9fcc2dfdcf5ce43dfd03da070cbe1262a2b8964e12f8bc2c69dfa3</code>; source <code>a6216979501df0790b1648f76686bb68452a332de9b19d7462366204722c48d7</code>. The per-archive <code>.sha256</code> files are 99, 98, 98 and 93 bytes; <code>gouge-v0.3.0-SHA256SUMS.txt</code> is 388 bytes (SHA-256 <code>9e0076969987149dcdd383dc7c7512be70e5a8943e3880a38d739341b4debc7b</code>).</dd>
+                <dd>Linux x86_64 SHA-256 <code>ee0bd31f9008093656f6cf9fda5fcb554a579411c57d0bebeda5bd313fa325dd</code>; Windows x86_64 <code>ebbe76a4f9664a4c05280a21aa0b56b127d211e7b53b5e15c966e348698327bd</code>; macOS arm64 <code>184c998a02570d243e7cda9e40c3ab3ec60c8ca87692b404bd72af0bd55b6e14</code>; source <code>e281ab888debdc9dcbdeb3c79ecd9af32d521833a1ca53d3440bcbed92e96a7f</code>. The per-archive <code>.sha256</code> files are 99, 98, 98 and 93 bytes; <code>gouge-v0.4.0-SHA256SUMS.txt</code> is 388 bytes (SHA-256 <code>a34f083722c5b8962d9c3971c5449d6d483a8d64134f941278a6aa09f6cda5f6</code>).</dd>
               </dl>
               <div class="oe2-docs-verify" id="verify">
                 <div class="oe2-verify">
@@ -210,30 +210,30 @@
               <div class="oe-code">
                 <div class="oe-code-bar">
                   <span class="label">Linux archive</span>
-                  <button type="button" data-copy="sha256sum gouge-v0.3.0-linux-x86_64.tar.gz">Copy</button>
+                  <button type="button" data-copy="sha256sum gouge-v0.4.0-linux-x86_64.tar.gz">Copy</button>
                 </div>
-                <pre><code>sha256sum gouge-v0.3.0-linux-x86_64.tar.gz</code></pre>
+                <pre><code>sha256sum gouge-v0.4.0-linux-x86_64.tar.gz</code></pre>
               </div>
               <div class="oe-code">
                 <div class="oe-code-bar">
                   <span class="label">Windows archive</span>
-                  <button type="button" data-copy="Get-FileHash gouge-v0.3.0-windows-x86_64.zip -Algorithm SHA256">Copy</button>
+                  <button type="button" data-copy="Get-FileHash gouge-v0.4.0-windows-x86_64.zip -Algorithm SHA256">Copy</button>
                 </div>
-                <pre><code>Get-FileHash gouge-v0.3.0-windows-x86_64.zip -Algorithm SHA256</code></pre>
+                <pre><code>Get-FileHash gouge-v0.4.0-windows-x86_64.zip -Algorithm SHA256</code></pre>
               </div>
               <div class="oe-code">
                 <div class="oe-code-bar">
                   <span class="label">macOS archive</span>
-                  <button type="button" data-copy="shasum -a 256 gouge-v0.3.0-macos-arm64.tar.gz">Copy</button>
+                  <button type="button" data-copy="shasum -a 256 gouge-v0.4.0-macos-arm64.tar.gz">Copy</button>
                 </div>
-                <pre><code>shasum -a 256 gouge-v0.3.0-macos-arm64.tar.gz</code></pre>
+                <pre><code>shasum -a 256 gouge-v0.4.0-macos-arm64.tar.gz</code></pre>
               </div>
               <div class="oe-code">
                 <div class="oe-code-bar">
                   <span class="label">All four at once</span>
-                  <button type="button" data-copy="sha256sum -c gouge-v0.3.0-SHA256SUMS.txt">Copy</button>
+                  <button type="button" data-copy="sha256sum -c gouge-v0.4.0-SHA256SUMS.txt">Copy</button>
                 </div>
-                <pre><code>sha256sum -c gouge-v0.3.0-SHA256SUMS.txt</code></pre>
+                <pre><code>sha256sum -c gouge-v0.4.0-SHA256SUMS.txt</code></pre>
               </div>
                   </div>
 
@@ -242,10 +242,10 @@
                     <h3>Drop the archive here.</h3>
                     <p>This page reads the file with the Web Crypto API. It does not upload the file. Pick the archive, then drop it or choose it.</p>
                     <div class="oe2-hash-target" aria-label="Choose the published archive">
-                      <button type="button" data-hash-platform data-hash="ee19601824f35c3184a5dc81ca5fc05b25b78f5be4462d3736efe09a7a453c2a" data-name="gouge-v0.3.0-linux-x86_64.tar.gz" data-size="9805787" data-url="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-linux-x86_64.tar.gz.sha256">Linux archive</button>
-                      <button type="button" data-hash-platform data-hash="42b8e1982e5f4ba4a66bce79b0dedef27c1c0923a864583fd792142444699ca6" data-name="gouge-v0.3.0-windows-x86_64.zip" data-size="8300088" data-url="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-windows-x86_64.zip.sha256">Windows archive</button>
-                      <button type="button" data-hash-platform data-hash="487c9e5a2f9fcc2dfdcf5ce43dfd03da070cbe1262a2b8964e12f8bc2c69dfa3" data-name="gouge-v0.3.0-macos-arm64.tar.gz" data-size="6766478" data-url="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-macos-arm64.tar.gz.sha256">macOS archive</button>
-                      <button type="button" data-hash-platform data-hash="a6216979501df0790b1648f76686bb68452a332de9b19d7462366204722c48d7" data-name="gouge-v0.3.0-source.tar.gz" data-size="5988249" data-url="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-source.tar.gz.sha256">Source archive</button>
+                      <button type="button" data-hash-platform data-hash="ee0bd31f9008093656f6cf9fda5fcb554a579411c57d0bebeda5bd313fa325dd" data-name="gouge-v0.4.0-linux-x86_64.tar.gz" data-size="10035403" data-url="https://github.com/opencodepers/gouge/releases/download/v0.4.0/gouge-v0.4.0-linux-x86_64.tar.gz.sha256">Linux archive</button>
+                      <button type="button" data-hash-platform data-hash="ebbe76a4f9664a4c05280a21aa0b56b127d211e7b53b5e15c966e348698327bd" data-name="gouge-v0.4.0-windows-x86_64.zip" data-size="8578824" data-url="https://github.com/opencodepers/gouge/releases/download/v0.4.0/gouge-v0.4.0-windows-x86_64.zip.sha256">Windows archive</button>
+                      <button type="button" data-hash-platform data-hash="184c998a02570d243e7cda9e40c3ab3ec60c8ca87692b404bd72af0bd55b6e14" data-name="gouge-v0.4.0-macos-arm64.tar.gz" data-size="6975112" data-url="https://github.com/opencodepers/gouge/releases/download/v0.4.0/gouge-v0.4.0-macos-arm64.tar.gz.sha256">macOS archive</button>
+                      <button type="button" data-hash-platform data-hash="e281ab888debdc9dcbdeb3c79ecd9af32d521833a1ca53d3440bcbed92e96a7f" data-name="gouge-v0.4.0-source.tar.gz" data-size="7189073" data-url="https://github.com/opencodepers/gouge/releases/download/v0.4.0/gouge-v0.4.0-source.tar.gz.sha256">Source archive</button>
                     </div>
                     <div class="oe2-drop" data-hash-drop>
                       <b>Drop the archive, or click to choose</b>
@@ -253,7 +253,7 @@
                       <input type="file" data-hash-file aria-label="Choose the downloaded archive">
                     </div>
                     <div class="oe2-hash-result" data-hash-result aria-live="polite">Choose the archive, then drop it here.</div>
-                    <p class="oe2-source" style="margin-top:8px">Expected: <code data-hash-expected>ee196018...</code> - <span data-hash-name>Linux archive</span> - <span data-hash-size>9.81 MB</span> - <a data-hash-link href="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+                    <p class="oe2-source" style="margin-top:8px">Expected: <code data-hash-expected>ee0bd31f...</code> - <span data-hash-name>Linux archive</span> - <span data-hash-size>10.04 MB</span> - <a data-hash-link href="https://github.com/opencodepers/gouge/releases/download/v0.4.0/gouge-v0.4.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
                   </div>
                 </div>
               </div>
@@ -264,18 +264,18 @@
           <section class="oe-step" id="editor" aria-labelledby="step-2-title">
             <div class="oe-step-head"><span class="oe-step-n">02</span><h2 id="step-2-title">Open the desktop editor</h2></div>
             <div class="oe-step-body">
-              <p>Unpack the archive and run <code>./gouge-editor</code> (on Windows, <code>gouge-editor.exe</code>). With no arguments it opens an empty editor: pick <b>New</b> or <b>Open</b>. <code>--demo stone</code> loads the built-in showcase: a <code>head</code> at 144 voxels per unit plus the 11 stroke paths in <code>examples/strokes/stone.json</code>, the stone material and the showcase camera. <code>--open FILE</code> opens a <code>.gouge</code> document (format version 1 or 2). Open, Save, Import OBJ and Export OBJ/PLY use native file dialogs through <code>rfd</code> 0.15 (on Linux the XDG desktop portal); only the New sculpt dialog stays in-app. Drop a <code>.gouge</code> document or an <code>.obj</code> mesh on the window to open or import it.</p>
-              <p>The top bar holds the mark, wordmark, document name, New, Open, Save, Import, Export, PLY, undo and redo. The left rail holds the eight brushes, each with a tooltip. The right inspector holds the brush name and hint, radius, strength, spacing, falloff (Smooth, Linear, Dome, Sharp), Mirror X; the <b>Multires</b> section (active level readout <code>level / highest · v/unit</code>, Subdivide, Up, Down, Delete higher); the remesh panel with a <b>Unit</b> toggle (mm or v/unit), resolution, <b>Smooth seams</b> 0 to 3 passes, the new <b>Snap to voxel grid</b>, <b>Project detail</b> and <b>Fill small holes</b> checkboxes, the Remesh button and the last-remesh summary; the new <b>Export</b> section with a <b>Decimate</b> slider (5% to 100%, off at 100%) and a <b>Quad-dominant</b> toggle for OBJ and PLY; four material swatches with a live viewport preview, a studio floor and grid toggle, and document stats. The document panel shows the level, voxel size in mm, undo memory and last extraction time; the status bar shows one sentence for the last action and <code>RES - TRIS - memory - UNDO - adapter</code> on the right. Invalid level steps report in the status bar.</p>
-              <p>Mesh extraction runs on a worker thread while the viewport keeps drawing the previous mesh; a spinner chip in the viewport and <b>Extracting mesh</b> in the status bar show when it is busy. Left-drag strokes only compute the dabs that are new, and a brush cursor shows on the surface. In the viewport, left drag sculpts, right drag orbits, Shift + right drag or middle drag pans, and the wheel zooms. Shortcuts: Ctrl/Cmd+Z undo, Ctrl/Cmd+Shift+Z or Ctrl/Cmd+Y redo, Ctrl/Cmd+S save (save-as when no path is set), Ctrl/Cmd+O open, Ctrl/Cmd+N new, Escape closes dialogs.</p>
+              <p>Unpack the archive and run <code>./gouge-editor</code> (on Windows, <code>gouge-editor.exe</code>). With no arguments it opens an empty editor: pick <b>New</b> or <b>Open</b>. <code>--demo stone</code> loads the built-in showcase: a <code>head</code> at 144 voxels per unit plus the 11 stroke paths in <code>examples/strokes/stone.json</code>, the stone material and the showcase camera. <code>--open FILE</code> opens a <code>.gouge</code> document (format version 1, 2 or 3). Open, Save, Import OBJ and Export OBJ/PLY use native file dialogs through <code>rfd</code> 0.15 (on Linux the XDG desktop portal); only the New sculpt dialog stays in-app. Drop a <code>.gouge</code> document or an <code>.obj</code> mesh on the window to open or import it.</p>
+              <p>The top bar holds the mark, wordmark, document name, New, Open, Save, Import, Export, PLY, undo and redo. The left rail holds the eight brushes, each with a tooltip. The right inspector holds the brush settings, Mirror X, the <b>Multires</b> section (active level, Subdivide, Up, Down, Delete higher), the remesh panel (Unit mm or v/unit, resolution, Smooth seams 0 to 3 passes, Snap to voxel grid, Project detail, Fill small holes, Remesh button and last-remesh summary), then the new v0.4.0 sections: <b>Subtools</b> (list with a visibility checkbox, select, Merge into active, Remove, Add sphere, Duplicate, Split group, Rename), <b>Polygroup &amp; mask</b> (group id 1..255, paint radius, Paint at cursor, Fill surface, Clear groups, Mask group with an Inverse toggle, Grow, Shrink, Invert, Clear, mask block count) and <b>Retopology</b> (target quads, curvature, Guide tool, guide count and Clear guides, Run retopo, result stats, Export OBJ). Then Material, Export (Decimate slider 5% to 100%, Quad-dominant toggle) and Document. <b>The new sections sit below the fold at 900 px in the existing scroll area</b> and need scrolling. The Meridian look is unchanged.</p>
+              <p>In the viewport, left drag sculpts, right drag orbits, Shift + right drag or middle drag pans, and the wheel zooms. In <b>Guide</b> mode, dragging on the viewport records a guide polyline for retopology (density steer only, no edge loops). The editor viewport shows the <b>active subtool only</b> and has <b>no polygroup colour overlay and no mask overlay</b>. Mesh extraction runs on a worker thread while the viewport keeps drawing the previous mesh; a spinner chip and <b>Extracting mesh</b> show when it is busy. Shortcuts: Ctrl/Cmd+Z undo, Ctrl/Cmd+Shift+Z or Ctrl/Cmd+Y redo, Ctrl/Cmd+S save, Ctrl/Cmd+O open, Ctrl/Cmd+N new, Escape closes dialogs.</p>
               <div class="oe-code">
                 <div class="oe-code-bar">
                   <span class="label">Open the editor</span>
-                  <button type="button" data-copy="./gouge-editor&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x23; empty editor: pick New or Open
+                  <button type="button" data-copy="./gouge-editor              # empty editor: pick New or Open
 ./gouge-editor --demo stone   # head base with the showcase strokes
 ./gouge-editor --open sculpt.gouge
 ./gouge-editor --demo stone --smoke-test  # windowed CI check: closes after 8 s">Copy</button>
                 </div>
-                <pre><code>./gouge-editor&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x20;&#x23; empty editor: pick New or Open
+                <pre><code>./gouge-editor              # empty editor: pick New or Open
 ./gouge-editor --demo stone   # head base with the showcase strokes
 ./gouge-editor --open sculpt.gouge
 ./gouge-editor --demo stone --smoke-test  # windowed CI check: closes after 8 s</code></pre>
@@ -289,102 +289,86 @@
                 <pre><code>./gouge-editor --screenshot editor.png --demo stone --width 1440 --height 900
 ./gouge-editor --screenshot card.png --social-card --width 1280 --height 640</code></pre>
               </div>
-              <div class="oe-callout"><span><b>What is verified and what is not:</b> the build VM has no display server, no XDG desktop portal and no GPU. The windowed smoke test under Xvfb runs in CI: it starts <code>gouge-editor --demo stone --smoke-test</code>, checks that the "Gouge" window maps and waits for a clean exit. Headless egui input tests drive the real UI code with pointer, keyboard and drop events, including the new Multires, remesh and export controls. The editor image above is the real UI drawn through <code>--screenshot</code> on llvmpipe. <b>Live windowed interaction, native dialogs and drag-and-drop from a real desktop are unverified on the build VM;</b> try them on your desktop.</span></div>
+              <div class="oe-callout"><span><b>What is verified and what is not:</b> the build VM has no display server, no XDG desktop portal and no GPU. The windowed smoke test under Xvfb runs in CI run <code>50243903236</code>: it starts <code>gouge-editor --demo stone --smoke-test</code>, checks that the "Gouge" window maps and waits for a clean exit. Headless egui input tests drive the real UI code with pointer, keyboard and drop events, including guide drag and the new Retopology, Polygroup &amp; mask and Subtool controls. The editor image above is the real UI drawn through <code>--screenshot</code> on llvmpipe; it is byte-identical to the v0.3.0 frame because the new sections sit below the fold at 900 px. <b>Live windowed interaction, native dialogs and drag-and-drop from a real desktop are unverified on the build VM;</b> try them on your desktop.</span></div>
             </div>
           </section>
 
           <!-- 03 -->
           <section class="oe-step" id="sculpt" aria-labelledby="step-3-title">
-            <div class="oe-step-head"><span class="oe-step-n">03</span><h2 id="step-3-title">Create, subdivide and sculpt with the CLI</h2></div>
+            <div class="oe-step-head"><span class="oe-step-n">03</span><h2 id="step-3-title">Create, subdivide, sculpt and retopologise with the CLI</h2></div>
             <div class="oe-step-body">
-              <p><code>gouge new</code> builds a starter shape and saves a <code>.gouge</code> file. Starter shapes are <code>sphere</code>, <code>cube</code>, <code>head</code> and <code>blob</code>; resolution is in voxels per world unit (one unit is 100 mm); without <code>--force</code> an existing file is an error. <code>gouge brush</code> applies one stroke from inline points <code>"x,y,z;x,y,z"</code> or from a JSON stroke spec, then saves. <code>gouge subdivide</code> adds a higher multires level at twice the top resolution (base plus up to 5 higher levels, max 8,192 voxels per unit); <code>gouge levels</code>, <code>set-level</code> and <code>delete-higher</code> manage the stack. Detail sculpted at a high level stays there; a lower-level edit propagates its change to every higher level; <code>set-level</code> is not an undo step. <code>gouge remesh</code> resamples the active level to a new resolution (8 to 8,192 voxels per unit) or to a target voxel size in millimetres (<code>--voxel-size-mm</code>), with <code>--smooth 0..4</code> optional 0.5-weighted Laplacian smoothing passes, and keeps the shape. New in v0.3.0: <code>--snap-grid</code>, <code>--project</code> and <code>--fill-holes</code> with <code>--hole-limit</code> (default 64 blocks). Adaptive density is not built.</p>
+              <p><code>gouge new</code> builds a starter shape and saves a <code>.gouge</code> file (shapes <code>sphere</code>, <code>cube</code>, <code>head</code>, <code>blob</code>; resolution in voxels per world unit; one unit is 100 mm). <code>gouge brush</code> applies one stroke from inline points or a JSON stroke spec, then saves. <code>subdivide</code>, <code>levels</code>, <code>set-level</code> and <code>delete-higher</code> manage the multires stack (base plus up to 5 higher levels, max 8,192 voxels per unit). <code>gouge remesh</code> resamples the active level to a new resolution or millimetres with optional smoothing and the polish flags <code>--snap-grid</code>, <code>--project</code> and <code>--fill-holes</code>; it removes higher levels and groups/masks on the remeshed level. The CLI has 33 commands in v0.4.0: 14 from v0.3.0 plus 19 new ones for retopology, polygroups, masks and subtools. The release-note summary says "15 new CLI commands plus <code>export --all</code>", but the CHANGELOG Added list and the CLI source both name 19 new commands.</p>
               <div class="oe-code">
                 <div class="oe-code-bar">
                   <span class="label">Create a head base, carve the showcase strokes, render it</span>
                   <button type="button" data-copy="gouge new head.gouge --shape head --res 224
 gouge brush head.gouge --stroke examples/strokes/stone.json
+gouge remesh head.gouge --res 256
 gouge render head.gouge --out head.png --width 1200 --height 1200 \
   --material stone --yaw 0.42">Copy</button>
                 </div>
                 <pre><code>gouge new head.gouge --shape head --res 224
 gouge brush head.gouge --stroke examples/strokes/stone.json
+gouge remesh head.gouge --res 256
 gouge render head.gouge --out head.png --width 1200 --height 1200 \
   --material stone --yaw 0.42</code></pre>
               </div>
               <div class="oe-code">
                 <div class="oe-code-bar">
-                  <span class="label">Multires: head 64 -> 128 -> 256, stone strokes at level 2</span>
-                  <button type="button" data-copy="gouge new multires.gouge --shape head --res 64
-gouge subdivide multires.gouge
-gouge subdivide multires.gouge
-gouge levels multires.gouge
-gouge brush multires.gouge --stroke examples/strokes/stone.json
-gouge set-level multires.gouge --level 0
-gouge brush multires.gouge --brush inflate --points \"0.0,-0.35,0.35;0.1,-0.3,0.38\" \
-  --radius 0.22 --strength 0.6
-gouge set-level multires.gouge --level 2
-gouge delete-higher multires.gouge">Copy</button>
+                  <span class="label">Retopology: quad-dominant target mesh (partial: no edge loops)</span>
+                  <button type="button" data-copy="gouge retopo head.gouge --target-quads 2000 --out retopo.obj --json
+gouge retopo head.gouge --target-quads 2000 --curvature 0.5 \
+  --guides "0.0,0.4,0.3;0.0,0.1,0.45;0.0,-0.3,0.35" --out retopo.obj
+gouge render head.gouge --out retopo-head.png --retopo 2500 --wireframe">Copy</button>
                 </div>
-                <pre><code>gouge new multires.gouge --shape head --res 64
-gouge subdivide multires.gouge
-gouge subdivide multires.gouge
-gouge levels multires.gouge
-gouge brush multires.gouge --stroke examples/strokes/stone.json
-gouge set-level multires.gouge --level 0
-gouge brush multires.gouge --brush inflate --points \"0.0,-0.35,0.35;0.1,-0.3,0.38\" \
-  --radius 0.22 --strength 0.6
-gouge set-level multires.gouge --level 2
-gouge delete-higher multires.gouge</code></pre>
+                <pre><code>gouge retopo head.gouge --target-quads 2000 --out retopo.obj --json
+gouge retopo head.gouge --target-quads 2000 --curvature 0.5 \
+  --guides "0.0,0.4,0.3;0.0,0.1,0.45;0.0,-0.3,0.35" --out retopo.obj
+gouge render head.gouge --out retopo-head.png --retopo 2500 --wireframe</code></pre>
               </div>
               <div class="oe-code">
                 <div class="oe-code-bar">
-                  <span class="label">One inline stroke, X symmetry, remesh polish, numbers as JSON</span>
-                  <button type="button" data-copy="gouge brush sculpt.gouge --brush inflate --points \"0.30,0.10,0.25;0.36,0.10,0.28\" \
-  --radius 0.1 --strength -0.8 --falloff smooth --symmetry-x
-gouge remesh sculpt.gouge --voxel-size-mm 0.4 --smooth 1 --json
-gouge remesh sculpt.gouge --voxel-size-mm 0.4 --smooth 1 --snap-grid --project --fill-holes
-gouge remesh sculpt.gouge --res 256 --fill-holes --hole-limit 64 --json
-gouge --threads 1 info sculpt.gouge --json">Copy</button>
+                  <span class="label">Polygroups and masks on the active level, saved per level</span>
+                  <button type="button" data-copy="gouge group-paint head.gouge --points "0.2,0.1,0.4;0.25,0.0,0.4" --radius 0.18 --group 2
+gouge group-fill head.gouge --seed "0.0,0.0,0.5" --group 1
+gouge groups head.gouge --json
+gouge mask-group head.gouge --group 2 --invert
+gouge mask-grow head.gouge --steps 1
+gouge mask-shrink head.gouge --steps 1
+gouge mask-invert head.gouge
+gouge mask-clear head.gouge
+gouge group-clear head.gouge">Copy</button>
                 </div>
-                <pre><code>gouge brush sculpt.gouge --brush inflate --points \"0.30,0.10,0.25;0.36,0.10,0.28\" \
-  --radius 0.1 --strength -0.8 --falloff smooth --symmetry-x
-gouge remesh sculpt.gouge --voxel-size-mm 0.4 --smooth 1 --json
-gouge remesh sculpt.gouge --voxel-size-mm 0.4 --smooth 1 --snap-grid --project --fill-holes
-gouge remesh sculpt.gouge --res 256 --fill-holes --hole-limit 64 --json
-gouge --threads 1 info sculpt.gouge --json</code></pre>
+                <pre><code>gouge group-paint head.gouge --points "0.2,0.1,0.4;0.25,0.0,0.4" --radius 0.18 --group 2
+gouge group-fill head.gouge --seed "0.0,0.0,0.5" --group 1
+gouge groups head.gouge --json
+gouge mask-group head.gouge --group 2 --invert
+gouge mask-grow head.gouge --steps 1
+gouge mask-shrink head.gouge --steps 1
+gouge mask-invert head.gouge
+gouge mask-clear head.gouge
+gouge group-clear head.gouge</code></pre>
               </div>
-              <p>Brushes: <code>draw</code>, <code>inflate</code>, <code>smooth</code>, <code>flatten</code>, <code>pinch</code>, <code>grab</code>, <code>mask</code> and <code>unmask</code>. Strength runs from -1 to 1; negative strength carves with inflate, flatten, pinch and smooth. Falloff is <code>smooth</code>, <code>linear</code>, <code>dome</code> or <code>sharp</code>. Spacing is a fraction of the radius, with a minimum step of half a voxel. <code>grab</code> uses the first and last points. <code>--res</code> and <code>--voxel-size-mm</code> are mutually exclusive on the command line and must agree within half a voxel if both are sent through a batch script or MCP.</p>
-              <p>Field edits, remesh resampling, seam smoothing, multires propagation and extraction run on several threads: <code>--threads N</code> or <code>GOUGE_THREADS=N</code>, default all cores capped at 16. The result never depends on the thread count: the same input gives byte-identical output with 1 or 8 threads. <code>info --json</code> reports <code>threads</code>, <code>voxel_size_mm</code>, <code>mm_per_unit</code>, <code>active_level</code>, <code>level_count</code>, <code>history_bytes</code>, <code>history_budget_bytes</code>, <code>undo_depth</code> and <code>redo_depth</code>.</p>
               <div class="oe-code">
                 <div class="oe-code-bar">
-                  <span class="label">Stroke spec JSON (examples/strokes/stone.json uses this shape)</span>
-                  <button type="button" data-copy="{
-  "brush": "draw",
-  "radius": 0.1,
-  "strength": 0.5,
-  "falloff": "smooth",
-  "spacing": 0.25,
-  "symmetry_x": true,
-  "strokes": [
-    {"points": [[0.30, 0.10, 0.25], [0.36, 0.10, 0.28]]},
-    {"brush": "inflate", "radius": 0.09, "strength": -0.8, "points": [[0.17, 0.05, 0.43]]}
-  ]
-}">Copy</button>
+                  <span class="label">Subtools: add, select, merge, split, export all visible</span>
+                  <button type="button" data-copy="gouge subtool-add sculpt.gouge --shape sphere --res 128 --offset "0.3,0,0" --name ball
+gouge subtools sculpt.gouge --json
+gouge subtool-select sculpt.gouge --index 0
+gouge subtool-merge sculpt.gouge --index 1      # union on the active level
+gouge subtool-split sculpt.gouge --group 2      # slow: 84.3 s at res 192
+gouge export sculpt.gouge all.obj --all --decimate 0.25 --quads
+gouge render sculpt.gouge --out both.png">Copy</button>
                 </div>
-                <pre><code>{
-  "brush": "draw",
-  "radius": 0.1,
-  "strength": 0.5,
-  "falloff": "smooth",
-  "spacing": 0.25,
-  "symmetry_x": true,
-  "strokes": [
-    {"points": [[0.30, 0.10, 0.25], [0.36, 0.10, 0.28]]},
-    {"brush": "inflate", "radius": 0.09, "strength": -0.8, "points": [[0.17, 0.05, 0.43]]}
-  ]
-}</code></pre>
+                <pre><code>gouge subtool-add sculpt.gouge --shape sphere --res 128 --offset "0.3,0,0" --name ball
+gouge subtools sculpt.gouge --json
+gouge subtool-select sculpt.gouge --index 0
+gouge subtool-merge sculpt.gouge --index 1      # union on the active level
+gouge subtool-split sculpt.gouge --group 2      # slow: 84.3 s at res 192
+gouge export sculpt.gouge all.obj --all --decimate 0.25 --quads
+gouge render sculpt.gouge --out both.png</code></pre>
               </div>
-              <div class="mu-note"><b>Only the current state is saved:</b> a <code>.gouge</code> file stores the multires level stack (format version 2: per-level blocks, masks, solid ranges, resolution and origin, plus <code>active_level</code>), resolution, symmetry flag and name. Version 1 files (v0.1.0, v0.2.0) still open as one-level documents and save back as version 2. Undo history is in memory per process: one stroke stores only the first-touch blocks it changed plus its dabs, one remesh stores the levels before the remesh, and redo replays the dabs. Use <code>gouge batch</code> or the MCP server to undo across steps.</div>
+              <div class="mu-note"><b>Only the current state is saved:</b> a <code>.gouge</code> file (format version 3) stores the subtool list and, per subtool, its level stack: resolution, origin, solid ranges, field samples, mask bytes and group bytes per level, plus <code>active_level</code>, <code>active_subtool</code>, name, visibility, material and symmetry flag. Version 1 and 2 files open and save as version 3; version 4+ is rejected. Files grow because masks and groups are always written: the 256 v/unit stone head is 20,473,301 bytes. A remesh drops groups and masks on the remeshed level; undo in the same process restores them. Undo history is in memory per process; use <code>gouge batch</code> or the MCP server to undo across steps.</div>
             </div>
           </section>
 
@@ -392,31 +376,32 @@ gouge --threads 1 info sculpt.gouge --json</code></pre>
           <section class="oe-step" id="files" aria-labelledby="step-4-title">
             <div class="oe-step-head"><span class="oe-step-n">04</span><h2 id="step-4-title">Import, export and render</h2></div>
             <div class="oe-step-body">
-              <p><code>gouge import</code> reads an OBJ file (triangles and quads, positive or negative indices), rasterizes the surface into a narrow-band signed distance field and saves a new <code>.gouge</code> document ready for sculpting. Input larger than about two units across needs a lower <code>--res</code> to stay in memory. <code>gouge export</code> extracts the mesh and writes OBJ (optional vertex normals), binary PLY or binary STL; the format follows the extension or <code>--format</code>. New in v0.3.0: <code>--decimate &lt;ratio&gt;</code> runs a deterministic QEM edge collapse for OBJ, PLY and STL (keeps open boundaries); <code>--quads</code> writes quad-dominant OBJ or PLY (partial: 89% of faces became quads undecimated, 73% at 0.25); STL with <code>--quads</code> is an error. <code>gouge render</code> extracts the mesh and renders a PNG with the shared wgpu renderer: four materials, studio floor, grid, contact shadow, supersample 1 to 3. The renderer did not change in v0.3.0.</p>
+              <p><code>gouge import</code> reads an OBJ file (triangles and convex polygons, positive or negative indices) and voxelizes it into a new <code>.gouge</code> document. <code>gouge export</code> extracts the mesh and writes OBJ (optional vertex normals), binary PLY or binary STL. <b>New in v0.4.0:</b> default export is the active subtool; <code>--all</code> merges every visible subtool and <code>--decimate</code> and <code>--quads</code> apply to that merged mesh. <code>--decimate &lt;ratio&gt;</code> is a deterministic QEM edge collapse for OBJ, PLY and STL; <code>--quads</code> writes mixed 3- and 4-sided faces for OBJ and PLY (partial: 89% undecimated, 73% at 0.25); STL with <code>--quads</code> is an error. <code>gouge render</code> extracts the mesh and renders a PNG with the shared wgpu renderer; it merges all visible subtools and shades them with one material. <b>New:</b> <code>--wireframe</code> overlays triangle edges; <code>--retopo N</code> renders a retopology mesh of the active level with target N. The renderer has no polygroup colour overlay.</p>
               <div class="oe-code">
                 <div class="oe-code-bar">
-                  <span class="label">Import, export with decimation and quads, render</span>
+                  <span class="label">Import, export with decimation and quads, render with wireframe</span>
                   <button type="button" data-copy="gouge import model.obj model.gouge --res 128
 gouge export model.gouge model.ply
 gouge export model.gouge model.obj --no-normals
 gouge export model.gouge light.obj --decimate 0.25
 gouge export model.gouge quads.ply --quads
-gouge export model.gouge light.ply --decimate 0.25 --quads
+gouge export model.gouge all.ply --all --decimate 0.25 --quads
 gouge render model.gouge --out model.png --width 1024 --height 1024 \
-  --material clay --supersample 2 --json">Copy</button>
+  --material clay --supersample 2 --json
+gouge render model.gouge --out retopo.png --retopo 2500 --wireframe">Copy</button>
                 </div>
                 <pre><code>gouge import model.obj model.gouge --res 128
 gouge export model.gouge model.ply
 gouge export model.gouge model.obj --no-normals
 gouge export model.gouge light.obj --decimate 0.25
 gouge export model.gouge quads.ply --quads
-gouge export model.gouge light.ply --decimate 0.25 --quads
+gouge export model.gouge all.ply --all --decimate 0.25 --quads
 gouge render model.gouge --out model.png --width 1024 --height 1024 \
-  --material clay --supersample 2 --json</code></pre>
+  --material clay --supersample 2 --json
+gouge render model.gouge --out retopo.png --retopo 2500 --wireframe</code></pre>
               </div>
-              <p>Reporting commands accept <code>--json</code>: <code>info</code> returns triangles, vertices, bounds, resolution, voxel size and millimetres, symmetry, <code>active_level</code>, <code>level_count</code>, undo and redo depth, volume stats, history bytes and budget, threads, timings and peak RSS; <code>remesh</code> returns <code>voxel_size_mm</code>, <code>smooth_passes</code>, <code>snapped_grid</code>, <code>projected</code>, <code>holes_filled</code>, <code>hole_blocks_filled</code>, <code>removed_higher_levels</code>, <code>threads</code>, <code>history_bytes</code>, triangles and timings; <code>export</code> returns format, triangles, vertices, <code>triangles_before</code>, <code>quads</code>, <code>decimate</code>, bytes, <code>write_ms</code> and timings; <code>render</code> returns width, height, supersample, material, adapter name, extraction time, render time and peak RSS. <code>adapter</code> names the Vulkan device that ran the render, for example <code>llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, Cpu)</code>.</p>
-              <p>Measured on the build VM (stone head at 224 v/unit, 574,696 triangles): plain OBJ 42.6 MB in 0.26 s; <code>--decimate 0.5</code> gives 287,348 triangles and 20.6 MB in 2.9 s; 0.25 gives 143,674 triangles and 10.0 MB in 4.9 s; 0.1 gives 57,470 triangles and 3.9 MB in 5.3 s. Decimate for delivery, not in an interactive loop.</p>
-              <div class="oe-callout"><span><b>No hardware GPU numbers:</b> every render timing on this site was measured on llvmpipe, the software Vulkan device in the build VM. Hardware GPU speed is unmeasured.</span></div>
+              <p>Reporting commands accept <code>--json</code>: <code>info</code> adds <code>active_subtool</code>, <code>subtools</code>, <code>groups</code> and <code>volume.group_blocks</code> in v0.4.0; <code>retopo</code> returns <code>target_quads</code>, <code>quads</code>, <code>triangles</code>, <code>faces</code>, <code>quad_percent</code>, <code>vertices</code>, <code>source_res</code>, <code>retopo_res</code>, <code>extracted_triangles</code>, <code>mean_surface_distance</code>, <code>max_surface_distance</code>, <code>boundary_edges</code>, <code>guides</code>, <code>curvature</code>, <code>ms</code>, <code>output</code> and <code>load_ms</code>; <code>export</code> returns format, triangles, vertices, <code>triangles_before</code>, <code>quads</code>, <code>decimate</code>, <code>all_subtools</code>, bytes, <code>write_ms</code> and timings; <code>render</code> returns width, height, supersample, material, adapter name, extraction time, render time and peak RSS.</p>
+              <div class="oe-callout"><span><b>No hardware GPU numbers:</b> every render timing on this site was measured on llvmpipe, the software Vulkan device in the build VM. Hardware GPU speed is unmeasured. The v0.4.0 VM reported AMD Ryzen 7 3800X, 4 vCPUs, 7.9 GiB RAM; earlier releases were measured on a VM reporting 2 vCPU and 3.9 GiB RAM.</span></div>
             </div>
           </section>
 
@@ -424,58 +409,56 @@ gouge render model.gouge --out model.png --width 1024 --height 1024 \
           <section class="oe-step" id="batch" aria-labelledby="step-5-title">
             <div class="oe-step-head"><span class="oe-step-n">05</span><h2 id="step-5-title">Run a batch script</h2></div>
             <div class="oe-step-body">
-              <p><code>gouge batch SCRIPT</code> runs steps in order inside one process, so undo history spans steps. Relative paths resolve from the script's folder (or the current folder for stdin). Execution stops at the first failing step and names it. Two scripts ship in <code>examples/batch/</code>: <code>quickstart.json</code> (sphere 96, three strokes, remesh 128, OBJ, PLY, PNG 640 x 640; 0.96 s in v0.3.0, 158,036 triangles after remesh) and <code>stone-head.json</code> (the showcase: head 224, 11 stroke paths, info, remesh 256, save, OBJ, PLY, two 1200 x 1200 renders; 4.97 s in v0.3.0, 750,576 triangles).</p>
+              <p><code>gouge batch SCRIPT</code> runs steps in order inside one process, so undo history spans steps. Relative paths resolve from the script's folder (or the current folder for stdin). Execution stops at the first failing step and names it. Three scripts ship in <code>examples/batch/</code>: <code>quickstart.json</code> (sphere 96, three strokes, remesh 128, OBJ, PLY, PNG 640 x 640), <code>stone-head.json</code> (the showcase: head 224, 11 stroke paths, info, remesh 256, save, OBJ, PLY, two 1200 x 1200 renders) and the new <code>topology.json</code>, which the build VM ran from the v0.4.0 Linux binary.</p>
               <div class="oe-code">
                 <div class="oe-code-bar">
-                  <span class="label">Run the showcase pipeline</span>
-                  <button type="button" data-copy="gouge batch examples/batch/stone-head.json">Copy</button>
+                  <span class="label">Run the showcase pipeline and the new topology script</span>
+                  <button type="button" data-copy="gouge batch examples/batch/stone-head.json
+gouge batch examples/batch/topology.json">Copy</button>
                 </div>
-                <pre><code>gouge batch examples/batch/stone-head.json</code></pre>
+                <pre><code>gouge batch examples/batch/stone-head.json
+gouge batch examples/batch/topology.json</code></pre>
               </div>
               <div class="oe-code">
                 <div class="oe-code-bar">
-                  <span class="label">Batch step shape (from docs/CLI.md, with the v0.3.0 remesh and export options)</span>
+                  <span class="label">Batch step shape (from docs/CLI.md, with the v0.4.0 topology steps)</span>
                   <button type="button" data-copy="{
   "steps": [
-    {"cmd": "new", "shape": "head", "res": 224, "path": "out/head.gouge", "name": "Head"},
-    {"cmd": "stroke", "file": "../strokes/stone.json"},
-    {"cmd": "undo"},
-    {"cmd": "redo"},
-    {"cmd": "info"},
-    {"cmd": "history_budget", "bytes": 268435456},
-    {"cmd": "remesh", "voxel_size_mm": 0.4, "smooth": 1, "snap_grid": true, "project": true, "fill_holes": true},
-    {"cmd": "save"},
-    {"cmd": "export", "out": "out/head.obj"},
-    {"cmd": "export", "out": "out/head-light.obj", "decimate": 0.25, "quads": true},
-    {"cmd": "render", "out": "out/head.png", "width": 1200, "height": 1200, "material": "stone"}
+    {"cmd": "new", "shape": "sphere", "res": 192, "path": "out/s.gouge", "name": "S"},
+    {"cmd": "group_paint", "points": [[0.0,0.3,0.4]], "radius": 0.18, "group": 2},
+    {"cmd": "mask_group", "group": 2},
+    {"cmd": "mask_grow", "steps": 1},
+    {"cmd": "retopo", "target_quads": 1000, "out": "out/retopo.obj"},
+    {"cmd": "subtool_add", "shape": "cube", "res": 128, "offset": [0.4,0,0]},
+    {"cmd": "subtool_merge", "index": 0},
+    {"cmd": "export", "out": "out/all.obj", "all": true, "decimate": 0.25, "quads": true},
+    {"cmd": "render", "out": "out/head.png", "width": 1200, "wireframe": true}
   ]
 }">Copy</button>
                 </div>
                 <pre><code>{
   "steps": [
-    {"cmd": "new", "shape": "head", "res": 224, "path": "out/head.gouge", "name": "Head"},
-    {"cmd": "stroke", "file": "../strokes/stone.json"},
-    {"cmd": "undo"},
-    {"cmd": "redo"},
-    {"cmd": "info"},
-    {"cmd": "history_budget", "bytes": 268435456},
-    {"cmd": "remesh", "voxel_size_mm": 0.4, "smooth": 1, "snap_grid": true, "project": true, "fill_holes": true},
-    {"cmd": "save"},
-    {"cmd": "export", "out": "out/head.obj"},
-    {"cmd": "export", "out": "out/head-light.obj", "decimate": 0.25, "quads": true},
-    {"cmd": "render", "out": "out/head.png", "width": 1200, "height": 1200, "material": "stone"}
+    {"cmd": "new", "shape": "sphere", "res": 192, "path": "out/s.gouge", "name": "S"},
+    {"cmd": "group_paint", "points": [[0.0,0.3,0.4]], "radius": 0.18, "group": 2},
+    {"cmd": "mask_group", "group": 2},
+    {"cmd": "mask_grow", "steps": 1},
+    {"cmd": "retopo", "target_quads": 1000, "out": "out/retopo.obj"},
+    {"cmd": "subtool_add", "shape": "cube", "res": 128, "offset": [0.4,0,0]},
+    {"cmd": "subtool_merge", "index": 0},
+    {"cmd": "export", "out": "out/all.obj", "all": true, "decimate": 0.25, "quads": true},
+    {"cmd": "render", "out": "out/head.png", "width": 1200, "wireframe": true}
   ]
 }</code></pre>
               </div>
-              <p>Step types: <code>new</code>, <code>open</code>, <code>brush</code>, <code>stroke</code>, <code>remesh</code> (<code>res</code> or <code>voxel_size_mm</code>, <code>smooth</code>, <code>snap_grid</code>, <code>project</code>, <code>fill_holes</code>, <code>hole_limit_blocks</code>), <code>history_budget</code> (<code>bytes</code>, at least 65,536), <code>symmetry</code>, <code>undo</code>, <code>redo</code>, <code>save</code>, <code>import</code>, <code>export</code> (<code>decimate</code>, <code>quads</code>), <code>info</code>, <code>render</code>, <code>note</code>, <code>echo</code>. <code>brush</code> and <code>remesh</code> reports include history bytes; <code>undo</code> and <code>redo</code> report time and history size. Every step prints one line <code>[n] ...</code>. Batch scripts do not have <code>--json</code>. Measured timings for both scripts are in the <a class="oe-inline-link" href="./index.html#speed">Speed section</a>.</p>
+              <p>Step types: <code>new</code>, <code>open</code>, <code>brush</code>, <code>stroke</code>, <code>remesh</code>, <code>subdivide</code>, <code>set_level</code>, <code>delete_higher</code>, <code>levels</code>, <code>history_budget</code>, <code>symmetry</code>, <code>undo</code>, <code>redo</code>, <code>save</code>, <code>import</code>, <code>export</code> (<code>decimate</code>, <code>quads</code>, <b>new</b> <code>all</code>), <code>info</code>, <code>render</code> (<b>new</b> <code>wireframe</code>), <code>note</code>, <code>echo</code>, plus the new <code>retopo</code> (<code>target_quads</code>, <code>curvature</code>, <code>out</code>), <code>group_paint</code>, <code>group_fill</code>, <code>group_clear</code>, <code>mask_group</code>, <code>mask_grow</code>, <code>mask_shrink</code>, <code>mask_invert</code>, <code>mask_clear</code>, <code>subtool_add</code> (<code>offset</code>), <code>subtool_select</code>, <code>subtool_rename</code>, <code>subtool_visible</code>, <code>subtool_duplicate</code>, <code>subtool_remove</code>, <code>subtool_merge</code> and <code>subtool_split</code>. Every step prints one line <code>[n] ...</code>. Batch scripts do not have <code>--json</code>.</p>
             </div>
           </section>
 
           <!-- 06 -->
           <section class="oe-step" id="mcp" aria-labelledby="step-6-title">
-            <div class="oe-step-head"><span class="oe-step-n">06</span><h2 id="step-6-title">MCP server (20 tools)</h2></div>
+            <div class="oe-step-head"><span class="oe-step-n">06</span><h2 id="step-6-title">MCP server (39 tools)</h2></div>
             <div class="oe-step-body">
-              <p><code>gouge mcp</code> serves newline-delimited JSON-RPC 2.0 on stdin and stdout with 20 tools: <code>create_document</code>, <code>open_document</code>, <code>save_document</code>, <code>apply_stroke</code>, <code>apply_stroke_spec</code>, <code>remesh</code>, <code>subdivide</code>, <code>levels</code>, <code>set_level</code>, <code>delete_higher_levels</code>, <code>history</code>, <code>set_history_budget</code>, <code>set_symmetry</code>, <code>undo</code>, <code>redo</code>, <code>sculpt_info</code>, <code>import_obj</code>, <code>export_mesh</code>, <code>render_viewport</code> and <code>list_brushes</code>. Server name <code>gouge</code>, server version <code>0.3.0</code>, default protocol <code>2025-03-26</code> (also accepts <code>2024-11-05</code>). It keeps one active document per process and starts empty. It does not open network ports or authenticate. New in v0.3.0: <code>subdivide</code>, <code>levels</code>, <code>set_level</code> and <code>delete_higher_levels</code>; <code>remesh</code> takes <code>snap_grid</code>, <code>project</code>, <code>fill_holes</code> and <code>hole_limit_blocks</code> (default 64); <code>export_mesh</code> takes <code>decimate</code> and <code>quads</code> (STL with quads is rejected); <code>sculpt_info</code> adds <code>active_level</code> and <code>level_count</code>.</p>
+              <p><code>gouge mcp</code> serves newline-delimited JSON-RPC 2.0 on stdin and stdout with 39 tools: the 20 v0.3.0 tools (<code>create_document</code>, <code>open_document</code>, <code>save_document</code>, <code>apply_stroke</code>, <code>apply_stroke_spec</code>, <code>remesh</code>, <code>subdivide</code>, <code>levels</code>, <code>set_level</code>, <code>delete_higher_levels</code>, <code>history</code>, <code>set_history_budget</code>, <code>set_symmetry</code>, <code>undo</code>, <code>redo</code>, <code>sculpt_info</code>, <code>import_obj</code>, <code>export_mesh</code>, <code>render_viewport</code>, <code>list_brushes</code>) plus 19 new ones: <code>retopo</code>, <code>paint_polygroup</code>, <code>fill_polygroup</code>, <code>polygroups</code>, <code>clear_polygroups</code>, <code>mask_by_polygroup</code>, <code>grow_mask</code>, <code>shrink_mask</code>, <code>invert_mask</code>, <code>clear_mask</code>, <code>list_subtools</code>, <code>add_subtool</code>, <code>select_subtool</code>, <code>rename_subtool</code>, <code>set_subtool_visible</code>, <code>duplicate_subtool</code>, <code>remove_subtool</code>, <code>merge_subtool</code> and <code>split_subtool</code>. Server name <code>gouge</code>, server version <code>0.4.0</code>, default protocol <code>2025-03-26</code> (also accepts <code>2024-11-05</code>). It keeps one active document per process and starts empty. It does not open network ports or authenticate. New arguments: <code>export_mesh</code> takes <code>all</code> (merge all visible subtools); <code>sculpt_info</code> adds <code>active_subtool</code>, <code>subtools</code> and <code>groups</code>; <code>add_subtool</code> takes an optional <code>offset</code>; <code>retopo</code> takes <code>target_quads</code>, <code>guides</code>, <code>curvature</code> and <code>out</code>.</p>
               <div class="oe2-open-grid" style="margin-top:12px">
                 <div class="oe2-open-card">
                   <span class="label">Client config</span>
@@ -504,7 +487,7 @@ gouge render model.gouge --out model.png --width 1024 --height 1024 \
   | gouge mcp</code></pre>
                 </div>
               </div>
-              <p style="margin-top:10px">Tool failures (no document open, unknown brush, bad points, unknown tool) return <code>isError: true</code> with a short message in the text content. Protocol problems use JSON-RPC error codes <code>-32700</code> (not valid JSON), <code>-32600</code> (no method), <code>-32601</code> (unknown method) and <code>-32602</code> (missing tool name). Every tool schema and result field is in <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">docs/MCP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</p>
+              <p style="margin-top:10px">Tool failures (no document open, unknown brush, bad points, unknown tool) return <code>isError: true</code> with a short message in the text content. Protocol problems use JSON-RPC error codes <code>-32700</code> (not valid JSON), <code>-32600</code> (no method), <code>-32601</code> (unknown method) and <code>-32602</code> (missing tool name). Every tool schema and result field is in <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">docs/MCP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</p>
             </div>
           </section>
 
@@ -517,12 +500,12 @@ gouge render model.gouge --out model.png --width 1024 --height 1024 \
                 <div class="oe-code-bar">
                   <span class="label">Build the release binaries</span>
                   <button type="button" data-copy="cargo build --release --locked -p gouge-cli -p gouge-app
-./target/release/gouge --version        # gouge 0.3.0
-./target/release/gouge-editor --version # gouge-editor 0.3.0">Copy</button>
+./target/release/gouge --version        # gouge 0.4.0
+./target/release/gouge-editor --version # gouge-editor 0.4.0">Copy</button>
                 </div>
                 <pre><code>cargo build --release --locked -p gouge-cli -p gouge-app
-./target/release/gouge --version        # gouge 0.3.0
-./target/release/gouge-editor --version # gouge-editor 0.3.0</code></pre>
+./target/release/gouge --version        # gouge 0.4.0
+./target/release/gouge-editor --version # gouge-editor 0.4.0</code></pre>
               </div>
               <div class="oe-code">
                 <div class="oe-code-bar">
@@ -535,9 +518,9 @@ cargo test --workspace">Copy</button>
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace</code></pre>
               </div>
-              <p>The build VM recorded 66 passing tests, including the new v0.3.0 core tests (5: level round trip, detail across down/up with propagation, subdivide/delete/remesh truncation with undo/redo and limits, snap/fill/determinism, projection determinism and accuracy), mesh decimation and quad tests (5), a headless editor input test for the new controls, and new CLI and MCP tests; format and clippy are clean. On Linux without a GPU, install Mesa lavapipe (<code>mesa-vulkan-drivers</code>) and <code>libvulkan1</code> for headless rendering and screenshots. The full README with quick start, example commands and limitations is at <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/README.md" target="_blank" rel="noopener noreferrer">README.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</p>
-              <p>CI run <code>50236130095</code> on commit <code>5266b5b</code> has 6 jobs, all green: format and clippy, tests on Ubuntu, macOS 15 and Windows, a lavapipe headless render smoke job, and a windowed editor smoke job under Xvfb on Ubuntu. The macOS and Windows archives are built by CI runners and are not run on real hardware there or on the build VM.</p>
-              <div class="oe2-docs-note"><b>Licence and source facts.</b> Gouge is MIT licensed, copyright 2026 Cudic (opencodepers); the full text is in <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>. The workspace at tag v0.3.0 has six crates (<code>gouge-core</code>, <code>gouge-mesh</code>, <code>gouge-render</code>, <code>gouge-app</code>, <code>gouge-cli</code>, <code>gouge-mcp</code>). There is no network access at runtime. The MCP server is local stdio only. Bundled fonts are Inter and JetBrains Mono under the SIL Open Font License; icons are Lucide under the ISC License. The tag <code>v0.3.0</code> is commit <code>5266b5b</code> on main. The release attaches nine assets: four archives, four per-archive <code>.sha256</code> files and <code>gouge-v0.3.0-SHA256SUMS.txt</code>.</div>
+              <p>The build VM recorded 75 passing tests: 32 core (including 2 v0.4 polygroups and subtools in <code>v04.rs</code>), 17 mesh (including 4 retopology and split tests in <code>topology.rs</code>), 6 headless editor input tests (guide drag and the new controls), 11 CLI integration and 9 MCP protocol tests (the 39-tool list); format and clippy are clean. On Linux without a GPU, install Mesa lavapipe (<code>mesa-vulkan-drivers</code>) and <code>libvulkan1</code> for headless rendering and screenshots. The full README is at <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.4.0/README.md" target="_blank" rel="noopener noreferrer">README.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</p>
+              <p>CI run <code>50243903236</code> on commit <code>24810e9</code> has 6 jobs, all green: format and clippy, tests on Ubuntu, macOS 15 and Windows, a lavapipe headless render smoke job, and a windowed editor smoke job under Xvfb on Ubuntu. The macOS and Windows archives are built by CI runners and are not run on real hardware there or on the build VM.</p>
+              <div class="oe2-docs-note"><b>Licence and source facts.</b> Gouge is MIT licensed, copyright 2026 Cudic (opencodepers); the full text is in <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.4.0/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>. The workspace at tag v0.4.0 has six crates (<code>gouge-core</code>, <code>gouge-mesh</code>, <code>gouge-render</code>, <code>gouge-app</code>, <code>gouge-cli</code>, <code>gouge-mcp</code>). There is no network access at runtime. The MCP server is local stdio only. Bundled fonts are Inter and JetBrains Mono under the SIL Open Font License; icons are Lucide under the ISC License. The tag <code>v0.4.0</code> is commit <code>24810e9</code> on main. The release attaches nine assets: four archives, four per-archive <code>.sha256</code> files and <code>gouge-v0.4.0-SHA256SUMS.txt</code>.</div>
             </div>
           </section>
 
@@ -545,20 +528,20 @@ cargo test --workspace</code></pre>
           <div class="oe-subhead" id="repo-docs" style="margin-top:44px">
             <span class="label">08 - Reference</span>
             <h2 id="repo-docs-title">Repository docs</h2>
-            <p>Every feature, flag, format and measurement lives in the open repository at tag v0.3.0. The roadmap marks v0.1.0, v0.2.0 and v0.3.0 done and names v0.4.0 "Topology tools" as the next release. Decisions D-1 to D-32 record the design choices, including multires in D-28 and D-29, remesh polish in D-30, decimation in D-31 and the v0.3.0 showcase renders in D-32.</p>
+            <p>Every feature, flag, format and measurement lives in the open repository at tag v0.4.0. The roadmap marks v0.1.0 to v0.4.0 done and names v0.5.0 "Paint and masks" (polypaint, mask overlay, insert mesh, morph targets) as the next release. Decisions D-1 to D-39 record the design choices; D-33 to D-39 cover retopology, polygroups and masks, subtools, split by polygroup, format version 3, subtool export and render, and the v0.4.0 showcase renders.</p>
             <div class="oe-doclinks">
-              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer"><b>Specification</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>What v0.3.0 is: sparse volume invariants, multires levels, brushes, strokes, symmetry, local undo, remesh polish, parallel meshing, decimation, quad output, renderer, .gouge format version 2, CLI, MCP, editor, determinism and tests</span></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/CLI.md" target="_blank" rel="noopener noreferrer"><b>CLI reference</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Every command, flag, JSON shape, stroke spec and batch step for gouge and gouge-editor, including subdivide, levels, set-level, delete-higher, --snap-grid, --project, --fill-holes, --decimate and --quads</span></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/MCP.md" target="_blank" rel="noopener noreferrer"><b>MCP guide</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>All 20 tool schemas, result fields, errors, example session and client config</span></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer"><b>Performance</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>v0.2.0 against v0.3.0 on the named build VM, multires, remesh polish, decimation and quad output, method, the 13.5M triangle proof, limits</span></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer"><b>Roadmap</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>v0.1.0 to v0.3.0 done, v0.4.0 Topology tools next (retopology, polygroups, subtools), then paint and masks, AI to base sculpt, full parity push</span></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer"><b>Decisions</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>D-1 to D-32: sparse blocks, band clamp, solid columns, masks, dual contouring, determinism, parallel edits, local undo, multires stack, format version 2, remesh polish, QEM decimation and quad output</span></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/BRAND.md" target="_blank" rel="noopener noreferrer"><b>Brand guide</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Meridian tokens, the scoop mark rules, typography, Lucide-only icons and voice</span></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/CHANGELOG.md" target="_blank" rel="noopener noreferrer"><b>Changelog</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>v0.3.0 added, changed and measured in this release, plus v0.2.0 and v0.1.0</span></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer"><b>Contributing</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Build, test, style and release steps</span></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.3.0/README.md" target="_blank" rel="noopener noreferrer"><b>README</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Quick start, showcase, measured numbers and verified / unverified list</span></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/tree/v0.3.0/examples" target="_blank" rel="noopener noreferrer"><b>Examples</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>examples/strokes/stone.json, examples/batch/quickstart.json and stone-head.json</span></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/tree/v0.3.0/assets/showcase" target="_blank" rel="noopener noreferrer"><b>Showcase images</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>multires-high.png, multires-low.png, multires-high-after-low.png, remesh-project-plain.png, remesh-project-projected.png, editor.png, stone-head-detail.png, remesh-before.png, remesh-after.png, stone-head.png, stone-head-clay.png, ten-million.png, social-card.png</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer"><b>Specification</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>What v0.4.0 is: sparse volume invariants, multires levels, subtools, polygroups, masks, brushes, strokes, symmetry, local undo, remesh polish, parallel meshing, decimation, quad output, retopology, split by polygroup, renderer, .gouge format version 3, CLI, MCP, editor, determinism and tests</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/CLI.md" target="_blank" rel="noopener noreferrer"><b>CLI reference</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Every command, flag, JSON shape, stroke spec and batch step for gouge and gouge-editor, including retopo, groups, group-*, mask-*, subtools, subtool-*, export --all, render --wireframe and --retopo</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/MCP.md" target="_blank" rel="noopener noreferrer"><b>MCP guide</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>All 39 tool schemas, result fields, errors, example session and client config</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer"><b>Performance</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>v0.4.0 on the named VM (AMD Ryzen 7 3800X, 4 vCPUs, 7.9 GiB RAM, llvmpipe): retopology, polygroups and masks, subtools, v0.3.0 against v0.4.0, plus the earlier v0.3.0, v0.2.0 and v0.1.0 sections and limits</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer"><b>Roadmap</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>v0.1.0 to v0.4.0 done, v0.5.0 Paint and masks next (polypaint, mask overlay, insert mesh, morph targets), then AI to base sculpt, full parity push</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer"><b>Decisions</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>D-1 to D-39: sparse blocks, band clamp, solid columns, masks, dual contouring, determinism, parallel edits, local undo, multires stack, format version 2, remesh polish, QEM decimation, quad output, retopology (D-33), polygroups and masks (D-34), subtools (D-35), split (D-36), format version 3 (D-37), subtool export and render (D-38), showcase and wireframe (D-39)</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/BRAND.md" target="_blank" rel="noopener noreferrer"><b>Brand guide</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Meridian tokens, the scoop mark rules, typography, Lucide-only icons and voice</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/CHANGELOG.md" target="_blank" rel="noopener noreferrer"><b>Changelog</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>v0.4.0 added, changed, measured and known limitations in this release, plus v0.3.0, v0.2.0 and v0.1.0</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer"><b>Contributing</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Build, test, style and release steps</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/blob/v0.4.0/README.md" target="_blank" rel="noopener noreferrer"><b>README</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>Quick start, showcase, measured numbers and verified / unverified list</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/tree/v0.4.0/examples" target="_blank" rel="noopener noreferrer"><b>Examples</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>examples/strokes/stone.json, examples/batch/quickstart.json, stone-head.json and topology.json</span></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/gouge/tree/v0.4.0/assets/showcase" target="_blank" rel="noopener noreferrer"><b>Showcase images</b><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i><span>retopo-head.png, subtool-split.png, subtools.png, editor.png, multires-high.png, multires-low.png, multires-high-after-low.png, remesh-project-plain.png, remesh-project-projected.png, stone-head-detail.png, remesh-before.png, remesh-after.png, stone-head.png, stone-head-clay.png, ten-million.png, social-card.png</span></a>
             </div>
           </div>
         </div>
@@ -569,11 +552,11 @@ cargo test --workspace</code></pre>
   <section class="oe-cta-band" aria-labelledby="cta-title">
     <div class="wrap">
       <div>
-        <span class="label">Gouge - v0.3.0 - MIT</span>
+        <span class="label">Gouge - v0.4.0 - MIT</span>
         <h2 id="cta-title">Get the build.</h2>
       </div>
       <div class="oe-cta-actions">
-        <a class="btn btn-gouge btn-lg" href="https://github.com/opencodepers/gouge/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">Download v0.3.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        <a class="btn btn-gouge btn-lg" href="https://github.com/opencodepers/gouge/releases/tag/v0.4.0" target="_blank" rel="noopener noreferrer">Download v0.4.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         <a class="btn btn-secondary btn-lg" href="./features.html">Take the feature tour</a>
       </div>
     </div>

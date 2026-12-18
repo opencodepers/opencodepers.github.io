@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feature tour - Gouge</title>
-<meta name="description" content="Gouge v0.3.0 feature tour: multires levels, .gouge format version 2, remesh snap, project and fill holes, QEM decimation, partial quad-dominant OBJ/PLY export, editor Multires and Export controls, 8 brushes, X symmetry, dual-contouring mesh, OBJ/PLY/STL export, OBJ import, wgpu viewport with four materials, desktop editor, headless CLI and batch, 20-tool MCP server, six crates, 66 tests, and what is not there yet.">
+<meta name="description" content="Gouge v0.4.0 feature tour: retopology (quad-dominant, partial: 59-61% quads on the stone head), polygroups and mask operations, subtools, .gouge format version 3, editor Retopology, Polygroup & mask and Subtool sections plus a Guide tool, 8 brushes, X symmetry, dual-contouring mesh, QEM decimation, partial quad-dominant OBJ/PLY export, OBJ/PLY/STL export, OBJ import, wgpu viewport, desktop editor, headless CLI (33 commands) and batch, 39-tool MCP server, six crates, 75 tests, and what is not there yet.">
 <link rel="canonical" href="https://opencodepers.github.io/gouge/features.html">
 <meta property="og:title" content="Feature tour - Gouge">
-<meta property="og:description" content="Gouge v0.3.0 feature tour: multires levels, .gouge format version 2, remesh snap, project and fill holes, QEM decimation, partial quad-dominant OBJ/PLY export, editor Multires and Export controls, 8 brushes, X symmetry, dual-contouring mesh, OBJ/PLY/STL export, OBJ import, wgpu viewport with four materials, desktop editor, headless CLI and batch, 20-tool MCP server, six crates, 66 tests, and what is not there yet.">
+<meta property="og:description" content="Gouge v0.4.0 feature tour: retopology (quad-dominant, partial: 59-61% quads on the stone head), polygroups and mask operations, subtools, .gouge format version 3, editor Retopology, Polygroup & mask and Subtool sections plus a Guide tool, 8 brushes, X symmetry, dual-contouring mesh, QEM decimation, partial quad-dominant OBJ/PLY export, OBJ/PLY/STL export, OBJ import, wgpu viewport, desktop editor, headless CLI (33 commands) and batch, 39-tool MCP server, six crates, 75 tests, and what is not there yet.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opencodepers.github.io/gouge/features.html">
 <meta property="og:image" content="https://opencodepers.github.io/gouge/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Real headless editor capture of the Gouge v0.3.0 editor with the Multires section.">
+<meta property="og:image:alt" content="Real Gouge v0.4.0 retopology render: wireframe of the retopology mesh of the stone head.">
 <meta property="og:site_name" content="Gouge">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Feature tour - Gouge">
-<meta name="twitter:description" content="Gouge v0.3.0 feature tour: multires levels, format version 2, remesh polish, QEM decimation, partial quad output, 8 brushes, wgpu viewport, editor, CLI, 20 MCP tools, 6 crates, and honest limits.">
+<meta name="twitter:description" content="Gouge v0.4.0 feature tour: retopology (partial), polygroups and mask ops, subtools, .gouge v3, editor sections, 39 MCP tools, 33 CLI commands, 75 tests, and honest limits.">
 <meta name="twitter:image" content="https://opencodepers.github.io/gouge/assets/img/og-image.jpg">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
@@ -139,54 +139,54 @@
       <div class="hero-kicker">
         <a class="label" href="./index.html">Gouge</a>
         <span class="label">/ Feature tour</span>
-        <span class="status-tag"><span class="sq" style="background:var(--accent-amber)"></span>Gouge v0.3.0 - 18 Dec 2026</span>
+        <span class="status-tag"><span class="sq" style="background:var(--accent-amber)"></span>Gouge v0.4.0 - 18 Dec 2026</span>
       </div>
-      <h1 id="page-title">Every tool in the <i>multires release.</i></h1>
-      <p class="oe-page-lede">v0.3.0 is "Multires and remesh polish": a base level plus up to 5 higher levels, each at twice the resolution (max 8,192 voxels per unit); detail sculpted at a high level stays there and a lower-level edit propagates its change to every higher level; remesh can snap to a whole voxel grid, project detail onto the old surface and fill small holes; exports can be decimated with a deterministic QEM edge collapse and written quad-dominant for OBJ and PLY (partial). The <code>.gouge</code> format is now version 2, and version 1 files still open as one-level documents. It still ships a sparse voxel/SDF sculpt engine, eight brushes, X symmetry, undo and redo, a dual-contouring mesh, OBJ/PLY/STL export, OBJ import, a wgpu viewport, a desktop editor, a headless CLI and a built-in MCP server with 20 tools, across six crates. Measured on the build VM (2 vCPU, 3.9 GiB RAM, llvmpipe): the res 1200 draw stroke takes 3,973 ms (v0.2.0: 5,257 to 5,720 ms) and multires subdivision of the head 64 -> 128 -> 256 takes 142 ms then 428 ms. The feature list on this page is v0.3.0 only. Adaptive remesh density is not built; quad output is partial; live windowed interaction, native dialogs and drag-and-drop from a real desktop, hardware GPU speed and the macOS and Windows binaries are marked unverified.</p>
+      <h1 id="page-title">Every tool in the <i>topology release.</i></h1>
+      <p class="oe-page-lede">v0.4.0 is "Topology tools": a document can hold several sculpted parts as <b>subtools</b>, each with its own resolution, level stack, visibility and material; the surface carries <b>polygroups</b> (1..255) and a mask with mask-by-group, grow, shrink, invert and clear; and <b>retopology</b> turns the active level into a curvature- and guide-weighted, quad-dominant target mesh with a target quad count. Retopology is <b>partial</b>: quad-dominant only (59% to 61% quads on the stone head, 81% on a sphere), with no edge-loop flow. The <code>.gouge</code> format is version 3, and version 1 and 2 files still open. It still ships a sparse voxel/SDF sculpt engine, eight brushes, X symmetry, undo and redo, a dual-contouring mesh, QEM decimation, partial quad-dominant export, OBJ/PLY/STL export, OBJ import, a wgpu viewport, a desktop editor, a headless CLI with 33 commands and a built-in MCP server with 39 tools, across six crates, 75 tests. Measured on the v0.4.0 VM (reported AMD Ryzen 7 3800X, 4 vCPUs, 7.9 GiB RAM, llvmpipe): retopo stone head res 256 target 2000 takes 3.7 to 4.5 s and gives 1,487 quads (59.2%); sphere target 1000 takes 5.9 to 7.4 s and gives 894 quads (80.8%). Earlier releases were measured on VMs reporting 2 vCPU and 3.9 GiB RAM. The feature list on this page is v0.4.0 only. Adaptive remesh density is not built; split by polygroup is slow (84.3 s at res 192); live windowed interaction, native dialogs and drag-and-drop from a real desktop, hardware GPU speed and the macOS and Windows binaries are marked unverified.</p>
       <div class="btn-row" style="margin-top:18px">
-        <a class="btn btn-gouge" href="./index.html#download">Download v0.3.0</a>
+        <a class="btn btn-gouge" href="./index.html#download">Download v0.4.0</a>
         <a class="btn btn-secondary" href="./compare.html">Compare the gap <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-right"></use></svg></a>
       </div>
     </div>
   </section>
 
-  <section class="sec gg-feature-hero" aria-label="Editor capture">
+  <section class="sec gg-feature-hero" aria-label="Retopology render">
     <div class="oe2-hero-shot">
-      <img src="./assets/showcase/editor.webp" width="1440" height="900" alt="Real headless capture of the Gouge v0.3.0 editor after the stone demo: the stone head in the viewport, the brush rail on the left, the inspector with the Multires section, remesh checkboxes and Export controls on the right, and the undo memory readout in the status bar." fetchpriority="high" decoding="async">
-      <div class="oe2-hero-shot-bar"><b>editor.png - real headless editor capture, gouge-editor --demo stone</b><span>1440 x 900 - offscreen egui-wgpu on llvmpipe - 237,580 triangles - v0.3.0 - no display server</span></div>
+      <img src="./assets/showcase/retopo-head.webp" width="1200" height="1200" alt="Real Gouge v0.4.0 render: wireframe of the retopology mesh of the stone head, target 2,500 quads, drawn over a clay head on a dark studio floor." fetchpriority="high" decoding="async">
+      <div class="oe2-hero-shot-bar"><b>retopo-head.png - real retopology output, gouge render --retopo 2500 --wireframe</b><span>1200 x 1200 - llvmpipe - stone head at 256 v/unit - v0.4.0 - quad-dominant, not loop-based</span></div>
     </div>
   </section>
 
   <section class="sec" id="sculpt" aria-labelledby="sculpt-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">01 - Sculpt engine and multires</span>
-        <h2 id="sculpt-title">A sparse field that follows the surface. Now in a level stack.</h2>
+        <span class="label">01 - Sculpt engine, subtools, polygroups and masks</span>
+        <h2 id="sculpt-title">A sparse field per subtool. Polygroups and masks per level.</h2>
       </div>
-      <p>Gouge stores the sculpt as a signed distance field in <code>gouge-core</code>. Space is split into 8 x 8 x 8 cell blocks; each active block stores 9 x 9 x 9 <code>f32</code> samples (2,916 bytes) so neighbouring blocks agree at their shared face and extraction has no cracks. Only blocks near the surface are active, so memory follows the surface area. Samples are clamped to a band of 3 voxel units. Solid z-ranges per block column keep the interior closed without storing interior blocks. Everything here is v0.3.0.</p>
+      <p>Gouge stores the sculpt as a signed distance field in <code>gouge-core</code>. Space is split into 8 x 8 x 8 cell blocks; each active block stores 9 x 9 x 9 <code>f32</code> samples so neighbouring blocks agree at their shared face and extraction has no cracks. Only blocks near the surface are active. Samples are clamped to a band of 3 voxel units. Solid z-ranges per block column keep the interior closed. In v0.4.0 a document is a list of subtools, and each level of each subtool carries its own mask bytes and polygroup bytes. Everything here is v0.4.0.</p>
     </div>
     <div class="mu-points" style="margin-bottom:14px">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
-          <span class="label">Multires level stack</span>
-          <h3>Base plus up to 5 higher levels, twice the resolution each</h3>
-          <p>Every level is a complete sparse field. Blocks share read-only arrays with the level they were resampled from, so a new level costs only its changed samples. At most 6 levels and 8,192 voxels per unit. Detail sculpted at a high level stays there; a lower-level edit propagates its low-frequency delta to every higher level, so detail survives stepping down and back up. Undo/redo records the level; switching level with <code>set-level</code> is not an undo step.</p>
+          <span class="label">Subtools</span>
+          <h3>One document, several sculpted parts</h3>
+          <p>Each subtool keeps its own name, resolution, multires level stack, active level, visibility and material. Add (optional world offset in CLI and MCP), select, rename, show/hide, duplicate, remove, split by polygroup, merge into active. Every operation is one undo entry and is saved. Merge is a boolean union by pointwise minimum on the active level; the source is resampled when its resolution or origin differs, the target's higher levels are dropped, and only the active level of the parts involved is kept. <b>Limit:</b> a merged render uses one material; the editor viewport shows the active subtool only.</p>
         </div>
         <div class="mu-point">
-          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-settings"></use></svg></span>
-          <span class="label">Parallel and deterministic</span>
-          <h3>All cores, capped at 16 - <code>--threads N</code>, <code>GOUGE_THREADS</code></h3>
-          <p>Field edits, remesh resampling, seam smoothing, multires propagation and dual-contouring extraction are split into independent block and cell jobs and joined in input order. The result never depends on the thread count: 1-thread and 2-thread saves are byte-identical. Extraction joins chunks in order.</p>
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-brush"></use></svg></span>
+          <span class="label">Polygroups</span>
+          <h3>Ids 1..255, stored per block per level</h3>
+          <p><code>paint_group</code> writes ids on band cells within the radius around points; <code>fill_group</code> labels the whole surface of the active level (it does not stop at painted borders); <code>groups_info</code> lists them; <code>clear_groups</code> removes them. Groups survive level switches and save/load; a newly subdivided level starts empty; a remesh drops groups on the remeshed level and undo restores them.</p>
         </div>
         <div class="mu-point">
-          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-undo-2"></use></svg></span>
-          <span class="label">Local undo and redo</span>
-          <h3>First-touch blocks plus dabs, 1 GiB budget</h3>
-          <p>Block data is shared read-only, so a snapshot is pointer copies. A stroke entry stores only the first-touch blocks it changed plus its dabs; redo restores those blocks and replays the dabs. Undo of a lower-level stroke restores the lower blocks and the propagated blocks on every higher level and switches to that level. A remesh runs on the active level, removes higher levels, and its undo entry keeps them. History is in memory only.</p>
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-shield"></use></svg></span>
+          <span class="label">Masks and mask operations</span>
+          <h3>Mask by group with invert, grow, shrink, invert, clear</h3>
+          <p>Masks are binary bytes per grid cell per level (255 protected, 0 free). <code>mask_by_group(group, invert)</code> builds the mask from a polygroup; <code>grow_mask(steps)</code> is 6-neighbour dilation; <code>shrink_mask(steps)</code> removes cells not surrounded on all 6 sides; <code>invert_mask</code> flips it; <code>clear_mask</code> empties it. All undoable, all saved per level. Grow and shrink walk the whole active band per step and cost about 0.12 to 0.7 s per step at res 256 on the v0.4.0 VM. There is no visible mask overlay in the viewport yet (planned v0.5.0).</p>
         </div>
     </div>
     <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Multires levels. Scrolls sideways on small screens." style="margin-bottom:14px">
-      <table class="tbl oe-perf" aria-label="Multires levels measured on the build VM">
+      <table class="tbl oe-perf" aria-label="Multires levels measured on the 2-vCPU VM in v0.3.0">
         <thead><tr><th scope="col">Level</th><th scope="col">Resolution</th><th scope="col">Active blocks</th><th scope="col">Memory</th><th scope="col" class="hl">Subdivide time</th><th scope="col">Saved file</th></tr></thead>
         <tbody>
           <tr><td class="res">0 (base)</td><td>64 v/unit</td><td class="num">582</td><td class="num">1.6 MiB</td><td class="num">-</td><td class="num">-</td></tr>
@@ -196,12 +196,11 @@
       </table>
     </div>
     <div class="mu-list" role="list">
-      <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>Measured on the build VM:</b> head 64 -> 128 -> 256, <code>gouge new --shape head --res 64</code> then <code>gouge subdivide</code> twice: 142 ms then 428 ms. The 3-level file (35.2 MB) loads in 63.9 ms; extraction of level 2 (745,452 triangles) takes 221.2 ms. Stone strokes at level 2: 2,396 blocks changed, 751,390 triangles, 1.32 s wall including load and save.</span></li>
-      <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>Low-level edit propagates up:</b> a 4-dab inflate on the base changed 77 base blocks and propagated to both higher levels (level 1: 2,290 to 2,309 blocks; level 2: 9,146 to 9,660 blocks), so detail sculpted at level 2 survives stepping down and back up. The propagation took 9.1 to 10.1 s on 2 vCPU; a faster pass is future work.</span></li>
-      <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>File format:</b> <code>.gouge</code> version 2, little-endian: magic <code>GOUGE\0</code>, <code>u16</code> version, <code>u32</code> header length, JSON header with <code>format_version: 2</code>, <code>active_level</code> and per-level <code>{res, origin, solid, blocks, masks}</code>, then each level's sample and mask payload. Version 1 files (v0.1.0, v0.2.0) open as one-level documents and save back as version 2. Deterministic byte output.</span></li>
+      <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>Multires is unchanged in v0.4.0:</b> head 64 -> 128 -> 256 measured 142 ms then 428 ms on the earlier 2-vCPU VM; the 3-level file (35.2 MB) loads in 63.9 ms; stone strokes at level 2 give 751,390 triangles in 1.32 s wall. Each level now also stores its own mask and group bytes.</span></li>
+      <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>File format:</b> <code>.gouge</code> version 3, little-endian: magic <code>GOUGE\0</code>, <code>u16</code> version, <code>u32</code> header length, then JSON: <code>{format_version: 3, active_subtool, subtools: [{name, visible, material, active_level, levels: [{res, origin, solid, blocks, masks, groups}]}]}</code>, then payload per subtool and level: field samples, mask bytes, group bytes. Version 1 and 2 files open and save as version 3; version 4+ is rejected. One format covers single and multiple subtools. Files grow because masks and groups are always written: the res 256 stone head is 20,473,301 bytes. Deterministic byte output.</span></li>
       <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg><span><b>Not built: adaptive remesh density.</b> The block grid, resampler and dual contouring assume one resolution per level (<a href="#notyet">see the limits</a>).</span></li>
     </div>
-    <div class="mu-note"><b>Source:</b> <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> and <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer">D-28 and D-29 in docs/DECISIONS.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</div>
+    <div class="mu-note"><b>Source:</b> <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> and <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer">D-34, D-35 and D-37 in docs/DECISIONS.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</div>
   </section>
 
   <section class="sec" id="brushes" aria-labelledby="brushes-title">
@@ -210,10 +209,10 @@
         <span class="label">02 - Brushes, remesh polish and strokes</span>
         <h2 id="brushes-title">Eight brushes. Remesh can snap, project and fill holes.</h2>
       </div>
-      <p>Brushes edit the field directly in <code>gouge-core/src/brush.rs</code>. A dab is a brush kind, centre, normal, radius, strength, falloff and delta. Brush radius is in world units; strength is clamped to -1 to 1; spacing is a fraction of the radius with a minimum step of half a voxel. A stroke is a polyline of world points; each point snaps to the surface and dabs are placed along every segment. In v0.3.0 the brush math is unchanged from v0.2.0, so golden field and mesh hashes still match; remesh gains three new options.</p>
+      <p>Brushes edit the field directly in <code>gouge-core/src/brush.rs</code>. A dab is a brush kind, centre, normal, radius, strength, falloff and delta. Brush radius is in world units; strength is clamped to -1 to 1; spacing is a fraction of the radius with a minimum step of half a voxel. In v0.4.0 the brush math is unchanged from v0.3.0, so golden field and mesh hashes still match; the mask that brushes already respect can now be built from a polygroup and edited with grow, shrink, invert and clear, and polygroups can be painted with <code>group-paint</code> around points.</p>
     </div>
     <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Gouge brushes. Scrolls sideways on small screens.">
-      <table class="tbl oe-perf" aria-label="Gouge v0.3.0 brushes">
+      <table class="tbl oe-perf" aria-label="Gouge v0.4.0 brushes">
         <thead><tr><th scope="col">Brush</th><th scope="col">Effect</th><th scope="col">Notes</th></tr></thead>
         <tbody>
           <tr><td class="res"><b>Draw</b></td><td>Smooth union with a sphere at the dab centre</td><td>Sphere radius <code>radius * (0.30 + 0.35 * clamp(strength, 0, 1))</code>, smoothing <code>k = 0.2 * radius</code>. Cells masked above 0.6 are left unchanged.</td></tr>
@@ -230,9 +229,9 @@
     <div class="mu-points" style="margin-top:14px">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-refresh-cw"></use></svg></span>
-          <span class="label">Remesh polish, new in v0.3.0</span>
+          <span class="label">Remesh polish, kept from v0.3.0</span>
           <h3>Snap grid, project detail, fill small holes</h3>
-          <p><code>--snap-grid</code>: the new grid origin goes on a whole new voxel and the shape moves by at most half a new voxel per axis (a no-op for starter shapes whose origin is already zero; it matters for imported meshes with an offset origin). <code>--project</code>: up to 4 Newton steps onto the old zero level set, deterministic, 12 to 15 times a plain smoothed remesh for a gain of 9.28e-5 to 9.27e-5 world units on the test sphere. <code>--fill-holes</code> with <code>--hole-limit</code> (default 64 blocks): enclosed Empty block cavities of 1 to 64 blocks become solid; 0 holes were found on the smooth stone-head sculpts.</p>
+          <p><code>--snap-grid</code>: the new grid origin goes on a whole new voxel and the shape moves by at most half a new voxel per axis (a no-op for starter shapes whose origin is already zero; it matters for imported meshes with an offset origin). <code>--project</code>: up to 4 Newton steps onto the old zero level set, deterministic, 12 to 15 times a plain smoothed remesh on the 2-vCPU VM for a gain of 9.28e-5 to 9.27e-5 world units on the test sphere. <code>--fill-holes</code> with <code>--hole-limit</code> (default 64 blocks): enclosed Empty block cavities of 1 to 64 blocks become solid; 0 holes were found on the smooth stone-head sculpts. A remesh drops polygroups and masks on the remeshed level and higher levels; undo restores them.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-waves"></use></svg></span>
@@ -244,7 +243,7 @@
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-flip-horizontal-2"></use></svg></span>
           <span class="label">X mirror symmetry</span>
           <h3>Skipped on the X = 0 plane</h3>
-          <p>A dab is mirrored across X = 0 when symmetry is on and the dab centre is not on the plane. <code>--symmetry-x</code> / <code>--no-symmetry-x</code> override the document flag for one command. Y, Z and radial symmetry are not in v0.3.0.</p>
+          <p>A dab is mirrored across X = 0 when symmetry is on and the dab centre is not on the plane. <code>--symmetry-x</code> / <code>--no-symmetry-x</code> override the document flag for one command. Y, Z and radial symmetry are not in v0.4.0.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-file-code"></use></svg></span>
@@ -255,43 +254,86 @@
     </div>
   </section>
 
+  <section class="sec" id="topology" aria-labelledby="topology-title">
+    <div class="oe2-section-head">
+      <div>
+        <span class="label">03 - Retopology</span>
+        <h2 id="topology-title">A quad-dominant target mesh. Partial, and said so.</h2>
+      </div>
+      <p>Retopology lives in <code>gouge-mesh::retopo</code> and is reached from <code>gouge retopo</code>, MCP <code>retopo</code>, <code>gouge render --retopo N</code> and the editor Retopology section. It builds a quad-dominant target mesh from the active level for a target quad count. It is deterministic and it does not modify the document. <b>It is partial, as planned: there is no explicit edge-loop flow; curvature and guide strokes only steer vertex density.</b></p>
+    </div>
+    <div class="mu-points" style="margin-bottom:14px">
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
+          <span class="label">How it works</span>
+          <h3>Resample, extract, weighted QEM collapse, quad pairing</h3>
+          <p><code>retopo_volume(&amp;Volume, &amp;RetopoOptions)</code> estimates a working resolution from the target quad count and active block count (<code>res = vol.res * sqrt(target_quads / (40 * blocks))</code>, clamped to 8..vol.res), resamples the field there, extracts with dual contouring, then runs curvature- and guide-weighted QEM collapse to about twice the target triangle count and pairs triangles into quads. Curved vertices and vertices near guide polylines get a low weight and are kept longer. Target quads: 50 to 500,000, default 2,000.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-box"></use></svg></span>
+          <span class="label">What it reports</span>
+          <h3>Quads, quad %, mean and max surface distance, boundary edges</h3>
+          <p>Every run reports quads, triangles, faces, quad percent, vertices, source and retopo resolution, extracted triangles, mean and max surface distance from the retopo vertices to the active level's zero level set, open boundary edges, guide count, curvature and time. The <code>--out</code> flag writes the quad-dominant OBJ or PLY. Tests check determinism, closure (zero boundary edges), a quad share of at least 70% on a sphere and surface distance below 0.001 on a sphere.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg></span>
+          <span class="label">What it is not</span>
+          <h3>No edge loops. Not interactive. Active level only.</h3>
+          <p>Curvature and guide strokes steer density only; there is no curvature-aligned edge flow and no explicit loop layout. Quad share falls to 59% to 61% on the detailed stone head (81% on a sphere). 1.8 to 7.4 s per call on the v0.4.0 VM: a batch tool, not interactive. It works on the active level only and does not modify the document.</p>
+        </div>
+    </div>
+    <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Retopology timings. Scrolls sideways on small screens." style="margin-bottom:14px">
+      <table class="tbl oe-perf" aria-label="Retopology measurements on the v0.4.0 VM">
+        <thead><tr><th scope="col">Input</th><th scope="col">Target quads</th><th scope="col" class="hl">Quads</th><th scope="col">Quad %</th><th scope="col">Vertices</th><th scope="col">Mean / max surface distance</th><th scope="col">Boundary edges</th><th scope="col">Time (3 runs)</th></tr></thead>
+        <tbody>
+          <tr><td class="res">Sphere, res 256 (142,708 tris)</td><td class="num">1000</td><td class="num hl">894</td><td class="num">80.8%</td><td class="num">1,002</td><td class="num">2.3e-5 / 4.6e-5</td><td class="num">0</td><td class="num">6,615 / 7,389 / 5,920 ms</td></tr>
+          <tr><td class="res">Sphere, res 256</td><td class="num">4000</td><td class="num hl">3,580</td><td class="num">81.0%</td><td class="num">4,002</td><td class="num">5e-6 / 2.3e-5</td><td class="num">0</td><td class="num">1,804 / 1,946 / 2,507 ms</td></tr>
+          <tr><td class="res">Stone head, res 256 (750,576 tris)</td><td class="num">2000</td><td class="num hl">1,487</td><td class="num">59.2%</td><td class="num">2,004</td><td class="num">2.5e-5 / 4.6e-5</td><td class="num">0</td><td class="num">3,660 / 4,033 / 4,460 ms</td></tr>
+          <tr><td class="res">Stone head, res 256</td><td class="num">4000</td><td class="num hl">3,030</td><td class="num">61.0%</td><td class="num">4,004</td><td class="num">2.2e-5 / 4.6e-5</td><td class="num">0</td><td class="num">2,763 / 2,622 / 2,416 ms</td></tr>
+          <tr><td class="res">Stone head, res 256, 2 guide strokes</td><td class="num">2000</td><td class="num hl">1,486</td><td class="num">59.1%</td><td class="num">2,004</td><td class="num">2.5e-5 / 4.6e-5</td><td class="num">0</td><td class="num">3,993 ms (1 run)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mu-note"><b>Measured on the v0.4.0 VM:</b> reported AMD Ryzen 7 3800X (4 vCPUs), 7.9 GiB RAM, <code>llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, Cpu)</code>, Linux 7.0.0-38-generic. Surface distance is in world units (1 unit = 100 mm): mean 2.3e-5 to 4.7e-5, max 4.6e-5 to 2.3e-4 across the table, 0 boundary edges. Every repeat gave the same counts and positions. Source: <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer">D-33 in docs/DECISIONS.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</div>
+  </section>
+
   <section class="sec" id="mesh" aria-labelledby="mesh-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">03 - Mesh, formats and export</span>
-        <h2 id="mesh-title">Dual contouring. QEM decimation. Quad-dominant OBJ and PLY.</h2>
+        <span class="label">04 - Mesh, formats and export</span>
+        <h2 id="mesh-title">Dual contouring. Split by polygroup. Quad-dominant OBJ and PLY.</h2>
       </div>
-      <p>The <code>gouge-mesh</code> crate extracts the surface from the sparse grid with dual contouring and handles mesh files. One vertex sits in every sign-changing cell, placed at the regularised QEF minimum and clamped to the cell; one quad is emitted per sign-changing grid edge and split into two triangles with outward winding. Normals come from the interpolated field gradient. Vertex numbering uses a 512-bit cell mask per block and a prefix sum of popcounts over sorted blocks. Extraction runs in parallel on cell blocks and joins the chunks in order, so ids are deterministic across runs, platforms and thread counts.</p>
+      <p>The <code>gouge-mesh</code> crate extracts the surface from the sparse grid with dual contouring and handles mesh files. One vertex sits in every sign-changing cell, placed at the regularised QEF minimum and clamped to the cell; one quad is emitted per sign-changing grid edge and split into two triangles with outward winding. Normals come from the interpolated field gradient. Vertex numbering uses a 512-bit cell mask per block and a prefix sum of popcounts over sorted blocks. Extraction runs in parallel on cell blocks and joins the chunks in order, so ids are deterministic across runs, platforms and thread counts. New in v0.4.0: retopology, split by polygroup and merged export of visible subtools.</p>
     </div>
     <div class="mu-points mu-points-4" style="margin-bottom:14px">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-download"></use></svg></span>
-          <span class="label">OBJ export</span>
-          <h3>With or without normals - decimate - quads</h3>
-          <p><code>v</code>, <code>vn</code> and <code>f a//a b//b c//c</code> with 1-based indices. <code>--no-normals</code> writes <code>f v v v</code>. <code>--decimate &lt;ratio&gt;</code> works for OBJ, PLY and STL. <code>--quads</code> writes mixed 3- and 4-sided faces for OBJ and PLY; STL with <code>--quads</code> is an error.</p>
+          <span class="label">Export: active subtool or --all</span>
+          <h3>OBJ, PLY, STL; decimate; quads</h3>
+          <p>Default export is the active subtool. <code>export --all</code> (MCP <code>export_mesh all: true</code>) merges every visible subtool in index order; decimation and quad pairing run on that merged mesh and the JSON adds <code>all_subtools</code>. <code>--no-normals</code> omits normals in OBJ. STL rejects <code>--quads</code> with an error; <code>--decimate</code> works for OBJ, PLY and STL. A merged export uses one material.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
-          <span class="label">PLY export</span>
-          <h3>Binary little-endian - decimate - quads</h3>
-          <p>ASCII header and binary body: <code>float x y z</code>, <code>float nx ny nz</code>, <code>list uchar int vertex_indices</code>. v0.3.0 writes mixed 3- and 4-sided faces when <code>--quads</code> is set.</p>
+          <span class="label">Split by polygroup</span>
+          <h3>Real, and slow on dense meshes</h3>
+          <p><code>subtool-split --group G</code> (MCP <code>split_subtool</code>, editor Split group) labels each extracted triangle by the polygroup of the cell at its centroid, voxelizes the selected triangles into a new subtool (<code>&lt;name&gt; · group &lt;id&gt;</code>) and the remaining triangles back into the active subtool. Both parts become single-level and lose higher levels, masks and groups; undo restores the source. At res 192 (347k triangles) it took 84.3 s on the v0.4.0 VM; the cut edge is voxelized and blocky. An empty group or one covering the whole surface is an error.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-box"></use></svg></span>
-          <span class="label">STL export</span>
-          <h3>Binary - decimate only</h3>
-          <p>80-byte header, triangle count as <code>u32</code>, then 50 bytes per triangle. <code>--decimate</code> works; <code>--quads</code> is rejected with a clear error because STL is triangles only.</p>
+          <span class="label">Quad-dominant output for OBJ and PLY</span>
+          <h3>Still partial: 89% undecimated, 73% at 0.25</h3>
+          <p><code>--quads</code> pairs two triangles sharing an edge when the four corners form a convex, nearly planar quad. On the 574,696-triangle stone head 271,245 of 303,451 faces became quads (89%) undecimated and 60,599 of 83,075 (73%) after <code>--decimate 0.25</code>; the rest stay triangles. Triangle count does not change, only face count and file size. STL stays triangles. Retopology is the separate quad-dominant target-mesh tool.</p>
         </div>
         <div class="mu-point">
-          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-upload"></use></svg></span>
-          <span class="label">OBJ import</span>
-          <h3>Voxelized to a .gouge document</h3>
-          <p><code>v</code>, <code>f</code> with <code>v</code>, <code>v/vt</code>, <code>v//vn</code> or <code>v/vt/vn</code>; triangles and convex polygons (fan triangulation); negative relative indices. Rasterized into a narrow band, inside and outside by an even-odd scanline test in YZ.</p>
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-save"></use></svg></span>
+          <span class="label">.gouge format version 3</span>
+          <h3>Subtools and per-level masks and groups; v1 and v2 open</h3>
+          <p>Header lists <code>active_subtool</code> and <code>subtools: [{{name, visible, material, active_level, levels: [{{res, origin, solid, blocks, masks, groups}}]}}]</code>. Version 1 (flat header) and version 2 (one level stack) files open and save as version 3; version 4+ is rejected naming the supported versions; trailing bytes and truncation are errors. A single-subtool document is the old layout wrapped in a one-element list. Files grow: the res 1200 sphere after its stroke was 491,628,964 bytes in v0.3.0 and was not re-run at res 1200 in v0.4.0; the 256 v/unit stone head is 20,473,301 bytes.</p>
         </div>
     </div>
     <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Decimation and quad export timings. Scrolls sideways on small screens." style="margin-bottom:14px">
-      <table class="tbl oe-perf" aria-label="Decimation and quad-dominant export on the stone head">
-        <thead><tr><th scope="col">Export (stone head, 574,696 triangles)</th><th scope="col">Triangles written</th><th scope="col">Faces as quads</th><th scope="col" class="hl">File size</th><th scope="col">Write time</th></tr></thead>
+      <table class="tbl oe-perf" aria-label="Decimation and quad-dominant export on the stone head, measured on the 2-vCPU VM in v0.3.0">
+        <thead><tr><th scope="col">Export (stone head, 574,696 triangles, 2-vCPU VM)</th><th scope="col">Triangles written</th><th scope="col">Faces as quads</th><th scope="col" class="hl">File size</th><th scope="col">Write time</th></tr></thead>
         <tbody>
           <tr><td class="res">OBJ plain</td><td class="num">574,696</td><td class="num">-</td><td class="num">42,649,408 B (42.6 MB)</td><td class="num">262.8 ms</td></tr>
           <tr><td class="res">PLY plain</td><td class="num">574,696</td><td class="num">-</td><td class="num">14,367,713 B</td><td class="num">14.9 ms</td></tr>
@@ -307,35 +349,35 @@
     </div>
     <div class="mu-list" role="list">
       <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>Decimation is deterministic QEM edge collapse:</b> each vertex carries a 4x4 error quadric; boundary vertices get constraint planes, interior edges touching a boundary are never collapsed, boundary edges collapse only along the boundary. Ratio is clamped to 0.01 to 1. A tested res 32 sphere decimated to 25% stays closed, keeps volume within 1%, and every new vertex lies within 2.5 mean original edge lengths of an original vertex; open boundaries are preserved.</span></li>
-      <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg><span><b>Quad output is partial:</b> 89% of faces became quads undecimated and 73% after <code>--decimate 0.25</code>; leftover triangles stay triangles. Not an all-quad mesh and not retopology. STL rejects <code>--quads</code>.</span></li>
-      <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>Byte-identical export and real counts:</b> triangle and vertex counts come from the extracted mesh; two fresh MCP servers running the same script produce byte-identical OBJ output; export JSON adds <code>triangles_before</code>, <code>quads</code>, <code>decimate</code> and <code>write_ms</code>.</span></li>
-      <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg><span><b>No retopology:</b> curvature-driven retopology, polygroups and subtools are planned for v0.4.0.</span></li>
+      <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg><span><b>Quad output is partial:</b> 89% of faces became quads undecimated and 73% after <code>--decimate 0.25</code>; leftover triangles stay triangles. STL rejects <code>--quads</code>.</span></li>
+      <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>Byte-identical export and real counts:</b> two fresh MCP servers running the same script produce byte-identical OBJ output; export JSON adds <code>triangles_before</code>, <code>quads</code>, <code>decimate</code>, <code>write_ms</code> and <code>all_subtools</code> in v0.4.0.</span></li>
+      <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>Import OBJ:</b> reads triangles and convex polygons (fan triangulation) with optional normals and negative indices, and voxelizes into a narrow-band field in a new <code>.gouge</code> document. Unchanged in v0.4.0.</span></li>
     </div>
-    <div class="mu-note"><b>Formats and invariants:</b> <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - export flags in <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">docs/CLI.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - numbers in <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</div>
+    <div class="mu-note"><b>Formats and invariants:</b> <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - export flags in <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">docs/CLI.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - numbers in <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>. The decimation table was measured in v0.3.0 on the 2-vCPU VM; v0.4.0 did not re-run it.</div>
   </section>
 
   <section class="sec" id="render" aria-labelledby="render-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">04 - Viewport renderer and materials</span>
-        <h2 id="render-title">One wgpu renderer. Four materials.</h2>
+        <span class="label">05 - Viewport renderer and materials</span>
+        <h2 id="render-title">One wgpu renderer. Four materials. Wireframe and retopo output.</h2>
       </div>
-      <p>The <code>gouge-render</code> crate is a wgpu 24 viewport renderer shared by the CLI, the MCP server and the editor. It has an orbit, pan and zoom camera with ray casting for picking, and four materials: clay, stone, terracotta and graphite. Each material is a colour, an ambient floor colour and shading parameters. The WGSL shader computes a soft key light, fill light, rim light, a Blinn-Phong highlight, a hemisphere ambient term and gamma output. The renderer did not change in v0.3.0.</p>
+      <p>The <code>gouge-render</code> crate is a wgpu 24 viewport renderer shared by the CLI, the MCP server and the editor. It has an orbit, pan and zoom camera with ray casting for picking, and four materials: clay, stone, terracotta and graphite. Each material is a colour, an ambient floor colour and shading parameters. The WGSL shader computes a soft key light, fill light, rim light, a Blinn-Phong highlight, a hemisphere ambient term and gamma output. New in v0.4.0: <code>RenderSettings.wireframe</code> adds a line-list pipeline over the same vertex buffer (edges pulled slightly toward the camera in clip space), exposed as <code>gouge render --wireframe</code>; <code>gouge render --retopo N</code> builds the retopology mesh of the active level with target N and renders that mesh. Render and the editor viewport merge all visible subtools and shade them with one material; the renderer does not shade polygroups and has no mask overlay.</p>
     </div>
     <div class="mu-pair" style="margin-bottom:14px">
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/multires-high.webp" width="1200" height="1200" alt="Real Gouge v0.3.0 render of the multires stone head at level 2 in the stone material." loading="lazy" decoding="async">
-            <div class="mu-shot-bar"><b>multires-high.png - new in v0.3.0, the hero image</b><span>1200 x 1200 - gouge render - stone - llvmpipe - 751,390 triangles</span></div>
+            <img src="./assets/showcase/retopo-head.webp" width="1200" height="1200" alt="Real Gouge v0.4.0 render: wireframe of the retopology mesh of the stone head over a clay head." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>retopo-head.png - new in v0.4.0, the hero image</b><span>1200 x 1200 - gouge render --retopo 2500 --wireframe - llvmpipe</span></div>
           </div>
-          <figcaption>The stone head subdivided twice (64 -> 128 -> 256 voxels per unit) with the 11 stone stroke paths at level 2. 2,396 blocks changed, 751,390 triangles, 1.32 s wall including load and save. Rendered at 1200 x 1200 with supersample 2, stone material. The hero, OG image and portfolio card image of this v0.3.0 site.</figcaption>
+          <figcaption>Real retopology output: <code>gouge render head.gouge --retopo 2500 --wireframe</code> on the stone head at 256 voxels per unit. The rendered mesh is the retopology mesh itself (target 2,500 quads; the drawn lines are its triangle edges after quad pairing). It is quad-dominant, not loop-based. The hero, OG image and portfolio card image of this v0.4.0 site.</figcaption>
         </figure>
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/multires-low.webp" width="1200" height="1200" alt="Real Gouge v0.3.0 render of the head at multires level 0 after a low inflate stroke." loading="lazy" decoding="async">
-            <div class="mu-shot-bar"><b>multires-low.png - level 0 after a low inflate stroke</b><span>1200 x 1200 - gouge render - stone - llvmpipe</span></div>
+            <img src="./assets/showcase/subtools.webp" width="1200" height="1200" alt="Real Gouge v0.4.0 render: two overlapping clay spheres from two subtools in one document." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>subtools.png - two subtools in one document</b><span>1200 x 1200 - gouge render - clay - llvmpipe</span></div>
           </div>
-          <figcaption>The same document at level 0 (64 v/unit) after a low inflate stroke of ten dabs, 77 base blocks changed. Compare with <code>multires-high-after-low.png</code>: back at level 2, the low-frequency change is added and the high-level detail stays.</figcaption>
+          <figcaption>One document with two subtools at 96 voxels per unit, one moved with <code>subtool-add --offset</code>. The render command merges all visible subtools and shades them with one material, a stated limit.</figcaption>
         </figure>
     </div>
     <div class="mu-points" style="margin-bottom:14px">
@@ -343,138 +385,159 @@
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-camera"></use></svg></span>
           <span class="label">Camera and picking</span>
           <h3>Orbit, pan, zoom, fit, ray</h3>
-          <p><code>Camera { target, distance, yaw, pitch }</code>. Orbit by yaw and pitch, pan by moving the target in the camera plane, zoom by distance. <code>fit_bounds</code> frames a mesh and <code>ray(u, v, aspect)</code> returns the world ray under a viewport position.</p>
+          <p><code>Camera {{ target, distance, yaw, pitch }}</code>. Orbit by yaw and pitch, pan by moving the target in the camera plane, zoom by distance. <code>fit_bounds</code> frames a mesh and <code>ray(u, v, aspect)</code> returns the world ray under a viewport position.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-palette"></use></svg></span>
           <span class="label">Four materials</span>
           <h3>Clay, stone, terracotta, graphite</h3>
-          <p>Soft key and fill light, rim light, a contact shadow under the model and a faint grid of lines on the floor at the model's lowest point. Render with <code>gouge render --material clay|stone|terracotta|graphite</code>.</p>
+          <p>Soft key and fill light, rim light, a contact shadow under the model and a faint grid of lines on the floor at the model's lowest point. Render with <code>gouge render --material clay|stone|terracotta|graphite</code>. A merged render uses one material; per-subtool material in a merged render is not built.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-image"></use></svg></span>
-          <span class="label">Supersampled PNG output</span>
-          <h3>1 to 3, optional floor</h3>
-          <p>The scene renders to an offscreen texture at <code>width * supersample</code>, copies back, reads on the CPU and box-filters down to the output size. PNG is encoded RGBA8. <code>--no-floor</code> hides the grid.</p>
+          <span class="label">Supersampled PNG output and overlays</span>
+          <h3>1 to 3, optional floor, optional wireframe</h3>
+          <p>The scene renders to an offscreen texture at <code>width * supersample</code>, copies back, reads on the CPU and box-filters down. PNG is encoded RGBA8. <code>--no-floor</code> hides the grid; <code>--wireframe</code> overlays triangle edges; <code>--retopo N</code> renders a retopology mesh. Measured on the v0.4.0 VM: 2,500-quad retopology of the stone head (5,000 faces, 1200 x 1200, supersample 2) <code>render_ms</code> 682.5 ms, shared with the 750,576-triangle head render; a 148,324-triangle blob at 64 x 64 took 240.6 ms.</p>
         </div>
     </div>
-    <div class="mu-note"><b>Software Vulkan works in CI:</b> the renderer runs on Mesa lavapipe (<code>llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, Cpu)</code>) on the build VM. Hardware GPU timings were not measured. <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> records the method.</div>
+    <div class="mu-note"><b>Software Vulkan works in CI:</b> the renderer runs on Mesa lavapipe (<code>llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, Cpu)</code>) on the build VM. Hardware GPU timings were not measured. <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> records the method.</div>
   </section>
 
   <section class="sec" id="editor" aria-labelledby="editor-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">05 - Desktop editor</span>
-        <h2 id="editor-title">Multires, remesh checkboxes and export controls.</h2>
+        <span class="label">06 - Desktop editor</span>
+        <h2 id="editor-title">Retopology, polygroup and mask, subtools, and a Guide tool.</h2>
       </div>
-      <p><code>gouge-editor</code> is the native desktop app (eframe/egui 0.31 + wgpu 24). The v0.3.0 UI keeps the Meridian dark studio palette, bundled Inter and JetBrains Mono, and Lucide icons parsed at build time; no emoji or typed glyphs anywhere. The new controls sit in the inspector: Multires, remesh checkboxes and an Export section.</p>
+      <p><code>gouge-editor</code> is the native desktop app (eframe/egui 0.31 + wgpu 24). The v0.4.0 UI keeps the Meridian dark studio palette, bundled Inter and JetBrains Mono, and Lucide icons parsed at build time; no emoji or typed glyphs anywhere. The new controls sit in the inspector scroll area: Retopology, Polygroup &amp; mask and Subtool sections, plus a Guide tool that records guide polylines by dragging on the viewport.</p>
     </div>
     <figure style="margin-bottom:14px">
       <div class="mu-shot">
-        <img src="./assets/showcase/editor.webp" width="1440" height="900" alt="Real headless Gouge v0.3.0 editor capture: top bar, left brush rail, stone head viewport, inspector with brush settings, Mirror X, Multires section with active level and Subdivide / Up / Down / Delete higher, remesh Unit mm or v/unit, Smooth seams, Snap to voxel grid, Project detail, Fill small holes, Export decimate slider and Quad-dominant toggle, material swatches, document stats and status bar with undo memory." loading="lazy" decoding="async">
-        <div class="mu-shot-bar"><b>editor.png - gouge-editor --demo stone</b><span>1440 x 900 - headless screenshot - llvmpipe - v0.3.0</span></div>
+        <img src="./assets/showcase/editor.webp" width="1440" height="900" alt="Real headless Gouge v0.4.0 editor capture: top bar, left brush rail, stone head viewport, inspector with brush settings, Multires section and the start of Remesh. The new Retopology, Polygroup and mask and Subtool sections sit below the fold at 900 px." loading="lazy" decoding="async">
+        <div class="mu-shot-bar"><b>editor.png - gouge-editor --demo stone</b><span>1440 x 900 - headless screenshot - llvmpipe - v0.4.0</span></div>
       </div>
-      <figcaption>Top bar: Gouge mark, document name, New, Open, Save, Import, Export, PLY, undo and redo. Left rail: draw, inflate, smooth, flatten, pinch, grab, mask and unmask icons with tooltips. Inspector: brush name and hint, radius, strength, spacing, falloff buttons, Mirror X; the new Multires section (active level <code>N / M</code>, Subdivide, Up, Down, Delete higher); remesh Unit mm / v/unit toggle, resolution, Smooth seams passes (0 to 3), Snap to voxel grid, Project detail, Fill small holes, Remesh button and last-remesh summary; the new Export section (Decimate slider 5% to 100%, off at 100%, Quad-dominant toggle for OBJ and PLY); four material swatches, studio floor toggle and document stats. Status bar: status text on the left; <code>RES 144 - 237,580 TRIS - 8.3 MiB - UNDO 1.7 MiB llvmpipe</code> on the right.</figcaption>
+      <figcaption>Top bar: Gouge mark, document name, New, Open, Save, Import, Export, PLY, undo and redo. Left rail: draw, inflate, smooth, flatten, pinch, grab, mask and unmask icons with tooltips. Inspector: brush settings; Multires; Remesh; then the new <b>Subtools</b>, <b>Polygroup &amp; mask</b> and <b>Retopology</b> sections, then Material, Export and Document. <b>At 900 px the new sections sit below the fold</b> in the existing scroll area and need scrolling, which is why this retaken v0.4.0 capture is byte-identical to the v0.3.0 frame; the README and CHANGELOG say so plainly. The Meridian look is unchanged.</figcaption>
     </figure>
     <div class="mu-points" style="margin-bottom:14px">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
-          <span class="label">Multires controls</span>
-          <h3>Active level shown - Subdivide, Up, Down, Delete higher</h3>
-          <p>The Multires section shows the active level as <code>level / highest - v/unit</code>. Subdivide adds a higher level at twice the top resolution (up to 6 levels and 8,192 voxels per unit). Up and Down switch the active level and are not undo steps. Delete higher removes every level above the active one. Invalid steps (Up at the top, Down at the base, Delete higher with no higher level) report in the status bar. The Document panel shows the level row.</p>
+          <span class="label">Retopology section and Guide tool</span>
+          <h3>Target quads, curvature, guides, Run retopo, stats, Export OBJ</h3>
+          <p>Set target quads and curvature; turn on the Guide tool and drag on the viewport to record guide polylines. The section shows the guide count and a clear button, runs retopology on the active level, shows quads, quad %, surface distance and boundary edges, and exports the result as OBJ. Covered by a headless input test for the guide drag and the new controls. Guides steer vertex density only; no edge loops.</p>
         </div>
         <div class="mu-point">
-          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-refresh-cw"></use></svg></span>
-          <span class="label">Remesh polish checkboxes</span>
-          <h3>Snap to voxel grid, Project detail, Fill small holes</h3>
-          <p>The remesh panel keeps the v0.2.0 options: voxels per unit or millimetres (1 unit = 100 mm), 0 to 3 smoothing passes in the editor (CLI and MCP take 0 to 4 with <code>--smooth</code>), Remesh button and last-remesh summary. New checkboxes turn on <code>snap_grid</code>, <code>project</code> and <code>fill_holes</code> (default limit 64 blocks).</p>
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-brush"></use></svg></span>
+          <span class="label">Polygroup &amp; mask section</span>
+          <h3>Group id, paint radius, paint at cursor, fill surface, clear groups; mask group/inverse, grow, shrink, invert, clear</h3>
+          <p>Group id runs 1..255. Paint at cursor paints the group on the active level; fill surface fills the whole surface; clear groups removes them. Mask group with an inverse toggle builds the mask; grow and shrink step it; invert flips it; clear empties it. The mask block count is shown. There is no polygroup colour overlay and no mask overlay in the viewport.</p>
         </div>
         <div class="mu-point">
-          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-download"></use></svg></span>
-          <span class="label">Export section</span>
-          <h3>Decimate slider and Quad-dominant toggle</h3>
-          <p>A Decimate slider runs from 5% to 100% (off at 100%) and a Quad-dominant toggle applies to OBJ and PLY; the PLY and Export buttons use these settings. STL ignores quads and the CLI rejects STL with <code>--quads</code>. Decimation without quads works for OBJ, PLY and STL.</p>
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-box"></use></svg></span>
+          <span class="label">Subtool panel</span>
+          <h3>List with visibility, select, Merge into active, Remove, Add sphere, Duplicate, Split group, Rename</h3>
+          <p>Each subtool has a visibility checkbox and a select action. Add sphere adds a subtool at the origin (the <code>--offset</code> flag is CLI and MCP only). The editor viewport shows the active subtool only; <code>export --all</code> and <code>render</code> merge the visible ones. Split group runs the slow triangle-soup split and the cut edge is blocky.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-folder-open"></use></svg></span>
-          <span class="label">Carried over from v0.2.0</span>
-          <h3>Worker extraction, native dialogs, drag-drop, brush cursor</h3>
-          <p>Mesh extraction runs on a worker thread while the viewport keeps drawing the previous mesh; a spinner chip and &quot;Extracting mesh&quot; status show when it is busy. Left-drag strokes only compute new dabs and a brush cursor shows on the surface. Open, Save, Import OBJ and Export OBJ/PLY use native dialogs through <code>rfd</code> 0.15; dropping a <code>.gouge</code> or <code>.obj</code> file on the window opens or imports it. <code>--smoke-test</code> opens the windowed editor for 8 seconds for CI.</p>
+          <span class="label">Carried over from v0.2.0 and v0.3.0</span>
+          <h3>Worker extraction, native dialogs, drag-drop, brush cursor, Multires and Export controls</h3>
+          <p>Mesh extraction runs on a worker thread with a spinner chip and status; left-drag strokes compute only new dabs; a brush cursor shows on the surface. Open, Save, Import and Export use <code>rfd</code> 0.15 native dialogs; dropping a <code>.gouge</code> or <code>.obj</code> file opens or imports it. Multires (Subdivide, Up, Down, Delete higher), remesh checkboxes and the Export Decimate slider and Quad-dominant toggle remain. <code>--smoke-test</code> opens the windowed editor for 8 seconds for CI.</p>
         </div>
     </div>
-    <div class="oe-callout"><span><b>What is verified and what is not:</b> the build VM has no display server, no XDG desktop portal and no GPU. The VM verifies the build, the headless egui input tests (pointer, keyboard and drop events, including the new Multires, remesh and export controls), <code>--screenshot</code> of the real UI, and the release binary. CI adds a <code>windowed-smoke</code> job under Xvfb that checks the "Gouge" window maps and the app exits cleanly. <b>Live windowed interaction, native dialogs and drag-and-drop from a real desktop remain unverified on the build VM.</b> <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer">D-24, D-25 and D-32 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span></div>
+    <div class="oe-callout"><span><b>What is verified and what is not:</b> the build VM has no display server, no XDG desktop portal and no GPU. The VM verifies the build, the headless egui input tests (pointer, keyboard and drop events, including guide drag and the new controls), <code>--screenshot</code> of the real UI, and the release binary. CI adds a <code>windowed-smoke</code> job under Xvfb that checks the "Gouge" window maps and the app exits cleanly (CI run <code>50243903236</code>). <b>Live windowed interaction, native dialogs and drag-and-drop from a real desktop remain unverified on the build VM.</b> <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer">D-24, D-25 and D-38 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span></div>
   </section>
 
   <section class="sec" id="speed" aria-labelledby="speed-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">06 - Speed: v0.2.0 against v0.3.0</span>
-        <h2 id="speed-title">Same VM, same commands. New work on top.</h2>
+        <span class="label">07 - Speed: v0.4.0 on the named VM</span>
+        <h2 id="speed-title">New work on a bigger VM. Ranges, not single milliseconds.</h2>
       </div>
-      <p>All numbers come from <code>docs/PERFORMANCE.md</code> for v0.3.0 and v0.2.0, measured on the same machine with the same method: the build VM (Freebuff cloud VM, 2 vCPU, 3.9 GiB RAM, llvmpipe software Vulkan). <b>All timings are CPU llvmpipe. No FPS is derived and no hardware GPU value is claimed.</b> The full tables - multires, remesh polish, decimation and quad output - are on the <a class="oe-inline-link" href="./index.html#speed">overview Speed section</a>.</p>
+      <p>All v0.4.0 numbers come from <code>docs/PERFORMANCE.md</code> at v0.4.0. <b>The v0.4.0 run used a different VM size from earlier releases.</b> The v0.4.0 VM reported <b>AMD Ryzen 7 3800X (4 vCPUs), 7.9 GiB RAM, llvmpipe (LLVM 20.1.2, 256 bits), Linux 7.0.0-38-generic</b>. Earlier releases (v0.1.0 to v0.3.0) were measured in sessions where the VM reported <b>2 vCPU and 3.9 GiB RAM</b>. The docs say to compare ranges and orders of magnitude, not single milliseconds. <b>All timings are CPU llvmpipe. No FPS is derived and no hardware GPU value is claimed.</b> The full tables are on the <a class="oe-inline-link" href="./index.html#speed">overview Speed section</a>.</p>
     </div>
-    <div class="oe-table-wrap" tabindex="0" role="region" aria-label="v0.2.0 against v0.3.0 summary. Scrolls sideways on small screens.">
-      <table class="tbl oe-perf" aria-label="v0.2.0 against v0.3.0 measured on the build VM">
-        <thead><tr><th scope="col">Workload</th><th scope="col">v0.2.0</th><th scope="col" class="hl">v0.3.0</th><th scope="col">Note</th></tr></thead>
+    <div class="alert oe-alert rv">
+      <div class="ico" aria-hidden="true"></div>
+      <div>
+        <b>v0.4.0 VM: reported AMD Ryzen 7 3800X, 4 vCPUs, 7.9 GiB RAM, llvmpipe. Earlier releases: VM reporting 2 vCPU and 3.9 GiB RAM.</b>
+        <span>The two sessions reported different VM sizes, so rows are not a like-for-like before/after. Compare ranges and orders of magnitude. Shared VM; v0.4.0 ranges are three runs unless stated.</span>
+      </div>
+    </div>
+    <div class="oe-table-wrap" tabindex="0" role="region" aria-label="v0.4.0 topology timings. Scrolls sideways on small screens.">
+      <table class="tbl oe-perf" aria-label="v0.4.0 topology timings on the named VM">
+        <thead><tr><th scope="col">Workload (v0.4.0)</th><th scope="col">Output</th><th scope="col">Extra</th><th scope="col" class="hl">Time</th><th scope="col">Note</th></tr></thead>
         <tbody>
-                <tr><td class="res"><code>gouge info</code> extraction on the res 1200 sphere after the test stroke</td><td class="num gg-before">5,593.0 ms (fresh 5,036.1 to 6,188.8 ms)</td><td class="num gg-after">3,544.2 ms</td><td>13,701,380 triangles, 480.0 MiB; load 963.3 ms</td></tr>
-                <tr><td class="res">Draw stroke on that sphere, 11 dabs</td><td class="num gg-before">5,257.4 to 5,719.7 ms</td><td class="num gg-after">3,973.1 ms</td><td>25,269 blocks changed, undo entry 18.1 MiB in both</td></tr>
-                <tr><td class="res">Undo / redo of that stroke</td><td class="num gg-before">11.2 ms / 5,570.2 ms</td><td class="num gg-after">20.5 ms / 3,657.4 ms</td><td>Redo replays the dabs</td></tr>
-                <tr><td class="res">Saved file after that stroke</td><td class="num gg-before">491,628,934 B</td><td class="num gg-after">491,628,964 B</td><td>Plus 30 bytes: version 2 header</td></tr>
-                <tr><td class="res">Remesh sphere 600 to 800 voxels per unit</td><td class="num gg-before">5,830.7 ms (extraction 2,462.3 ms)</td><td class="num gg-after">3,790.5 ms (extraction 1,770.7 ms)</td><td>6,031,260 triangles after remesh</td></tr>
-                <tr><td class="res"><code>gouge batch</code> stone-head.json</td><td class="num gg-before">5.3 s</td><td class="num gg-after">4.97 s (4,965.8 ms)</td><td>750,576 triangles</td></tr>
-                <tr><td class="res"><code>gouge batch</code> quickstart.json</td><td class="num gg-before">0.83 s</td><td class="num gg-after">0.961 s</td><td>Sphere 96, three strokes, remesh 128, OBJ, PLY, PNG</td></tr>
-                <tr><td class="res"><code>gouge-editor --screenshot</code> --demo stone</td><td class="num gg-before">about 1.4 s</td><td class="num gg-after">1,554 ms</td><td>Headless offscreen on llvmpipe</td></tr>
-                <tr><td class="res">Showcase remesh 64 to 250 v/unit, smooth 1</td><td class="num gg-before">1,462.0 ms</td><td class="num gg-after">968.2 ms plain / 11,897.1 ms <code>--project</code></td><td>727,296 / 727,272 triangles</td></tr>
+                <tr><td class="res">Retopo sphere res 256, target 1000</td><td class="num">894 quads (80.8%)</td><td class="num">212 tris</td><td class="num hl">5,920 to 7,389 ms (3 runs)</td><td>Mean 2.3e-5, max 4.6e-5; 0 boundary edges; 15 v/unit work res</td></tr>
+                <tr><td class="res">Retopo sphere res 256, target 4000</td><td class="num">3,580 quads (81.0%)</td><td class="num">840 tris</td><td class="num hl">1,804 to 2,507 ms</td><td>Mean 5e-6, max 2.3e-5; 30 v/unit work res</td></tr>
+                <tr><td class="res">Retopo stone head res 256, target 2000</td><td class="num">1,487 quads (59.2%)</td><td class="num">1,026 tris</td><td class="num hl">3,660 to 4,460 ms</td><td>Mean 2.5e-5, max 4.6e-5; 0 boundary edges; 19 v/unit work res</td></tr>
+                <tr><td class="res">Retopo stone head res 256, target 4000</td><td class="num">3,030 quads (61.0%)</td><td class="num">1,940 tris</td><td class="num hl">2,416 to 2,763 ms</td><td>Mean 2.2e-5, max 4.6e-5; 27 v/unit work res</td></tr>
+                <tr><td class="res">Retopo stone head, 2 guide strokes, target 2000</td><td class="num">1,486 quads (59.1%)</td><td class="num">1,028 tris</td><td class="num hl">3,993 ms (1 run)</td><td>Mean 2.5e-5; guides steer density only, no edge loops</td></tr>
+                <tr><td class="res">Polygroup paint / mask by group</td><td class="num">156,853 cells, 376 blocks</td><td class="num">12.8 ms mask</td><td class="num hl">2.4 ms paint / 12.8 ms mask</td><td>Sphere res 256, 7,232 blocks; grow 1 step 550.5 ms, shrink 1 step 120.2 ms, invert 238.6 ms, clear 12.6 ms</td></tr>
+                <tr><td class="res">Subtool add / select / merge / duplicate</td><td class="num">active 1 / res 192 or 128</td><td class="num">2 subtools after merge</td><td class="num hl">17.1 ms / 0.2 to 0.4 ms / 515.7 ms / 0.7 ms</td><td>Sphere 192 + cube 128; source resampled 128 to 192, 5,555 blocks</td></tr>
+                <tr><td class="res">Subtool split by polygroup</td><td class="num">6,572 new tris, 340,384 remaining</td><td class="num">3 subtools</td><td class="num hl">84,299.5 ms</td><td>Sphere res 192 (347k triangles); voxelizes two triangle soups; cut edge blocky</td></tr>
         </tbody>
       </table>
+    </div>
+    <div class="oe2-perf-sub" style="margin-top:16px">
+      <div class="oe2-subhead"><h3>v0.3.0 against v0.4.0</h3><span class="label">different VM size - v0.3.0: 2 vCPU, 3.9 GiB RAM - v0.4.0: 4 vCPUs, 7.9 GiB RAM - ranges and orders of magnitude only</span></div>
+      <div class="oe-table-wrap" tabindex="0" role="region" aria-label="v0.3.0 against v0.4.0 on different VM sizes. Scrolls sideways on small screens.">
+        <table class="tbl oe-perf" aria-label="v0.3.0 against v0.4.0 on different VM sizes">
+          <thead><tr><th scope="col">Scenario</th><th scope="col">v0.3.0 (2 vCPU VM)</th><th scope="col" class="hl">v0.4.0 (4 vCPU VM)</th><th scope="col">Note</th></tr></thead>
+          <tbody>
+                <tr><td class="res">Remesh sphere 600 to 800 v/unit (batch, one stroke)</td><td class="num gg-before">3.79 s</td><td class="num gg-after">4.10 s</td><td>+8%; v0.4.0 remesh 4,102.1 ms, 71,095 active blocks; within run-to-run variation and extra mask/group handling</td></tr>
+                <tr><td class="res">Editor screenshot 1440 x 900, <code>--demo stone</code></td><td class="num gg-before">1.55 s</td><td class="num gg-after">1.26 s</td><td>Headless offscreen egui-wgpu</td></tr>
+                <tr><td class="res">Quickstart batch (new blob 128 + info)</td><td class="num gg-before">0.96 s</td><td class="num gg-after">0.13 s</td><td>v0.4.0: 148,324 triangles, 5,332,796-byte v3 file</td></tr>
+                <tr><td class="res">Saved res 256 stone head</td><td class="num gg-before">not recorded separately</td><td class="num gg-after">20,473,301 bytes</td><td>v3 always writes mask and group bytes per block</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
     <div class="mu-points" style="margin-top:14px">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
-          <span class="label">Multires</span>
-          <h3>Head 64 -> 128 -> 256 in 142 ms then 428 ms</h3>
-          <p>A 3-level file (35.2 MB) loads in 63.9 ms. Stone strokes at level 2: 2,396 blocks changed, 751,390 triangles, 1.32 s wall. A 4-dab inflate on the 64 v/unit base with two higher levels changed 77 base blocks and took 9.1 to 10.1 s; high-level sculpting is unaffected.</p>
+          <span class="label">Retopology</span>
+          <h3>894 quads (80.8%) on a sphere, 1,487 quads (59.2%) on the stone head</h3>
+          <p>1.8 to 7.4 s per call on the v0.4.0 VM, deterministic. Quad share falls on the detailed stone head. Mean surface distance 2.3e-5 to 4.7e-5, max 4.6e-5 to 2.3e-4 world units, 0 boundary edges. Partial: no edge loops.</p>
         </div>
         <div class="mu-point">
-          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-refresh-cw"></use></svg></span>
-          <span class="label">Remesh polish</span>
-          <h3>Plain 925 to 968 ms - snap 998 ms - project 11.9 to 14.0 s</h3>
-          <p>Head 64 to 250 v/unit with one smoothing pass: plain 925 to 968 ms, <code>--snap-grid</code> 998 ms, <code>--project</code> 11.9 to 14.0 s, all about 727,000 triangles. Projection accuracy gain is very small: 9.28e-5 to 9.27e-5 world units on the test sphere. Adaptive density is not built.</p>
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-shield"></use></svg></span>
+          <span class="label">Polygroups and masks</span>
+          <h3>Paint 2.4 ms, mask by group 12.8 ms, grow 1 step 550.5 ms, shrink 1 step 120.2 ms, invert 238.6 ms, clear 12.6 ms</h3>
+          <p>Sphere res 256, 7,232 blocks, in-process timings. Grow and shrink walk the whole active band cell set per step, so they cost about 0.12 to 0.7 s per step at res 256.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-box"></use></svg></span>
-          <span class="label">Decimation</span>
-          <h3>574,696 triangles -> 143,674 at 0.25 in 4.9 s</h3>
-          <p>Stone head: 0.5 -> 287,348 triangles / 20.6 MB OBJ in 2.9 s; 0.25 -> 143,674 triangles / 10.0 MB in 4.9 s; 0.1 -> 57,470 triangles / 3.9 MB in 5.3 s; plain OBJ 42.6 MB in 0.26 s. Quad-dominant output: 89% quads undecimated, 73% at 0.25; the rest stay triangles.</p>
+          <span class="label">Subtools</span>
+          <h3>Add 17.1 ms, select 0.2 to 0.4 ms, merge 515.7 ms, duplicate 0.7 ms, split 84.3 s</h3>
+          <p>Sphere 192 + cube 128. Split voxelizes two triangle soups (347k triangles at res 192) and the cut edge is blocky. Merge and split keep only the active level of the parts involved. .gouge v3 files are larger: stone head 256 is 20,473,301 bytes.</p>
         </div>
     </div>
-    <div class="mu-note"><b>Measured on the build VM:</b> 2 vCPU (x86_64, shared), 3.9 GiB RAM, llvmpipe software Vulkan <code>(LLVM 20.1.2, 256 bits) (Vulkan, Cpu)</code>, no display, no GPU. The VM is shared, so repeat runs differ by up to about 25%. <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> has every command and caveat.</div>
+    <div class="mu-note"><b>Measured on the v0.4.0 VM:</b> reported AMD Ryzen 7 3800X (x86_64, shared), 4 vCPUs, 7.9 GiB RAM, llvmpipe software Vulkan <code>(LLVM 20.1.2, 256 bits) (Vulkan, Cpu)</code>, no display, no GPU. Earlier v0.3.0 tables (multires 142 then 428 ms; remesh polish 925 to 968 ms / 11.9 to 14.0 s; decimation 574,696 to 143,674 triangles in 4.9 s; quad output 89% / 73%; 10.1 s low-level propagation) were measured on the 2-vCPU VM and appear on the <a class="oe-inline-link" href="./index.html#performance">overview Performance section</a>. <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> has every command and caveat.</div>
   </section>
 
   <section class="sec" id="cli" aria-labelledby="cli-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">07 - CLI and batch</span>
-        <h2 id="cli-title">Fourteen commands. JSON on every report.</h2>
+        <span class="label">08 - CLI and batch</span>
+        <h2 id="cli-title">33 commands. JSON on every report.</h2>
       </div>
-      <p>The <code>gouge</code> binary is the headless front end to the engine and works without a display. Exit codes: 0 on success, 1 on a runtime error, 2 on a bad command line. <code>gouge --version</code> prints <code>gouge 0.3.0</code>. Every command that reports data has a <code>--json</code> flag. A global <code>--threads N</code> sets the worker threads for field edits, remesh and extraction (default: all cores, or <code>GOUGE_THREADS</code>).</p>
+      <p>The <code>gouge</code> binary is the headless front end to the engine and works without a display. Exit codes: 0 on success, 1 on a runtime error, 2 on a bad command line. <code>gouge --version</code> prints <code>gouge 0.4.0</code>. Every command that reports data has a <code>--json</code> flag. A global <code>--threads N</code> sets the worker threads for field edits, remesh and extraction (default: all cores, or <code>GOUGE_THREADS</code>). The CLI binary at tag v0.4.0 has 33 subcommands: the 14 from v0.3.0 plus 19 new ones. The release-note summary says "15 new CLI commands plus <code>export --all</code>", but the CHANGELOG Added list and the CLI source both name 19 new commands.</p>
     </div>
     <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Gouge CLI commands. Scrolls sideways on small screens.">
       <table class="tbl oe-perf" aria-label="Gouge CLI commands">
         <thead><tr><th scope="col">Command</th><th scope="col">What it does</th><th scope="col">Main options</th></tr></thead>
         <tbody>
           <tr><td class="res"><code>new</code></td><td>Create a document from a starter shape and save it</td><td><code>--shape</code> sphere, cube, head, blob; <code>--res</code> (default 128); <code>--name</code>; <code>--force</code>; <code>--symmetry-x</code></td></tr>
-          <tr><td class="res"><code>open</code>, <code>info</code></td><td>Load and print the summary: triangles, vertices, bounds, resolution, voxel size in mm, <code>active_level</code>, <code>level_count</code>, memory, history bytes, threads, timings</td><td><code>--json</code></td></tr>
+          <tr><td class="res"><code>open</code>, <code>info</code></td><td>Load and print the summary: triangles, vertices, bounds, resolution, voxel size in mm, <code>active_level</code>, <code>level_count</code>, <code>active_subtool</code>, <code>subtools</code>, <code>groups</code>, <code>volume.group_blocks</code>, memory, history bytes, threads, timings</td><td><code>--json</code></td></tr>
           <tr><td class="res"><code>brush</code></td><td>Apply one stroke from points or a JSON stroke spec and save</td><td><code>--brush</code>; <code>--points</code>; <code>--stroke</code>; <code>--radius</code>; <code>--strength</code>; <code>--falloff</code>; <code>--spacing</code>; <code>--symmetry-x</code> / <code>--no-symmetry-x</code>; <code>--json</code></td></tr>
-          <tr><td class="res"><code>remesh</code></td><td>Resample the active level to a new resolution, remove higher levels and save</td><td><code>--res</code> (8 to 8192) or <code>--voxel-size-mm</code>, mutually exclusive; <code>--smooth</code> 0 to 4 [default 0]; <code>--snap-grid</code>; <code>--project</code>; <code>--fill-holes</code>; <code>--hole-limit</code> (default 64 blocks); <code>--json</code></td></tr>
-          <tr><td class="res"><code>subdivide</code></td><td>Add a higher multires level at twice the top level resolution and save</td><td>Path; <code>--json</code></td></tr>
-          <tr><td class="res"><code>levels</code></td><td>Show the multires level stack and the active level</td><td>Path; <code>--json</code></td></tr>
-          <tr><td class="res"><code>set-level</code></td><td>Switch the active multires level (0 = base); not an undo step</td><td><code>--level</code>; <code>--json</code></td></tr>
-          <tr><td class="res"><code>delete-higher</code></td><td>Delete every multires level above the active one</td><td>Path; <code>--json</code></td></tr>
+          <tr><td class="res"><code>remesh</code></td><td>Resample the active level to a new resolution, drop groups, masks and higher levels on it, and save</td><td><code>--res</code> (8 to 8192) or <code>--voxel-size-mm</code>; <code>--smooth</code> 0 to 4; <code>--snap-grid</code>; <code>--project</code>; <code>--fill-holes</code>; <code>--hole-limit</code> (default 64 blocks); <code>--json</code></td></tr>
+          <tr><td class="res"><code>subdivide</code>, <code>levels</code>, <code>set-level</code>, <code>delete-higher</code></td><td>Manage the multires level stack (base plus up to 5 higher levels)</td><td><code>set-level --level N</code>; <code>--json</code></td></tr>
+          <tr><td class="res"><code>retopo</code></td><td><b>New:</b> build a curvature- and guide-weighted quad-dominant target mesh from the active level; does not modify the document</td><td><code>--target-quads</code> 50 to 500000 (default 2000); <code>--guides "x,y,z;x,y,z"</code> (repeatable); <code>--curvature 0..1</code> (default 0.5); <code>--out FILE.obj|.ply</code>; <code>--json</code></td></tr>
+          <tr><td class="res"><code>group-paint</code>, <code>group-fill</code>, <code>groups</code>, <code>group-clear</code></td><td><b>New:</b> paint a group (1..255) around points, fill the whole surface from a seed, list groups, clear groups on the active level</td><td><code>--points</code>; <code>--radius</code>; <code>--group</code>; <code>--seed</code>; <code>--json</code></td></tr>
+          <tr><td class="res"><code>mask-group</code>, <code>mask-grow</code>, <code>mask-shrink</code>, <code>mask-invert</code>, <code>mask-clear</code></td><td><b>New:</b> mask by group (with <code>--invert</code>), grow or shrink by steps, invert, clear</td><td><code>--group</code>; <code>--invert</code>; <code>--steps N</code>; <code>--json</code></td></tr>
+          <tr><td class="res"><code>subtools</code>, <code>subtool-add</code>, <code>subtool-select</code>, <code>subtool-rename</code>, <code>subtool-visible</code>, <code>subtool-duplicate</code>, <code>subtool-remove</code>, <code>subtool-merge</code>, <code>subtool-split</code></td><td><b>New:</b> list, add from a starter shape, select, rename, show/hide, duplicate, remove, merge into the active subtool, split a polygroup into a new subtool</td><td><code>--index N</code>; <code>--shape</code>; <code>--res</code>; <code>--name</code>; <code>--material</code>; <code>--offset "x,y,z"</code>; <code>--visible true|false</code>; <code>--group G</code>; <code>--json</code></td></tr>
           <tr><td class="res"><code>import</code></td><td>Voxelize an OBJ into a new <code>.gouge</code> document</td><td><code>--res</code> (default 128); <code>--force</code>; <code>--json</code></td></tr>
-          <tr><td class="res"><code>export</code></td><td>Extract the mesh and write OBJ, PLY or STL</td><td><code>--format</code>; <code>--no-normals</code>; <code>--decimate &lt;ratio&gt;</code>; <code>--quads</code>; <code>--json</code></td></tr>
-          <tr><td class="res"><code>render</code></td><td>Extract the mesh and render a PNG with the wgpu viewport renderer</td><td><code>--out</code>; <code>--width</code>; <code>--height</code>; <code>--yaw</code>; <code>--pitch</code>; <code>--distance</code>; <code>--material</code>; <code>--supersample</code>; <code>--no-floor</code>; <code>--json</code></td></tr>
+          <tr><td class="res"><code>export</code></td><td>Extract the mesh and write OBJ, PLY or STL; active subtool by default</td><td><code>--format</code>; <code>--no-normals</code>; <code>--decimate &lt;ratio&gt;</code>; <code>--quads</code>; <b>new:</b> <code>--all</code> merges all visible subtools; <code>--json</code></td></tr>
+          <tr><td class="res"><code>render</code></td><td>Extract the mesh and render a PNG with the wgpu viewport renderer; merges visible subtools</td><td><code>--out</code>; <code>--width</code>; <code>--height</code>; <code>--yaw</code>; <code>--pitch</code>; <code>--distance</code>; <code>--material</code>; <code>--supersample</code>; <code>--no-floor</code>; <b>new:</b> <code>--wireframe</code>, <code>--retopo N</code>; <code>--json</code></td></tr>
           <tr><td class="res"><code>batch</code></td><td>Run a JSON script of steps in one process</td><td>Script path or <code>-</code> for stdin</td></tr>
           <tr><td class="res"><code>mcp</code></td><td>Run the built-in MCP server over stdio</td><td>None</td></tr>
         </tbody>
@@ -485,19 +548,19 @@
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-terminal"></use></svg></span>
           <span class="label">Global thread control</span>
           <h3>--threads N, GOUGE_THREADS</h3>
-          <p>Field edits, remesh resampling, smoothing, multires propagation and extraction run on several threads. The result never depends on the thread count: the same input gives byte-identical output with 1 or 8 threads. The default is the available cores, capped at 16. <code>info --json</code> reports <code>threads</code>.</p>
+          <p>Field edits, remesh resampling, smoothing, multires propagation, retopology resampling and extraction run on several threads. The result never depends on the thread count: the same input gives byte-identical output with 1 or 8 threads. The default is the available cores, capped at 16. <code>info --json</code> reports <code>threads</code>.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-workflow"></use></svg></span>
-          <span class="label">Batch steps</span>
-          <h3>history_budget, undo and redo timings</h3>
-          <p><code>new</code>, <code>open</code>, <code>brush</code>, <code>stroke</code>, <code>remesh</code> (<code>res</code> or <code>voxel_size_mm</code>, <code>smooth</code>, <code>snap_grid</code>, <code>project</code>, <code>fill_holes</code>, <code>hole_limit_blocks</code>), <code>history_budget</code> (<code>bytes</code>, at least 65,536), <code>symmetry</code>, <code>undo</code>, <code>redo</code>, <code>save</code>, <code>import</code>, <code>export</code> (<code>decimate</code>, <code>quads</code>), <code>info</code>, <code>render</code>, <code>note</code>, <code>echo</code>. Relative paths resolve from the script's folder; execution stops at the first failing step and names it.</p>
+          <span class="label">Batch steps, three example scripts</span>
+          <h3>New steps for retopo, groups, masks and subtools</h3>
+          <p><code>new</code>, <code>open</code>, <code>brush</code>, <code>stroke</code>, <code>remesh</code>, <code>subdivide</code>, <code>set_level</code>, <code>delete_higher</code>, <code>levels</code>, <code>history_budget</code>, <code>symmetry</code>, <code>undo</code>, <code>redo</code>, <code>save</code>, <code>import</code>, <code>export</code> (now with <code>all</code>), <code>info</code>, <code>render</code> (now with <code>wireframe</code>), <code>note</code>, <code>echo</code>, plus the new <code>retopo</code> (<code>target_quads</code>, <code>curvature</code>, <code>out</code>), <code>group_paint</code>, <code>group_fill</code>, <code>group_clear</code>, <code>mask_group</code>, <code>mask_grow</code>, <code>mask_shrink</code>, <code>mask_invert</code>, <code>mask_clear</code>, <code>subtool_add</code>, <code>subtool_select</code>, <code>subtool_rename</code>, <code>subtool_visible</code>, <code>subtool_duplicate</code>, <code>subtool_remove</code>, <code>subtool_merge</code>, <code>subtool_split</code>. Three scripts ship in <code>examples/batch/</code>: <code>quickstart.json</code>, <code>stone-head.json</code> and the new <code>topology.json</code>.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-file-code"></use></svg></span>
-          <span class="label">New in v0.3.0 CLI</span>
-          <h3>Multires commands, remesh polish, export options</h3>
-          <p><code>gouge subdivide sculpt.gouge</code>, <code>gouge levels sculpt.gouge</code>, <code>gouge set-level sculpt.gouge --level 0</code>, <code>gouge delete-higher sculpt.gouge</code>; <code>gouge remesh sculpt.gouge --voxel-size-mm 0.4 --smooth 1 --snap-grid --project --fill-holes</code>; <code>gouge export sculpt.gouge out.obj --decimate 0.25 --quads</code>; <code>gouge info --json</code> adds <code>active_level</code> and <code>level_count</code>. Full flag list and JSON shapes: <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">docs/CLI.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</p>
+          <span class="label">New in v0.4.0 CLI</span>
+          <h3>Retopo, subtools, groups, masks, merged export</h3>
+          <p><code>gouge retopo sculpt.gouge --target-quads 2000 --out retopo.obj --json</code>; <code>gouge group-paint sculpt.gouge --points &quot;0,0,0.5&quot; --radius 0.18 --group 2</code>; <code>gouge mask-group sculpt.gouge --group 2</code>; <code>gouge mask-grow sculpt.gouge --steps 1</code>; <code>gouge subtool-add sculpt.gouge --shape sphere --res 128 --offset &quot;0.3,0,0&quot;</code>; <code>gouge subtool-merge sculpt.gouge --index 1</code>; <code>gouge subtool-split sculpt.gouge --group 3</code>; <code>gouge export sculpt.gouge all.obj --all --decimate 0.25 --quads</code>; <code>gouge render sculpt.gouge --out r.png --retopo 2500 --wireframe</code>. Full flag list and JSON shapes: <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">docs/CLI.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</p>
         </div>
     </div>
   </section>
@@ -505,79 +568,99 @@
   <section class="sec" id="mcp" aria-labelledby="mcp-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">08 - MCP server</span>
-        <h2 id="mcp-title">20 tools over local stdio.</h2>
+        <span class="label">09 - MCP server</span>
+        <h2 id="mcp-title">39 tools over local stdio.</h2>
       </div>
-      <p><code>gouge mcp</code> is a Model Context Protocol server over stdio. It speaks JSON-RPC 2.0, one JSON object per line, on stdin and stdout. Logs and errors never go to stdout, so a client can parse every line. The server keeps one active document per process and starts empty: call <code>create_document</code> or <code>open_document</code> first. Server version <code>0.3.0</code>, default protocol version <code>2025-03-26</code>, with fallback to <code>2024-11-05</code>. It is a local stdio process: no network ports, no authentication, no telemetry.</p>
+      <p><code>gouge mcp</code> is a Model Context Protocol server over stdio. It speaks JSON-RPC 2.0, one JSON object per line, on stdin and stdout. Logs and errors never go to stdout, so a client can parse every line. The server keeps one active document per process and starts empty: call <code>create_document</code> or <code>open_document</code> first. Server version <code>0.4.0</code>, default protocol version <code>2025-03-26</code>, with fallback to <code>2024-11-05</code>. It is a local stdio process: no network ports, no authentication, no telemetry. 19 tools are new in v0.4.0 (20 from v0.3.0 plus 19 = 39).</p>
     </div>
     <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Gouge MCP tools. Scrolls sideways on small screens.">
       <table class="tbl oe-perf" aria-label="Gouge MCP tools">
         <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Key arguments</th></tr></thead>
         <tbody>
-          <tr><td class="res"><code>create_document</code></td><td>Create from a starter shape; saves when a path is given and later edits autosave there</td><td><code>shape</code> (default blob), <code>res</code> (default 128, 8 to 8192), <code>path</code>, <code>name</code>, <code>symmetry_x</code></td></tr>
-          <tr><td class="res"><code>open_document</code></td><td>Open a <code>.gouge</code> file (version 1 or 2); undo history starts empty</td><td><code>path</code> (required)</td></tr>
-          <tr><td class="res"><code>save_document</code></td><td>Save to the known path or a new one as format version 2</td><td><code>path</code> (optional)</td></tr>
-          <tr><td class="res"><code>apply_stroke</code></td><td>Apply one brush stroke along world-space points; one undo step; reports <code>history_bytes</code> and <code>history_budget_bytes</code></td><td><code>points</code> (required), <code>brush</code>, <code>radius</code>, <code>strength</code>, <code>falloff</code>, <code>spacing</code>, <code>symmetry_x</code></td></tr>
-          <tr><td class="res"><code>apply_stroke_spec</code></td><td>Apply a JSON stroke spec; each path is one undo step</td><td><code>spec</code> (inline) or <code>path</code> (file)</td></tr>
-          <tr><td class="res"><code>remesh</code></td><td>Resample the active level on multiple threads; removes higher levels; undoable</td><td><code>res</code> or <code>voxel_size_mm</code>; <code>smooth</code> 0 to 4; <b>new:</b> <code>snap_grid</code>, <code>project</code>, <code>fill_holes</code>, <code>hole_limit_blocks</code> (default 64)</td></tr>
-          <tr><td class="res"><code>subdivide</code></td><td><b>New:</b> add a higher multires level at twice the top level resolution</td><td>None</td></tr>
-          <tr><td class="res"><code>levels</code></td><td><b>New:</b> report the multires level stack and the active level</td><td>None</td></tr>
-          <tr><td class="res"><code>set_level</code></td><td><b>New:</b> switch the active level (0 = base); not an undo step</td><td><code>level</code> (required)</td></tr>
-          <tr><td class="res"><code>delete_higher_levels</code></td><td><b>New:</b> delete every level above the active one</td><td>None</td></tr>
+          <tr><td class="res"><code>create_document</code></td><td>Create from a starter shape; saves when a path is given</td><td><code>shape</code>, <code>res</code>, <code>path</code>, <code>name</code>, <code>symmetry_x</code></td></tr>
+          <tr><td class="res"><code>open_document</code></td><td>Open a <code>.gouge</code> file (version 1, 2 or 3); undo history starts empty</td><td><code>path</code></td></tr>
+          <tr><td class="res"><code>save_document</code></td><td>Save to the known path or a new one as format version 3</td><td><code>path</code> (optional)</td></tr>
+          <tr><td class="res"><code>apply_stroke</code></td><td>Apply one brush stroke along world-space points; one undo step; reports history bytes and budget</td><td><code>points</code>, <code>brush</code>, <code>radius</code>, <code>strength</code>, <code>falloff</code>, <code>spacing</code>, <code>symmetry_x</code></td></tr>
+          <tr><td class="res"><code>apply_stroke_spec</code></td><td>Apply a JSON stroke spec; each path is one undo step</td><td><code>spec</code> or <code>path</code></td></tr>
+          <tr><td class="res"><code>remesh</code></td><td>Resample the active level; removes higher levels and groups/masks on it; undoable</td><td><code>res</code> or <code>voxel_size_mm</code>; <code>smooth</code>; <code>snap_grid</code>; <code>project</code>; <code>fill_holes</code>; <code>hole_limit_blocks</code></td></tr>
+          <tr><td class="res"><code>subdivide</code></td><td>Add a higher multires level at twice the top level resolution</td><td>None</td></tr>
+          <tr><td class="res"><code>levels</code></td><td>Report the multires level stack and the active level</td><td>None</td></tr>
+          <tr><td class="res"><code>set_level</code></td><td>Switch the active level (0 = base); not an undo step</td><td><code>level</code></td></tr>
+          <tr><td class="res"><code>delete_higher_levels</code></td><td>Delete every level above the active one</td><td>None</td></tr>
           <tr><td class="res"><code>history</code></td><td>Report undo and redo depth, <code>history_bytes</code>, budget and next entries</td><td>None</td></tr>
-          <tr><td class="res"><code>set_history_budget</code></td><td>Set the undo and redo memory budget and trim old entries at once</td><td><code>bytes</code> (required, at least 65,536)</td></tr>
-          <tr><td class="res"><code>set_symmetry</code></td><td>Turn X mirror symmetry on or off</td><td><code>x</code> (required)</td></tr>
-          <tr><td class="res"><code>undo</code>, <code>redo</code></td><td>Step the in-process history; records the level</td><td>None</td></tr>
-          <tr><td class="res"><code>sculpt_info</code></td><td>Extract the surface and report real counts, bounds, voxel size in mm, <code>active_level</code>, <code>level_count</code>, threads, memory and history bytes</td><td>None</td></tr>
-          <tr><td class="res"><code>import_obj</code></td><td>Voxelize an OBJ into a new active document</td><td><code>path</code> (required), <code>res</code> (default 128, 8 to 4096), <code>out_path</code></td></tr>
-          <tr><td class="res"><code>export_mesh</code></td><td>Extract and write OBJ, PLY or STL</td><td><code>path</code> (required), <code>format</code>, <code>normals</code>; <b>new:</b> <code>decimate</code> (ratio), <code>quads</code> (boolean; STL rejects it)</td></tr>
-          <tr><td class="res"><code>render_viewport</code></td><td>Extract and render a PNG with the wgpu viewport renderer</td><td><code>path</code> (required), <code>width</code>, <code>height</code>, <code>yaw</code>, <code>pitch</code>, <code>distance</code>, <code>material</code>, <code>supersample</code>, <code>show_floor</code></td></tr>
+          <tr><td class="res"><code>set_history_budget</code></td><td>Set the undo and redo memory budget and trim old entries at once</td><td><code>bytes</code> (at least 65,536)</td></tr>
+          <tr><td class="res"><code>set_symmetry</code></td><td>Turn X mirror symmetry on or off</td><td><code>x</code></td></tr>
+          <tr><td class="res"><code>undo</code></td><td>Step the in-process history back</td><td>None</td></tr>
+          <tr><td class="res"><code>redo</code></td><td>Step the in-process history forward</td><td>None</td></tr>
+          <tr><td class="res"><code>sculpt_info</code></td><td>Extract and report real counts, bounds, voxel size in mm, levels, <b>new:</b> <code>active_subtool</code>, <code>subtools</code>, <code>groups</code>, <code>volume.group_blocks</code></td><td>None</td></tr>
+          <tr><td class="res"><code>import_obj</code></td><td>Voxelize an OBJ into a new active document</td><td><code>path</code>, <code>res</code>, <code>out_path</code></td></tr>
+          <tr><td class="res"><code>export_mesh</code></td><td>Extract and write OBJ, PLY or STL; active subtool by default</td><td><code>path</code>, <code>format</code>, <code>normals</code>, <code>decimate</code>, <code>quads</code>; <b>new:</b> <code>all</code> (merge all visible subtools); result adds <code>all_subtools</code></td></tr>
+          <tr><td class="res"><code>render_viewport</code></td><td>Extract and render a PNG with the wgpu viewport renderer</td><td><code>path</code>, <code>width</code>, <code>height</code>, <code>yaw</code>, <code>pitch</code>, <code>distance</code>, <code>material</code>, <code>supersample</code>, <code>show_floor</code></td></tr>
           <tr><td class="res"><code>list_brushes</code></td><td>List brushes, falloffs, shapes and materials</td><td>None</td></tr>
+          <tr><td class="res"><code>retopo</code></td><td><b>New:</b> curvature- and guide-weighted quad-dominant retopology mesh from the active level</td><td><code>target_quads</code> (50..500000, default 2000), <code>guides</code>, <code>curvature</code> (0..1, default 0.5), <code>out</code> (optional .obj or .ply)</td></tr>
+          <tr><td class="res"><code>paint_polygroup</code></td><td><b>New:</b> paint a polygroup into surface cells along points</td><td><code>points</code> or <code>points_text</code>, <code>radius</code>, <code>group</code> (1..255)</td></tr>
+          <tr><td class="res"><code>fill_polygroup</code></td><td><b>New:</b> fill a polygroup on the whole surface of the active level</td><td><code>seed</code> or <code>seed_text</code>, <code>group</code></td></tr>
+          <tr><td class="res"><code>polygroups</code></td><td><b>New:</b> list groups on the active level</td><td>None</td></tr>
+          <tr><td class="res"><code>clear_polygroups</code></td><td><b>New:</b> remove all polygroup labels on the active level</td><td>None</td></tr>
+          <tr><td class="res"><code>mask_by_polygroup</code></td><td><b>New:</b> build the protection mask from a polygroup</td><td><code>group</code>, <code>invert</code> (default false)</td></tr>
+          <tr><td class="res"><code>grow_mask</code></td><td><b>New:</b> grow the protection mask by cell layers</td><td><code>steps</code> (default 1)</td></tr>
+          <tr><td class="res"><code>shrink_mask</code></td><td><b>New:</b> shrink the protection mask by cell layers</td><td><code>steps</code> (default 1)</td></tr>
+          <tr><td class="res"><code>invert_mask</code></td><td><b>New:</b> invert the protection mask</td><td>None</td></tr>
+          <tr><td class="res"><code>clear_mask</code></td><td><b>New:</b> remove every mask block</td><td>None</td></tr>
+          <tr><td class="res"><code>list_subtools</code></td><td><b>New:</b> list subtools with name, res, level count, visibility, material, blocks, memory, active</td><td>None</td></tr>
+          <tr><td class="res"><code>add_subtool</code></td><td><b>New:</b> add a subtool from a starter shape and make it active</td><td><code>shape</code>, <code>res</code>, <code>name</code>, <code>material</code>, optional <code>offset: [x,y,z]</code></td></tr>
+          <tr><td class="res"><code>select_subtool</code></td><td><b>New:</b> switch the active subtool</td><td><code>index</code></td></tr>
+          <tr><td class="res"><code>rename_subtool</code></td><td><b>New:</b> rename a subtool</td><td><code>index</code>, <code>name</code></td></tr>
+          <tr><td class="res"><code>set_subtool_visible</code></td><td><b>New:</b> show or hide a subtool</td><td><code>index</code>, <code>visible</code></td></tr>
+          <tr><td class="res"><code>duplicate_subtool</code></td><td><b>New:</b> copy the active subtool as <code>&lt;name&gt; copy</code> and make it active</td><td>None</td></tr>
+          <tr><td class="res"><code>remove_subtool</code></td><td><b>New:</b> remove a subtool (the last one cannot be removed)</td><td><code>index</code></td></tr>
+          <tr><td class="res"><code>merge_subtool</code></td><td><b>New:</b> merge a subtool into the active subtool (union on the active level; source resampled if needed; active higher levels dropped)</td><td><code>index</code></td></tr>
+          <tr><td class="res"><code>split_subtool</code></td><td><b>New:</b> split a polygroup into a new subtool <code>&lt;name&gt; · group &lt;id&gt;</code>; both parts single-level; cut edge blocky</td><td><code>group</code></td></tr>
         </tbody>
       </table>
     </div>
-    <div class="mu-note"><b>Errors:</b> tool failures (no document open, unknown brush, bad points, unknown tool) return <code>isError: true</code> with a short message in the text content. Protocol problems use JSON-RPC error codes <code>-32700</code>, <code>-32600</code>, <code>-32601</code> and <code>-32602</code>. Schemas, example session and client config: <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">docs/MCP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</div>
+    <div class="mu-note"><b>Errors:</b> tool failures (no document open, unknown brush, bad points, unknown tool) return <code>isError: true</code> with a short message in the text content. Protocol problems use JSON-RPC error codes <code>-32700</code>, <code>-32600</code>, <code>-32601</code> and <code>-32602</code>. Schemas, example session and client config: <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">docs/MCP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</div>
   </section>
 
   <section class="sec" id="crates" aria-labelledby="crates-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">09 - Six crates</span>
+        <span class="label">10 - Six crates</span>
         <h2 id="crates-title">One workspace. Six crates.</h2>
       </div>
-      <p>The workspace at tag v0.3.0 has six crates. <code>gouge-cli</code>, <code>gouge-app</code> and <code>gouge-mcp</code> depend on <code>gouge-core</code>, <code>gouge-mesh</code> and <code>gouge-render</code>. <code>gouge-core</code>, <code>gouge-mesh</code> and <code>gouge-mcp</code> do not depend on egui or eframe. There is no network access at runtime.</p>
+      <p>The workspace at tag v0.4.0 has six crates. <code>gouge-cli</code>, <code>gouge-app</code> and <code>gouge-mcp</code> depend on <code>gouge-core</code>, <code>gouge-mesh</code> and <code>gouge-render</code>. <code>gouge-core</code>, <code>gouge-mesh</code> and <code>gouge-mcp</code> do not depend on egui or eframe. There is no network access at runtime.</p>
     </div>
     <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Gouge crates. Scrolls sideways on small screens.">
       <table class="tbl oe-perf" aria-label="Gouge workspace crates">
         <thead><tr><th scope="col">Crate</th><th scope="col">Binary</th><th scope="col">What it does</th></tr></thead>
         <tbody>
-          <tr><td class="res"><span class="gg-crate">gouge-core</span></td><td>library</td><td>Sparse voxel/SDF volume, multires level stack with propagation, brushes, strokes, symmetry, masks, local undo/redo, remesh with polish options, <code>.gouge</code> format version 2, starter shapes, voxelization, worker threads.</td></tr>
-          <tr><td class="res"><span class="gg-crate">gouge-mesh</span></td><td>library</td><td>Parallel dual-contouring extraction, normals, QEM decimation, quad-dominant OBJ/PLY writing, OBJ/PLY/STL export, OBJ import, real triangle counts.</td></tr>
-          <tr><td class="res"><span class="gg-crate">gouge-render</span></td><td>library</td><td>wgpu 24 viewport renderer: orbit camera, clay/stone/terracotta/graphite materials, studio floor, PNG output on software Vulkan.</td></tr>
-          <tr><td class="res"><span class="gg-crate">gouge-app</span></td><td><code>gouge-editor</code></td><td>Desktop editor (eframe/egui 0.31 + wgpu 24), library plus binary: background extraction worker, incremental strokes, native dialogs, drag-and-drop, Multires / remesh / export controls, material preview, headless <code>--screenshot</code>, <code>--smoke-test</code>.</td></tr>
-          <tr><td class="res"><span class="gg-crate">gouge-cli</span></td><td><code>gouge</code></td><td>Headless commands: new, open, info, brush, remesh, subdivide, levels, set-level, delete-higher, import, export, render, batch, mcp.</td></tr>
-          <tr><td class="res"><span class="gg-crate">gouge-mcp</span></td><td>library</td><td>Built-in Model Context Protocol server over stdio: 20 tools.</td></tr>
+          <tr><td class="res"><span class="gg-crate">gouge-core</span></td><td>library</td><td>Sparse voxel/SDF volume, multires level stack with propagation, subtools, polygroups, mask operations, brushes, strokes, symmetry, local undo/redo, remesh with polish options, <code>.gouge</code> format version 3, starter shapes, voxelization, worker threads.</td></tr>
+          <tr><td class="res"><span class="gg-crate">gouge-mesh</span></td><td>library</td><td>Parallel dual-contouring extraction, normals, QEM decimation (plain and weighted), quad-dominant OBJ/PLY writing, curvature/guide retopology, split by polygroup, merged subtool extraction, OBJ/PLY/STL export, OBJ import, real triangle counts.</td></tr>
+          <tr><td class="res"><span class="gg-crate">gouge-render</span></td><td>library</td><td>wgpu 24 viewport renderer: orbit camera, clay/stone/terracotta/graphite materials, studio floor, optional wireframe overlay, PNG output on software Vulkan.</td></tr>
+          <tr><td class="res"><span class="gg-crate">gouge-app</span></td><td><code>gouge-editor</code></td><td>Desktop editor (eframe/egui 0.31 + wgpu 24), library plus binary: background extraction worker, incremental strokes, native dialogs, drag-and-drop, Multires / remesh / Retopology / Polygroup &amp; mask / Subtool / export controls, Guide tool, material preview, headless <code>--screenshot</code>, <code>--smoke-test</code>.</td></tr>
+          <tr><td class="res"><span class="gg-crate">gouge-cli</span></td><td><code>gouge</code></td><td>Headless commands: new, open, info, brush, remesh, subdivide, levels, set-level, delete-higher, retopo, groups, group-*, mask-*, subtools, subtool-*, import, export, render, batch, mcp (33 commands).</td></tr>
+          <tr><td class="res"><span class="gg-crate">gouge-mcp</span></td><td>library</td><td>Built-in Model Context Protocol server over stdio: 39 tools.</td></tr>
         </tbody>
       </table>
     </div>
     <div class="mu-points" style="margin-top:14px">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span>
-          <span class="label">66 tests pass</span>
-          <h3>New v0.3.0 core, mesh, editor, CLI and MCP tests</h3>
-          <p><code>cargo test --workspace</code> covers the v0.3.0 core tests in <code>crates/gouge-core/tests/v03.rs</code> (5: level round trip, detail across down/up with propagation, subdivide/delete/remesh truncation with undo/redo and limits, snap/fill/determinism, projection determinism and accuracy), <code>crates/gouge-mesh/tests/decimate.rs</code> and <code>quads.rs</code> (5: decimation error bound, boundary preservation, quad pairing, STL rejection), a headless editor input test for the new controls, new CLI and MCP tests, plus the existing golden, undo, protocol and integration tests. 66 in total.</p>
+          <span class="label">75 tests pass</span>
+          <h3>32 core, 17 mesh, 6 editor input, 11 CLI, 9 MCP</h3>
+          <p><code>cargo test --workspace</code> runs 32 core tests (16 engine, 2 golden against v0.1.0 hashes, 7 v0.2, 5 v0.3, 2 v0.4 polygroups and subtools in <code>crates/gouge-core/tests/v04.rs</code>), 17 mesh tests (7 mesh, 1 golden, 2 decimation, 3 quads, 4 retopology and split in <code>topology.rs</code>), 6 headless editor input tests (including guide drag and the new controls), 11 CLI integration tests and 9 MCP protocol tests (the 39-tool list). 75 in total. Format and clippy <code>-D warnings</code> are clean.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-workflow"></use></svg></span>
           <span class="label">CI on three systems</span>
           <h3>Ubuntu, macOS 15 and Windows</h3>
-          <p>CI run <code>50236130095</code> on commit <code>5266b5b</code> has 6 jobs, all green: Format and clippy, Test on Ubuntu, macOS 15 and Windows, Headless render smoke (lavapipe), and Windowed editor smoke (Xvfb) that starts <code>gouge-editor --demo stone --smoke-test</code>, checks with <code>xdotool</code> that the &quot;Gouge&quot; window maps, and waits for a clean exit.</p>
+          <p>CI run <code>50243903236</code> on commit <code>24810e9</code> has 6 jobs, all green: Format and clippy, Test on Ubuntu, macOS 15 and Windows, Headless render smoke (lavapipe), and Windowed editor smoke (Xvfb) that starts <code>gouge-editor --demo stone --smoke-test</code>, checks with <code>xdotool</code> that the &quot;Gouge&quot; window maps, and waits for a clean exit.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-box"></use></svg></span>
           <span class="label">Release workflow</span>
           <h3>Nine assets on the release</h3>
-          <p>On a published release, a <code>v*</code> tag or manual dispatch: Linux x86_64 tar.gz, macOS arm64 tar.gz, Windows x86_64 zip, source tar.gz, per-file <code>.sha256</code> files and <code>gouge-v0.3.0-SHA256SUMS.txt</code>.</p>
+          <p>On a published release, a <code>v*</code> tag or manual dispatch: Linux x86_64 tar.gz, macOS arm64 tar.gz, Windows x86_64 zip, source tar.gz, per-file <code>.sha256</code> files and <code>gouge-v0.4.0-SHA256SUMS.txt</code>.</p>
         </div>
     </div>
   </section>
@@ -585,31 +668,36 @@
   <section class="sec" id="notyet" aria-labelledby="notyet-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">10 - Not in v0.3.0</span>
+        <span class="label">11 - Not in v0.4.0</span>
         <h2 id="notyet-title">What is not there yet. Said plainly.</h2>
       </div>
-      <p>These are not hidden behind dead buttons. Each one is planned for a later release in <code>docs/ROADMAP.md</code>, or is unverified for v0.3.0. The feature list on this page is v0.3.0 only.</p>
+      <p>These are not hidden behind dead buttons. Each one is planned for a later release in <code>docs/ROADMAP.md</code>, or is unverified for v0.4.0. The feature list on this page is v0.4.0 only.</p>
     </div>
     <div class="oe2-limits-grid">
       <article class="oe2-limit">
-        <span class="label">Not built</span>
-        <h3>Adaptive remesh density is not built.</h3>
-        <p>The block grid, resampler and dual contouring assume one resolution per level. A deterministic multi-resolution grid needs a new extraction path. It stays on the roadmap. Remesh polish in v0.3.0 is grid snap, projection and small-hole fill only.</p>
-      </article>
-      <article class="oe2-limit">
         <span class="label">Partial output</span>
-        <h3>Quad output is partial: 89% undecimated, 73% at 0.25. All-quad output and retopology are not built.</h3>
-        <p>On the 574,696-triangle stone head 271,245 of 303,451 faces became quads (89%) undecimated and 60,599 of 83,075 (73%) after <code>--decimate 0.25</code>; the rest stay triangles. STL stays triangles and rejects <code>--quads</code> with an error. Retopology, polygroups and subtools are v0.4.0.</p>
+        <h3>Retopology is quad-dominant only, with no edge loops.</h3>
+        <p>Curvature and guide strokes steer vertex density only; there is no explicit edge-loop flow. Quad share is 59% to 61% on the stone head and 81% on a sphere; the rest are triangles. It works on the active level only and takes 1.8 to 7.4 s per call on the v0.4.0 VM, so it is a batch tool at these sizes.</p>
       </article>
       <article class="oe2-limit">
-        <span class="label">Multires cost</span>
-        <h3>Fast low-level propagation is not built: about 10 s with two higher levels.</h3>
-        <p>A 4-dab inflate on the 64 v/unit base of a 3-level head changed 77 base blocks and took 9.1 to 10.1 s on the 2-vCPU VM. High-level sculpting is unaffected: stone strokes at level 2 took 1.32 s wall. Memory is the sum of the levels (33.6 MiB for the 3-level head). A remesh removes higher levels; its in-process undo entry keeps them, but the saved file after a remesh has one level.</p>
+        <span class="label">Slow split</span>
+        <h3>Split by polygroup is slow (84.3 s at res 192) and the cut edge is blocky.</h3>
+        <p>Split voxelizes two triangle soups; at res 192 (347k triangles) it took 84.3 s on the v0.4.0 VM. Split and merge keep only the active level of the parts involved; both parts of a split lose higher levels, masks and polygroups. Undo restores the source before a split.</p>
       </article>
       <article class="oe2-limit">
-        <span class="label">Projection and holes</span>
-        <h3><code>--project</code> costs 5.5 to 15 times a plain remesh for a very small measured gain. Hole filling is limited.</h3>
-        <p>On the smoothed showcase remesh, <code>--project</code> took 11.9 to 14.0 s against 925 to 968 ms plain; without smoothing it was 3,849.4 ms against 699.4 ms (5.5 times). Surface distance changed from 9.28e-5 to 9.27e-5 world units. Hole filling only sees holes of 1 to 64 blocks (8+ voxels); it reported 0 holes on the smooth stone-head sculpts and 1 enclosed 64-block region on a remeshed cube (the sealed interior, no visible change). <code>--snap-grid</code> is a no-op for starter shapes because their origin is already zero.</p>
+        <span class="label">Subtools and rendering</span>
+        <h3>Merged render uses one material. The editor viewport shows the active subtool only. No polygroup colour overlay.</h3>
+        <p>Subtool materials are stored and applied when a subtool becomes active, but a merged render or merged export shades all visible subtools with one material. The editor adds subtools at the origin (<code>--offset</code> is CLI and MCP only). The renderer has no polygroup shading and there is no mask overlay in the viewport.</p>
+      </article>
+      <article class="oe2-limit">
+        <span class="label">Editor layout</span>
+        <h3>The new editor sections sit below the fold at 900 px in the scroll area.</h3>
+        <p>Brush, Multires, Remesh, Material and Export come first; Retopology, Polygroup &amp; mask and Subtool need scrolling. That is why the retaken <code>editor.png</code> is byte-identical to the v0.3.0 frame. The Meridian look is unchanged.</p>
+      </article>
+      <article class="oe2-limit">
+        <span class="label">Earlier limits still open</span>
+        <h3>Adaptive remesh density is not built. Low-level multires propagation is slow: about 10 s.</h3>
+        <p>The block grid, resampler and dual contouring assume one resolution per level. A 4-dab inflate on the 64 v/unit base of a 3-level head took 9.1 to 10.1 s on the 2-vCPU VM; high-level sculpting is unaffected (1.32 s wall at level 2). <code>--project</code> costs 5.5 to 15 times a plain remesh for a very small measured gain; hole filling sees only holes of 1 to 64 blocks; <code>--snap-grid</code> is a no-op for starter shapes.</p>
       </article>
       <article class="oe2-limit">
         <span class="label">Unverified</span>
@@ -618,13 +706,13 @@
       </article>
       <article class="oe2-limit">
         <span class="label">Unverified</span>
-        <h3>No GPU timings. macOS and Windows binaries were built by CI only.</h3>
+        <h3>No hardware GPU timings. macOS and Windows binaries were built by CI only.</h3>
         <p>Every render, extraction and editor timing comes from llvmpipe on the CPU. No GPU was present. The macOS arm64 and Windows x86_64 archives are built in CI by the Release workflow on GitHub runners; the CI test matrix covers macOS and Windows, but the binaries were not run on real hardware there or on the build VM.</p>
       </article>
       <article class="oe2-limit">
         <span class="label">Not in this release</span>
-        <h3>No partial re-extraction, no subtools, no polypaint, no insert mesh, no AI. Symmetry is X only.</h3>
-        <p>Extraction runs in the background, but each extraction covers the whole surface. Polypaint, mask overlay controls and insert mesh are v0.5.0. AI prompt, sketch or image to base sculpt is v0.6.0. Alphas and stamps are listed for v1.0.0. Y, Z and radial symmetry, viewport wireframe overlay and shading toggle, camera presets, turntable render, lazy-mouse stroke smoothing and quick brush keys are not in v0.3.0. Undo history lives in memory only. Redo of a big stroke replays the dabs (3.66 s at res 1200) while undo costs 20.5 ms. Decimation takes 4.9 s for 0.25 on the 574,696-triangle head, so use it for delivery, not in an interactive loop.</p>
+        <h3>No polypaint, mask overlay, insert mesh or morph targets. No AI, no ZSphere blockout, no partial re-extraction.</h3>
+        <p>Polypaint, a visible mask overlay, insert mesh and morph targets are v0.5.0 "Paint and masks". AI prompt, sketch or image to base sculpt is v0.6.0. ZSphere-like blockout is still a separate experiment. Alphas and stamps, Y/Z/radial symmetry, viewport shading toggle, camera presets, turntable render, lazy-mouse smoothing, quick brush keys and partial re-extraction are later or unscheduled. Undo history lives in memory only and is not saved in <code>.gouge</code> files.</p>
       </article>
     </div>
   </section>
@@ -632,21 +720,21 @@
   <section class="sec" id="roadmap" aria-labelledby="roadmap-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">11 - Roadmap</span>
+        <span class="label">12 - Roadmap</span>
         <h2 id="roadmap-title">Done. Next. Later.</h2>
       </div>
-      <p>Gouge ships in small, honest releases. Each release lists what is done and what was not verified on the build machine. The roadmap below is from <code>docs/ROADMAP.md</code> at v0.3.0. Only v0.3.0 is in the download.</p>
+      <p>Gouge ships in small, honest releases. Each release lists what is done and what was not verified on the build machine. The roadmap below is from <code>docs/ROADMAP.md</code> at v0.4.0. Only v0.4.0 is in the download.</p>
     </div>
     <div class="mu-list" role="list">
       <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>v0.1.0 - Foundation (done, shipped 18 Dec 2026):</b> sparse voxel/SDF volume, 8 brushes, strokes, X symmetry, undo/redo, remesh, dual contouring, OBJ/PLY/STL export, OBJ import, wgpu renderer, editor, CLI, 14-tool MCP server, 13.57M triangle proof, showcase and brand assets, 37 tests, CI and release workflows.</span></li>
       <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>v0.2.0 - Speed and feel (done, shipped 18 Dec 2026):</b> background mesh extraction on a worker thread with spinner and status; multithreaded field edits, remesh, smoothing and extraction, deterministic for any thread count; local undo with shared blocks, 1 GiB budget and readouts; remesh in v/unit or mm with 0 to 4 smoothing passes; native file dialogs; drag-and-drop; incremental strokes, brush cursor; windowed smoke under Xvfb in CI; CLI and MCP parity; 53 tests.</span></li>
-      <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>v0.3.0 - Multires and remesh polish (done, shipped 18 Dec 2026):</b> multires subdivision levels (base plus up to 5 higher levels at twice the resolution, max 8,192 voxels per unit), <code>subdivide</code>, <code>set-level</code>, <code>delete-higher</code> and <code>levels</code> in core, CLI, MCP and editor; detail at a high level kept, low-level edits propagate up; undo/redo records the level; <code>.gouge</code> format version 2 with version 1 files still opening; remesh polish <code>--snap-grid</code>, <code>--project</code>, <code>--fill-holes</code> with <code>--hole-limit</code>; QEM decimation <code>--decimate</code> for OBJ, PLY and STL; partial quad-dominant output <code>--quads</code> for OBJ and PLY (89% / 73%, STL rejected); editor Multires section, remesh checkboxes, Export sliders; new showcase renders; 66 tests. Not done and moved to later releases: adaptive remesh density; all-quad output or retopology; fast low-level propagation; live desktop verification and GPU timings.</span></li>
-      <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg><span><b>v0.4.0 - Topology tools (next):</b> ZRemesher-like retopology (quad-dominant target mesh driven by curvature and guides, ZSphere-like blockout as a separate experiment); polygroups (face sets over the grid for masking by region and splitting into subtools); subtools (multiple volumes per document with their own resolution, visibility and material; merge, split, duplicate).</span></li>
-      <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg><span><b>v0.5.0 - Paint and masks:</b> polypaint; mask overlay controls; insert mesh; morph targets.</span></li>
+      <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>v0.3.0 - Multires and remesh polish (done, shipped 18 Dec 2026):</b> multires levels (base plus up to 5 higher levels, max 8,192 voxels per unit), <code>subdivide</code>, <code>set-level</code>, <code>delete-higher</code>, <code>levels</code>; <code>.gouge</code> format version 2; remesh polish <code>--snap-grid</code>, <code>--project</code>, <code>--fill-holes</code>; QEM decimation <code>--decimate</code>; partial quad-dominant <code>--quads</code> (89% / 73%, STL rejected); editor Multires and Export controls; 20 MCP tools; 66 tests.</span></li>
+      <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>v0.4.0 - Topology tools (done, shipped 18 Dec 2026):</b> retopology (quad-dominant target mesh from the active level, curvature and guide weighted, deterministic, reports quads, quad %, surface distance and boundary edges; partial, no edge loops); polygroups (paint, fill, list, clear) and mask ops (mask by group with invert, grow, shrink, invert, clear) saved per level; subtools (add with offset, select, rename, show/hide, duplicate, remove, split by polygroup, merge into active) with own resolution, levels, visibility and material; <code>.gouge</code> format version 3 with v1 and v2 opening; editor Retopology, Polygroup &amp; mask and Subtool sections plus a Guide tool; 19 new CLI commands (33 total) plus <code>export --all</code>, <code>render --wireframe</code>, <code>render --retopo N</code>; 39 MCP tools; 75 tests; CI run <code>50243903236</code> green. Not done and moved to later releases: explicit edge-loop flow; fast split by polygroup (84.3 s at res 192, blocky cut edge); per-subtool material in merged renders, polygroup colour overlay and mask overlay; ZSphere-like blockout; adaptive remesh density; fast low-level propagation; live desktop verification and GPU timings.</span></li>
+      <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg><span><b>v0.5.0 - Paint and masks (next):</b> polypaint (per-vertex colour on the extracted mesh, colour brushes, fill by polygroup); masks (visible mask overlay in the viewport, invert, clear, grow, shrink, mask by cavity); insert mesh (drop a saved mesh or starter shape at the cursor, mirror it, remesh the join); layer-like morph targets.</span></li>
       <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg><span><b>v0.6.0 - AI to base sculpt:</b> AI prompt, sketch or image to base sculpt with an offline path first; MCP tools for the generated blockout flow.</span></li>
-      <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg><span><b>v1.0.0 - Full parity push:</b> multires, retopo, subtools, polypaint, masks, insert mesh, more brushes, alphas and stamps, a documented feature matrix, stable <code>.gouge</code> format version 2, migration from version 1 and a performance report on named hardware.</span></li>
+      <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg><span><b>v1.0.0 - Full parity push:</b> multires, retopo, subtools, polypaint, masks, insert mesh, more brushes, alphas and stamps, a documented feature matrix, a stable <code>.gouge</code> format and a performance report on named hardware.</span></li>
     </div>
-    <div class="mu-note"><b>Roadmap and decisions:</b> <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer">docs/DECISIONS.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">Release v0.3.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - <a class="oe-inline-link" href="./compare.html" target="_blank" rel="noopener noreferrer">Compare the gap <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</div>
+    <div class="mu-note"><b>Roadmap and decisions:</b> <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.4.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer">docs/DECISIONS.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/releases/tag/v0.4.0" target="_blank" rel="noopener noreferrer">Release v0.4.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - <a class="oe-inline-link" href="./compare.html" target="_blank" rel="noopener noreferrer">Compare the gap <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</div>
   </section>
 
 </main>
