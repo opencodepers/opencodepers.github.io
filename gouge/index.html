@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gouge - Free, open-source sculpting engine for tens of millions of polygons</title>
-<meta name="description" content="Gouge v0.2.0 "Speed and feel": free, MIT-licensed sculpting engine for tens of millions of polygons, built in Rust and wgpu. Parallel field edits and extraction, local undo, background mesh extraction, native file dialogs, drag-and-drop, remesh in millimetres with seam smoothing, 8 brushes, X symmetry, dual-contouring mesh, OBJ/PLY/STL export, OBJ import, wgpu viewport, desktop editor, headless CLI and 16 MCP tools across 6 crates. 13,570,716 triangles measured on the build VM. Real renders, honest limits, Linux, macOS and Windows archives.">
+<meta name="description" content="Gouge v0.3.0 "Multires and remesh polish": free, MIT-licensed sculpting engine for tens of millions of polygons, built in Rust and wgpu. Multires levels (base plus up to 5 higher levels), remesh snap, project and fill holes, QEM decimation and partial quad-dominant OBJ/PLY export, .gouge format version 2, 8 brushes, X symmetry, dual-contouring mesh, OBJ/PLY/STL export, OBJ import, wgpu viewport, desktop editor, headless CLI and 20 MCP tools across 6 crates. 13,570,716 triangles measured on the build VM. Real renders, honest limits, Linux, macOS and Windows archives.">
 <link rel="canonical" href="https://opencodepers.github.io/gouge/">
 <meta property="og:title" content="Gouge - Free, open-source sculpting engine for tens of millions of polygons">
-<meta property="og:description" content="Gouge v0.2.0 "Speed and feel": parallel field edits and extraction, local undo, background mesh extraction, native file dialogs, drag-and-drop and remesh in millimetres. 13,570,716 triangles measured on the build VM. MIT licensed, Rust + wgpu.">
+<meta property="og:description" content="Gouge v0.3.0 "Multires and remesh polish": multires levels, remesh snap, project and fill holes, QEM decimation and quad-dominant OBJ/PLY export. 13,570,716 triangles measured on the build VM. MIT licensed, Rust + wgpu.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opencodepers.github.io/gouge/">
 <meta property="og:image" content="https://opencodepers.github.io/gouge/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Real Gouge v0.2.0 render: close-up of the carved stone head on a dark studio floor.">
+<meta property="og:image:alt" content="Real Gouge v0.3.0 render: the multires stone head at level 2 in the stone material on a dark studio floor.">
 <meta property="og:site_name" content="Gouge">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gouge - Free, open-source sculpting engine for tens of millions of polygons">
-<meta name="twitter:description" content="Gouge v0.2.0 "Speed and feel": parallel edits and extraction, local undo, native dialogs, drag-and-drop, remesh in mm with smoothing. 13.57M triangles measured on the build VM. MIT, Rust + wgpu.">
+<meta name="twitter:description" content="Gouge v0.3.0 "Multires and remesh polish": multires levels, remesh polish, decimation, partial quad output. 13.57M triangles measured on the build VM. MIT, Rust + wgpu.">
 <meta name="twitter:image" content="https://opencodepers.github.io/gouge/assets/img/og-image.jpg">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
@@ -139,41 +139,41 @@
     <div class="oe2-hero-inner">
       <div class="oe2-hero-copy">
         <div class="oe2-kicker">
-          <a class="label" href="https://github.com/opencodepers/gouge/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer">Gouge - v0.2.0</a>
+          <a class="label" href="https://github.com/opencodepers/gouge/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">Gouge - v0.3.0</a>
           <span class="oe2-chip"><i></i>MIT - Rust + wgpu</span>
         </div>
-        <h1 id="hero-title">Sculpt with tens <i>of millions.</i></h1>
-        <p class="oe2-hero-line">Free, open-source sculpting engine for tens of millions of polygons in Rust with wgpu - an MIT-licensed alternative to ZBrush and other desktop sculpt tools. Version 0.2.0 "Speed and feel" runs edits, remesh and mesh extraction on all CPU cores, keeps undo local, extracts the mesh on a background thread, and adds native dialogs, drag-and-drop and remesh options.</p>
+        <h1 id="hero-title">Sculpt coarse. Step up <i>for detail.</i></h1>
+        <p class="oe2-hero-line">Free, open-source sculpting engine for tens of millions of polygons in Rust with wgpu - an MIT-licensed alternative to ZBrush and other desktop sculpt tools. Version 0.3.0 "Multires and remesh polish" adds multires levels (base plus up to 5 higher levels, each at twice the resolution), remesh polish with grid snap, detail projection and small-hole fill, QEM decimation for exports and partial quad-dominant OBJ/PLY output. The <code>.gouge</code> format is version 2; version 1 files still open as one-level documents.</p>
         <div class="oe2-hero-actions">
-          <a class="btn btn-gouge btn-lg" href="#download">Download v0.2.0</a>
-          <a class="btn btn-secondary btn-lg" href="#gallery">See the real renders <span class="oe2-btn-note">8 images - no mockups</span></a>
+          <a class="btn btn-gouge btn-lg" href="#download">Download v0.3.0</a>
+          <a class="btn btn-secondary btn-lg" href="#gallery">See the real renders <span class="oe2-btn-note">13 images - no mockups</span></a>
         </div>
         <div class="oe2-hero-meta">
-          <span><i></i>Measured on the build VM (2 vCPU, llvmpipe): extraction 5.04 to 6.19 s on 2 threads - draw stroke 5.26 to 5.72 s - undo entry 18.1 MiB (about 470 MB in v0.1.0) - undo 11.2 ms</span>
-          <span><i></i>Engine + editor + CLI + MCP server (16 tools) - 53 tests - Linux x86_64, macOS arm64 and Windows x86_64 archives</span>
+          <span><i></i>Measured on the build VM (2 vCPU, 3.9 GiB RAM, llvmpipe): draw stroke on the res 1200 sphere 3,973 ms (v0.2.0: 5,257 to 5,720 ms) - remesh 600 to 800 3,791 ms (v0.2.0: 5,831 ms) - multires head 64 to 256 in 142 ms then 428 ms</span>
+          <span><i></i>Engine + editor + CLI + MCP server (20 tools) - 66 tests - Linux x86_64, macOS arm64 and Windows x86_64 archives</span>
           <span><i></i>13,570,716 triangles at 1,200 voxels per unit - real renders only, headless on llvmpipe - live windowed interaction and GPU speed unverified</span>
         </div>
       </div>
 
       <div class="oe2-hero-side">
         <div class="oe2-hero-viewport">
-          <img src="./assets/showcase/stone-head-detail.webp" width="1200" height="1200" alt="Real Gouge v0.2.0 render: close-up of the carved stone head on a dark studio floor, showing the brows, nose, lips and chin in the stone material." fetchpriority="high" decoding="async">
-          <div class="oe2-hero-viewport-bar"><span>stone-head-detail.png - real output</span><span>1200 x 1200 - gouge render on llvmpipe</span></div>
+          <img src="./assets/showcase/multires-high.webp" width="1200" height="1200" alt="Real Gouge v0.3.0 render: the stone-head sculpt subdivided to level 2 with the stone strokes at that level, in the stone material on a dark studio floor." fetchpriority="high" decoding="async">
+          <div class="oe2-hero-viewport-bar"><span>multires-high.png - real output</span><span>1200 x 1200 - gouge render on llvmpipe</span></div>
         </div>
         <aside class="oe2-hud" aria-label="Hero image details">
-          <div class="oe2-hud-top"><span class="label">v0.2.0 speed and feel</span><span class="oe2-live"><i></i>Real output</span></div>
-          <div class="oe2-hud-frame"><b>13,570,716 triangles</b><span>458.5 MiB volume - extraction 5.04 to 6.19 s on 2 threads - one sphere at res 1200</span></div>
+          <div class="oe2-hud-top"><span class="label">v0.3.0 multires and remesh polish</span><span class="oe2-live"><i></i>Real output</span></div>
+          <div class="oe2-hud-frame"><b>Level 2 - 256 v/unit</b><span>Head 64 -> 128 -> 256: subdivide 142 ms then 428 ms - 9,146 active blocks - 751,390 triangles after stone strokes at level 2</span></div>
           <div class="oe2-hud-extra">
-            <span>Real close-up render - llvmpipe</span>
+            <span>Real multires render - llvmpipe</span>
             <span>Build VM - 2 vCPU - 3.9 GiB RAM</span>
           </div>
-          <div class="oe2-hud-meta">The new v0.2.0 close-up of the stone head, output of <code>gouge render</code> on software Vulkan. The build VM has no display server, so every render and the editor capture come from the headless path. Windowed interaction is unverified.<br><a href="https://github.com/opencodepers/gouge/blob/v0.2.0/assets/showcase/stone-head-detail.png" target="_blank" rel="noopener noreferrer">stone-head-detail.png <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - <a href="#gallery">all eight showcase images</a></div>
+          <div class="oe2-hud-meta">The new v0.3.0 multires render, output of <code>gouge render</code> on software Vulkan. The build VM has no display server, so every render and the editor capture come from the headless path. Windowed interaction is unverified.<br><a href="https://github.com/opencodepers/gouge/blob/v0.3.0/assets/showcase/multires-high.png" target="_blank" rel="noopener noreferrer">multires-high.png <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - <a href="#gallery">all thirteen showcase images</a></div>
         </aside>
       </div>
     </div>
     <div class="oe2-hero-bottom">
       <span>Scroll to inspect</span>
-      <span>Showcase frames from <a href="https://github.com/opencodepers/gouge/tree/v0.2.0/assets/showcase" target="_blank" rel="noopener noreferrer">assets/showcase at v0.2.0</a></span>
+      <span>Showcase frames from <a href="https://github.com/opencodepers/gouge/tree/v0.3.0/assets/showcase" target="_blank" rel="noopener noreferrer">assets/showcase at v0.3.0</a></span>
     </div>
   </section>
 
@@ -183,13 +183,13 @@
       <div class="oe2-proof-grid">
         <div class="oe2-proof-item">
           <span class="label">Release</span>
-          <b><a href="https://github.com/opencodepers/gouge/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer">v0.2.0</a></b>
-          <span>Published 18 Dec 2026 - 04:38 UTC - tag commit 4f6ddb6</span>
+          <b><a href="https://github.com/opencodepers/gouge/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">v0.3.0</a></b>
+          <span>Published 18 Dec 2026 - 05:57 UTC - tag commit 5266b5b</span>
         </div>
         <div class="oe2-proof-item">
           <span class="label">Linux archive</span>
-          <b><a href="https://github.com/opencodepers/gouge/releases/download/v0.2.0/gouge-v0.2.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">9.64 MB</a></b>
-          <span>9,643,570 bytes - SHA-256 verified</span>
+          <b><a href="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">9.81 MB</a></b>
+          <span>9,805,787 bytes - SHA-256 verified</span>
         </div>
         <div class="oe2-proof-item">
           <span class="label">Licence</span>
@@ -199,7 +199,7 @@
         <div class="oe2-proof-item">
           <span class="label">Measured on the build VM</span>
           <b>13,570,716 triangles</b>
-          <span>Sphere at 1,200 voxels per unit - extraction 5.04 to 6.19 s on 2 threads - 1,038.9 MiB peak RSS - software Vulkan (llvmpipe)</span>
+          <span>Sphere at 1,200 voxels per unit - extraction 3,544.2 ms in v0.3.0 (v0.2.0: 5,036 to 6,189 ms) - draw stroke 3,973.1 ms - software Vulkan (llvmpipe)</span>
         </div>
       </div>
     </div>
@@ -210,16 +210,16 @@
       <div class="oe2-section-head">
         <div>
           <span class="label">01 - What Gouge is</span>
-          <h2 id="engine-title">Sparse blocks. Tens of millions of triangles.</h2>
+          <h2 id="engine-title">Sparse blocks. Tens of millions of triangles. Now with levels.</h2>
         </div>
-        <p>Gouge is a headless-first sculpt studio. The engine stores the surface in a sparse signed distance field made of 8 x 8 x 8 voxel blocks. Only blocks near the surface hold samples, so memory follows the surface area, not the bounding box. Brushes edit the field. A dual-contouring pass turns the field into a triangle mesh. A wgpu renderer shades that mesh on a dark studio floor. In v0.2.0 field edits, remesh resampling, smoothing and extraction run on all CPU cores and give the same result for any thread count. The same engine powers four front ends: the desktop editor, the CLI, the MCP server and the Rust libraries. Everything below is v0.2.0 only.</p>
+        <p>Gouge is a headless-first sculpt studio. The engine stores the surface in a sparse signed distance field made of 8 x 8 x 8 voxel blocks. Only blocks near the surface hold samples, so memory follows the surface area, not the bounding box. Brushes edit the field. A dual-contouring pass turns the field into a triangle mesh. A wgpu renderer shades that mesh on a dark studio floor. In v0.3.0 a document is a stack of complete sparse levels: the base plus up to 5 higher levels, each at twice the resolution (max 8,192 voxels per unit). Detail sculpted at a high level stays there; a lower-level edit propagates its low-frequency change up to every higher level, so detail survives stepping down and back up. The same engine powers four front ends: the desktop editor, the CLI, the MCP server and the Rust libraries. Everything below is v0.3.0 only.</p>
       </div>
       <div class="mu-points" style="margin-bottom:16px">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
-          <span class="label">Sparse voxel/SDF volume</span>
-          <h3>8 x 8 x 8 cell blocks, 9 x 9 x 9 samples</h3>
-          <p>Each active block stores 729 <code>f32</code> samples (2,916 bytes) so neighbours share boundary planes exactly. The band is clamped to 3 voxel units. Solid z-ranges per block column keep the interior closed without storing empty blocks; masks are separate sparse <code>u8</code> blocks. At 1,200 voxels per unit a sphere uses 159,968 active blocks and 458.5 MiB.</p>
+          <span class="label">Multires level stack</span>
+          <h3>Base plus up to 5 higher levels, twice the resolution each</h3>
+          <p>Every level is a complete sparse field whose blocks share read-only arrays with the level below, so a new level costs only its changed samples. <code>subdivide</code>, <code>levels</code>, <code>set-level</code> and <code>delete-higher</code> work in core, CLI, MCP and the editor. Detail at a high level stays there; a lower-level edit propagates its low-frequency delta to every higher level. Undo/redo records the level; switching level is not an undo step. At most 6 levels and 8,192 voxels per unit.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-brush"></use></svg></span>
@@ -229,28 +229,28 @@
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-hand"></use></svg></span>
-          <span class="label">Local undo, X mirror and remesh</span>
+          <span class="label">Local undo, X mirror and remesh polish</span>
           <h3>One undo step per stroke, 1 GiB budget</h3>
-          <p>Stroke points snap to the surface and dabs are spaced along each path. X mirror symmetry skips strokes on the X = 0 plane. A stroke undo entry stores only the first-touch blocks it changed (shared read-only block data) plus its dabs; redo restores the blocks and replays the dabs. A remesh entry stores the volume before the remesh. The history budget is 1 GiB by default and is shown in the editor status bar. History is in memory and is not saved in <code>.gouge</code> files.</p>
+          <p>Stroke points snap to the surface and dabs are spaced along each path. X mirror symmetry skips strokes on the X = 0 plane. A stroke undo entry stores only first-touch blocks plus its dabs; redo restores the blocks and replays the dabs. Undo of a lower-level stroke restores the propagated blocks on every higher level. Remesh takes <code>--snap-grid</code>, <code>--project</code> and <code>--fill-holes</code> with <code>--hole-limit</code>. History is in memory and is not saved in <code>.gouge</code> files.</p>
         </div>
       </div>
       <div class="mu-pair" style="margin-bottom:16px">
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/stone-head.webp" width="1200" height="1200" alt="Real Gouge render of a stylized stone head in the stone material on a dark studio floor." loading="lazy" decoding="async">
-            <div class="mu-shot-bar"><b>stone-head.png - built-in head base plus 11 stroke paths</b><span>1200 x 1200 - gouge render - stone - llvmpipe</span></div>
+            <img src="./assets/showcase/multires-high.webp" width="1200" height="1200" alt="Real Gouge v0.3.0 render of the multires stone head at level 2 in the stone material." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>multires-high.png - head 64 -> 128 -> 256, stone strokes at level 2</b><span>1200 x 1200 - gouge render - stone - llvmpipe - 751,390 triangles</span></div>
           </div>
-          <figcaption>The showcase sculpt: built-in <code>head</code> base at 224 voxels per unit, 11 symmetric stroke paths from <code>examples/strokes/stone.json</code>, remesh to 256, 750,576 triangles after remesh, rendered at 1200 x 1200 with supersample 2 in the stone material. The pipeline reports 750,576 triangles in v0.2.0 where v0.1.0 reported 757,472; the difference is the solid-column fix explained under Limits.</figcaption>
+          <figcaption>The new v0.3.0 multires render: built-in <code>head</code> at 64 voxels per unit, subdivided twice (142 ms then 428 ms), then the 11 stone stroke paths at level 2. 2,396 blocks changed, 751,390 triangles, 1.32 s wall including load and save. Rendered at 1200 x 1200 with supersample 2 in the stone material.</figcaption>
         </figure>
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/stone-head-clay.webp" width="1200" height="1200" alt="Real Gouge render of the same stone head from the other side in the clay material." loading="lazy" decoding="async">
-            <div class="mu-shot-bar"><b>stone-head-clay.png - the same sculpt in warm clay</b><span>1200 x 1200 - gouge render - clay - llvmpipe</span></div>
+            <img src="./assets/showcase/multires-low.webp" width="1200" height="1200" alt="Real Gouge v0.3.0 render of the head at multires level 0 after a low inflate stroke." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>multires-low.png - level 0 after a low inflate stroke</b><span>1200 x 1200 - gouge render - stone - llvmpipe</span></div>
           </div>
-          <figcaption>The same sculpt from the other side in the warm clay material on the dark studio floor with a faint grid. One renderer is shared by the CLI, the MCP server and the editor, so these images match what the editor viewport draws.</figcaption>
+          <figcaption>The same document at level 0 after a low inflate stroke (ten dabs, 77 base blocks changed). The next frame shows level 2 after that change propagated up to every higher level; the detail sculpted at level 2 is kept.</figcaption>
         </figure>
       </div>
-      <div class="mu-note"><b>How it was made:</b> the starter <code>head</code> shape is a stylized skull with jaw, brow, nose, lips, ears and neck. The <code>stone.json</code> spec adds 11 symmetric stroke paths: carve eye sockets, draw brow, cheeks, nose, lips and chin, then smooth the joins. This is the built-in demo, not a full sculpting artist. <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> has every invariant.</div>
+      <div class="mu-note"><b>How it was made:</b> the starter <code>head</code> shape is a stylized skull with jaw, brow, nose, lips, ears and neck. The <code>stone.json</code> spec adds 11 symmetric stroke paths: carve eye sockets, draw brow, cheeks, nose, lips and chin, then smooth the joins. This is the built-in demo, not a full sculpting artist. <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> has every invariant.</div>
     </div>
   </section>
 
@@ -259,12 +259,12 @@
       <div class="oe2-section-head">
         <div>
           <span class="label">02 - Brushes, remesh and history</span>
-          <h2 id="brushes-title">Eight brushes. One field. Local undo.</h2>
+          <h2 id="brushes-title">Eight brushes. One field. Remesh polish.</h2>
         </div>
-        <p>Every brush edits the same signed distance field. A dab writes a new value only in cells where the falloff weight is non-zero and the mask is below 1, so brushes are deterministic on every target, including test runners with no GPU. In v0.2.0 the per-block math is unchanged and results are combined in a fixed order, so the v0.1.0 golden hashes for the field and mesh still match with 1, 2 and 4 threads, and 1-thread and 2-thread saves are byte-identical.</p>
+        <p>Every brush edits the same signed distance field. A dab writes a new value only in cells where the falloff weight is non-zero and the mask is below 1, so brushes are deterministic on every target, including test runners with no GPU. In v0.3.0 the single-level brush math is unchanged from v0.2.0 and v0.1.0, so the golden hashes for the field and mesh still match with 1, 2 and 4 threads, and 1-thread and 2-thread saves are byte-identical. New on top: remesh polish options, multires levels and export decimation.</p>
       </div>
       <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Gouge brushes. Scrolls sideways on small screens.">
-        <table class="tbl oe-perf" aria-label="Gouge v0.2.0 brushes">
+        <table class="tbl oe-perf" aria-label="Gouge v0.3.0 brushes">
           <thead><tr><th scope="col">Brush</th><th scope="col">CLI name</th><th scope="col">Effect</th></tr></thead>
           <tbody>
             <tr><td class="res"><b>Draw</b></td><td><code>draw</code></td><td>Smooth union of the old field with a sphere of radius <code>radius * (0.30 + 0.35 * strength)</code> at the dab centre. Cells masked above 0.6 are left unchanged.</td></tr>
@@ -287,15 +287,15 @@
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-refresh-cw"></use></svg></span>
-          <span class="label">Dynamic remesh, v0.2.0 options</span>
-          <h3>Voxels per unit or millimetres, 0 to 4 smoothing passes</h3>
-          <p>Resample to a new voxel size given as voxels per unit (8 to 8,192) or as <code>--voxel-size-mm</code> (one world unit is 100 mm), with <code>--smooth 0..4</code> optional 0.5-weighted Laplacian passes over the active band. Sending both units that do not agree is an error. Remesh stats report <code>voxel_size_mm</code> and <code>smooth_passes</code>. The step is undoable through the volume stored before the remesh.</p>
+          <span class="label">Remesh polish, new in v0.3.0</span>
+          <h3>Snap grid, project detail, fill small holes</h3>
+          <p>Resample to voxels per unit (8 to 8,192) or <code>--voxel-size-mm</code>, with <code>--smooth 0..4</code>. New: <code>--snap-grid</code> puts the origin on a whole new voxel (the shape moves at most half a new voxel); <code>--project</code> projects new samples onto the old surface with up to 4 Newton steps (costs 12 to 15 times a plain smoothed remesh for a small measured gain); <code>--fill-holes</code> seals enclosed Empty block cavities of 1 to <code>--hole-limit</code> blocks (default 64). Adaptive density is not built.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-undo-2"></use></svg></span>
-          <span class="label">Local undo and redo</span>
+          <span class="label">Local undo, X mirror and levels</span>
           <h3>First-touch blocks plus dabs, 1 GiB budget</h3>
-          <p>Block data is shared read-only, so a snapshot is pointer copies. A stroke entry stores only the first-touch blocks it changed plus its dabs; redo restores those blocks and replays the dabs. A remesh entry stores only the volume before the remesh and redo resamples again. The oldest entries are dropped over budget and the newest is always kept. <code>gouge batch</code>, MCP and the editor report history bytes.</p>
+          <p>A stroke entry stores only the first-touch blocks it changed plus its dabs; a remesh entry stores the levels before the remesh. Undo/redo records the active level, and a remesh removes higher levels while its undo entry restores them. The history budget is 1 GiB by default and the oldest entries are dropped over budget. <code>gouge batch</code>, MCP and the editor report history bytes.</p>
         </div>
       </div>
     </div>
@@ -305,38 +305,38 @@
     <div class="oe2-wrap">
       <div class="oe2-section-head">
         <div>
-          <span class="label">03 - Mesh and formats</span>
-          <h2 id="mesh-title">Dual contouring. Plain files. Same output on any thread count.</h2>
+          <span class="label">03 - Mesh, formats and export</span>
+          <h2 id="mesh-title">Dual contouring. Decimate. Quad-dominant OBJ and PLY.</h2>
         </div>
-        <p>A dual-contouring pass turns the field into triangles on the sparse grid: one vertex per sign-changing cell, placed at the regularised QEF minimum and clamped to the cell, and one quad per sign-changing grid edge split into two triangles. Flat regions come out as large quads and curved regions as fine ones. Normals come from the interpolated field gradient, not from triangle averaging. Vertex ids come from sorted blocks and bitmask popcounts, and v0.2.0 extracts blocks in parallel but joins the chunks in input order, so output is identical for any thread count and byte-identical across runs.</p>
+        <p>A dual-contouring pass turns the active level into triangles on the sparse grid: one vertex per sign-changing cell, placed at the regularised QEF minimum and clamped to the cell, and one quad per sign-changing grid edge split into two triangles. Flat regions come out as large quads and curved regions as fine ones. Normals come from the interpolated field gradient. Vertex ids come from sorted blocks and bitmask popcounts, and extraction joins chunks in input order, so output is identical for any thread count and byte-identical across runs. New in v0.3.0: deterministic QEM decimation and quad-dominant output for OBJ and PLY.</p>
       </div>
       <div class="mu-points mu-points-4" style="margin-bottom:14px">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-download"></use></svg></span>
           <span class="label">Export: OBJ, PLY, STL</span>
           <h3>Real counts from the extracted mesh</h3>
-          <p>OBJ with optional vertex normals (<code>v</code>, <code>vn</code>, <code>f a//a b//b c//c</code>); binary little-endian PLY with positions, normals and <code>vertex_indices</code>; binary STL. <code>info</code>, <code>sculpt_info</code> and the editor report the measured triangle and vertex counts.</p>
+          <p>OBJ with optional vertex normals (<code>v</code>, <code>vn</code>, <code>f a//a b//b c//c</code>); binary little-endian PLY; binary STL. <code>--decimate &lt;ratio&gt;</code> runs a deterministic quadric error metric edge collapse that keeps open boundaries and works for OBJ, PLY and STL. <code>--quads</code> writes mixed 3- and 4-sided faces for OBJ and PLY only; STL with <code>--quads</code> is an error.</p>
         </div>
         <div class="mu-point">
-          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-upload"></use></svg></span>
-          <span class="label">Import: OBJ to voxelize</span>
-          <h3>Triangles, quads, negative indices</h3>
-          <p><code>gouge import model.obj model.gouge --res 128</code> rasterizes the surface into a narrow-band field, finds inside and outside by an even-odd scanline test in YZ and fills solid columns. The result is a closed volume ready for sculpting.</p>
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
+          <span class="label">Quad-dominant output: partial</span>
+          <h3>89% quads undecimated, 73% at 0.25</h3>
+          <p>On the 574,696-triangle stone head 271,245 of 303,451 faces became quads (89%) undecimated and 60,599 of 83,075 (73%) after <code>--decimate 0.25</code>. The rest stay triangles. This is not an all-quad mesh and not retopology. Triangle count does not change; only face count and file size do.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-save"></use></svg></span>
-          <span class="label">.gouge files, version 1</span>
-          <h3>Deterministic byte output</h3>
-          <p>Magic <code>GOUGE\0</code>, <code>u16</code> format version, <code>u32</code> JSON header length, a JSON header with solid columns and sorted block and mask coordinates, then raw sample blocks and mask blocks. The format is still version 1 and v0.1.0 files open after remeshing rebuilds the solid columns.</p>
+          <span class="label">.gouge files, version 2</span>
+          <h3>Version 1 files open as one level</h3>
+          <p>JSON header with <code>format_version: 2</code>, <code>active_level</code> and <code>levels: [{res, origin, solid, blocks, masks}]</code>, then each level's sample and mask payload. Version 1 files (v0.1.0, v0.2.0) open as one-level documents and save back as version 2. The res 1200 sphere after its stroke grew by 30 bytes (491,628,964 B against 491,628,934 B).</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-box"></use></svg></span>
-          <span class="label">Starter shapes</span>
+          <span class="label">Starter shapes and import</span>
           <h3>Sphere, cube, head, blob</h3>
-          <p>Each shape is an analytic signed distance function sampled only in the active band, so creation time and memory follow surface area. <code>head</code> is the stylized skull used by the showcase; <code>blob</code> is a soft union of four ellipsoids.</p>
+          <p>Each shape is an analytic signed distance function sampled only in the active band. <code>gouge import model.obj model.gouge --res 128</code> voxelizes an OBJ into a narrow-band field and fills solid columns, ready for sculpting.</p>
         </div>
       </div>
-      <div class="mu-note"><b>Determinism is tested:</b> golden tests compare field and mesh hashes against v0.1.0 with 1, 2 and 4 threads; 1-thread and 2-thread saves are byte-identical; the same script on two fresh MCP servers gives the same triangle count and byte-identical OBJ output. <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> lists the formats and invariants.</div>
+      <div class="mu-note"><b>Decimation error bound is tested:</b> a res 32 sphere decimated to 25% stays closed, keeps its signed volume within 1%, and every new vertex lies within 2.5 mean original edge lengths of an original vertex; on an open mesh the boundary is preserved. Repeated runs are byte-identical. <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> has the full table for OBJ, PLY and STL.</div>
     </div>
   </section>
 
@@ -347,7 +347,7 @@
           <span class="label">04 - Viewport renderer and the 13.7M proof</span>
           <h2 id="render-title">One renderer. 13.7 million triangles.</h2>
         </div>
-        <p>The shared wgpu 24 renderer draws the sculpt on a dark Meridian studio backdrop with a soft key light, fill light, rim light, contact shadow and a faint floor grid. It has an orbit, pan and zoom camera with ray casting for picking, and four materials: clay, stone, terracotta and graphite. It outputs supersampled PNGs (1 to 3) and runs on a software Vulkan device, Mesa lavapipe, so it works in CI and on servers. The renderer did not change in v0.2.0 and is the same code in the CLI, the MCP server and the editor.</p>
+        <p>The shared wgpu 24 renderer draws the sculpt on a dark Meridian studio backdrop with a soft key light, fill light, rim light, contact shadow and a faint floor grid. It has an orbit, pan and zoom camera with ray casting for picking, and four materials: clay, stone, terracotta and graphite. It outputs supersampled PNGs (1 to 3) and runs on a software Vulkan device, Mesa lavapipe, so it works in CI and on servers. The renderer did not change in v0.3.0 and is the same code in the CLI, the MCP server and the editor.</p>
       </div>
       <div class="oe2-counters rv" aria-label="Measured 13M proof" style="margin-bottom:16px">
         <div class="oe2-counter">
@@ -356,14 +356,14 @@
           <span>Sphere at 1,200 voxels per unit, 6,785,360 vertices, 159,968 active blocks, 458.5 MiB volume, 469,039,324-byte file. Measured on the build VM.</span>
         </div>
         <div class="oe2-counter">
-          <span class="label">Extraction on 2 threads</span>
-          <b>5.04 to 6.19 <em>s</em></b>
-          <span>Dual contouring plus normals; 9.42 s in v0.1.0 and 10.07 to 11.34 s with <code>--threads 1</code>. Peak RSS 965.9 to 1,038.9 MiB for <code>info</code>. After one draw stroke the mesh is 13,701,380 triangles.</span>
+          <span class="label">Extraction after the test stroke</span>
+          <b>3,544.2 <em>ms</em></b>
+          <span>v0.3.0 on 2 threads for 13,701,380 triangles and 480.0 MiB; v0.2.0 took 5,593.0 ms (fresh document: 5,036.1 to 6,188.8 ms). Load 963.3 ms. Peak RSS is not re-measured in v0.3.0; v0.2.0 measured 965.9 to 1,038.9 MiB.</span>
         </div>
         <div class="oe2-counter">
           <span class="label">Headless render, 1024 x 1024</span>
           <b>2.07 <em>s</em></b>
-          <span>Render time measured for the same mesh in v0.1.0; the renderer did not change in v0.2.0. Clay on llvmpipe software Vulkan. No hardware GPU timing and no FPS are claimed.</span>
+          <span>Render time measured for the same mesh in v0.1.0; the renderer did not change in v0.2.0 or v0.3.0. Clay on llvmpipe software Vulkan. No hardware GPU timing and no FPS are claimed.</span>
         </div>
       </div>
       <div class="mu-pair" style="margin-bottom:12px">
@@ -384,7 +384,7 @@
               <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg><span><b>Software Vulkan only here:</b> every timing comes from <code>llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, Cpu)</code>. Hardware GPU render and extraction timings were not measured.</span></li>
             </div>
           </div>
-          <p class="cap" style="margin-top:10px">Commands and method: <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</p>
+          <p class="cap" style="margin-top:10px">Commands and method: <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</p>
         </div>
       </div>
     </div>
@@ -395,38 +395,38 @@
       <div class="oe2-section-head">
         <div>
           <span class="label">05 - Desktop editor</span>
-          <h2 id="editor-title">Background extraction. Native dialogs. Drag and drop.</h2>
+          <h2 id="editor-title">Multires controls. Remesh checkboxes. Export sliders.</h2>
         </div>
-        <p>Gouge ships <code>gouge-editor</code>, a native desktop app built with eframe/egui 0.31 and wgpu 24 in the Meridian dark studio style: Inter and JetBrains Mono bundled, Lucide icons only, no emoji or typed glyphs. In v0.2.0 mesh extraction runs on a worker thread while the viewport keeps drawing the last mesh, with a spinner chip and "Extracting mesh" status; strokes send only new dabs per drag step; file actions use native dialogs; files can be dropped onto the window. <b>Live windowed interaction, native dialogs and drag-and-drop from a real desktop are unverified on the build VM</b>, which has no display server, no XDG desktop portal and no GPU. CI runs a windowed smoke test under Xvfb: the "Gouge" window maps and the app exits cleanly; headless input tests drive the real UI code.</p>
+        <p>Gouge ships <code>gouge-editor</code>, a native desktop app built with eframe/egui 0.31 and wgpu 24 in the Meridian dark studio style: Inter and JetBrains Mono bundled, Lucide icons only, no emoji or typed glyphs. v0.3.0 keeps the Meridian look and adds a <b>Multires</b> section (active level <code>N / M</code>, Subdivide, Up, Down, Delete higher), remesh <b>Snap to voxel grid / Project detail / Fill small holes</b> checkboxes, and an <b>Export</b> section (Decimate slider 5% to 100%, off at 100%, and a Quad-dominant toggle for OBJ and PLY). <b>Live windowed interaction, native dialogs and drag-and-drop from a real desktop are unverified on the build VM</b>, which has no display server, no XDG desktop portal and no GPU. CI runs a windowed smoke test under Xvfb: the "Gouge" window maps and the app exits cleanly; headless input tests drive the real UI code.</p>
       </div>
       <figure style="margin-bottom:14px">
         <div class="mu-shot">
-          <img src="./assets/showcase/editor.webp" width="1440" height="900" alt="Real headless capture of the Gouge v0.2.0 editor: top bar with New, Open, Save, Import, Export and PLY, left brush rail, stone head in the viewport, inspector with radius, strength, spacing, falloff, Mirror X, remesh Unit mm or v/unit, Smooth seams 0 passes, material swatches and document stats, and the status bar with undo memory." loading="lazy" decoding="async">
-          <div class="mu-shot-bar"><b>editor.png - gouge-editor --demo stone</b><span>1440 x 900 - headless screenshot - llvmpipe - v0.2.0</span></div>
+          <img src="./assets/showcase/editor.webp" width="1440" height="900" alt="Real headless capture of the Gouge v0.3.0 editor: top bar with New, Open, Save, Import, Export and PLY, left brush rail, stone head in the viewport, inspector with the Multires section (active level, Subdivide, Up, Down, Delete higher), remesh checkboxes Snap to voxel grid, Project detail, Fill small holes, Export decimate slider and Quad-dominant toggle, material swatches and document stats, and the status bar with undo memory." loading="lazy" decoding="async">
+          <div class="mu-shot-bar"><b>editor.png - gouge-editor --demo stone</b><span>1440 x 900 - headless screenshot - llvmpipe - v0.3.0</span></div>
         </div>
-        <figcaption>The v0.2.0 editor after <code>gouge-editor --demo stone</code>: a 144-voxel head plus the 11 showcase stroke paths, 237,580 triangles. Top bar: New, Open, Save, Import, Export, PLY, undo and redo. Left rail: one button per brush. Inspector: radius, strength, spacing, falloff, Mirror X, remesh with a mm or v/unit toggle, resolution, Smooth seams passes, Remesh button and last-remesh summary, material swatches, studio floor toggle and document stats. Status bar: status sentence on the left; <code>RES 144 - 237,580 TRIS - 8.3 MiB - UNDO 1.7 MiB llvmpipe</code> on the right. The capture is the real UI drawn offscreen; no desktop window was opened for it.</figcaption>
+        <figcaption>The v0.3.0 editor after <code>gouge-editor --demo stone</code>: a 144-voxel head plus the 11 showcase stroke paths, 237,580 triangles. Top bar: New, Open, Save, Import, Export, PLY, undo and redo. Left rail: one button per brush. Inspector: radius, strength, spacing, falloff, Mirror X, the new Multires section with the active level and Subdivide / Up / Down / Delete higher, remesh with a mm or v/unit toggle, Smooth seams passes, Snap to voxel grid, Project detail, Fill small holes, Remesh button and last-remesh summary, the new Export section with Decimate slider and Quad-dominant toggle, material swatches, studio floor toggle and document stats. Status bar: status sentence on the left; <code>RES - TRIS - memory - UNDO - adapter</code> on the right. The capture is the real UI drawn offscreen; no desktop window was opened for it.</figcaption>
       </figure>
       <div class="mu-points" style="margin-bottom:14px">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
-          <span class="label">Background mesh extraction</span>
-          <h3>Worker thread, spinner chip, last mesh stays visible</h3>
-          <p>The UI thread sends the volume and a generation number to one worker thread, keeps drawing the previous mesh, and installs the result only when its generation is current. A spinner chip and the status text "Extracting mesh" show the busy state. Left-drag strokes only compute the dabs that are new. Until the new mesh arrives you see the mesh from before the stroke.</p>
+          <span class="label">Multires section</span>
+          <h3>Active level shown - Subdivide, Up, Down, Delete higher</h3>
+          <p>The inspector shows the active level as <code>level / highest - v/unit</code>. Subdivide adds a level at twice the top resolution (up to 6 levels and 8,192 voxels per unit); Up and Down switch the active level without adding an undo step; Delete higher drops every level above the active one. Invalid steps report in the status bar. The document panel shows the level, voxel size in mm, undo memory and last extraction time.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-folder-open"></use></svg></span>
-          <span class="label">Native dialogs and drag-and-drop</span>
-          <h3>rfd 0.15 - drop .gouge and .obj files</h3>
-          <p>Open, Save, Import OBJ and Export OBJ/PLY use native dialogs through <code>rfd</code> 0.15 (on Linux the XDG desktop portal); the typed-path modal is gone and only the New sculpt dialog stays in-app. Dropping a <code>.gouge</code> document or an <code>.obj</code> mesh on the window opens or imports it, with a drop hint while files hover. Native dialog opening is not automated on any machine, and the desktop drag gesture was not tried on the build VM.</p>
+          <span class="label">Remesh polish and Export</span>
+          <h3>Snap / Project / Fill holes - decimate slider and quads toggle</h3>
+          <p>The remesh panel sets voxels per unit or millimetres, 0 to 3 smoothing passes (CLI and MCP take 0 to 4 with <code>--smooth</code>), and the three new checkboxes. The Export section has a Decimate slider from 5% to 100% (off at 100%) and a Quad-dominant toggle for OBJ and PLY; the PLY and Export buttons use these settings. STL ignores quads and the CLI rejects STL with <code>--quads</code>.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-settings"></use></svg></span>
-          <span class="label">Remesh, readouts and brush cursor</span>
-          <h3>mm or v/unit, 0 to 4 smoothing passes, undo memory</h3>
-          <p>The remesh panel switches between voxels per unit and millimetres and sets 0 to 3 smoothing passes; the CLI and MCP take 0 to 4 (<code>--smooth</code>). It shows the stats of the last remesh. The document panel shows voxel size in mm, undo memory and last extraction time; the status bar shows undo history memory. A brush cursor shows on the surface, and <code>--smoke-test</code> opens the windowed editor for 8 seconds for CI.</p>
+          <span class="label">The rest of the editor</span>
+          <h3>Worker extraction, native dialogs, drag-drop, brush cursor</h3>
+          <p>Mesh extraction runs on one long-lived worker thread with a generation counter; a spinner chip and &quot;Extracting mesh&quot; status show when it is busy, and the last mesh stays visible. Left-drag strokes only compute new dabs. Open, Save, Import and Export use <code>rfd</code> 0.15 native dialogs; dropping a <code>.gouge</code> or <code>.obj</code> file opens or imports it. A brush cursor shows on the surface, and <code>--smoke-test</code> opens the windowed editor for 8 seconds for CI.</p>
         </div>
       </div>
-      <div class="mu-note"><b>Headless modes:</b> <code>gouge-editor --screenshot OUT.png [--width 1440 --height 900] [--open FILE] [--demo stone]</code> runs the same UI through egui-wgpu on an offscreen texture and writes a PNG; <code>--social-card</code> draws the Meridian brand card instead; <code>--demo stone</code> loads the built-in showcase; <code>--smoke-test</code> is the windowed CI check. <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer">D-24 and D-25 in docs/DECISIONS.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> record what is verified on the VM and what is verified in CI. Live windowed interaction, native dialogs and drag-and-drop from a real desktop remain unverified on the build VM.</div>
+      <div class="mu-note"><b>Headless modes:</b> <code>gouge-editor --screenshot OUT.png [--width 1440 --height 900] [--open FILE] [--demo stone]</code> runs the same UI through egui-wgpu on an offscreen texture and writes a PNG; <code>--social-card</code> draws the Meridian brand card instead; <code>--smoke-test</code> is the windowed CI check. <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer">D-24, D-25 and D-32 in docs/DECISIONS.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> record what is verified on the VM and what is verified in CI. Live windowed interaction, native dialogs and drag-and-drop from a real desktop remain unverified on the build VM.</div>
     </div>
   </section>
 
@@ -434,10 +434,10 @@
     <div class="oe2-wrap">
       <div class="oe2-section-head">
         <div>
-          <span class="label">06 - Speed and feel</span>
-          <h2 id="speed-title">v0.1.0 against v0.2.0. Same VM, same method.</h2>
+          <span class="label">06 - Speed: v0.2.0 against v0.3.0</span>
+          <h2 id="speed-title">Same VM, same commands. New work on top.</h2>
         </div>
-        <p>Every number in this section comes from <code>docs/PERFORMANCE.md</code> for v0.2.0 and v0.1.0, measured on the same machine with the same method: the build VM (Freebuff cloud VM, 2 vCPU, 3.9 GiB RAM, llvmpipe software Vulkan). v0.1.0 is single-threaded; v0.2.0 uses one worker per available core (2 here) unless <code>--threads N</code> or <code>GOUGE_THREADS</code> says otherwise. The v0.1.0 numbers come from the v0.1.0 source built in a separate worktree on the same VM in the same session, run back to back with the v0.2.0 binary. <b>All timings are CPU llvmpipe. No FPS is derived and no hardware GPU value is claimed.</b></p>
+        <p>Every number in this section comes from <code>docs/PERFORMANCE.md</code> for v0.3.0 and v0.2.0, measured on the same machine with the same method: the build VM (Freebuff cloud VM, 2 vCPU, 3.9 GiB RAM, llvmpipe software Vulkan). The v0.2.0 numbers come from the earlier release built in a separate worktree on the same VM type in an earlier session. <b>All timings are CPU llvmpipe. No FPS is derived and no hardware GPU value is claimed.</b> The v0.3.0 run added multires, remesh polish options, decimation and quad output; the single-level field math and golden hashes did not change.</p>
       </div>
       <div class="alert oe-alert rv">
         <div class="ico" aria-hidden="true"></div>
@@ -448,77 +448,90 @@
       </div>
 
       <div class="oe2-perf-sub">
-        <div class="oe2-subhead"><h3>The same work, before and after</h3><span class="label">measured on the build VM - release build - 13,570,716-triangle sphere at 1,200 voxels per unit</span></div>
-        <div class="oe-table-wrap" tabindex="0" role="region" aria-label="v0.1.0 against v0.2.0 timings. Scrolls sideways on small screens.">
-          <table class="tbl oe-perf" aria-label="v0.1.0 against v0.2.0 measured on the build VM">
-            <thead><tr><th scope="col">Workload</th><th scope="col">Metric</th><th scope="col">v0.1.0 (1 thread)</th><th scope="col" class="hl">v0.2.0 (2 threads)</th><th scope="col">v0.2.0 (<code>--threads 1</code>)</th><th scope="col">Note</th></tr></thead>
+        <div class="oe2-subhead"><h3>The same work, v0.2.0 against v0.3.0</h3><span class="label">measured on the build VM - release build - 2 threads - llvmpipe</span></div>
+        <div class="oe-table-wrap" tabindex="0" role="region" aria-label="v0.2.0 against v0.3.0 timings. Scrolls sideways on small screens.">
+          <table class="tbl oe-perf" aria-label="v0.2.0 against v0.3.0 measured on the build VM">
+            <thead><tr><th scope="col">Workload</th><th scope="col">Metric</th><th scope="col">v0.2.0</th><th scope="col" class="hl">v0.3.0</th><th scope="col">Note</th></tr></thead>
             <tbody>
-                <tr><td class="res"><code>gouge info --json</code> on the 13,570,716-triangle sphere</td><td>Extraction time (dual contouring, normals)</td><td class="num gg-before">9,417.9 ms (9,268.2 in the v0.1.0 report)</td><td class="num gg-after">5,036.1 to 6,188.8 ms</td><td class="num">10,071.4 to 11,336.0 ms</td><td>Same 13,570,716 triangles and 6,785,360 vertices in every column</td></tr>
-                <tr><td class="res"><code>gouge info --json</code></td><td>Wall time</td><td class="num gg-before">10.2 s</td><td class="num gg-after">5.8 to 7.1 s</td><td class="num">12.2 s</td><td>Load, extract and report</td></tr>
-                <tr><td class="res"><code>gouge info --json</code></td><td>Peak RSS (<code>VmHWM</code>)</td><td class="num gg-before">951,840,768 B (907.7 MiB)</td><td class="num gg-after">1,012,912,128 to 1,089,335,296 B (965.9 to 1,038.9 MiB)</td><td class="num">1,054 to 1,084 MB</td><td>Each worker holds its own mesh chunk before the chunks are joined</td></tr>
-                <tr><td class="res"><code>gouge brush</code> draw stroke, 11 dabs</td><td>Stroke time (field edits + undo capture)</td><td class="num gg-before">13,713.6 ms (13,314.3 in the v0.1.0 report)</td><td class="num gg-after">5,257.4 to 5,719.7 ms</td><td class="num">9,553.4 ms</td><td>Blocks changed: 25,269 blocks whose samples changed (v0.1.0: 76,699 target blocks written)</td></tr>
-                <tr><td class="res"><code>gouge brush</code> draw stroke</td><td>Undo entry size</td><td class="num gg-before">Full before and after block snapshots, about 470 MB</td><td class="num gg-after">18,948,696 B (18.1 MiB)</td><td class="num">18,948,696 B</td><td>Only first-touch blocks plus the dab list</td></tr>
-                <tr><td class="res"><code>gouge brush</code> draw stroke</td><td>Triangles after the stroke</td><td class="num gg-before">13,939,780 (includes the solid-column bug)</td><td class="num gg-after">13,701,380</td><td class="num">13,701,380</td><td>See the named note under Limits</td></tr>
-                <tr><td class="res"><code>gouge brush</code> draw stroke</td><td>Saved file size</td><td class="num gg-before">496,931,845 B</td><td class="num gg-after">491,628,934 B</td><td class="num">same, byte-identical to 2 threads</td><td>The 1-thread and 2-thread saves match</td></tr>
-                <tr><td class="res"><code>gouge brush</code> draw stroke</td><td>Extraction after the stroke</td><td class="num gg-before">9,811.3 ms</td><td class="num gg-after">5,593.0 ms</td><td class="num">not measured</td><td>Dual contouring and normals</td></tr>
-                <tr><td class="res"><code>gouge brush</code> draw stroke</td><td>Whole command wall time</td><td class="num gg-before">25.2 s</td><td class="num gg-after">12.4 s</td><td class="num">not measured</td><td>Load, stroke, extract and save</td></tr>
-                <tr><td class="res"><code>gouge render</code>, 1024 x 1024</td><td>Render time</td><td class="num gg-before">2,069.8 ms</td><td class="num gg-after">2.07 s (same renderer)</td><td class="num">not measured</td><td>Renderer unchanged in v0.2.0; 13,701,380 triangles, clay, supersample 1, llvmpipe</td></tr>
+                <tr><td class="res"><code>gouge info --json</code> on the res 1200 sphere after the test stroke</td><td>Extraction time (dual contouring, normals)</td><td class="num gg-before">5,593.0 ms (fresh document 5,036.1 to 6,188.8 ms)</td><td class="num gg-after">3,544.2 ms</td><td>13,701,380 triangles, 480.0 MiB; load 963.3 ms; v0.2.0 load 634.5 to 749.8 ms</td></tr>
+                <tr><td class="res"><code>gouge brush</code> draw stroke, 11 dabs, radius 0.12, strength 0.8</td><td>Stroke time (field edits + undo capture)</td><td class="num gg-before">5,257.4 to 5,719.7 ms</td><td class="num gg-after">3,973.1 ms</td><td>Blocks changed 25,269, undo entry 18,948,696 B (18.1 MiB) in both versions</td></tr>
+                <tr><td class="res"><code>gouge batch</code> stroke, undo, redo</td><td>Undo / redo of that stroke</td><td class="num gg-before">11.2 ms / 5,570.2 ms</td><td class="num gg-after">20.5 ms / 3,657.4 ms</td><td>Undo is milliseconds; redo replays the dabs and costs about one stroke</td></tr>
+                <tr><td class="res"><code>gouge remesh</code> sphere 600 to 800 voxels per unit</td><td>Resample time</td><td class="num gg-before">5,830.7 ms (extraction 2,462.3 ms)</td><td class="num gg-after">3,790.5 ms (extraction 1,770.7 ms)</td><td>6,031,260 triangles after remesh</td></tr>
+                <tr><td class="res"><code>gouge batch examples/batch/stone-head.json</code></td><td>Whole showcase batch</td><td class="num gg-before">5.3 s, 750,576 triangles</td><td class="num gg-after">4,965.8 ms, 750,576 triangles</td><td>11 strokes, remesh 224 to 256, save, OBJ, PLY, two renders</td></tr>
+                <tr><td class="res"><code>gouge batch examples/batch/quickstart.json</code></td><td>Whole quickstart batch</td><td class="num gg-before">0.83 s</td><td class="num gg-after">0.961 s</td><td>Sphere 96, three strokes, remesh 128, OBJ, PLY, PNG 640 x 640</td></tr>
+                <tr><td class="res"><code>gouge-editor --demo stone --screenshot</code>, 1440 x 900</td><td>Whole editor capture</td><td class="num gg-before">about 1.4 s</td><td class="num gg-after">1,554 ms</td><td>Headless offscreen egui-wgpu on llvmpipe</td></tr>
+                <tr><td class="res">Showcase remesh 64 to 250 v/unit, one smoothing pass</td><td>Remesh time</td><td class="num gg-before">1,462.0 ms</td><td class="num gg-after">968.2 ms plain / 11,897.1 ms with <code>--project</code></td><td>727,296 triangles plain, 727,272 with projection</td></tr>
+                <tr><td class="res">Saved file after the res 1200 test stroke</td><td>File size</td><td class="num gg-before">491,628,934 B</td><td class="num gg-after">491,628,964 B</td><td>Plus 30 bytes: version 2 header</td></tr>
+                <tr><td class="res">Whole batch: new, stroke, info, undo, info, redo, info, save</td><td>Wall time</td><td class="num gg-before">30.0 s</td><td class="num gg-after">29.5 s</td><td>Includes three mesh extractions</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="cap">Same commands and method for both versions. The 25,269 blocks changed instead of 76,699 is expected: v0.2.0 skips blocks whose samples did not change, and the field values are the same. The renderer did not change in v0.2.0, so the v0.1.0 render timing of 2.07 s for the same mesh at 1024 x 1024 still applies.</p>
+        <p class="cap">Draw stroke on the res 1200 sphere: 5,257 to 5,720 ms in v0.2.0, 3,973 ms in v0.3.0. Undo / redo: 11.2 ms / 5,570 ms in v0.2.0, 20.5 ms / 3,657 ms in v0.3.0. Remesh sphere 600 to 800: 5,831 ms in v0.2.0, 3,791 ms in v0.3.0. Stone-head showcase batch: 5.3 s in v0.2.0, 4.97 s in v0.3.0. The single-level paths perform at the same level as v0.2.0; the run-to-run spread on the shared VM is larger than any difference.</p>
       </div>
 
       <div class="oe2-perf-sub">
-        <div class="oe2-subhead"><h3>Undo and redo on that stroke</h3><span class="label">measured on the build VM - v0.2.0, 2 threads - one <code>gouge batch</code> process</span></div>
-        <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Undo and redo steps. Scrolls sideways on small screens.">
-          <table class="tbl oe-perf" aria-label="Undo and redo on the 13.7M-triangle stroke">
-            <thead><tr><th scope="col">Step</th><th scope="col">Result</th></tr></thead>
+        <div class="oe2-subhead"><h3>Multires</h3><span class="label">measured on the build VM - head shape - <code>gouge new --shape head --res 64</code>, then <code>gouge subdivide</code> twice</span></div>
+        <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Multires levels. Scrolls sideways on small screens.">
+          <table class="tbl oe-perf" aria-label="Multires level table">
+            <thead><tr><th scope="col">Level</th><th scope="col">Resolution</th><th scope="col">Active blocks</th><th scope="col">Memory</th><th scope="col" class="hl">Subdivide time</th><th scope="col">Saved file</th></tr></thead>
             <tbody>
-                <tr><td class="res">Stroke</td><td>5,719.7 ms, history 18,948,696 bytes</td></tr>
-                <tr><td class="res"><code>info</code> after the stroke</td><td>13,701,380 triangles, 167,685 active blocks, 480.0 MiB volume</td></tr>
-                <tr><td class="res"><b>Undo</b></td><td><b>11.2 ms</b> (restore 6,498 changed blocks from shared snapshots)</td></tr>
-                <tr><td class="res"><code>info</code> after undo</td><td>13,570,716 triangles, 159,968 active blocks, 458.5 MiB volume (the original document)</td></tr>
-                <tr><td class="res"><b>Redo</b></td><td><b>5,570.2 ms</b> (restore the before blocks and replay the 11 dabs)</td></tr>
-                <tr><td class="res"><code>info</code> after redo</td><td>13,701,380 triangles, 167,685 active blocks, 480.0 MiB volume (identical to after the stroke)</td></tr>
-                <tr><td class="res">Whole batch</td><td>30.0 s (includes three mesh extractions)</td></tr>
+                <tr><td class="res">Level 0 (base)</td><td>64 v/unit</td><td class="num">582</td><td class="num">1.6 MiB</td><td class="num">-</td><td class="num">-</td></tr>
+                <tr><td class="res">Level 1</td><td>128 v/unit</td><td class="num">2,290</td><td class="num">6.4 MiB</td><td class="num">142.4 ms</td><td class="num">8,410,032 B</td></tr>
+                <tr><td class="res">Level 2</td><td>256 v/unit</td><td class="num">9,146</td><td class="num">25.6 MiB</td><td class="num">427.9 ms</td><td class="num">35,211,718 B</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="cap">Undo restores 6,498 changed blocks from shared snapshots in 11.2 ms. Redo replays the dabs, so it costs about one stroke; that is the trade for halving the stored data and keeping redo exact. In v0.1.0 undo restored copied after blocks but had to keep both sides of the stroke in memory (about 470 MB for this stroke).</p>
+        <div class="mu-points" style="margin-top:14px">
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
+          <span class="label">A 3-level file loads in 64 ms</span>
+          <h3>35.2 MB saved - extraction 221.2 ms</h3>
+          <p>Loading the 3-level head took 63.9 ms; extraction of level 2 is 745,452 triangles in 221.2 ms. Stone strokes at level 2 (240 dabs, 11 paths): 2,396 blocks changed, 751,390 triangles, history entry 5.4 MiB, 1.32 s wall including load and save, saved file 36.4 MB. The same strokes at level 0 as a single-level document: 190 blocks changed, 47,800 triangles, 119 ms wall.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-refresh-cw"></use></svg></span>
+          <span class="label">Low-level propagation is slow</span>
+          <h3>9.1 to 10.1 s with two higher levels</h3>
+          <p>A 4-dab inflate on the base of the 3-level head changed 77 base blocks and propagated to both higher levels (level 1: 2,290 to 2,309 blocks; level 2: 9,146 to 9,660 blocks) in 9.95 s in the brush JSON (9.09 s in the showcase run). History 2.7 MiB, saved file 36.8 MB, reload 74.1 ms. High-level sculpting is not affected. Memory is the sum of the levels: 33.6 MiB for the 3-level head.</p>
+        </div>
+        </div>
       </div>
 
       <div class="oe2-perf-sub">
-        <div class="oe2-subhead"><h3>Remesh</h3><span class="label">measured on the build VM - release build</span></div>
-        <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Remesh timings. Scrolls sideways on small screens.">
-          <table class="tbl oe-perf" aria-label="Remesh timings v0.1.0 against v0.2.0">
-            <thead><tr><th scope="col">Workload</th><th scope="col">Shape</th><th scope="col">v0.1.0</th><th scope="col" class="hl">v0.2.0 (2 threads)</th><th scope="col">Note</th></tr></thead>
+        <div class="oe2-subhead"><h3>Remesh polish</h3><span class="label">measured on the build VM - head 64 v/unit with stone strokes - <code>gouge remesh --voxel-size-mm 0.4 --smooth 1</code> (250 v/unit)</span></div>
+        <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Remesh polish timings. Scrolls sideways on small screens.">
+          <table class="tbl oe-perf" aria-label="Remesh polish timings">
+            <thead><tr><th scope="col">Options</th><th scope="col" class="hl">Remesh time</th><th scope="col">New active blocks</th><th scope="col">Triangles</th><th scope="col">Saved file</th></tr></thead>
             <tbody>
-                <tr><td class="res">Sphere 600 to 800 voxels per unit</td><td>40,184 to 70,912 active blocks; 3,392,124 to 6,031,260 triangles</td><td class="num gg-before">9,489.8 ms</td><td class="num gg-after">5,830.7 ms (2 threads, no smoothing)</td><td>16,875.1 ms with <code>--voxel-size-mm 0.125 --smooth 2</code>; history entry 118,988,640 B (113.5 MiB); extraction after 3,990.6 ms in v0.1.0, 2,462.3 ms in v0.2.0 (2,505.1 ms with smoothing); two smoothing passes add about 11 s on this CPU</td></tr>
-                <tr><td class="res">Sphere 1200 to 1000 voxels per unit</td><td>167,685 to 336,556 active blocks; volume memory 981,397,296 B</td><td class="num gg-before">Killed by the kernel (out of memory) after 36.5 s at the VM's 3.9 GiB RAM limit</td><td class="num gg-after">20,996.7 ms (2 threads, no smoothing)</td><td>336,556 new active blocks, 9,514,272 triangles; shared blocks mean the old volume is kept by reference, so the resample no longer holds two full copies of every array</td></tr>
+                <tr><td class="res">plain</td><td class="num">924.9 to 968.2 ms</td><td class="num">8,928</td><td class="num">727,296</td><td class="num">26,160,881 B</td></tr>
+                <tr><td class="res"><code>--snap-grid</code></td><td class="num">997.6 ms</td><td class="num">8,928</td><td class="num">727,296</td><td class="num">26,160,881 B</td></tr>
+                <tr><td class="res"><code>--project</code></td><td class="num">11,897.1 to 13,979.3 ms</td><td class="num">8,600</td><td class="num">727,272</td><td class="num">25,201,090 B</td></tr>
+                <tr><td class="res"><code>--snap-grid --project</code></td><td class="num">13,125.6 ms</td><td class="num">8,600</td><td class="num">727,272</td><td class="num">none measured</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="cap">Remesh in millimetres with seam smoothing: head at 64 voxels per unit with the stone strokes (47,800 triangles), <code>gouge remesh --voxel-size-mm 0.4 --smooth 1</code> gives 250 voxels per unit in 1,462.0 ms and 727,296 triangles. Images: <a href="#gallery">remesh-before.png and remesh-after.png</a> at the same camera.</p>
+        <p class="cap">Plain remesh on the head 64 to 250 v/unit: 925 to 968 ms, snap 998 ms, project 11.9 to 14.0 s, about 727,000 triangles. Without smoothing at 224 to 250 v/unit: plain 699.4 ms against <code>--project</code> 3,849.4 ms (5.5 times slower). Projection accuracy gain is very small: surface distance on a lumpy sphere remeshed 96 to 40 went from 9.28e-5 to 9.27e-5 world units. Hole filling reported 0 holes on the smooth stone-head sculpts and 1 enclosed 64-block region on a remeshed cube (the sealed interior, no visible change); holes smaller than one block (8 voxels) are not detected. <b>Adaptive density is not built.</b></p>
       </div>
 
       <div class="oe2-perf-sub">
-        <div class="oe2-subhead"><h3>The showcase pipeline</h3><span class="label">measured on the build VM - <code>gouge batch examples/batch/stone-head.json</code></span></div>
-        <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Showcase pipeline v0.1.0 against v0.2.0. Scrolls sideways on small screens.">
-          <table class="tbl oe-perf" aria-label="Showcase pipeline v0.1.0 against v0.2.0">
-            <thead><tr><th scope="col">Step</th><th scope="col">v0.1.0</th><th scope="col" class="hl">v0.2.0 (2 threads)</th><th scope="col">Note</th></tr></thead>
+        <div class="oe2-subhead"><h3>Decimation and quad-dominant export</h3><span class="label">measured on the build VM - stone head at 224 v/unit after stone.json - 574,696 triangles, 287,350 vertices</span></div>
+        <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Decimation and quad export timings. Scrolls sideways on small screens.">
+          <table class="tbl oe-perf" aria-label="Decimation and quad export timings">
+            <thead><tr><th scope="col">Export</th><th scope="col">Triangles written</th><th scope="col">Faces as quads</th><th scope="col" class="hl">File size</th><th scope="col">Write time</th></tr></thead>
             <tbody>
-                <tr><td class="res">New <code>head</code> at 224 voxels per unit</td><td class="num gg-before">6,988 active blocks, 19.5 MiB</td><td class="num gg-after">6,988 active blocks, 19.5 MiB</td><td>Same</td></tr>
-                <tr><td class="res">11 stroke paths from <code>examples/strokes/stone.json</code></td><td class="num gg-before">2,868 blocks written, 1,854.2 ms</td><td class="num gg-after">1,420 blocks changed, 655.7 ms</td><td>Blocks changed now counts only blocks whose samples changed</td></tr>
-                <tr><td class="res"><code>info</code> after strokes</td><td class="num gg-before">579,740 triangles</td><td class="num gg-after">574,696 triangles, 287,350 vertices</td><td>Solid-column fix; see Limits</td></tr>
-                <tr><td class="res">Remesh 224 to 256 (<code>smooth 0</code>)</td><td class="num gg-before">9,256 active blocks, 1,589.3 ms (1,398.5 ms in the v0.1.0 report)</td><td class="num gg-after">9,214 active blocks, 742.0 to 953.8 ms, history 24,593,752 B</td><td>Parallel resampling</td></tr>
-                <tr><td class="res">Save</td><td class="num gg-before">27,125,297 bytes</td><td class="num gg-after">27,002,427 bytes (25.8 MiB)</td><td>Same format, version 1</td></tr>
-                <tr><td class="res">Final mesh</td><td class="num gg-before">757,472 triangles</td><td class="num gg-after">750,576 triangles</td><td>Solid-column fix; see Limits</td></tr>
-                <tr><td class="res">Whole batch</td><td class="num gg-before">8.0 s</td><td class="num gg-after">5.3 s</td><td><code>gouge batch examples/batch/stone-head.json</code> on the build VM</td></tr>
+                <tr><td class="res">OBJ plain</td><td class="num">574,696</td><td class="num">-</td><td class="num">42,649,408 B (42.6 MB)</td><td class="num">262.8 ms</td></tr>
+                <tr><td class="res">PLY plain</td><td class="num">574,696</td><td class="num">-</td><td class="num">14,367,713 B</td><td class="num">14.9 ms</td></tr>
+                <tr><td class="res">OBJ <code>--decimate 0.5</code></td><td class="num">287,348</td><td class="num">-</td><td class="num">20,639,844 B (20.6 MB)</td><td class="num">2,866.4 ms</td></tr>
+                <tr><td class="res">OBJ <code>--decimate 0.25</code></td><td class="num">143,674</td><td class="num">-</td><td class="num">9,994,190 B (10.0 MB)</td><td class="num">4,898.2 ms</td></tr>
+                <tr><td class="res">OBJ <code>--decimate 0.1</code></td><td class="num">57,470</td><td class="num">-</td><td class="num">3,916,198 B (3.9 MB)</td><td class="num">5,274.6 ms</td></tr>
+                <tr><td class="res">STL <code>--decimate 0.25</code></td><td class="num">143,674</td><td class="num">-</td><td class="num">7,183,784 B</td><td class="num">4,262.4 ms</td></tr>
+                <tr><td class="res">OBJ <code>--quads</code></td><td class="num">574,696</td><td class="num">271,245 of 303,451 faces (89%)</td><td class="num">34,388,442 B</td><td class="num">1,094.9 ms</td></tr>
+                <tr><td class="res">PLY <code>--quads</code></td><td class="num">574,696</td><td class="num">271,245 of 303,451 faces (89%)</td><td class="num">11,926,508 B</td><td class="num">844.8 ms</td></tr>
+                <tr><td class="res">OBJ <code>--decimate 0.25 --quads</code></td><td class="num">143,674</td><td class="num">60,599 of 83,075 faces (73%)</td><td class="num">8,334,611 B</td><td class="num">4,472.1 ms</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="cap">Also measured on the build VM: <code>gouge batch examples/batch/quickstart.json</code> takes 0.83 s in v0.2.0 (v0.1.0: 1.1 s), with 158,036 triangles after remesh and a 211.5 ms render at 640 x 640 on llvmpipe. The editor demo screenshot (<code>gouge-editor --screenshot ... --demo stone</code>) takes about 1.4 s with the release binary: 237,580 triangles, full UI offscreen on llvmpipe. Explicit commands and caveats: <a href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</p>
+        <p class="cap">Decimation on the 574,696-triangle stone head: 0.5 gives 287,348 triangles and a 20.6 MB OBJ in 2.9 s; 0.25 gives 143,674 triangles and 10.0 MB in 4.9 s; 0.1 gives 57,470 triangles and 3.9 MB in 5.3 s. A plain OBJ is 42.6 MB in 0.26 s. Decimate for delivery, not in an interactive loop. Quad output is partial: 89% of faces became quads undecimated, 73% at 0.25; the rest stay triangles; STL with <code>--quads</code> is an error. Explicit commands and caveats: <a href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</p>
       </div>
     </div>
   </section>
@@ -530,14 +543,14 @@
           <span class="label">07 - CLI, batch and MCP</span>
           <h2 id="automation-title">Headless first. Four front ends.</h2>
         </div>
-        <p>The <code>gouge</code> binary is the headless front end to the engine and works without a display. Every command that reports data has a <code>--json</code> flag. Batch scripts run a pipeline of steps in one process. The built-in MCP server speaks JSON-RPC 2.0 over stdin and stdout with 16 tools. Six crates make the workspace; only the editor crate depends on egui.</p>
+        <p>The <code>gouge</code> binary is the headless front end to the engine and works without a display. Every command that reports data has a <code>--json</code> flag. Batch scripts run a pipeline of steps in one process. The built-in MCP server speaks JSON-RPC 2.0 over stdin and stdout with 20 tools. Six crates make the workspace; only the editor crate depends on egui.</p>
       </div>
       <div class="mu-points" style="margin-bottom:14px">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-terminal"></use></svg></span>
-          <span class="label">CLI: ten commands, global --threads</span>
-          <h3>new, open, info, brush, remesh, import, export, render, batch, mcp</h3>
-          <p><code>gouge [--threads N] &lt;COMMAND&gt;</code>. <code>brush</code> takes inline points or a JSON stroke spec; <code>remesh</code> takes <code>--res</code> or <code>--voxel-size-mm</code> and <code>--smooth 0..4</code>; <code>import</code> voxelizes an OBJ; <code>export</code> writes OBJ, PLY or STL; <code>render</code> writes a PNG; <code>batch</code> runs a script; <code>mcp</code> starts the server. <code>--version</code> prints <code>gouge 0.2.0</code>.</p>
+          <span class="label">CLI: fourteen commands, global --threads</span>
+          <h3>New: subdivide, levels, set-level, delete-higher - plus remesh and export options</h3>
+          <p><code>gouge [--threads N] &lt;COMMAND&gt;</code>: new, open, info, brush, remesh, subdivide, levels, set-level, delete-higher, import, export, render, batch, mcp. <code>remesh</code> adds <code>--snap-grid</code>, <code>--project</code>, <code>--fill-holes</code> and <code>--hole-limit</code> (default 64 blocks); <code>export</code> adds <code>--decimate &lt;ratio&gt;</code> and <code>--quads</code>; <code>info</code> adds <code>active_level</code> and <code>level_count</code>. <code>--version</code> prints <code>gouge 0.3.0</code>.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-workflow"></use></svg></span>
@@ -547,25 +560,25 @@
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-server"></use></svg></span>
-          <span class="label">MCP server: 16 tools</span>
-          <h3>Local stdio, JSON-RPC 2.0, version 0.2.0</h3>
-          <p><code>create_document</code>, <code>open_document</code>, <code>save_document</code>, <code>apply_stroke</code>, <code>apply_stroke_spec</code>, <code>remesh</code>, <code>history</code>, <code>set_history_budget</code>, <code>set_symmetry</code>, <code>undo</code>, <code>redo</code>, <code>sculpt_info</code>, <code>import_obj</code>, <code>export_mesh</code>, <code>render_viewport</code>, <code>list_brushes</code>. <code>remesh</code> accepts <code>res</code> or <code>voxel_size_mm</code> and <code>smooth</code>. Protocol version <code>2025-03-26</code>, with fallback to <code>2024-11-05</code>. Tool failures return <code>isError: true</code>. It does not open network ports or authenticate.</p>
+          <span class="label">MCP server: 20 tools</span>
+          <h3>Local stdio, JSON-RPC 2.0, version 0.3.0</h3>
+          <p>The 16 v0.2.0 tools plus <code>subdivide</code>, <code>levels</code>, <code>set_level</code> and <code>delete_higher_levels</code>. <code>remesh</code> adds <code>snap_grid</code>, <code>project</code>, <code>fill_holes</code> and <code>hole_limit_blocks</code>; <code>export_mesh</code> adds <code>decimate</code> and <code>quads</code>; <code>sculpt_info</code> adds <code>active_level</code> and <code>level_count</code>. Protocol version <code>2025-03-26</code>, with fallback to <code>2024-11-05</code>. Tool failures return <code>isError: true</code>. It does not open network ports or authenticate.</p>
         </div>
       </div>
       <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Gouge crates. Scrolls sideways on small screens." style="margin-bottom:14px">
         <table class="tbl oe-perf" aria-label="Gouge workspace crates">
           <thead><tr><th scope="col">Crate</th><th scope="col">Binary</th><th scope="col">What it does</th></tr></thead>
           <tbody>
-            <tr><td class="res"><span class="gg-crate">gouge-core</span></td><td>library</td><td>Sparse voxel/SDF volume, brushes, strokes, symmetry, masks, local undo/redo, remesh in v/unit or mm with smoothing, <code>.gouge</code> file format, starter shapes, voxelization, worker threads.</td></tr>
-            <tr><td class="res"><span class="gg-crate">gouge-mesh</span></td><td>library</td><td>Parallel dual-contouring extraction, normals, OBJ/PLY/STL export, OBJ import, real triangle counts.</td></tr>
+            <tr><td class="res"><span class="gg-crate">gouge-core</span></td><td>library</td><td>Sparse voxel/SDF volume, multires level stack with propagation, brushes, strokes, symmetry, masks, local undo/redo, remesh with polish options, <code>.gouge</code> format version 2, starter shapes, voxelization, worker threads.</td></tr>
+            <tr><td class="res"><span class="gg-crate">gouge-mesh</span></td><td>library</td><td>Parallel dual-contouring extraction, normals, OBJ/PLY/STL export, QEM decimation, quad-dominant OBJ/PLY writer, OBJ import, real triangle counts.</td></tr>
             <tr><td class="res"><span class="gg-crate">gouge-render</span></td><td>library</td><td>wgpu 24 viewport renderer: orbit camera, four materials, studio floor, PNG output on software Vulkan.</td></tr>
-            <tr><td class="res"><span class="gg-crate">gouge-app</span></td><td><code>gouge-editor</code></td><td>Desktop editor (eframe/egui 0.31 + wgpu 24): library plus binary, background extraction worker, incremental strokes, native dialogs, drag-and-drop, remesh options, material preview, headless <code>--screenshot</code>, <code>--smoke-test</code>.</td></tr>
-            <tr><td class="res"><span class="gg-crate">gouge-cli</span></td><td><code>gouge</code></td><td>Headless commands: new, open, info, brush, remesh, import, export, render, batch, mcp.</td></tr>
-            <tr><td class="res"><span class="gg-crate">gouge-mcp</span></td><td>library</td><td>Built-in Model Context Protocol server over stdio: 16 tools.</td></tr>
+            <tr><td class="res"><span class="gg-crate">gouge-app</span></td><td><code>gouge-editor</code></td><td>Desktop editor (eframe/egui 0.31 + wgpu 24): library plus binary, background extraction worker, incremental strokes, native dialogs, drag-and-drop, Multires / remesh / export controls, material preview, headless <code>--screenshot</code>, <code>--smoke-test</code>.</td></tr>
+            <tr><td class="res"><span class="gg-crate">gouge-cli</span></td><td><code>gouge</code></td><td>Headless commands: new, open, info, brush, remesh, subdivide, levels, set-level, delete-higher, import, export, render, batch, mcp.</td></tr>
+            <tr><td class="res"><span class="gg-crate">gouge-mcp</span></td><td>library</td><td>Built-in Model Context Protocol server over stdio: 20 tools.</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="mu-note"><b>Tests:</b> <code>cargo test --workspace</code> runs 53 tests - 25 core (16 engine, 2 golden against v0.1.0 hashes with 1, 2 and 4 threads, 7 v0.2 features), 8 mesh (7 mesh, 1 golden), 4 headless editor input tests, 9 CLI integration and 7 MCP protocol - including a spawned <code>gouge mcp</code> subprocess. <code>cargo fmt --all -- --check</code> and <code>cargo clippy --workspace --all-targets -- -D warnings</code> pass. CI runs on Ubuntu, macOS 15 and Windows, with a lavapipe smoke job and a windowed editor smoke job under Xvfb on Ubuntu. Full references: <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">docs/CLI.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> and <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">docs/MCP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</div>
+      <div class="mu-note"><b>Tests:</b> <code>cargo test --workspace</code> runs 66 tests, including the new v0.3.0 tests in <code>crates/gouge-core/tests/v03.rs</code> (5: level round trip, detail across down/up with propagation, subdivide/delete/remesh truncation with undo/redo and limits, snap/fill/determinism, projection determinism and accuracy), <code>crates/gouge-mesh/tests/decimate.rs</code> and <code>quads.rs</code> (5), a headless editor input test for the new controls and new CLI and MCP tests. <code>cargo fmt --all -- --check</code> and <code>cargo clippy --workspace --all-targets -- -D warnings</code> pass. CI runs on Ubuntu, macOS 15 and Windows, with a lavapipe smoke job and a windowed editor smoke job under Xvfb on Ubuntu. Full references: <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">docs/CLI.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> and <a class="oe-inline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">docs/MCP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.</div>
     </div>
   </section>
 
@@ -575,65 +588,65 @@
       <div class="oe2-section-head">
         <div>
           <span class="label">08 - Download</span>
-          <h2 id="download-title">Take the speed release. Check the bytes.</h2>
+          <h2 id="download-title">Take the multires release. Check the bytes.</h2>
         </div>
-        <p>v0.2.0 has four archives (Linux x86_64, Windows x86_64, macOS arm64 and source). Each archive has its own <code>.sha256</code> file and <code>gouge-v0.2.0-SHA256SUMS.txt</code> lists all four - nine release assets in total. The sizes and full SHA-256 values below come from the release assets; every archive was downloaded and checked against the published hash with <code>sha256sum -c</code>. The Linux archive was built and checked on the build VM. macOS arm64 and Windows x86_64 binaries were built by the Release workflow on GitHub runners, not run on real hardware there or on the build VM. <a href="https://github.com/opencodepers/gouge/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer">Release page <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        <p>v0.3.0 has four archives (Linux x86_64, Windows x86_64, macOS arm64 and source). Each archive has its own <code>.sha256</code> file and <code>gouge-v0.3.0-SHA256SUMS.txt</code> lists all four - nine release assets in total. The sizes and full SHA-256 values below come from the release assets; every archive was downloaded and checked against the published hash with <code>sha256sum -c</code>. The Linux archive was built and checked on the build VM. macOS arm64 and Windows x86_64 binaries were built by the Release workflow on GitHub runners, not run on real hardware there or on the build VM. <a href="https://github.com/opencodepers/gouge/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">Release page <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
       </div>
 
       <div class="oe2-assets">
         <article class="oe2-asset">
           <div class="oe2-asset-top"><span class="label">01 - Linux</span><span class="arch">x86_64</span></div>
           <h3>Linux</h3>
-          <div class="file">gouge-v0.2.0-linux-x86_64.tar.gz</div>
-          <div class="size">9,643,570 bytes - 9.64 MB</div>
-          <div class="oe2-hash"><b>SHA-256</b><br>cdfb943bc4157f5eccf48d5d759b13006509689b85663056cbe5fbf3c2a55a07</div>
+          <div class="file">gouge-v0.3.0-linux-x86_64.tar.gz</div>
+          <div class="size">9,805,787 bytes - 9.81 MB</div>
+          <div class="oe2-hash"><b>SHA-256</b><br>ee19601824f35c3184a5dc81ca5fc05b25b78f5be4462d3736efe09a7a453c2a</div>
           
           <div class="oe2-asset-actions">
-            <a class="btn btn-gouge" href="https://github.com/opencodepers/gouge/releases/download/v0.2.0/gouge-v0.2.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a class="btn btn-secondary" href="https://github.com/opencodepers/gouge/releases/download/v0.2.0/gouge-v0.2.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <button class="oe2-check" type="button" data-hash-platform data-hash="cdfb943bc4157f5eccf48d5d759b13006509689b85663056cbe5fbf3c2a55a07" data-name="gouge-v0.2.0-linux-x86_64.tar.gz" data-size="9643570" data-url="https://github.com/opencodepers/gouge/releases/download/v0.2.0/gouge-v0.2.0-linux-x86_64.tar.gz.sha256">Use this hash</button>
+            <a class="btn btn-gouge" href="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a class="btn btn-secondary" href="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <button class="oe2-check" type="button" data-hash-platform data-hash="ee19601824f35c3184a5dc81ca5fc05b25b78f5be4462d3736efe09a7a453c2a" data-name="gouge-v0.3.0-linux-x86_64.tar.gz" data-size="9805787" data-url="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-linux-x86_64.tar.gz.sha256">Use this hash</button>
           </div>
         </article>
 
         <article class="oe2-asset">
           <div class="oe2-asset-top"><span class="label">02 - Windows</span><span class="arch">x86_64</span></div>
           <h3>Windows</h3>
-          <div class="file">gouge-v0.2.0-windows-x86_64.zip</div>
-          <div class="size">8,132,337 bytes - 8.13 MB</div>
-          <div class="oe2-hash"><b>SHA-256</b><br>80cc67ec16de64dbea603161f6ebecf45ff61eca250c0a6d28b55bc0c20de81e</div>
+          <div class="file">gouge-v0.3.0-windows-x86_64.zip</div>
+          <div class="size">8,300,088 bytes - 8.30 MB</div>
+          <div class="oe2-hash"><b>SHA-256</b><br>42b8e1982e5f4ba4a66bce79b0dedef27c1c0923a864583fd792142444699ca6</div>
           <p class="oe2-source" style="margin-top:8px">Built by the Release workflow on a GitHub runner; not run on real Windows hardware here or on the build VM.</p>
           <div class="oe2-asset-actions">
-            <a class="btn btn-gouge" href="https://github.com/opencodepers/gouge/releases/download/v0.2.0/gouge-v0.2.0-windows-x86_64.zip" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a class="btn btn-secondary" href="https://github.com/opencodepers/gouge/releases/download/v0.2.0/gouge-v0.2.0-windows-x86_64.zip.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <button class="oe2-check" type="button" data-hash-platform data-hash="80cc67ec16de64dbea603161f6ebecf45ff61eca250c0a6d28b55bc0c20de81e" data-name="gouge-v0.2.0-windows-x86_64.zip" data-size="8132337" data-url="https://github.com/opencodepers/gouge/releases/download/v0.2.0/gouge-v0.2.0-windows-x86_64.zip.sha256">Use this hash</button>
+            <a class="btn btn-gouge" href="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-windows-x86_64.zip" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a class="btn btn-secondary" href="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-windows-x86_64.zip.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <button class="oe2-check" type="button" data-hash-platform data-hash="42b8e1982e5f4ba4a66bce79b0dedef27c1c0923a864583fd792142444699ca6" data-name="gouge-v0.3.0-windows-x86_64.zip" data-size="8300088" data-url="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-windows-x86_64.zip.sha256">Use this hash</button>
           </div>
         </article>
 
         <article class="oe2-asset">
           <div class="oe2-asset-top"><span class="label">03 - macOS</span><span class="arch">arm64</span></div>
           <h3>macOS</h3>
-          <div class="file">gouge-v0.2.0-macos-arm64.tar.gz</div>
-          <div class="size">6,630,992 bytes - 6.63 MB</div>
-          <div class="oe2-hash"><b>SHA-256</b><br>c7af7d0c3e6e3b0cb866263f07f5fbaec6a00815ca8f287d38e4d1e93890ddb9</div>
+          <div class="file">gouge-v0.3.0-macos-arm64.tar.gz</div>
+          <div class="size">6,766,478 bytes - 6.77 MB</div>
+          <div class="oe2-hash"><b>SHA-256</b><br>487c9e5a2f9fcc2dfdcf5ce43dfd03da070cbe1262a2b8964e12f8bc2c69dfa3</div>
           <p class="oe2-source" style="margin-top:8px">Built by the Release workflow on a GitHub runner; not run on real macOS hardware here or on the build VM.</p>
           <div class="oe2-asset-actions">
-            <a class="btn btn-gouge" href="https://github.com/opencodepers/gouge/releases/download/v0.2.0/gouge-v0.2.0-macos-arm64.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a class="btn btn-secondary" href="https://github.com/opencodepers/gouge/releases/download/v0.2.0/gouge-v0.2.0-macos-arm64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <button class="oe2-check" type="button" data-hash-platform data-hash="c7af7d0c3e6e3b0cb866263f07f5fbaec6a00815ca8f287d38e4d1e93890ddb9" data-name="gouge-v0.2.0-macos-arm64.tar.gz" data-size="6630992" data-url="https://github.com/opencodepers/gouge/releases/download/v0.2.0/gouge-v0.2.0-macos-arm64.tar.gz.sha256">Use this hash</button>
+            <a class="btn btn-gouge" href="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-macos-arm64.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a class="btn btn-secondary" href="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-macos-arm64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <button class="oe2-check" type="button" data-hash-platform data-hash="487c9e5a2f9fcc2dfdcf5ce43dfd03da070cbe1262a2b8964e12f8bc2c69dfa3" data-name="gouge-v0.3.0-macos-arm64.tar.gz" data-size="6766478" data-url="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-macos-arm64.tar.gz.sha256">Use this hash</button>
           </div>
         </article>
 
         <article class="oe2-asset">
-          <div class="oe2-asset-top"><span class="label">04 - Source</span><span class="arch">tag v0.2.0</span></div>
+          <div class="oe2-asset-top"><span class="label">04 - Source</span><span class="arch">tag v0.3.0</span></div>
           <h3>Source</h3>
-          <div class="file">gouge-v0.2.0-source.tar.gz</div>
-          <div class="size">3,627,116 bytes - 3.63 MB</div>
-          <div class="oe2-hash"><b>SHA-256</b><br>f3785f6074e549aebb451d7c60b04f4d073024c5e0eb330cf75d0a8f6969161e</div>
-          <p class="oe2-source" style="margin-top:8px">The source tree at tag v0.2.0, attached to the release with its own <code>.sha256</code> file. Build steps are in the README and under <a href="./docs.html#source">Build from source</a>.</p>
+          <div class="file">gouge-v0.3.0-source.tar.gz</div>
+          <div class="size">5,988,249 bytes - 5.99 MB</div>
+          <div class="oe2-hash"><b>SHA-256</b><br>a6216979501df0790b1648f76686bb68452a332de9b19d7462366204722c48d7</div>
+          <p class="oe2-source" style="margin-top:8px">The source tree at tag v0.3.0, attached to the release with its own <code>.sha256</code> file. Build steps are in the README and under <a href="./docs.html#source">Build from source</a>.</p>
           <div class="oe2-asset-actions">
-            <a class="btn btn-gouge" href="https://github.com/opencodepers/gouge/releases/download/v0.2.0/gouge-v0.2.0-source.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a class="btn btn-secondary" href="https://github.com/opencodepers/gouge/releases/download/v0.2.0/gouge-v0.2.0-source.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <button class="oe2-check" type="button" data-hash-platform data-hash="f3785f6074e549aebb451d7c60b04f4d073024c5e0eb330cf75d0a8f6969161e" data-name="gouge-v0.2.0-source.tar.gz" data-size="3627116" data-url="https://github.com/opencodepers/gouge/releases/download/v0.2.0/gouge-v0.2.0-source.tar.gz.sha256">Use this hash</button>
+            <a class="btn btn-gouge" href="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-source.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a class="btn btn-secondary" href="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-source.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <button class="oe2-check" type="button" data-hash-platform data-hash="a6216979501df0790b1648f76686bb68452a332de9b19d7462366204722c48d7" data-name="gouge-v0.3.0-source.tar.gz" data-size="5988249" data-url="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-source.tar.gz.sha256">Use this hash</button>
           </div>
         </article>
       </div>
@@ -642,26 +655,26 @@
         <div class="oe2-panel">
           <span class="label">Verify it yourself</span>
           <h3>Run the published command.</h3>
-          <p>Linux and macOS: <code>sha256sum</code> or <code>shasum -a 256</code>. Windows PowerShell: <code>Get-FileHash</code>. Compare the output with the hash on this page or the <code>.sha256</code> file on the release. The release also attaches <code>gouge-v0.2.0-SHA256SUMS.txt</code> (388 bytes, SHA-256 <code>70f9ccd906895f15d04a9b35a7403ef9a6cb55eb44f643ca7bc2e4dc4ac751ce</code>) for all four archives.</p>
+          <p>Linux and macOS: <code>sha256sum</code> or <code>shasum -a 256</code>. Windows PowerShell: <code>Get-FileHash</code>. Compare the output with the hash on this page or the <code>.sha256</code> file on the release. The release also attaches <code>gouge-v0.3.0-SHA256SUMS.txt</code> (388 bytes, SHA-256 <code>9e0076969987149dcdd383dc7c7512be70e5a8943e3880a38d739341b4debc7b</code>) for all four archives. The name is <code>gouge-v0.3.0-SHA256SUMS.txt</code>, not <code>SHA256SUMS.txt</code>.</p>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>Linux archive</span><button type="button" data-copy="sha256sum gouge-v0.2.0-linux-x86_64.tar.gz">Copy</button></div>
-            <pre><code>sha256sum gouge-v0.2.0-linux-x86_64.tar.gz</code></pre>
+            <div class="oe2-codeblock-bar"><span>Linux archive</span><button type="button" data-copy="sha256sum gouge-v0.3.0-linux-x86_64.tar.gz">Copy</button></div>
+            <pre><code>sha256sum gouge-v0.3.0-linux-x86_64.tar.gz</code></pre>
           </div>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>Windows archive</span><button type="button" data-copy="Get-FileHash gouge-v0.2.0-windows-x86_64.zip -Algorithm SHA256">Copy</button></div>
-            <pre><code>Get-FileHash gouge-v0.2.0-windows-x86_64.zip -Algorithm SHA256</code></pre>
+            <div class="oe2-codeblock-bar"><span>Windows archive</span><button type="button" data-copy="Get-FileHash gouge-v0.3.0-windows-x86_64.zip -Algorithm SHA256">Copy</button></div>
+            <pre><code>Get-FileHash gouge-v0.3.0-windows-x86_64.zip -Algorithm SHA256</code></pre>
           </div>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>macOS archive</span><button type="button" data-copy="shasum -a 256 gouge-v0.2.0-macos-arm64.tar.gz">Copy</button></div>
-            <pre><code>shasum -a 256 gouge-v0.2.0-macos-arm64.tar.gz</code></pre>
+            <div class="oe2-codeblock-bar"><span>macOS archive</span><button type="button" data-copy="shasum -a 256 gouge-v0.3.0-macos-arm64.tar.gz">Copy</button></div>
+            <pre><code>shasum -a 256 gouge-v0.3.0-macos-arm64.tar.gz</code></pre>
           </div>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>Source archive</span><button type="button" data-copy="sha256sum gouge-v0.2.0-source.tar.gz">Copy</button></div>
-            <pre><code>sha256sum gouge-v0.2.0-source.tar.gz</code></pre>
+            <div class="oe2-codeblock-bar"><span>Source archive</span><button type="button" data-copy="sha256sum gouge-v0.3.0-source.tar.gz">Copy</button></div>
+            <pre><code>sha256sum gouge-v0.3.0-source.tar.gz</code></pre>
           </div>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>All four at once</span><button type="button" data-copy="sha256sum -c gouge-v0.2.0-SHA256SUMS.txt">Copy</button></div>
-            <pre><code>sha256sum -c gouge-v0.2.0-SHA256SUMS.txt</code></pre>
+            <div class="oe2-codeblock-bar"><span>All four at once</span><button type="button" data-copy="sha256sum -c gouge-v0.3.0-SHA256SUMS.txt">Copy</button></div>
+            <pre><code>sha256sum -c gouge-v0.3.0-SHA256SUMS.txt</code></pre>
           </div>
         </div>
 
@@ -670,10 +683,10 @@
           <h3>Drop the archive here.</h3>
           <p>This page reads the file with the Web Crypto API. It does not upload the file. Pick the archive, then drop it or choose it.</p>
           <div class="oe2-hash-target" aria-label="Choose the published archive">
-            <button type="button" data-hash-platform data-hash="cdfb943bc4157f5eccf48d5d759b13006509689b85663056cbe5fbf3c2a55a07" data-name="gouge-v0.2.0-linux-x86_64.tar.gz" data-size="9643570" data-url="https://github.com/opencodepers/gouge/releases/download/v0.2.0/gouge-v0.2.0-linux-x86_64.tar.gz.sha256">Linux archive</button>
-            <button type="button" data-hash-platform data-hash="80cc67ec16de64dbea603161f6ebecf45ff61eca250c0a6d28b55bc0c20de81e" data-name="gouge-v0.2.0-windows-x86_64.zip" data-size="8132337" data-url="https://github.com/opencodepers/gouge/releases/download/v0.2.0/gouge-v0.2.0-windows-x86_64.zip.sha256">Windows archive</button>
-            <button type="button" data-hash-platform data-hash="c7af7d0c3e6e3b0cb866263f07f5fbaec6a00815ca8f287d38e4d1e93890ddb9" data-name="gouge-v0.2.0-macos-arm64.tar.gz" data-size="6630992" data-url="https://github.com/opencodepers/gouge/releases/download/v0.2.0/gouge-v0.2.0-macos-arm64.tar.gz.sha256">macOS archive</button>
-            <button type="button" data-hash-platform data-hash="f3785f6074e549aebb451d7c60b04f4d073024c5e0eb330cf75d0a8f6969161e" data-name="gouge-v0.2.0-source.tar.gz" data-size="3627116" data-url="https://github.com/opencodepers/gouge/releases/download/v0.2.0/gouge-v0.2.0-source.tar.gz.sha256">Source archive</button>
+            <button type="button" data-hash-platform data-hash="ee19601824f35c3184a5dc81ca5fc05b25b78f5be4462d3736efe09a7a453c2a" data-name="gouge-v0.3.0-linux-x86_64.tar.gz" data-size="9805787" data-url="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-linux-x86_64.tar.gz.sha256">Linux archive</button>
+            <button type="button" data-hash-platform data-hash="42b8e1982e5f4ba4a66bce79b0dedef27c1c0923a864583fd792142444699ca6" data-name="gouge-v0.3.0-windows-x86_64.zip" data-size="8300088" data-url="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-windows-x86_64.zip.sha256">Windows archive</button>
+            <button type="button" data-hash-platform data-hash="487c9e5a2f9fcc2dfdcf5ce43dfd03da070cbe1262a2b8964e12f8bc2c69dfa3" data-name="gouge-v0.3.0-macos-arm64.tar.gz" data-size="6766478" data-url="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-macos-arm64.tar.gz.sha256">macOS archive</button>
+            <button type="button" data-hash-platform data-hash="a6216979501df0790b1648f76686bb68452a332de9b19d7462366204722c48d7" data-name="gouge-v0.3.0-source.tar.gz" data-size="5988249" data-url="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-source.tar.gz.sha256">Source archive</button>
           </div>
           <div class="oe2-drop" data-hash-drop>
             <b>Drop the archive, or click to choose</b>
@@ -681,7 +694,7 @@
             <input type="file" data-hash-file aria-label="Choose the downloaded archive">
           </div>
           <div class="oe2-hash-result" data-hash-result aria-live="polite">Choose the archive, then drop it here.</div>
-          <p class="oe2-source" style="margin-top:8px">Expected: <code data-hash-expected>cdfb943b...</code> - <span data-hash-name>Linux archive</span> - <span data-hash-size>9.64 MB</span> - <a data-hash-link href="https://github.com/opencodepers/gouge/releases/download/v0.2.0/gouge-v0.2.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <p class="oe2-source" style="margin-top:8px">Expected: <code data-hash-expected>ee196018...</code> - <span data-hash-name>Linux archive</span> - <span data-hash-size>9.81 MB</span> - <a data-hash-link href="https://github.com/opencodepers/gouge/releases/download/v0.3.0/gouge-v0.3.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </div>
       </div>
     </div>
@@ -693,7 +706,7 @@
       <div class="oe2-section-head">
         <div>
           <span class="label">09 - Build record</span>
-          <h2 id="build-title">How v0.2.0 was built.</h2>
+          <h2 id="build-title">How v0.3.0 was built.</h2>
         </div>
         <p>Every entry links to the release, commit, workflow or document on GitHub. Times are UTC, read from the GitHub API and the tags on 18 December 2026.</p>
       </div>
@@ -704,29 +717,34 @@
           <a class="oe2-timeline-link" href="https://github.com/opencodepers/gouge/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">release <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </li>
         <li class="oe2-timeline-item">
-          <div class="oe2-time"><b>18 Dec 2026</b>04:24 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
-          <div class="oe2-timeline-body"><h3>v0.2.0 work lands on main</h3><p>Commit <code>a5a9495</code> ("Gouge v0.2.0: parallel sculpting, local undo, editor polish, remesh options, docs and showcase") changes 40 files (+3,915 / -1,434): parallel field edits and extraction, local undo, remesh millimetres and smoothing, background extraction worker, native dialogs, drag-and-drop, headless editor input tests, new showcase renders and docs.</p></div>
-          <a class="oe2-timeline-link" href="https://github.com/opencodepers/gouge/commit/a5a9495a6546696083f124b5b5617d35d03a541f" target="_blank" rel="noopener noreferrer">commit <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-        </li>
-        <li class="oe2-timeline-item">
           <div class="oe2-time"><b>18 Dec 2026</b>04:38 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
-          <div class="oe2-timeline-body"><h3>Release v0.2.0 "Speed and feel" published</h3><p>Nine release assets: Linux x86_64 (9,643,570 bytes), macOS arm64 (6,630,992 bytes), Windows x86_64 (8,132,337 bytes), source archive (3,627,116 bytes), four per-archive <code>.sha256</code> files and <code>gouge-v0.2.0-SHA256SUMS.txt</code> (388 bytes).</p></div>
+          <div class="oe2-timeline-body"><h3>Release v0.2.0 "Speed and feel" published</h3><p>Tag <code>v0.2.0</code> is commit <code>4f6ddb6</code>. Nine release assets: parallel edits and extraction, local undo, background extraction, native dialogs, drag-and-drop, remesh in millimetres with seam smoothing, 53 tests.</p></div>
           <a class="oe2-timeline-link" href="https://github.com/opencodepers/gouge/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer">release <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </li>
         <li class="oe2-timeline-item">
-          <div class="oe2-time"><b>18 Dec 2026</b>04:42 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
-          <div class="oe2-timeline-body"><h3>CI and Release workflows passed on tag v0.2.0</h3><p>Tag <code>v0.2.0</code> resolves to commit <code>4f6ddb663b2c14d08e1d9d6239bd1c83d5d8bc3b</code> ("Restore release and showcase workflows"), the main tip. The CI workflow on main (<code>4f6ddb6</code>) and the Release workflow on the tag both completed with success. CI runs format, clippy, 53 workspace tests on Ubuntu, macOS 15 and Windows, a lavapipe headless smoke job on Ubuntu, and a windowed editor smoke job under Xvfb that checks the "Gouge" window maps and the app exits cleanly.</p></div>
-          <a class="oe2-timeline-link" href="https://github.com/opencodepers/gouge/commit/4f6ddb663b2c14d08e1d9d6239bd1c83d5d8bc3b" target="_blank" rel="noopener noreferrer">commit <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <div class="oe2-time"><b>18 Dec 2026</b>05:56 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
+          <div class="oe2-timeline-body"><h3>v0.3.0 work lands on main</h3><p>Commit <code>aa965de</code> adds the bootstrap workflow (+30); commit <code>500a59e</code> ("Import Gouge v0.3.0 source tree") changes 4,903 lines (+4,510 / -393): multires levels, <code>.gouge</code> format version 2, remesh polish, decimation, quad-dominant export, editor controls, new showcase renders and docs.</p></div>
+          <a class="oe2-timeline-link" href="https://github.com/opencodepers/gouge/commit/500a59e580dbc74e0bd719437de3f1d3a5ee2f69" target="_blank" rel="noopener noreferrer">commit <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        </li>
+        <li class="oe2-timeline-item">
+          <div class="oe2-time"><b>18 Dec 2026</b>05:57 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
+          <div class="oe2-timeline-body"><h3>Release v0.3.0 "Multires and remesh polish" published</h3><p>Tag <code>v0.3.0</code> is commit <code>5266b5b</code> ("Gouge v0.3.0: remove bootstrap workflow"). Nine release assets: Linux x86_64 (9,805,787 bytes), macOS arm64 (6,766,478 bytes), Windows x86_64 (8,300,088 bytes), source archive (5,988,249 bytes), four per-archive <code>.sha256</code> files and <code>gouge-v0.3.0-SHA256SUMS.txt</code> (388 bytes).</p></div>
+          <a class="oe2-timeline-link" href="https://github.com/opencodepers/gouge/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">release <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        </li>
+        <li class="oe2-timeline-item">
+          <div class="oe2-time"><b>18 Dec 2026</b>05:57 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
+          <div class="oe2-timeline-body"><h3>CI and Release workflows passed on tag v0.3.0</h3><p>CI run <code>50236130095</code> on commit <code>5266b5b</code> has 6 jobs, all green: Format and clippy, Test on Ubuntu, macOS 15 and Windows, Headless render smoke (lavapipe), and Windowed editor smoke (Xvfb). The 66 workspace tests pass. The Release workflow runs on the tag also completed with success and produced the nine assets.</p></div>
+          <a class="oe2-timeline-link" href="https://github.com/opencodepers/gouge/actions/runs/50236130095" target="_blank" rel="noopener noreferrer">CI run <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </li>
         <li class="oe2-timeline-item">
           <div class="oe2-time"><b>18 Dec 2026</b>verified</div><span class="oe2-dot" aria-hidden="true"></span>
-          <div class="oe2-timeline-body"><h3>Archives downloaded and checked</h3><p>All nine release assets were downloaded and <code>sha256sum -c</code> reported OK for all four archives against their per-archive <code>.sha256</code> files and against <code>gouge-v0.2.0-SHA256SUMS.txt</code> (SHA-256 <code>70f9ccd906895f15d04a9b35a7403ef9a6cb55eb44f643ca7bc2e4dc4ac751ce</code>). Each binary archive holds <code>gouge</code> (or <code>gouge.exe</code>), <code>gouge-editor</code> (or <code>gouge-editor.exe</code>), README, LICENSE and the examples folder. The source archive is the tree at tag v0.2.0. The Linux and source archives were built with the release workflow and checked on the build VM; macOS and Windows archives come from CI runners and were not run on real hardware here.</p></div>
-          <a class="oe2-timeline-link" href="https://github.com/opencodepers/gouge/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer">assets <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <div class="oe2-timeline-body"><h3>Archives downloaded and checked</h3><p>All nine release assets were downloaded and <code>sha256sum -c</code> reported OK for all four archives against their per-archive <code>.sha256</code> files and against <code>gouge-v0.3.0-SHA256SUMS.txt</code> (SHA-256 <code>9e0076969987149dcdd383dc7c7512be70e5a8943e3880a38d739341b4debc7b</code>). Each binary archive holds <code>gouge</code> (or <code>gouge.exe</code>), <code>gouge-editor</code> (or <code>gouge-editor.exe</code>), README, LICENSE and examples. The source archive is the tree at tag v0.3.0. The Linux archive was checked on the build VM; macOS and Windows archives come from CI runners and were not run on real hardware here.</p></div>
+          <a class="oe2-timeline-link" href="https://github.com/opencodepers/gouge/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">assets <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </li>
         <li class="oe2-timeline-item">
           <div class="oe2-time"><b>18 Dec 2026</b>measured</div><span class="oe2-dot" aria-hidden="true"></span>
-          <div class="oe2-timeline-body"><h3>Measured performance on the build VM</h3><p>Release profile on a Freebuff cloud VM (2 vCPU, 3.9 GiB RAM, Linux x86_64, no display) with <code>llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, Cpu)</code>: 13,570,716 triangles at 1,200 voxels per unit; extraction 5.04 to 6.19 s on 2 threads (9.42 s in v0.1.0); draw stroke 5,257.4 to 5,719.7 ms and an 18.1 MiB undo entry; undo 11.2 ms; redo 5,570.2 ms; remesh 600 to 800 in 5.83 s; remesh 1200 to 1000 in 21.0 s where v0.1.0 ran out of memory; stone-head showcase batch 5.3 s; render at 1024 x 1024 in 2.07 s. Single-run wall-clock or in-process timings. No FPS and no hardware GPU value.</p></div>
-          <a class="oe2-timeline-link" href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">performance <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <div class="oe2-timeline-body"><h3>Measured performance on the build VM</h3><p>Release profile on a Freebuff cloud VM (2 vCPU, 3.9 GiB RAM, Linux x86_64, no display) with <code>llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, Cpu)</code>: draw stroke on the res 1200 sphere 3,973.1 ms (v0.2.0: 5,257.4 to 5,719.7 ms); undo / redo 20.5 ms / 3,657.4 ms (v0.2.0: 11.2 ms / 5,570.2 ms); remesh sphere 600 to 800 3,790.5 ms (v0.2.0: 5,830.7 ms); stone-head showcase batch 4.97 s (v0.2.0: 5.3 s); multires head 64 to 256 in 142 ms then 428 ms; decimation 0.25 on the 574,696-triangle head in 4.9 s to a 10.0 MB OBJ. Single-run wall-clock or in-process timings. No FPS and no hardware GPU value.</p></div>
+          <a class="oe2-timeline-link" href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">performance <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </li>
       </ol>
     </div>
@@ -738,29 +756,47 @@
       <div class="oe2-section-head">
         <div>
           <span class="label">10 - Real renders</span>
-          <h2 id="gallery-title">Eight real frames. No mockups.</h2>
+          <h2 id="gallery-title">Thirteen real frames. No mockups.</h2>
         </div>
-        <p>All eight images come from <code>assets/showcase</code> at v0.2.0, copied and converted to WebP here, newest first. <code>stone-head-detail.png</code>, <code>remesh-before.png</code> and <code>remesh-after.png</code> are new in v0.2.0; <code>editor.png</code> and <code>social-card.png</code> are re-captured from the v0.2.0 app; <code>stone-head.png</code>, <code>stone-head-clay.png</code> and <code>ten-million.png</code> are the same files as in v0.1.0. The 3D renders come from <code>gouge render</code> on the wgpu renderer using Mesa lavapipe; <code>editor.png</code> comes from <code>gouge-editor --screenshot</code>, which runs the real editor UI through an offscreen wgpu target. <code>social-card.png</code> is the Meridian brand card drawn by the app itself. The build VM has no display server, so no image was captured from a live desktop window. Click the large frame to enlarge it; use the thumbnails or arrow keys to move.</p>
+        <p>All thirteen images come from <code>assets/showcase</code> at v0.3.0, copied and converted to WebP here, newest first. <code>multires-low.png</code>, <code>multires-high.png</code>, <code>multires-high-after-low.png</code>, <code>remesh-project-plain.png</code> and <code>remesh-project-projected.png</code> are new in v0.3.0; <code>editor.png</code> is re-captured from the v0.3.0 UI and shows the Multires section. The older renders from v0.2.0 (<code>stone-head-detail.png</code>, <code>remesh-before.png</code>, <code>remesh-after.png</code>) and v0.1.0 (<code>stone-head.png</code>, <code>stone-head-clay.png</code>, <code>ten-million.png</code>, <code>social-card.png</code>) are the same files the repository keeps. The 3D renders come from <code>gouge render</code> on the wgpu renderer using Mesa lavapipe; <code>editor.png</code> comes from <code>gouge-editor --screenshot</code>, which runs the real editor UI through an offscreen wgpu target. <code>social-card.png</code> is the Meridian brand card drawn by the app itself. The build VM has no display server, so no image was captured from a live desktop window. Click the large frame to enlarge it; use the thumbnails or arrow keys to move.</p>
       </div>
 
       <div data-gallery>
         <div class="oe2-stage">
-          <button class="oe2-stage-media" type="button" data-gallery-stage data-zoom="./assets/showcase/stone-head-detail.webp" data-title="Stone head close-up, new in v0.2.0" aria-label="Enlarge the current gallery image">
-            <img src="./assets/showcase/stone-head-detail.webp" width="1200" height="1200" alt="Real Gouge v0.2.0 render: close-up of the brows, nose, lips and chin carved by examples/strokes/stone.json on the built-in head shape, in the stone material on the dark studio floor." decoding="async">
+          <button class="oe2-stage-media" type="button" data-gallery-stage data-zoom="./assets/showcase/multires-high.webp" data-title="Multires high: head subdivided to level 2, stone strokes at level 2" aria-label="Enlarge the current gallery image">
+            <img src="./assets/showcase/multires-high.webp" width="1200" height="1200" alt="Real Gouge v0.3.0 render: the stone head after two subdivide steps (64 to 128 to 256 voxels per unit) and the 11 stone stroke paths at level 2, in the stone material on the dark studio floor." decoding="async">
           </button>
           <div class="oe2-stage-bar">
-            <span><b data-gallery-title>Stone head close-up, new in v0.2.0</b> - <span data-gallery-meta>1200 x 1200 - gouge render - stone - llvmpipe</span></span>
-            <span class="oe2-stage-count" data-gallery-count>01 / 08</span>
+            <span><b data-gallery-title>Multires high: head subdivided to level 2, stone strokes at level 2</b> - <span data-gallery-meta>1200 x 1200 - gouge render - stone - llvmpipe - 751,390 triangles</span></span>
+            <span class="oe2-stage-count" data-gallery-count>01 / 13</span>
           </div>
         </div>
         <div class="oe2-thumbs" role="list" aria-label="Showcase thumbnails">
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="true" data-gallery-thumb data-src="./assets/showcase/stone-head-detail.webp" data-title="Stone head close-up, new in v0.2.0" data-meta="1200 x 1200 - gouge render - stone - llvmpipe" data-alt="Real Gouge v0.2.0 render: close-up of the brows, nose, lips and chin carved by examples/strokes/stone.json on the built-in head shape, in the stone material on the dark studio floor." aria-label="Stone head close-up, new in v0.2.0">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="true" data-gallery-thumb data-src="./assets/showcase/multires-high.webp" data-title="Multires high: head subdivided to level 2, stone strokes at level 2" data-meta="1200 x 1200 - gouge render - stone - llvmpipe - 751,390 triangles" data-alt="Real Gouge v0.3.0 render: the stone head after two subdivide steps (64 to 128 to 256 voxels per unit) and the 11 stone stroke paths at level 2, in the stone material on the dark studio floor." aria-label="Multires high: head subdivided to level 2, stone strokes at level 2">
+            <img src="./assets/showcase/multires-high-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Multires high</span>
+          </button>
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/multires-low.webp" data-title="Multires low: head at level 0 (64 v/unit) after a low inflate stroke" data-meta="1200 x 1200 - gouge render - stone - llvmpipe" data-alt="Real Gouge v0.3.0 render at level 0: the built-in head at 64 voxels per unit with the low inflate stroke, same camera as the multires high frame." aria-label="Multires low: head at level 0 (64 v/unit) after a low inflate stroke">
+            <img src="./assets/showcase/multires-low-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Multires low</span>
+          </button>
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/multires-high-after-low.webp" data-title="Back at level 2 after the base edit propagated up" data-meta="1200 x 1200 - gouge render - stone - llvmpipe" data-alt="Real Gouge v0.3.0 render at level 2 after the low-level edit propagated to every higher level: the low-frequency change is added and the high-level detail stays." aria-label="Back at level 2 after the base edit propagated up">
+            <img src="./assets/showcase/multires-high-after-low-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Multires after low edit</span>
+          </button>
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/remesh-project-plain.webp" data-title="Remesh to 0.4 mm with one smoothing pass, plain" data-meta="1200 x 1200 - gouge render - clay - llvmpipe - 727,296 triangles" data-alt="Real Gouge v0.3.0 render: the coarse stone head remeshed to 0.4 mm (250 voxels per unit) with one smoothing pass and no projection." aria-label="Remesh to 0.4 mm with one smoothing pass, plain">
+            <img src="./assets/showcase/remesh-project-plain-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Remesh plain</span>
+          </button>
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/remesh-project-projected.webp" data-title="The same remesh with --project (up to 4 Newton steps)" data-meta="1200 x 1200 - gouge render - clay - llvmpipe - 727,272 triangles" data-alt="Real Gouge v0.3.0 render: the same remesh with --project. The two projection frames look almost identical, which matches the measured 9.28e-5 against 9.27e-5 surface distance; the measured numbers, not the pictures, carry the claim." aria-label="The same remesh with --project (up to 4 Newton steps)">
+            <img src="./assets/showcase/remesh-project-projected-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Remesh projected</span>
+          </button>
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/editor.webp" data-title="Gouge editor after --demo stone, retaken for v0.3.0" data-meta="1440 x 900 - headless gouge-editor --screenshot - llvmpipe" data-alt="Real headless capture of the Gouge v0.3.0 editor: top bar with New, Open, Save, Import, Export and PLY, left brush rail, stone head in the viewport, and the inspector with the Multires section (active level, Subdivide, Up, Down, Delete higher), remesh checkboxes, Export sliders, material swatches and document stats." aria-label="Gouge editor after --demo stone, retaken for v0.3.0">
+            <img src="./assets/showcase/editor-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Editor</span>
+          </button>
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/stone-head-detail.webp" data-title="Stone head close-up, new in v0.2.0" data-meta="1200 x 1200 - gouge render - stone - llvmpipe" data-alt="Real Gouge render: close-up of the brows, nose, lips and chin carved by examples/strokes/stone.json on the built-in head shape, in the stone material on the dark studio floor." aria-label="Stone head close-up, new in v0.2.0">
             <img src="./assets/showcase/stone-head-detail-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Stone head detail</span>
           </button>
           <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/remesh-before.webp" data-title="Before remesh: head at 64 voxels per unit" data-meta="1200 x 1200 - gouge render - clay - llvmpipe - 47,800 triangles" data-alt="Real Gouge render before remesh: the head at 64 voxels per unit after the stone strokes, 47,800 triangles, faceted voxel stairs visible, in the clay material." aria-label="Before remesh: head at 64 voxels per unit">
             <img src="./assets/showcase/remesh-before-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Remesh before</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/remesh-after.webp" data-title="After remesh: --voxel-size-mm 0.4 --smooth 1" data-meta="1200 x 1200 - gouge render - clay - llvmpipe - 727,296 triangles" data-alt="The same camera after gouge remesh --voxel-size-mm 0.4 --smooth 1: 250 voxels per unit in 1,462.0 ms, 727,296 triangles, voxel seams smoothed." aria-label="After remesh: --voxel-size-mm 0.4 --smooth 1">
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/remesh-after.webp" data-title="After remesh: --voxel-size-mm 0.4 --smooth 1" data-meta="1200 x 1200 - gouge render - clay - llvmpipe - 727,296 triangles" data-alt="The same camera after gouge remesh --voxel-size-mm 0.4 --smooth 1: 250 voxels per unit, 727,296 triangles, voxel seams smoothed." aria-label="After remesh: --voxel-size-mm 0.4 --smooth 1">
             <img src="./assets/showcase/remesh-after-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Remesh after</span>
           </button>
           <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/stone-head.webp" data-title="Stone head, stone material" data-meta="1200 x 1200 - gouge render - llvmpipe" data-alt="Real Gouge render of a stylized stone head carved from the built-in head shape with 11 symmetric stroke paths, in the stone material on a dark studio floor with a faint grid." aria-label="Stone head, stone material">
@@ -772,14 +808,11 @@
           <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/ten-million.webp" data-title="13.7 million triangles on llvmpipe" data-meta="1024 x 1024 - gouge render - clay - llvmpipe" data-alt="A sphere at 1,200 voxels per unit with one draw stroke, 13,701,380 triangles in the clay material, rendered at 1024 x 1024 on software Vulkan." aria-label="13.7 million triangles on llvmpipe">
             <img src="./assets/showcase/ten-million-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Ten million</span>
           </button>
-          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/editor.webp" data-title="Gouge editor after --demo stone" data-meta="1440 x 900 - headless gouge-editor --screenshot - llvmpipe" data-alt="Real headless capture of the Gouge v0.2.0 editor: top bar with New, Open, Save, Import, Export and PLY, left brush rail, stone head in the viewport, and the inspector with remesh in mm or v/unit, Smooth seams 0 passes, material swatches and document stats." aria-label="Gouge editor after --demo stone">
-            <img src="./assets/showcase/editor-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Editor</span>
-          </button>
           <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/social-card.webp" data-title="Social card drawn by the app" data-meta="1280 x 640 - gouge-editor --social-card" data-alt="The Meridian social card drawn by the app itself with the bundled Inter and JetBrains Mono fonts: the scoop mark, wordmark, tagline and version chip." aria-label="Social card drawn by the app">
             <img src="./assets/showcase/social-card-sm.webp" width="480" height="240" alt="" loading="lazy" decoding="async"><span>Social card</span>
           </button>
         </div>
-        <p class="oe2-source" style="margin-top:10px">Source: <a href="https://github.com/opencodepers/gouge/tree/v0.2.0/assets/showcase" target="_blank" rel="noopener noreferrer">assets/showcase at v0.2.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - PNG originals converted to WebP - 3D renders and the editor image from real <code>gouge</code> / <code>gouge-editor</code> runs on software Vulkan (llvmpipe) because no display server was available - regenerated by <code>scripts/build-showcase.sh</code> and the Showcase workflow.</p>
+        <p class="oe2-source" style="margin-top:10px">Source: <a href="https://github.com/opencodepers/gouge/tree/v0.3.0/assets/showcase" target="_blank" rel="noopener noreferrer">assets/showcase at v0.3.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - PNG originals converted to WebP - 3D renders and the editor image from real <code>gouge</code> / <code>gouge-editor</code> runs on software Vulkan (llvmpipe) because no display server was available - regenerated by <code>scripts/build-showcase.sh</code> and the Showcase workflow.</p>
       </div>
     </div>
   </section>
@@ -792,14 +825,14 @@
           <span class="label">11 - Performance</span>
           <h2 id="perf-title">Measured on one build VM.</h2>
         </div>
-        <p>These are the numbers in <code>docs/PERFORMANCE.md</code> for v0.2.0, not a benchmark against other hardware or other software. <b>Every number was measured on the build VM:</b> a Freebuff cloud VM with 2 vCPU (x86_64, shared), 3.9 GiB RAM, 7.8 GiB workspace, Linux 7.0.0-38-generic x86_64, no display server, no GPU, and Vulkan on Mesa lavapipe - <code>llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, Cpu)</code>. Toolchain rustc 1.100.1, cargo 1.100.1, release profile (opt-level 3, thin LTO, <code>codegen-units = 16</code>, debug info off). Timings are single-run wall-clock or in-process <code>Instant</code> measurements on an otherwise idle VM. The VM is shared, so repeat runs differ by up to about 25%. Treat them as orders of magnitude, not benchmarks. <b>No FPS value is derived and no hardware GPU value is claimed.</b> <a href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">Method <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        <p>These are the numbers in <code>docs/PERFORMANCE.md</code> for v0.3.0, not a benchmark against other hardware or other software. <b>Every number was measured on the build VM:</b> a Freebuff cloud VM with 2 vCPU (x86_64, shared), 3.9 GiB RAM, 7.8 GiB workspace, Linux 7.0.0-38-generic x86_64, no display server, no GPU, and Vulkan on Mesa lavapipe - <code>llvmpipe (LLVM 20.1.2, 256 bits) (Vulkan, Cpu)</code>. Toolchain rustc 1.100.1, cargo 1.100.1, release profile (opt-level 3, thin LTO, <code>codegen-units = 16</code>, debug info off). Timings are single-run wall-clock or in-process <code>Instant</code> measurements on an otherwise idle VM. The VM is shared, so repeat runs differ by up to about 25%. Treat them as orders of magnitude, not benchmarks. <b>No FPS value is derived and no hardware GPU value is claimed.</b> <a href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">Method <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
       </div>
 
       <div class="alert oe-alert rv">
         <div class="ico" aria-hidden="true"></div>
         <div>
           <b>Software Vulkan, 2 vCPU, no display, no GPU. Label: measured on the build VM.</b>
-          <span>All render, extraction and editor timings come from llvmpipe on the CPU. Hardware GPU performance is unmeasured. Windowed interaction was not tested on a live desktop. Peak memory is <code>VmHWM</code> from <code>/proc/self/status</code> (Linux only). Stroke time covers dabs, field edits and history capture; it does not include mesh extraction or file I/O. A different machine will produce different timings. The v0.1.0 against v0.2.0 comparison is in the <a href="#speed">Speed and feel section</a>.</span>
+          <span>All render, extraction and editor timings come from llvmpipe on the CPU. Hardware GPU performance is unmeasured. Windowed interaction was not tested on a live desktop. Peak memory is <code>VmHWM</code> from <code>/proc/self/status</code> (Linux only). Stroke time covers dabs, field edits and history capture; it does not include mesh extraction or file I/O. A different machine will produce different timings. The v0.2.0 against v0.3.0 comparison is in the <a href="#speed">Speed section</a>.</span>
         </div>
       </div>
 
@@ -807,40 +840,40 @@
         <div class="oe2-counter">
           <span class="label">Sphere at 1,200 voxels per unit</span>
           <b>13,570,716 <em>triangles</em></b>
-          <span>6,785,360 vertices, 159,968 active blocks, 458.5 MiB volume, 469,039,324-byte file. <code>info</code> on 2 threads: extraction 5,036.1 to 6,188.8 ms, peak RSS 965.9 to 1,038.9 MiB, wall 5.8 to 7.1 s.</span>
+          <span>6,785,360 vertices, 159,968 active blocks, 458.5 MiB volume, 469,039,324-byte file. After the test stroke: 13,701,380 triangles, 480.0 MiB, extraction 3,544.2 ms in v0.3.0.</span>
         </div>
         <div class="oe2-counter">
           <span class="label">Draw stroke on that volume</span>
-          <b>5.26 to 5.72 <em>s</em></b>
-          <span>11 dabs, 25,269 blocks changed, 13,701,380 triangles after, undo entry 18.1 MiB, saved file 491,628,934 bytes. With <code>--threads 1</code>: 9.55 s. Undo 11.2 ms; redo 5.57 s, which replays the dabs.</span>
+          <b>3,973.1 <em>ms</em></b>
+          <span>v0.2.0: 5,257.4 to 5,719.7 ms. 11 dabs, 25,269 blocks changed, undo entry 18.1 MiB. Undo 20.5 ms; redo 3,657.4 ms, which replays the dabs. Saved file 491,628,964 bytes (+30 bytes version 2 header).</span>
         </div>
         <div class="oe2-counter">
-          <span class="label">Render 13.7M triangles, 1024 x 1024</span>
-          <b>2.07 <em>s</em></b>
-          <span>Render time measured for the same mesh in v0.1.0; the renderer did not change. Supersample 1, clay, llvmpipe, PNG 391,966 bytes. This is not an FPS value and no hardware GPU timing exists.</span>
+          <span class="label">Multires head 64 -> 128 -> 256</span>
+          <b>142 then 428 <em>ms</em></b>
+          <span>Subdivide time for levels 1 and 2; 582, 2,290 and 9,146 active blocks; 1.6, 6.4 and 25.6 MiB. The 3-level file is 35.2 MB and loads in 63.9 ms. Stone strokes at level 2: 751,390 triangles in 1.32 s wall.</span>
         </div>
       </div>
 
       <div class="rv" style="margin-top:16px">
         <div class="oe-machine">
           <b>Device:</b> <code>llvmpipe (LLVM 20.1.2, 256 bits), Vulkan, Cpu</code> through Mesa lavapipe; no hardware GPU. Freebuff cloud VM, 2 vCPU, 3.9 GiB RAM, Linux 7.0.0-38-generic x86_64, rustc 1.100.1, cargo 1.100.1, release profile, no display server.<br>
-          <b>Method:</b> single-run wall-clock or in-process timings on an otherwise idle VM; most numbers come from the recorded output in <code>docs/PERFORMANCE.md</code>. Commands and caveats are in <a href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.
+          <b>Method:</b> single-run wall-clock or in-process timings on an otherwise idle VM; most numbers come from the recorded output in <code>docs/PERFORMANCE.md</code>. Commands and caveats are in <a href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.
         </div>
 
         <div class="oe2-perf-sub">
-          <div class="oe2-subhead"><h3>The 13M+ triangle proof, v0.2.0</h3><span class="label">measured on the build VM - release build - 2 threads - llvmpipe</span></div>
+          <div class="oe2-subhead"><h3>The 13M+ triangle proof, v0.3.0</h3><span class="label">measured on the build VM - release build - 2 threads - llvmpipe</span></div>
           <div class="oe-table-wrap" tabindex="0" role="region" aria-label="13M triangle proof timings. Scrolls sideways on small screens.">
-            <table class="tbl oe-perf" aria-label="Measured 13M triangle proof, v0.2.0">
+            <table class="tbl oe-perf" aria-label="Measured 13M triangle proof, v0.3.0">
               <thead><tr><th scope="col">Step</th><th scope="col">Metric</th><th scope="col" class="hl">Measured</th><th scope="col">What is included</th></tr></thead>
               <tbody>
-                <tr><td class="res"><code>gouge new</code> sphere, res 1200</td><td>Wall time</td><td class="num hl">build 3,528.1 ms cold / 1,109.5 ms warm</td><td>159,968 active, 1,688,192 solid blocks; 480,796,672-byte volume (458.5 MiB); file 469,039,324 bytes</td></tr>
-                <tr><td class="res"><code>gouge info --json</code></td><td>Triangles / vertices</td><td class="num hl">13,570,716 / 6,785,360</td><td>Load 634.5 to 749.8 ms on 2 threads (686.7 ms with <code>--threads 1</code>); voxel size 0.000833</td></tr>
-                <tr><td class="res"><code>gouge info --json</code></td><td>Extraction</td><td class="num hl">5,036.1 to 6,188.8 ms</td><td>Dual contouring and normals on 2 threads; 10,071.4 to 11,336.0 ms with <code>--threads 1</code></td></tr>
-                <tr><td class="res"><code>gouge info --json</code></td><td>Peak RSS</td><td class="num hl">965.9 to 1,038.9 MiB</td><td><code>VmHWM</code>; wall time 5.8 to 7.1 s; 1,054 to 1,084 MB with <code>--threads 1</code></td></tr>
-                <tr><td class="res"><code>gouge brush</code> draw stroke</td><td>Stroke time</td><td class="num hl">5,257.4 to 5,719.7 ms</td><td>11 dabs, 25,269 blocks changed; radius 0.12, strength 0.8; field edits and undo capture; 9,553.4 ms with <code>--threads 1</code></td></tr>
-                <tr><td class="res"><code>gouge batch</code> stroke, info, undo, info, redo, info</td><td>Undo / redo</td><td class="num hl">11.2 ms / 5,570.2 ms</td><td>Undo restores 6,498 changed blocks; redo restores the before blocks and replays the 11 dabs; whole batch 30.0 s</td></tr>
-                <tr><td class="res"><code>gouge brush</code> draw stroke</td><td>Triangles after / saved file</td><td class="num hl">13,701,380 / 491,628,934 B</td><td>Undo entry 18,948,696 B (18.1 MiB); extraction after 5,593.0 ms; wall 12.4 s; 1- and 2-thread saves byte-identical</td></tr>
-                <tr><td class="res"><code>gouge render</code> 1024 x 1024</td><td>Render time</td><td class="num hl">2.07 s</td><td>Renderer unchanged in v0.2.0; supersample 1, clay, llvmpipe; PNG 391,966 bytes; extraction 5,593.0 ms</td></tr>
+                <tr><td class="res"><code>gouge new</code> sphere, res 1200</td><td>File and volume</td><td class="num hl">159,968 active blocks</td><td>1,688,192 solid blocks; 480,796,672-byte volume (458.5 MiB); file 469,039,324 bytes; same as v0.2.0</td></tr>
+                <tr><td class="res"><code>gouge info --json</code> after the test stroke</td><td>Load / extraction</td><td class="num hl">963.3 ms / 3,544.2 ms</td><td>13,701,380 triangles, 480.0 MiB volume; v0.2.0: 634.5 to 749.8 ms / 5,593.0 ms (fresh document extraction 5,036.1 to 6,188.8 ms)</td></tr>
+                <tr><td class="res"><code>gouge brush</code> draw stroke</td><td>Stroke time</td><td class="num hl">3,973.1 ms</td><td>11 dabs, radius 0.12, strength 0.8; 25,269 blocks changed; undo entry 18,948,696 B (18.1 MiB); v0.2.0: 5,257.4 to 5,719.7 ms</td></tr>
+                <tr><td class="res"><code>gouge batch</code> stroke, info, undo, info, redo, info, save</td><td>Undo / redo</td><td class="num hl">20.5 ms / 3,657.4 ms</td><td>Redo restores the before blocks and replays the 11 dabs; whole batch 29.5 s; v0.2.0: 11.2 ms / 5,570.2 ms, batch 30.0 s</td></tr>
+                <tr><td class="res"><code>gouge brush</code> draw stroke</td><td>Saved file</td><td class="num hl">491,628,964 B</td><td>Plus 30 bytes from the version 2 header (v0.2.0: 491,628,934 B); extraction after the stroke 3,544.2 ms</td></tr>
+                <tr><td class="res"><code>gouge remesh</code> sphere 600 to 800</td><td>Resample / extraction</td><td class="num hl">3,790.5 ms / 1,770.7 ms</td><td>6,031,260 triangles; v0.2.0: 5,830.7 ms / 2,462.3 ms</td></tr>
+                <tr><td class="res"><code>gouge batch examples/batch/stone-head.json</code></td><td>Whole batch</td><td class="num hl">4,965.8 ms</td><td>750,576 triangles; 11 strokes, remesh 224 to 256, save, OBJ, PLY, two renders; v0.2.0: 5.3 s</td></tr>
+                <tr><td class="res"><code>gouge render</code> 1024 x 1024</td><td>Render time</td><td class="num hl">2.07 s</td><td>Renderer unchanged in v0.2.0 and v0.3.0; 13,701,380 triangles, supersample 1, clay, llvmpipe; PNG 391,966 bytes</td></tr>
               </tbody>
             </table>
           </div>
@@ -848,24 +881,25 @@
         </div>
 
         <div class="oe2-perf-sub">
-          <div class="oe2-subhead"><h3>Scaling</h3><span class="label">measured on the build VM - release build unless noted</span></div>
-          <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Scaling timings. Scrolls sideways on small screens.">
-            <table class="tbl oe-perf" aria-label="Scaling timings">
-              <thead><tr><th scope="col">Shape and resolution</th><th scope="col">Triangles</th><th scope="col">Volume memory</th><th scope="col" class="hl">Extraction</th><th scope="col">Peak RSS</th></tr></thead>
+          <div class="oe2-subhead"><h3>New in v0.3.0 at a glance</h3><span class="label">measured on the build VM - release build - 2 threads</span></div>
+          <div class="oe-table-wrap" tabindex="0" role="region" aria-label="New v0.3.0 timings. Scrolls sideways on small screens.">
+            <table class="tbl oe-perf" aria-label="New v0.3.0 timings">
+              <thead><tr><th scope="col">Workload</th><th scope="col">What was measured</th><th scope="col" class="hl">Result</th><th scope="col">Note</th></tr></thead>
               <tbody>
-                <tr><td class="res">Sphere, res 400 (debug build, v0.1.0)</td><td class="num">1,507,308</td><td>51.4 MB</td><td class="num">12.2 s</td><td>106 MiB</td></tr>
-                <tr><td class="res">Sphere, res 600, v0.1.0</td><td class="num">3,392,124</td><td>113.5 MiB</td><td class="num">2.28 s</td><td>242 MB</td></tr>
-                <tr><td class="res">Sphere, res 600, v0.2.0 (2 threads)</td><td class="num">3,392,124</td><td>113.5 MiB</td><td class="num hl">1.30 s</td><td>254 MB</td></tr>
-                <tr><td class="res">Sphere, res 1200, v0.1.0</td><td class="num">13,570,716</td><td>458.5 MiB</td><td class="num">9.42 s</td><td>907.7 MiB</td></tr>
-                <tr><td class="res">Sphere, res 1200, v0.2.0 (2 threads)</td><td class="num">13,570,716</td><td>458.5 MiB</td><td class="num hl">5.04 to 6.19 s</td><td>1,038.9 MiB</td></tr>
+                <tr><td class="res">Multires head 64 -> 128 -> 256</td><td>Subdivide time</td><td class="num hl">142.4 ms then 427.9 ms</td><td>582, 2,290, 9,146 active blocks; 1.6, 6.4, 25.6 MiB; 3-level file 35,211,718 B, load 63.9 ms, extraction of level 2 (745,452 triangles) 221.2 ms</td></tr>
+                <tr><td class="res">Stone strokes at level 2</td><td>Stroke + save wall</td><td class="num hl">1,322 ms</td><td>240 dabs, 2,396 blocks changed, 751,390 triangles, history 5.4 MiB, saved 36,391,001 B; same strokes at level 0: 190 blocks, 47,800 triangles, 119 ms</td></tr>
+                <tr><td class="res">Base-level inflate with two higher levels</td><td>Propagation</td><td class="num hl">9.09 to 9.95 s</td><td>77 base blocks changed; level 1 2,290 to 2,309 blocks, level 2 9,146 to 9,660; history 2.7 MiB; saved 36,827,072 B</td></tr>
+                <tr><td class="res">Remesh polish, head 64 to 250 v/unit, smooth 1</td><td>Plain / snap / project</td><td class="num hl">925 to 968 ms / 998 ms / 11.9 to 14.0 s</td><td>8,928 or 8,600 active blocks; 727,296 or 727,272 triangles; project without smoothing 3,849.4 ms against plain 699.4 ms (5.5 times)</td></tr>
+                <tr><td class="res">Decimate stone head (574,696 triangles)</td><td>0.5 / 0.25 / 0.1</td><td class="num hl">287,348 / 143,674 / 57,470 triangles</td><td>20.6 MB in 2.9 s / 10.0 MB in 4.9 s / 3.9 MB in 5.3 s; plain OBJ 42.6 MB in 0.26 s</td></tr>
+                <tr><td class="res">Quad-dominant export</td><td>Faces as quads</td><td class="num hl">89% / 73%</td><td>271,245 of 303,451 faces undecimated; 60,599 of 83,075 after <code>--decimate 0.25</code>; leftover faces stay triangles; STL rejects <code>--quads</code></td></tr>
               </tbody>
             </table>
           </div>
-          <p class="cap">Triangle count, volume memory and extraction time grow with the square of the resolution for a closed surface. Raw commands and caveats: <a href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md</a>. Windowed frame rate, live pointer interaction and hardware GPU rendering were not measured because the VM has no display server or GPU.</p>
+          <p class="cap">Full tables for multires, remesh polish and decimation are in the <a href="#speed">Speed section</a>. Raw commands and caveats: <a href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md</a>. Windowed frame rate, live pointer interaction and hardware GPU rendering were not measured because the VM has no display server or GPU.</p>
         </div>
 
         <div class="oe2-perf-links" style="margin-top:14px">
-          <a href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">Raw runs and method <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <a href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">Raw runs and method <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
           <a href="./compare.html#timings">Timings in the compare table</a>
         </div>
       </div>
@@ -877,45 +911,50 @@
       <div class="oe2-section-head">
         <div>
           <span class="label">12 - Limits</span>
-          <h2 id="limits-title">What v0.2.0 still does not have.</h2>
+          <h2 id="limits-title">What v0.3.0 still does not have.</h2>
         </div>
-        <p>These limits stay on the page. Each one links to the repository text that states it. v0.2.0 is the "Speed and feel" release: faster at high resolution, lighter undo, a more native editor and remesh options. It is still not a finished replacement for ZBrush or Blender Sculpt. The roadmap marks v0.1.0 and v0.2.0 done and names v0.3.0 "Multires and remesh polish" as the next release.</p>
+        <p>These limits stay on the page. Each one links to the repository text that states it. v0.3.0 is "Multires and remesh polish": multires levels, remesh snap, project and fill holes, QEM decimation and partial quad-dominant output. It is still not a finished replacement for ZBrush or Blender Sculpt. The roadmap marks v0.1.0 to v0.3.0 done and names v0.4.0 "Topology tools" as the next release.</p>
       </div>
       <div class="oe2-limits-grid">
         <article class="oe2-limit">
-          <span class="label">Windowed app, dialogs, drop and GPU</span>
-          <h3>Live windowed interaction, native dialogs and drag-and-drop from a real desktop are unverified.</h3>
-          <p>The build VM has no display server, no XDG desktop portal and no GPU. In CI the windowed smoke test under Xvfb starts <code>gouge-editor --demo stone --smoke-test</code>, checks that the "Gouge" window maps and waits for a clean exit; the headless input tests drive the real UI code with pointer, keyboard and drop events. Native dialog opening is not automated on any machine, and the desktop drag gesture was not tried on the build VM. All timings are CPU llvmpipe: hardware GPU speed is unmeasured. <a href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer">D-24 and D-25 in docs/DECISIONS.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <span class="label">Not built</span>
+          <h3>Adaptive remesh density is not built.</h3>
+          <p>The block grid, resampler and dual contouring assume one resolution per level. A deterministic multi-resolution grid needs a new extraction path. It stays on the roadmap. <a href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer">D-30 in docs/DECISIONS.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </article>
         <article class="oe2-limit">
-          <span class="label">Speed at high resolution</span>
-          <h3>A 13M-triangle stroke takes about 5.3 s on the VM. Redo of a big stroke replays the dabs.</h3>
-          <p>On 2 vCPU a 25,269-block stroke at 1,200 voxels per unit takes 5.26 to 5.72 s for the field edit, and background extraction of the 13.7M-triangle mesh about 5.6 s. The viewport stays responsive, but mesh updates lag several seconds after a stroke. The comfortable live range on this CPU is a few hundred thousand triangles (the 144-voxel head is 237,580 triangles). Undo costs 11.2 ms, but redo replays the dabs and costs about one stroke (5.57 s at res 1200). Partial re-extraction of only the blocks a stroke touched is not in this release. Remesh smoothing is costly: two passes on 70,912 blocks added about 11 s at res 800 on this CPU. <a href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <span class="label">Partial output</span>
+          <h3>Quad output is partial (73% to 89%). All-quad output and retopology are not built.</h3>
+          <p>On the undecimated stone head 89% of faces became quads; after <code>--decimate 0.25</code>, 73%. The rest stay triangles. STL stays triangles and rejects <code>--quads</code> with an error. This is not an all-quad mesh and not retopology, which is planned for v0.4.0. <a href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer">D-31 in docs/DECISIONS.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        </article>
+        <article class="oe2-limit">
+          <span class="label">Multires cost</span>
+          <h3>Low-level propagation is slow: about 10 s with two higher levels.</h3>
+          <p>A 4-dab inflate on the 64 v/unit base of a 3-level head changed 77 base blocks and took 9.1 to 10.1 s on the 2-vCPU VM because propagation samples two higher levels per changed sample. High-level sculpting is not affected: the stone strokes at level 2 took 1.32 s wall. Memory is the sum of the levels: 33.6 MiB for the 3-level head. A faster propagation pass is not built. <a href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        </article>
+        <article class="oe2-limit">
+          <span class="label">Projection cost</span>
+          <h3><code>--project</code> costs 5.5 to 15 times a plain remesh for a very small measured gain.</h3>
+          <p>On the head 64 to 250 v/unit with one smoothing pass, <code>--project</code> took 11.9 to 14.0 s against 925 to 968 ms plain (12 to 15 times); without smoothing at 224 to 250 v/unit it took 3,849.4 ms against 699.4 ms (5.5 times). Surface distance on a lumpy sphere remeshed 96 to 40 went from 9.28e-5 to 9.27e-5 world units. The two projection renders look almost identical for the same reason. <code>--snap-grid</code> is a no-op for starter shapes because their origin is already zero; it matters for imported meshes with an offset origin. <span>Hole filling only sees holes of 1 to 64 blocks (8+ voxels); it reported 0 holes on the smooth stone-head sculpts and 1 enclosed 64-block region on a remeshed cube (the sealed interior, no visible change).</span></p>
+        </article>
+        <article class="oe2-limit">
+          <span class="label">Windowed app, dialogs, drop and GPU</span>
+          <h3>Live windowed interaction, native dialogs and drag-and-drop from a real desktop are unverified.</h3>
+          <p>The build VM has no display server, no XDG desktop portal and no GPU. In CI the windowed smoke test under Xvfb starts <code>gouge-editor --demo stone --smoke-test</code>, checks that the "Gouge" window maps and waits for a clean exit; the headless input tests drive the real UI code with pointer, keyboard and drop events. Native dialog opening is not automated on any machine, and the desktop drag gesture was not tried on the build VM. All timings are CPU llvmpipe: no GPU timings exist. <a href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer">D-24 and D-25 in docs/DECISIONS.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </article>
         <article class="oe2-limit">
           <span class="label">Packaging</span>
           <h3>macOS and Windows archives were built in CI, not run on real hardware there.</h3>
-          <p>The macOS arm64 and Windows x86_64 archives come from the Release workflow on GitHub runners and were not run on real hardware here or on the build VM. The CI test matrix covers Ubuntu, macOS 15 and Windows, with a lavapipe smoke job and a windowed-smoke job on Ubuntu. Only the Linux archive was unpacked and run on the build VM. <a href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer">D-19 and D-25 in docs/DECISIONS.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <p>The macOS arm64 and Windows x86_64 archives come from the Release workflow on GitHub runners and were not run on real hardware here or on the build VM. The CI test matrix covers Ubuntu, macOS 15 and Windows, with a lavapipe smoke job and a windowed-smoke job on Ubuntu. Only the Linux archive was unpacked and run on the build VM. <a href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer">D-19 and D-25 in docs/DECISIONS.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </article>
         <article class="oe2-limit">
-          <span class="label">Not in v0.2.0</span>
-          <h3>No multires, subtools, polypaint, retopology, insert mesh or AI yet. Symmetry is X only.</h3>
-          <p>Multires subdivision levels and remesh polish are planned for v0.3.0. Retopology, polygroups and subtools are v0.4.0. Polypaint, mask overlay controls and insert mesh are v0.5.0. AI prompt, sketch or image to base sculpt is v0.6.0. Alphas and stamps are listed for v1.0.0. Partial re-extraction of changed blocks, Y/Z and radial symmetry, viewport wireframe overlay and shading toggle, camera presets, turntable render, lazy-mouse stroke smoothing and quick brush keys are not in v0.2.0 and were moved to later releases. Undo history lives in memory only and is not saved in <code>.gouge</code> files. <a href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <span class="label">Disk, memory and history</span>
+          <h3>A 1,200-voxel document is 447 MiB on disk. Decimation takes seconds. Undo history is in memory only.</h3>
+          <p>The sphere file is 469,039,324 bytes; after the test stroke the saved file is 491,628,964 bytes (+30 bytes version 2 header). A 3-level head 64/128/256 saves to 35.2 MB and uses 33.6 MiB of volume memory. QEM decimation took 4.9 s for <code>--decimate 0.25</code> on the 574,696-triangle stone head (10.0 MB OBJ, 143,674 triangles) against 0.26 s to write the plain OBJ, so decimate for delivery, not in an interactive loop. A remesh removes higher multires levels; its in-process undo entry keeps them, but the saved file after a remesh has one level. History is in memory only and is not saved in <code>.gouge</code> files. <a href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </article>
         <article class="oe2-limit">
-          <span class="label">Solid-column fix and triangle counts</span>
-          <h3>v0.1.0 had a solid-column bug. Fixed in v0.2.0, so large-stroke triangle counts are slightly lower.</h3>
-          <p>In v0.1.0 <code>solid_add</code> cut an existing solid z-range short when it was given a z already inside it, which corrupted interior solid columns at high resolution and left holes and spurious surface triangles. v0.2.0 makes it idempotent. Large-stroke results differ where v0.1.0 hit that path: sphere res 1200 after the test stroke is 13,701,380 triangles (v0.1.0: 13,939,780); the stone head after its strokes is 574,696 (v0.1.0: 579,740) and 750,576 after remesh 256 (v0.1.0: 757,472). Old v0.1.0 documents still open (the format is still version 1); they carry whatever solid-column damage v0.1.0 wrote, and remeshing rebuilds the solid columns. Small-scene v0.1.0 golden hashes still match. <a href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">What changed between v0.1.0 and v0.2.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
-        </article>
-        <article class="oe2-limit">
-          <span class="label">Disk and memory</span>
-          <h3>A 1,200-voxel document is 447 MiB on disk and a stroke-save is about 469 MiB.</h3>
-          <p>The sphere file is 469,039,324 bytes; after the test stroke the saved file is 491,628,934 bytes. Volume memory is 458.5 MiB and peak RSS for <code>info</code> is 965.9 to 1,038.9 MiB on 2 threads (907.7 MiB in v0.1.0) because each worker holds a mesh chunk. Rendering the 13.7M-triangle mesh peaked at 1.66 GiB in v0.1.0 because of the mesh and GPU staging buffers. Batch workflows that save after every stroke need room for that. <a href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
-        </article>
-        <article class="oe2-limit">
-          <span class="label">Scope</span>
-          <h3>The feature list on this site is v0.2.0 only.</h3>
-          <p>Nothing from the v0.3.0 to v1.0.0 roadmap is available in the download. The roadmap items appear on this site only as planned work. The demo head is a built-in starter shape plus 11 stroke paths, not a hand-modelled mesh. The showcase batch is 750,576 triangles after remesh 256; 13,570,716 is a sphere at 1,200 voxels per unit and 13,701,380 is that sphere after one draw stroke. <a href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <span class="label">Format and scope</span>
+          <h3><code>.gouge</code> format is version 2. Version 1 files open as one-level documents. The feature list is v0.3.0 only.</h3>
+          <p>Version 2 files need v0.3.0 or later. Version 1 files (v0.1.0, v0.2.0) open and save back as version 2. Nothing from v0.4.0 to v1.0.0 is in the download; the roadmap items appear on this site only as planned work. The demo head is a built-in starter shape plus 11 stroke paths, not a hand-modelled mesh. <a href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </article>
       </div>
     </div>
@@ -928,7 +967,7 @@
           <span class="label">13 - Roadmap and open source</span>
           <h2 id="roadmap-title">Done. Next. Later.</h2>
         </div>
-        <p>Gouge ships in small, honest releases. Each release lists what is done and what was not verified on the build machine. The roadmap below is from <code>docs/ROADMAP.md</code> at v0.2.0; only v0.2.0 is in the download. Decisions D-1 to D-27 record the design choices in <code>docs/DECISIONS.md</code>.</p>
+        <p>Gouge ships in small, honest releases. Each release lists what is done and what was not verified on the build machine. The roadmap below is from <code>docs/ROADMAP.md</code> at v0.3.0; only v0.3.0 is in the download. Decisions D-1 to D-32 record the design choices in <code>docs/DECISIONS.md</code>.</p>
       </div>
       <div class="gg-road" style="margin-bottom:16px">
         <div class="gg-road-row gg-done">
@@ -943,25 +982,25 @@
           <div>
             <h3>Speed and feel <span class="gg-pill">Shipped 18 Dec 2026</span></h3>
             <p>Background mesh extraction on a worker thread with a spinner chip and status; multithreaded field edits, remesh resampling, smoothing and extraction, deterministic for any thread count (<code>--threads N</code>, <code>GOUGE_THREADS</code>, golden hashes against v0.1.0); local undo with shared read-only blocks, 1 GiB budget and readouts in the editor, batch and MCP; remesh in voxels per unit or millimetres with 0 to 4 smoothing passes; native file dialogs through <code>rfd</code>; drag-and-drop of <code>.gouge</code> and <code>.obj</code> files; incremental strokes and brush cursor; windowed smoke test under Xvfb in CI; CLI and MCP parity; new showcase renders; 53 tests.</p>
-            <p><b>Not done in v0.2.0, moved to later releases:</b> partial re-extraction of only the blocks a stroke touched; symmetry on Y and Z axes and radial symmetry; viewport wireframe overlay, flat/wireframe toggle, camera presets and turntable render; lazy-mouse stroke smoothing and quick brush size and strength keys; benchmarks in CI on a GitHub runner.</p>
+          </div>
+        </div>
+        <div class="gg-road-row gg-done">
+          <div class="gg-rel">v0.3.0 - done</div>
+          <div>
+            <h3>Multires and remesh polish <span class="gg-pill">Shipped 18 Dec 2026</span></h3>
+            <p>Multires subdivision levels: base plus up to 5 higher levels at twice the resolution (max 8,192 voxels per unit), <code>subdivide</code>, <code>delete-higher</code>, <code>set-level</code> and <code>levels</code> in core, CLI, MCP and editor; detail at a high level stays there and a lower-level edit propagates its low-frequency change up to every higher level; undo/redo records the level. <code>.gouge</code> format version 2, version 1 files still open. Remesh polish: <code>--snap-grid</code>, <code>--project</code>, <code>--fill-holes</code> with <code>--hole-limit</code>. Export decimation <code>--decimate &lt;ratio&gt;</code> for OBJ, PLY and STL; partial quad-dominant output <code>--quads</code> for OBJ and PLY (89% undecimated, 73% at 0.25; STL rejected). Editor Multires section, remesh checkboxes, Export decimation slider and quad toggle. New showcase renders; 66 tests; CI green on Ubuntu, macOS 15, Windows and Xvfb.</p>
+            <p><b>Not done in v0.3.0, moved to later releases:</b> adaptive remesh density (not built: one resolution per level); all-quad output or curvature-driven retopology (quad-dominant pairing is partial, 73% to 89%); fast low-level propagation (about 10 s with two higher levels); windowed interaction, native dialogs on a live desktop, hardware GPU timings and macOS/Windows binaries unverified on the build VM.</p>
           </div>
         </div>
         <div class="gg-road-row gg-next">
-          <div class="gg-rel">v0.3.0 - next</div>
+          <div class="gg-rel">v0.4.0 - next</div>
           <div>
-            <h3>Multires and remesh polish <span class="gg-pill">Next</span></h3>
+            <h3>Topology tools <span class="gg-pill">Next</span></h3>
             <ul>
-              <li><b>Multires subdivision levels:</b> a coarse base field plus per-level displacement detail, so artists can move between subdivision levels without losing high-frequency sculpting.</li>
-              <li><b>Dynamesh-like remesh polish:</b> resolution snapping to a uniform voxel grid, adaptive density where strokes happen, automatic fill of small holes and projection of detail after remesh.</li>
-              <li><b>Decimation pass for exports</b> (quadric error metric) and optional quad-dominant output.</li>
+              <li><b>ZRemesher-like retopology:</b> a quad-dominant target mesh driven by curvature and guides, with a ZSphere-like blockout planned as a separate experiment.</li>
+              <li><b>Polygroups:</b> face sets over the grid for masking by region and for splitting into subtools.</li>
+              <li><b>Subtools:</b> multiple volumes per document with their own resolution, visibility and material, listed in a subtool panel; merge, split and duplicate.</li>
             </ul>
-          </div>
-        </div>
-        <div class="gg-road-row">
-          <div class="gg-rel">v0.4.0</div>
-          <div>
-            <h3>Topology tools</h3>
-            <p>ZRemesher-like retopology: a quad-dominant target mesh driven by curvature and guides, with a ZSphere-like blockout planned as a separate experiment. Polygroups: face sets over the grid for masking by region and for splitting into subtools. Subtools: multiple volumes per document with their own resolution, visibility and material, listed in a subtool panel; merge, split and duplicate.</p>
           </div>
         </div>
         <div class="gg-road-row">
@@ -990,26 +1029,26 @@
         <div class="oe2-open-card">
           <span class="label">Repository</span>
           <h3>One workspace. Six crates. MIT.</h3>
-          <p><code>gouge-core</code> holds the sparse volume, brushes, strokes, symmetry, masks, local undo/redo, remesh, <code>.gouge</code> file format, starter shapes, voxelization and worker threads. <code>gouge-mesh</code> does parallel dual contouring and OBJ/PLY/STL export and OBJ import. <code>gouge-render</code> is the shared wgpu 24 renderer. <code>gouge-app</code> is a library plus the <code>gouge-editor</code> binary, <code>gouge-cli</code> builds <code>gouge</code>, and <code>gouge-mcp</code> is the stdio MCP server. <code>gouge-core</code>, <code>gouge-mesh</code> and <code>gouge-mcp</code> do not depend on egui or eframe.</p>
+          <p><code>gouge-core</code> holds the sparse volume, multires level stack, brushes, strokes, symmetry, masks, local undo/redo, remesh with polish options, <code>.gouge</code> format version 2, starter shapes, voxelization and worker threads. <code>gouge-mesh</code> does parallel dual contouring, QEM decimation, quad-dominant OBJ/PLY output, OBJ/PLY/STL export and OBJ import. <code>gouge-render</code> is the shared wgpu 24 renderer. <code>gouge-app</code> is a library plus the <code>gouge-editor</code> binary, <code>gouge-cli</code> builds <code>gouge</code>, and <code>gouge-mcp</code> is the stdio MCP server. <code>gouge-core</code>, <code>gouge-mesh</code> and <code>gouge-mcp</code> do not depend on egui or eframe.</p>
           <p>Bundled fonts are Inter and JetBrains Mono under the SIL Open Font License. Icons are from Lucide under the ISC License. There is no network access at runtime.</p>
           <div class="oe2-open-links">
             <a href="https://github.com/opencodepers/gouge" target="_blank" rel="noopener noreferrer">Repository <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a href="https://github.com/opencodepers/gouge/blob/v0.2.0/LICENSE" target="_blank" rel="noopener noreferrer">MIT licence <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a href="https://github.com/opencodepers/gouge/blob/v0.2.0/Cargo.toml" target="_blank" rel="noopener noreferrer">Cargo.toml <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Roadmap <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://github.com/opencodepers/gouge/blob/v0.3.0/LICENSE" target="_blank" rel="noopener noreferrer">MIT licence <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://github.com/opencodepers/gouge/blob/v0.3.0/Cargo.toml" target="_blank" rel="noopener noreferrer">Cargo.toml <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Roadmap <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
           </div>
         </div>
 
         <div class="oe2-open-card">
           <span class="label">Automation and local server</span>
-          <h3>CLI, 16 MCP tools, local stdio.</h3>
-          <p>The <code>gouge</code> binary covers new, open, info, brush, remesh, import, export, render, batch and <code>mcp</code>, with <code>--threads N</code> as a global option and <code>--json</code> on every command that reports data. The MCP server exposes 16 tools over newline-delimited JSON-RPC 2.0 on stdin/stdout: <code>create_document</code>, <code>open_document</code>, <code>save_document</code>, <code>apply_stroke</code>, <code>apply_stroke_spec</code>, <code>remesh</code>, <code>history</code>, <code>set_history_budget</code>, <code>set_symmetry</code>, <code>undo</code>, <code>redo</code>, <code>sculpt_info</code>, <code>import_obj</code>, <code>export_mesh</code>, <code>render_viewport</code> and <code>list_brushes</code>.</p>
+          <h3>CLI, 20 MCP tools, local stdio.</h3>
+          <p>The <code>gouge</code> binary covers new, open, info, brush, remesh, subdivide, levels, set-level, delete-higher, import, export, render, batch and <code>mcp</code>, with <code>--threads N</code> as a global option and <code>--json</code> on every command that reports data. The MCP server exposes 20 tools over newline-delimited JSON-RPC 2.0 on stdin/stdout: the 16 v0.2.0 tools plus <code>subdivide</code>, <code>levels</code>, <code>set_level</code> and <code>delete_higher_levels</code>.</p>
           <p>The MCP server is a local stdio process. It does not open network ports or authenticate. Run it only from a client you trust and grant only the filesystem access you intend.</p>
-          <p><b>Release facts:</b> version <code>0.2.0</code>, tag commit <code>4f6ddb6</code> on main, nine release assets (four archives, four per-archive <code>.sha256</code> files and a combined <code>SHA256SUMS.txt</code>). The Release workflow on the tag and the CI workflow on main completed with success.</p>
+          <p><b>Release facts:</b> version <code>0.3.0</code>, tag commit <code>5266b5b</code> on main, nine release assets (four archives, four per-archive <code>.sha256</code> files and <code>gouge-v0.3.0-SHA256SUMS.txt</code>). The Release workflow on the tag and CI run <code>50236130095</code> on main completed with success.</p>
           <div class="oe2-open-links">
-            <a href="https://github.com/opencodepers/gouge/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer">Release v0.2.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">CLI reference <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a href="https://github.com/opencodepers/gouge/blob/v0.2.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">MCP guide <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://github.com/opencodepers/gouge/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">Release v0.3.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">CLI reference <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://github.com/opencodepers/gouge/blob/v0.3.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">MCP guide <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
             <a href="./compare.html" target="_blank" rel="noopener noreferrer">Compare the gap <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
           </div>
         </div>
