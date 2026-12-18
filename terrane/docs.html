@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start guide - Terrane</title>
-<meta name="description" content="Terrane v0.1.0 start guide: download and verify the Linux, macOS, Windows and source archives, run the quick start CLI commands (new --preset island, gen, erode, thermal, info, maps, export, render, batch, mcp, presets), configure the 9-tool MCP server, read the .terrane v1 layout, and open SPEC, CLI, MCP, ROADMAP, CHANGELOG, DECISIONS, PERFORMANCE and BRAND.">
+<meta name="description" content="Terrane v0.2.0 start guide: download and verify the Linux, macOS, Windows and source archives, build terrane-app from source, run the quick start CLI commands (new, graph validate, graph run, brush, gen, erode, thermal, maps, export, render, batch, mcp, presets), configure the 12-tool MCP server, read the .terrane v2 layout and graph schema, and open SPEC, CLI, MCP, ROADMAP, CHANGELOG, DECISIONS, PERFORMANCE and BRAND.">
 <link rel="canonical" href="https://opencodepers.github.io/terrane/docs.html">
 <meta property="og:title" content="Start guide - Terrane">
-<meta property="og:description" content="Terrane v0.1.0 start guide: download and verify the Linux, macOS, Windows and source archives, run the quick start CLI commands (new --preset island, gen, erode, thermal, info, maps, export, render, batch, mcp, presets), configure the 9-tool MCP server, read the .terrane v1 layout, and open SPEC, CLI, MCP, ROADMAP, CHANGELOG, DECISIONS, PERFORMANCE and BRAND.">
+<meta property="og:description" content="Terrane v0.2.0 start guide: download and verify the Linux, macOS, Windows and source archives, build terrane-app from source, run the quick start CLI commands (new, graph validate, graph run, brush, gen, erode, thermal, maps, export, render, batch, mcp, presets), configure the 12-tool MCP server, read the .terrane v2 layout and graph schema, and open SPEC, CLI, MCP, ROADMAP, CHANGELOG, DECISIONS, PERFORMANCE and BRAND.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opencodepers.github.io/terrane/docs.html">
 <meta property="og:image" content="https://opencodepers.github.io/terrane/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Real Terrane v0.1.0 render: a wide overview of an island heightfield in colour on open sea.">
+<meta property="og:image:alt" content="Real Terrane v0.2.0 editor render: the desktop editor window with a shaded terrain viewport, tool panel and node graph.">
 <meta property="og:site_name" content="Terrane">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Start guide - Terrane">
-<meta name="twitter:description" content="Terrane v0.1.0 docs: download, SHA-256 checker, 12 CLI commands, batch jobs, 9-tool MCP server, .terrane v1 layout and repository docs.">
+<meta name="twitter:description" content="Terrane v0.2.0 docs: download, SHA-256 checker, build terrane-app, 14 CLI commands, batch jobs, 12-tool MCP server, .terrane v2 layout and repository docs.">
 <meta name="twitter:image" content="https://opencodepers.github.io/terrane/assets/img/og-image.jpg">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
@@ -105,19 +105,19 @@
       <div class="hero-kicker">
         <a class="label" href="./index.html">Terrane</a>
         <span class="label">/ Docs</span>
-        <span class="status-tag"><span class="sq" style="background:var(--accent-terrane)"></span>Terrane v0.1.0 - 18 Dec 2026</span>
+        <span class="status-tag"><span class="sq" style="background:var(--accent-terrane)"></span>Terrane v0.2.0 - 18 Dec 2026</span>
       </div>
-      <h1 id="page-title">Start from the <i>core release.</i></h1>
-      <p class="oe-page-lede">Download a v0.1.0 archive, verify it, then drive the engine from the CLI or the MCP server. Version 0.1.0 "Heightfield core and erosion" ships a Rust workspace of <b>4 crates</b>, a <code>terrane</code> binary with <b>12 commands</b>, a built-in MCP server with <b>9 tools</b>, <b>157 tests</b>, fmt and clippy clean, and eight real showcase renders. It has <b>no interactive editor or window yet</b>: that is the first item of the v0.2.0 roadmap. It has no masks, splat maps, textures, road or river carving, prompt-to-heightmap, EXR/TIFF/GeoTIFF, GPU compute erosion, tiled builds, mesh import or plugins yet. Linux x86_64 was unpacked and checked on the build VM; macOS arm64 and Windows x86_64 were built by CI but never executed, only their archive contents were checked, and they are not code-signed or notarised. All render timings are software Vulkan (llvmpipe), with no hardware GPU timing measured.</p>
+      <h1 id="page-title">Start from the <i>editor release.</i></h1>
+      <p class="oe-page-lede">Download a v0.2.0 archive or build the editor from source, verify the bytes, then work in the editor, the CLI or the MCP server. Version 0.2.0 "Interactive editor and node graph" ships a Rust workspace of <b>5 crates</b>, a <code>terrane</code> binary with <b>14 top-level commands</b>, a built-in MCP server with <b>12 tools</b>, <b>190 tests</b>, fmt and clippy clean, and eleven real showcase renders. The editor (<code>terrane-app</code>) is <b>not in the prebuilt archives</b>: build it with <code>cargo build --release -p terrane-app</code>. Not in 0.2.0: mask generators or mask editing data, splat maps, textures, road or river carving, prompt tools and EXR/TIFF. Linux x86_64 was unpacked and checked on the build VM; macOS arm64 and Windows x86_64 were built by CI but never executed, only their archive contents were checked, and they are not code-signed or notarised. All render, preview and snapshot timings are software Vulkan (llvmpipe), with no hardware GPU timing.</p>
       <div class="oe-facts">
-        <div class="oe-fact"><span class="label">Version</span><b>v0.1.0</b></div>
+        <div class="oe-fact"><span class="label">Version</span><b>v0.2.0</b></div>
         <div class="oe-fact"><span class="label">Licence</span><b>MIT</b></div>
         <div class="oe-fact"><span class="label">Builds</span><b>Linux x86_64 - macOS arm64 - Windows x86_64 - Source</b></div>
-        <div class="oe-fact"><span class="label">Interfaces</span><b>12 CLI commands - 9 MCP tools - no window</b></div>
+        <div class="oe-fact"><span class="label">Interfaces</span><b>Editor window - 14 CLI commands - 12 MCP tools</b></div>
       </div>
       <figure class="mu-doc-figure">
-        <img src="./assets/showcase/overview-large.webp" width="1600" height="900" alt="Real Terrane v0.1.0 render: a wide overview of an island heightfield in colour on open sea." decoding="async">
-        <div class="mu-shot-bar"><b>Real render - overview-large.png, island terrain in colour mode</b><span>1600 x 900 - terrane render - software Vulkan (llvmpipe) - v0.1.0</span></div>
+        <img src="./assets/showcase/editor.webp" width="1440" height="900" alt="Real Terrane v0.2.0 editor render: the desktop editor window with a shaded terrain viewport, tool panel and node graph." decoding="async">
+        <div class="mu-shot-bar"><b>Real output - editor.png, terrane-app --snapshot</b><span>1440 x 900 - software Vulkan (llvmpipe) - v0.2.0</span></div>
       </figure>
     </div>
   </section>
@@ -127,9 +127,9 @@
     <div class="oe2-section-head">
       <div>
         <span class="label">Start guide</span>
-        <h2 id="start-title">Eight steps from download to a render.</h2>
+        <h2 id="start-title">Nine steps from download to a render.</h2>
       </div>
-      <p>Terrane 0.1.0 is a CLI and MCP tool with offscreen rendering. There is no desktop window to open yet. These steps cover the archive, its checksum and hash checker, the quick start commands, batch jobs, the MCP server, the <code>.terrane</code> v1 layout and the repository docs.</p>
+      <p>Terrane 0.2.0 adds the editor and node graph. The editor is built from source and is not in the prebuilt archives. These steps cover the archive, its checksum and hash checker, building the editor, the quick start commands, batch jobs, the MCP server, the <code>.terrane</code> v2 layout, the CLI and MCP reference and the repository docs.</p>
     </div>
     <div class="body">
       <div class="oe-steps">
@@ -137,25 +137,26 @@
           <div class="oe-step" id="download-step">
             <div class="oe-step-head"><span class="oe-step-n">01</span><h2>Download the build</h2></div>
             <div class="oe-step-body">
-              <p>Download the archive for Linux x86_64, macOS arm64 or Windows x86_64 from the v0.1.0 release, or take the source archive. Each archive has a <code>.sha256</code> file and the release attaches <code>terrane-v0.1.0-SHA256SUMS.txt</code> (396 bytes) for all four - <b>nine release assets</b> in total. Every asset was downloaded and checked with <code>sha256sum -c</code> against <code>terrane-v0.1.0-SHA256SUMS.txt</code> and each archive's own <code>.sha256</code> file; all four match. These are the current assets, rebuilt once when the tag moved to <code>428a60a</code>.</p>
+              <p>Download the archive for Linux x86_64, macOS arm64 or Windows x86_64 from the v0.2.0 release, or take the source archive. Each archive has a <code>.sha256</code> file and the release attaches <code>terrane-v0.2.0-SHA256SUMS.txt</code> (396 bytes) for all four - <b>nine release assets</b> in total. Every asset was downloaded and checked with <code>sha256sum -c</code> against <code>terrane-v0.2.0-SHA256SUMS.txt</code> and each archive's own <code>.sha256</code> file; all four match.</p>
+              <div class="mu-note"><b>The prebuilt archives do not contain the editor.</b> They keep the 0.1.0 layout with <code>terrane</code> and <code>terrane-mcp</code>. Build <code>terrane-app</code> from source; the source archive includes the full workspace with <code>terrane-app</code> and <code>Cargo.lock</code>.</div>
               <div class="btn-row">
-                <a class="btn btn-terrane btn-sm" href="https://github.com/opencodepers/terrane/releases/download/v0.1.0/terrane-v0.1.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">Linux x86_64 archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/terrane/releases/download/v0.1.0/terrane-v0.1.0-macos-arm64.tar.gz" target="_blank" rel="noopener noreferrer">macOS arm64 archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/terrane/releases/download/v0.1.0/terrane-v0.1.0-windows-x86_64.zip" target="_blank" rel="noopener noreferrer">Windows x86_64 zip <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/terrane/releases/download/v0.1.0/terrane-v0.1.0-source.tar.gz" target="_blank" rel="noopener noreferrer">Source archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/terrane/releases/download/v0.1.0/terrane-v0.1.0-SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">terrane-v0.1.0-SHA256SUMS.txt <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-terrane btn-sm" href="https://github.com/opencodepers/terrane/releases/download/v0.2.0/terrane-v0.2.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">Linux x86_64 archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/terrane/releases/download/v0.2.0/terrane-v0.2.0-macos-arm64.tar.gz" target="_blank" rel="noopener noreferrer">macOS arm64 archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/terrane/releases/download/v0.2.0/terrane-v0.2.0-windows-x86_64.zip" target="_blank" rel="noopener noreferrer">Windows x86_64 zip <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/terrane/releases/download/v0.2.0/terrane-v0.2.0-source.tar.gz" target="_blank" rel="noopener noreferrer">Source archive <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/terrane/releases/download/v0.2.0/terrane-v0.2.0-SHA256SUMS.txt" target="_blank" rel="noopener noreferrer">terrane-v0.2.0-SHA256SUMS.txt <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
               </div>
               <dl class="defs oe-defs">
                 <dt>Linux</dt>
-                <dd><code>terrane-v0.1.0-linux-x86_64.tar.gz</code> (4,719,296 bytes - 4.72 MB), SHA-256 <code>22f91950e0b4184070f013a13a211f896cf8e2cdc999568c2a39d0701f169e73</code>. Unpacks to <code>terrane-v0.1.0-linux-x86_64/</code> with <code>terrane</code>, <code>terrane-mcp</code>, LICENSE and README.md. Built from this tag and checked on the build VM: the binary prints <code>terrane 0.1.0</code>. Needs Vulkan for rendering; for headless rendering without a GPU, Mesa lavapipe works.</dd>
+                <dd><code>terrane-v0.2.0-linux-x86_64.tar.gz</code> (5,163,271 bytes - 5.16 MB), SHA-256 <code>16a420f5ff735a3069722c67216b74443ba40655789ae3a5f9a3f6203fa1a827</code>. Unpacks to <code>terrane-v0.2.0-linux-x86_64/</code> with <code>terrane</code>, <code>terrane-mcp</code>, LICENSE and README.md. Built from this tag and checked: <code>terrane --version</code> prints <code>terrane 0.2.0</code>. No editor in the archive; build <code>terrane-app</code> from source.</dd>
                 <dt>macOS</dt>
-                <dd><code>terrane-v0.1.0-macos-arm64.tar.gz</code> (3,376,701 bytes - 3.38 MB), SHA-256 <code>e36b608afc1cf72191c0674fc77a11e7b7c46cb14b33f30f1c2a05f5661d2bde</code>. Unpacks to <code>terrane-v0.1.0-macos-arm64/</code> with <code>terrane</code>, <code>terrane-mcp</code>, LICENSE and README.md. Built by the Release workflow on a GitHub runner; never executed. Only archive contents were checked; not code-signed or notarised.</dd>
+                <dd><code>terrane-v0.2.0-macos-arm64.tar.gz</code> (3,738,762 bytes - 3.74 MB), SHA-256 <code>5f7208b21fdd0e93f723032d20fedf0fbd4b510ba4e999dc6eb32c213122f5c0</code>. Unpacks to <code>terrane-v0.2.0-macos-arm64/</code> with <code>terrane</code>, <code>terrane-mcp</code>, LICENSE and README.md. Built by CI on a GitHub runner; never executed. Only archive contents were checked; not code-signed or notarised. No editor in the archive.</dd>
                 <dt>Windows</dt>
-                <dd><code>terrane-v0.1.0-windows-x86_64.zip</code> (5,017,107 bytes - 5.02 MB), SHA-256 <code>aec11b306c1b83ceeb7de9cd3996ba8b7a6cdc96a8e221935db5b7e7d073a920</code>. Unpacks to <code>terrane-v0.1.0-windows-x86_64/</code> with <code>terrane.exe</code>, <code>terrane-mcp.exe</code>, LICENSE and README.md. Built by the Release workflow on a GitHub runner; never executed. Only archive contents were checked; not code-signed.</dd>
+                <dd><code>terrane-v0.2.0-windows-x86_64.zip</code> (5,445,189 bytes - 5.45 MB), SHA-256 <code>d6bac7b1bd0b7a6718c326d33fd966bfc333de1aa6ca8382cfc571a93fbb103b</code>. Unpacks to <code>terrane-v0.2.0-windows-x86_64/</code> with <code>terrane.exe</code>, <code>terrane-mcp.exe</code>, LICENSE and README.md. Built by CI on a GitHub runner; never executed. Only archive contents were checked; not code-signed. No editor in the archive.</dd>
                 <dt>Source</dt>
-                <dd><code>terrane-v0.1.0-source.tar.gz</code> (7,471,817 bytes - 7.47 MB), SHA-256 <code>51aae1c30a6c96b63ff48f6880ef033bafbc29217c078fe05b99bc5d1c2bf723</code>. The source tree at tag <code>v0.1.0</code>, commit <code>428a60ac9821b62892c6fab92a6b7d2464701639</code>.</dd>
+                <dd><code>terrane-v0.2.0-source.tar.gz</code> (8,937,171 bytes - 8.94 MB), SHA-256 <code>b4215119fe0aefc686dbbc9eff245ac808088f9842f6abf9317bc7935d32befb</code>. The full source tree at tag <code>v0.2.0</code>, commit <code>98de820560f8f6d37bf99bacd66eabe4578db0c7</code>, including <code>terrane-app</code> and <code>Cargo.lock</code>.</dd>
                 <dt>Checksums</dt>
-                <dd><code>terrane-v0.1.0-SHA256SUMS.txt</code> is 396 bytes, SHA-256 <code>36dfe7113069f73ebba74e75ceb011b1ac776e01413d854ec075d3075f604830</code>; it lists exactly the four archive lines above. The per-archive <code>.sha256</code> files are 101 bytes (Linux), 100 bytes (macOS), 100 bytes (Windows) and 95 bytes (source).</dd>
+                <dd><code>terrane-v0.2.0-SHA256SUMS.txt</code> is 396 bytes, SHA-256 <code>0bbb88b93421072b0947958166e377da8747e0a3d9472b98bbf813233518e370</code>; it lists exactly the four archive lines above. The per-archive <code>.sha256</code> files are 101 bytes (Linux), 100 bytes (macOS), 100 bytes (Windows) and 95 bytes (source).</dd>
               </dl>
             </div>
           </div>
@@ -163,7 +164,7 @@
           <div class="oe-step" id="verify">
             <div class="oe-step-head"><span class="oe-step-n">02</span><h2>Verify the download</h2></div>
             <div class="oe-step-body">
-              <p>Linux and macOS: use <code>sha256sum</code> or <code>shasum -a 256</code>. Windows PowerShell: use <code>Get-FileHash</code>. Compare the output with the hash on this page or with the <code>.sha256</code> file on the release. <code>sha256sum -c terrane-v0.1.0-SHA256SUMS.txt</code> checks all four archives at once.</p>
+              <p>Linux and macOS: use <code>sha256sum</code> or <code>shasum -a 256</code>. Windows PowerShell: use <code>Get-FileHash</code>. Compare the output with the hash on this page or with the <code>.sha256</code> file on the release. <code>sha256sum -c terrane-v0.2.0-SHA256SUMS.txt</code> checks all four archives at once.</p>
               <div class="oe2-docs-verify">
                 <div class="oe2-verify">
                   <div class="oe2-panel">
@@ -172,50 +173,50 @@
               <div class="oe-code">
                 <div class="oe-code-bar">
                   <span class="label">Linux archive</span>
-                  <button type="button" data-copy="sha256sum terrane-v0.1.0-linux-x86_64.tar.gz">Copy</button>
+                  <button type="button" data-copy="sha256sum terrane-v0.2.0-linux-x86_64.tar.gz">Copy</button>
                 </div>
-                <pre><code>sha256sum terrane-v0.1.0-linux-x86_64.tar.gz</code></pre>
+                <pre><code>sha256sum terrane-v0.2.0-linux-x86_64.tar.gz</code></pre>
               </div>
               <div class="oe-code">
                 <div class="oe-code-bar">
                   <span class="label">macOS archive</span>
-                  <button type="button" data-copy="shasum -a 256 terrane-v0.1.0-macos-arm64.tar.gz">Copy</button>
+                  <button type="button" data-copy="shasum -a 256 terrane-v0.2.0-macos-arm64.tar.gz">Copy</button>
                 </div>
-                <pre><code>shasum -a 256 terrane-v0.1.0-macos-arm64.tar.gz</code></pre>
+                <pre><code>shasum -a 256 terrane-v0.2.0-macos-arm64.tar.gz</code></pre>
               </div>
               <div class="oe-code">
                 <div class="oe-code-bar">
                   <span class="label">Windows archive</span>
-                  <button type="button" data-copy="Get-FileHash terrane-v0.1.0-windows-x86_64.zip -Algorithm SHA256">Copy</button>
+                  <button type="button" data-copy="Get-FileHash terrane-v0.2.0-windows-x86_64.zip -Algorithm SHA256">Copy</button>
                 </div>
-                <pre><code>Get-FileHash terrane-v0.1.0-windows-x86_64.zip -Algorithm SHA256</code></pre>
+                <pre><code>Get-FileHash terrane-v0.2.0-windows-x86_64.zip -Algorithm SHA256</code></pre>
               </div>
               <div class="oe-code">
                 <div class="oe-code-bar">
                   <span class="label">Source archive</span>
-                  <button type="button" data-copy="sha256sum terrane-v0.1.0-source.tar.gz">Copy</button>
+                  <button type="button" data-copy="sha256sum terrane-v0.2.0-source.tar.gz">Copy</button>
                 </div>
-                <pre><code>sha256sum terrane-v0.1.0-source.tar.gz</code></pre>
+                <pre><code>sha256sum terrane-v0.2.0-source.tar.gz</code></pre>
               </div>
               <div class="oe-code">
                 <div class="oe-code-bar">
                   <span class="label">All four at once</span>
-                  <button type="button" data-copy="sha256sum -c terrane-v0.1.0-SHA256SUMS.txt">Copy</button>
+                  <button type="button" data-copy="sha256sum -c terrane-v0.2.0-SHA256SUMS.txt">Copy</button>
                 </div>
-                <pre><code>sha256sum -c terrane-v0.1.0-SHA256SUMS.txt</code></pre>
+                <pre><code>sha256sum -c terrane-v0.2.0-SHA256SUMS.txt</code></pre>
               </div>
-                    <p class="oe2-source" style="margin-top:8px"><b>Checksums:</b> all four archives match <code>terrane-v0.1.0-SHA256SUMS.txt</code> and each archive's own <code>.sha256</code> file; <code>sha256sum -c terrane-v0.1.0-SHA256SUMS.txt</code> passes for all four.</p>
+                    <p class="oe2-source" style="margin-top:8px"><b>Checksums:</b> all four archives match <code>terrane-v0.2.0-SHA256SUMS.txt</code> and each archive's own <code>.sha256</code> file; <code>sha256sum -c terrane-v0.2.0-SHA256SUMS.txt</code> passes for all four.</p>
                   </div>
 
                   <div class="oe2-panel" data-hash-app>
                     <span class="label">In-browser check</span>
                     <h3>Drop the archive here.</h3>
-                    <p>This page reads the file with the Web Crypto API. It does not upload the file. Pick the archive, then drop it or choose it. The check was verified with the real Linux archive, whose SHA-256 starts with <code>22f91950</code>.</p>
+                    <p>This page reads the file with the Web Crypto API. It does not upload the file. Pick the archive, then drop it or choose it. The check was verified with the real Linux archive, whose SHA-256 starts with <code>16a420f5</code>.</p>
                     <div class="oe2-hash-target" aria-label="Choose the published archive">
-                      <button type="button" data-hash-platform data-hash="22f91950e0b4184070f013a13a211f896cf8e2cdc999568c2a39d0701f169e73" data-name="terrane-v0.1.0-linux-x86_64.tar.gz" data-size="4719296" data-url="https://github.com/opencodepers/terrane/releases/download/v0.1.0/terrane-v0.1.0-linux-x86_64.tar.gz.sha256">Linux</button>
-                      <button type="button" data-hash-platform data-hash="e36b608afc1cf72191c0674fc77a11e7b7c46cb14b33f30f1c2a05f5661d2bde" data-name="terrane-v0.1.0-macos-arm64.tar.gz" data-size="3376701" data-url="https://github.com/opencodepers/terrane/releases/download/v0.1.0/terrane-v0.1.0-macos-arm64.tar.gz.sha256">macOS</button>
-                      <button type="button" data-hash-platform data-hash="aec11b306c1b83ceeb7de9cd3996ba8b7a6cdc96a8e221935db5b7e7d073a920" data-name="terrane-v0.1.0-windows-x86_64.zip" data-size="5017107" data-url="https://github.com/opencodepers/terrane/releases/download/v0.1.0/terrane-v0.1.0-windows-x86_64.zip.sha256">Windows</button>
-                      <button type="button" data-hash-platform data-hash="51aae1c30a6c96b63ff48f6880ef033bafbc29217c078fe05b99bc5d1c2bf723" data-name="terrane-v0.1.0-source.tar.gz" data-size="7471817" data-url="https://github.com/opencodepers/terrane/releases/download/v0.1.0/terrane-v0.1.0-source.tar.gz.sha256">Source</button>
+                      <button type="button" data-hash-platform data-hash="16a420f5ff735a3069722c67216b74443ba40655789ae3a5f9a3f6203fa1a827" data-name="terrane-v0.2.0-linux-x86_64.tar.gz" data-size="5163271" data-url="https://github.com/opencodepers/terrane/releases/download/v0.2.0/terrane-v0.2.0-linux-x86_64.tar.gz.sha256">Linux archive</button>
+                      <button type="button" data-hash-platform data-hash="5f7208b21fdd0e93f723032d20fedf0fbd4b510ba4e999dc6eb32c213122f5c0" data-name="terrane-v0.2.0-macos-arm64.tar.gz" data-size="3738762" data-url="https://github.com/opencodepers/terrane/releases/download/v0.2.0/terrane-v0.2.0-macos-arm64.tar.gz.sha256">macOS archive</button>
+                      <button type="button" data-hash-platform data-hash="d6bac7b1bd0b7a6718c326d33fd966bfc333de1aa6ca8382cfc571a93fbb103b" data-name="terrane-v0.2.0-windows-x86_64.zip" data-size="5445189" data-url="https://github.com/opencodepers/terrane/releases/download/v0.2.0/terrane-v0.2.0-windows-x86_64.zip.sha256">Windows archive</button>
+                      <button type="button" data-hash-platform data-hash="b4215119fe0aefc686dbbc9eff245ac808088f9842f6abf9317bc7935d32befb" data-name="terrane-v0.2.0-source.tar.gz" data-size="8937171" data-url="https://github.com/opencodepers/terrane/releases/download/v0.2.0/terrane-v0.2.0-source.tar.gz.sha256">Source archive</button>
                     </div>
                     <div class="oe2-drop" data-hash-drop>
                       <b>Drop the archive, or click to choose</b>
@@ -223,135 +224,171 @@
                       <input type="file" data-hash-file aria-label="Choose the downloaded archive">
                     </div>
                     <div class="oe2-hash-result" data-hash-result aria-live="polite">Choose the archive, then drop it here.</div>
-                    <p class="oe2-source" style="margin-top:8px">Expected: <code data-hash-expected>22f91950...</code> - <span data-hash-name>Linux archive</span> - <span data-hash-size>4.72 MB</span> - <a data-hash-link href="https://github.com/opencodepers/terrane/releases/download/v0.1.0/terrane-v0.1.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+                    <p class="oe2-source" style="margin-top:8px">Expected: <code data-hash-expected>16a420f5...</code> - <span data-hash-name>terrane-v0.2.0-linux-x86_64.tar.gz</span> - <span data-hash-size>5.16 MB</span> - <a data-hash-link href="https://github.com/opencodepers/terrane/releases/download/v0.2.0/terrane-v0.2.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="oe-step" id="quick">
-            <div class="oe-step-head"><span class="oe-step-n">03</span><h2>Quick start</h2></div>
+          <div class="oe-step" id="editor">
+            <div class="oe-step-head"><span class="oe-step-n">03</span><h2>Build and open the editor</h2></div>
             <div class="oe-step-body">
-              <p>Unpack the archive and run <code>./terrane --help</code>. Grid sizes run from 16 to 8192; the default is 512. The five terrain presets are <code>alpine</code>, <code>island</code>, <code>canyon</code>, <code>badlands</code> and <code>dunes</code>; <code>new --preset</code> runs generation, hydraulic erosion and thermal erosion in one step. Every command except <code>mcp</code> accepts <code>--json</code>.</p>
+              <p><b>The editor is not in the prebuilt release archives.</b> Build it from source with Rust 1.88.0, pinned in <code>rust-toolchain.toml</code>, using <code>cargo build --release -p terrane-app</code> or the full workspace build below. The editor opens on a built-in eight-node alpine graph at 512 x 512.</p>
               <div class="oe-code">
                 <div class="oe-code-bar">
-                  <span class="label">1. Create an island in one step</span>
-                  <button type="button" data-copy="terrane new --preset island --size 1024 --out island.terrane --seed 7 --json">Copy</button>
+                  <span class="label">Build the editor and binaries from source (Rust 1.88.0)</span>
+                  <button type="button" data-copy="cargo build --release --locked
+./target/release/terrane --version       # terrane 0.2.0
+./target/release/terrane-app --version   # terrane-app 0.2.0
+./target/release/terrane-app             # open the editor on the demo graph">Copy</button>
                 </div>
-                <pre><code>terrane new --preset island --size 1024 --out island.terrane --seed 7 --json</code></pre>
+                <pre><code>cargo build --release --locked
+./target/release/terrane --version       # terrane 0.2.0
+./target/release/terrane-app --version   # terrane-app 0.2.0
+./target/release/terrane-app             # open the editor on the demo graph</code></pre>
               </div>
               <div class="oe-code">
                 <div class="oe-code-bar">
-                  <span class="label">2. Generate with a generator and an ops-file pipeline (from docs/CLI.md)</span>
-                  <button type="button" data-copy="terrane gen --out hills.terrane --generator fbm --size 1024 --seed 7 --json
+                  <span class="label">Editor keys (from the README)</span>
+                  <button type="button" data-copy="Orbit: 1 drag orbits; 2-5 select raise, lower, smooth, flatten
+Brush: left-drag paints, right-drag orbits; Shift+right-drag pans; wheel zooms
+Graph: click a node to select; drag to move; drag output dot to input dot to connect
+       right-click a link to disconnect; Delete removes the selected node (not Output)
+       G or Eval evaluates the graph
+Files: Ctrl+N new, Ctrl+O open, Ctrl+S save, Ctrl+Z undo, Ctrl+Shift+Z / Ctrl+Y redo
+       Clear fills the heightfield with 0.5, Shade (M) swaps clay/colour, R resets camera">Copy</button>
+                </div>
+                <pre><code>Orbit: 1 drag orbits; 2-5 select raise, lower, smooth, flatten
+Brush: left-drag paints, right-drag orbits; Shift+right-drag pans; wheel zooms
+Graph: click a node to select; drag to move; drag output dot to input dot to connect
+       right-click a link to disconnect; Delete removes the selected node (not Output)
+       G or Eval evaluates the graph
+Files: Ctrl+N new, Ctrl+O open, Ctrl+S save, Ctrl+Z undo, Ctrl+Shift+Z / Ctrl+Y redo
+       Clear fills the heightfield with 0.5, Shade (M) swaps clay/colour, R resets camera</code></pre>
+              </div>
+              <div class="mu-note"><b>Editor limits:</b> default window 1440 x 900, minimum 960 x 640 with no overlapping panels. Graph nodes have fixed parameter rows and no scrolling; at the minimum size long lists show the rows that fit. Open and Save use a path text prompt, not a native file dialog. Window behaviour was verified only by the CI smoke test under Xvfb on one machine, not by hand on a desktop. Headless modes: <code>terrane-app --snapshot out.png --width 1440 --height 900 --backend vulkan</code>, <code>--bench-preview</code> and <code>--smoke --frames 3</code>.</div>
+            </div>
+          </div>
+
+          <div class="oe-step" id="quick">
+            <div class="oe-step-head"><span class="oe-step-n">04</span><h2>Quick start: CLI</h2></div>
+            <div class="oe-step-body">
+              <p>Unpack the archive and run <code>./terrane --version</code> (it prints <code>terrane 0.2.0</code>) and <code>./terrane --help</code>. Grid sizes run from 16 to 8192; the default is 512. The five terrain presets are <code>alpine</code>, <code>island</code>, <code>canyon</code>, <code>badlands</code> and <code>dunes</code>; <code>new --preset</code> runs generation, hydraulic erosion and thermal erosion in one step. Every command except <code>mcp</code> accepts <code>--json</code>.</p>
+              <div class="oe-code">
+                <div class="oe-code-bar">
+                  <span class="label">1. Make a v2 project and inspect it</span>
+                  <button type="button" data-copy="terrane new --preset alpine --size 1024 --out alpine.terrane --seed 7 --json
+terrane info --in graph.terrane --json          # format_version 2, graph summary">Copy</button>
+                </div>
+                <pre><code>terrane new --preset alpine --size 1024 --out alpine.terrane --seed 7 --json
+terrane info --in graph.terrane --json          # format_version 2, graph summary</code></pre>
+              </div>
+              <div class="oe-code">
+                <div class="oe-code-bar">
+                  <span class="label">2. Validate and run a node graph (from docs/CLI.md / README)</span>
+                  <button type="button" data-copy="terrane graph validate --file graph.json --json
+terrane graph run --file graph.json --out graph.terrane --size 512 --json
+terrane graph run --in graph.terrane --out graph2.terrane --json">Copy</button>
+                </div>
+                <pre><code>terrane graph validate --file graph.json --json
+terrane graph run --file graph.json --out graph.terrane --size 512 --json
+terrane graph run --in graph.terrane --out graph2.terrane --json</code></pre>
+              </div>
+              <div class="oe-code">
+                <div class="oe-code-bar">
+                  <span class="label">3. Brush a heightfield, then generate with an ops-file pipeline</span>
+                  <button type="button" data-copy="terrane brush --in graph.terrane --out brushed.terrane \
+  --tool raise --x 0.5 --y 0.5 --radius 0.15 --strength 0.2 --json
+terrane gen --out hills.terrane --generator fbm --size 1024 --seed 7 --json
 terrane gen --out hills.terrane --generator fbm --frequency 2.6 --octaves 8 \
   --ops-file ops.json --json">Copy</button>
                 </div>
-                <pre><code>terrane gen --out hills.terrane --generator fbm --size 1024 --seed 7 --json
+                <pre><code>terrane brush --in graph.terrane --out brushed.terrane \
+  --tool raise --x 0.5 --y 0.5 --radius 0.15 --strength 0.2 --json
+terrane gen --out hills.terrane --generator fbm --size 1024 --seed 7 --json
 terrane gen --out hills.terrane --generator fbm --frequency 2.6 --octaves 8 \
   --ops-file ops.json --json</code></pre>
               </div>
               <div class="oe-code">
                 <div class="oe-code-bar">
-                  <span class="label">ops.json - blend a ridged layer, then apply a curve and autolevel</span>
-                  <button type="button" data-copy="[
-  {
-    &quot;op&quot;: &quot;blend&quot;,
-    &quot;layer&quot;: {
-      &quot;kind&quot;: &quot;generator&quot;,
-      &quot;generator&quot;: {&quot;type&quot;: &quot;ridged&quot;, &quot;seed&quot;: 38, &quot;frequency&quot;: 3.2, &quot;octaves&quot;: 8}
-    },
-    &quot;amount&quot;: 0.42
-  },
-  {
-    &quot;op&quot;: &quot;curve&quot;,
-    &quot;points&quot;: [[0.0, 0.0], [0.3, 0.24], [0.55, 0.58], [0.78, 0.86], [1.0, 1.0]]
-  },
-  {&quot;op&quot;: &quot;autolevel&quot;, &quot;low_percentile&quot;: 0.5, &quot;high_percentile&quot;: 99.5}
-]">Copy</button>
+                  <span class="label">4. Hydraulic erosion, then thermal erosion with strata</span>
+                  <button type="button" data-copy="terrane erode --in hills.terrane --out hills.terrane --droplets 150000 --seed 3
+terrane thermal --in hills.terrane --out hills.terrane --talus 35 --strata 9">Copy</button>
                 </div>
-                <pre><code>[
-  {
-    "op": "blend",
-    "layer": {
-      "kind": "generator",
-      "generator": {"type": "ridged", "seed": 38, "frequency": 3.2, "octaves": 8}
-    },
-    "amount": 0.42
-  },
-  {
-    "op": "curve",
-    "points": [[0.0, 0.0], [0.3, 0.24], [0.55, 0.58], [0.78, 0.86], [1.0, 1.0]]
-  },
-  {"op": "autolevel", "low_percentile": 0.5, "high_percentile": 99.5}
-]</code></pre>
+                <pre><code>terrane erode --in hills.terrane --out hills.terrane --droplets 150000 --seed 3
+terrane thermal --in hills.terrane --out hills.terrane --talus 35 --strata 9</code></pre>
               </div>
               <div class="oe-code">
                 <div class="oe-code-bar">
-                  <span class="label">3. Hydraulic erosion</span>
-                  <button type="button" data-copy="terrane erode --in hills.terrane --out hills.terrane --droplets 150000 --seed 3">Copy</button>
+                  <span class="label">5. Maps, meshes and offscreen render</span>
+                  <button type="button" data-copy="terrane maps --in hills.terrane --out-dir maps
+terrane export --in hills.terrane --out hill.obj --format obj --max-vertices 512
+terrane render --in hills.terrane --out hills.png --mode colour --width 1440 --height 900">Copy</button>
                 </div>
-                <pre><code>terrane erode --in hills.terrane --out hills.terrane --droplets 150000 --seed 3</code></pre>
+                <pre><code>terrane maps --in hills.terrane --out-dir maps
+terrane export --in hills.terrane --out hill.obj --format obj --max-vertices 512
+terrane render --in hills.terrane --out hills.png --mode colour --width 1440 --height 900</code></pre>
               </div>
               <div class="oe-code">
                 <div class="oe-code-bar">
-                  <span class="label">4. Thermal erosion with strata</span>
-                  <button type="button" data-copy="terrane thermal --in hills.terrane --out hills.terrane --talus 35 --strata 9">Copy</button>
+                  <span class="label">Presets and the 14 top-level commands</span>
+                  <button type="button" data-copy="terrane presets --json
+terrane new       Create a new .terrane file (flat, or from a preset)
+terrane gen       Generate a heightfield from a generator and operations
+terrane erode     Run hydraulic erosion on a .terrane file
+terrane thermal   Run thermal erosion (talus relaxation)
+terrane info      Print information about a .terrane file
+terrane maps      Write 2D map PNGs for a .terrane file
+terrane export    Export PNG, RAW, OBJ or STL
+terrane render    Render a .terrane file offscreen with wgpu
+terrane set-meta  Change metadata of a .terrane file
+terrane graph     Validate or run a node graph (validate, run)
+terrane brush     Apply a brush dab to a heightfield
+terrane batch     Run a JSON file of jobs
+terrane mcp       Run the built-in MCP server over stdio
+terrane presets   List built-in terrain and erosion presets">Copy</button>
                 </div>
-                <pre><code>terrane thermal --in hills.terrane --out hills.terrane --talus 35 --strata 9</code></pre>
-              </div>
-              <div class="oe-code">
-                <div class="oe-code-bar">
-                  <span class="label">5. Info, maps and meshes</span>
-                  <button type="button" data-copy="terrane info --in hills.terrane --json
-terrane maps --in hills.terrane --out-dir maps
-terrane export --in hills.terrane --out hill.obj --format obj --max-vertices 512">Copy</button>
-                </div>
-                <pre><code>terrane info --in hills.terrane --json
-terrane maps --in hills.terrane --out-dir maps
-terrane export --in hills.terrane --out hill.obj --format obj --max-vertices 512</code></pre>
-              </div>
-              <div class="oe-code">
-                <div class="oe-code-bar">
-                  <span class="label">6. Offscreen render</span>
-                  <button type="button" data-copy="terrane render --in hills.terrane --out hills.png --mode colour --width 1440 --height 900">Copy</button>
-                </div>
-                <pre><code>terrane render --in hills.terrane --out hills.png --mode colour --width 1440 --height 900</code></pre>
-              </div>
-              <div class="oe-code">
-                <div class="oe-code-bar">
-                  <span class="label">Presets (alpine, island, canyon, badlands, dunes and erosion presets)</span>
-                  <button type="button" data-copy="terrane presets --json">Copy</button>
-                </div>
-                <pre><code>terrane presets --json</code></pre>
+                <pre><code>terrane presets --json
+terrane new       Create a new .terrane file (flat, or from a preset)
+terrane gen       Generate a heightfield from a generator and operations
+terrane erode     Run hydraulic erosion on a .terrane file
+terrane thermal   Run thermal erosion (talus relaxation)
+terrane info      Print information about a .terrane file
+terrane maps      Write 2D map PNGs for a .terrane file
+terrane export    Export PNG, RAW, OBJ or STL
+terrane render    Render a .terrane file offscreen with wgpu
+terrane set-meta  Change metadata of a .terrane file
+terrane graph     Validate or run a node graph (validate, run)
+terrane brush     Apply a brush dab to a heightfield
+terrane batch     Run a JSON file of jobs
+terrane mcp       Run the built-in MCP server over stdio
+terrane presets   List built-in terrain and erosion presets</code></pre>
               </div>
               <div class="mu-note"><b>Before maps:</b> <code>flow</code>, <code>erosion</code>, <code>deposition</code> and <code>wetness</code> require a hydraulic erosion run; asking for them before that returns a clear error telling you to run hydraulic erosion first. <code>terrane maps</code> writes <code>heightmap.png</code> (16-bit), and 8-bit <code>shaded.png</code>, <code>colour.png</code>, <code>flow.png</code>, <code>erosion.png</code>, <code>deposition.png</code> and <code>wetness.png</code>; <code>--grey</code> writes derivative PNG maps in grayscale instead of colour ramps.</div>
             </div>
           </div>
 
           <div class="oe-step" id="batch">
-            <div class="oe-step-head"><span class="oe-step-n">04</span><h2>Batch jobs</h2></div>
+            <div class="oe-step-head"><span class="oe-step-n">05</span><h2>Batch jobs</h2></div>
             <div class="oe-step-body">
-              <p><code>terrane batch --file plan.json</code> runs a list of jobs in one process. Job argument keys are the long flags with dashes replaced by underscores. Jobs run in order and stop at the first failure with the job index and command in the error. <code>batch</code> and <code>mcp</code> cannot be nested. The JSON result has <code>file</code>, <code>count</code> and <code>jobs</code> (each with <code>index</code>, <code>cmd</code> and <code>result</code>).</p>
+              <p><code>terrane batch --file plan.json</code> runs a list of jobs in one process. Job argument keys are the long flags with dashes replaced by underscores. Jobs run in order and stop at the first failure with the job index and command in the error. <code>batch</code> and <code>mcp</code> cannot be nested. New in 0.2.0: batch plans accept <code>graph</code> jobs (<code>action</code> is <code>validate</code> or <code>run</code>) and <code>brush</code> jobs. The JSON result has <code>file</code>, <code>count</code> and <code>jobs</code>.</p>
               <div class="oe-code">
                 <div class="oe-code-bar">
-                  <span class="label">plan.json (from docs/CLI.md)</span>
+                  <span class="label">plan.json with graph and brush jobs (from docs/CLI.md)</span>
                   <button type="button" data-copy="{
   &quot;jobs&quot;: [
-    {&quot;cmd&quot;: &quot;gen&quot;, &quot;out&quot;: &quot;work/base.terrane&quot;, &quot;generator&quot;: &quot;fbm&quot;, &quot;size&quot;: 512, &quot;seed&quot;: 7},
-    {&quot;cmd&quot;: &quot;erode&quot;, &quot;in&quot;: &quot;work/base.terrane&quot;, &quot;out&quot;: &quot;work/base.terrane&quot;, &quot;preset&quot;: &quot;alpine&quot;},
-    {&quot;cmd&quot;: &quot;thermal&quot;, &quot;in&quot;: &quot;work/base.terrane&quot;, &quot;out&quot;: &quot;work/base.terrane&quot;, &quot;strata&quot;: 9},
-    {&quot;cmd&quot;: &quot;render&quot;, &quot;in&quot;: &quot;work/base.terrane&quot;, &quot;out&quot;: &quot;work/base.png&quot;, &quot;mode&quot;: &quot;colour&quot;}
+    {&quot;cmd&quot;: &quot;graph&quot;, &quot;action&quot;: &quot;run&quot;, &quot;file&quot;: &quot;graph.json&quot;, &quot;out&quot;: &quot;work/graph.terrane&quot;, &quot;size&quot;: 512},
+    {&quot;cmd&quot;: &quot;brush&quot;, &quot;in&quot;: &quot;work/graph.terrane&quot;, &quot;out&quot;: &quot;work/brushed.terrane&quot;, &quot;tool&quot;: &quot;raise&quot;, &quot;x&quot;: 0.5, &quot;y&quot;: 0.5},
+    {&quot;cmd&quot;: &quot;render&quot;, &quot;in&quot;: &quot;work/brushed.terrane&quot;, &quot;out&quot;: &quot;work/brushed.png&quot;, &quot;mode&quot;: &quot;colour&quot;}
   ]
 }">Copy</button>
                 </div>
                 <pre><code>{
   "jobs": [
-    {"cmd": "gen", "out": "work/base.terrane", "generator": "fbm", "size": 512, "seed": 7},
-    {"cmd": "erode", "in": "work/base.terrane", "out": "work/base.terrane", "preset": "alpine"},
-    {"cmd": "thermal", "in": "work/base.terrane", "out": "work/base.terrane", "strata": 9},
-    {"cmd": "render", "in": "work/base.terrane", "out": "work/base.png", "mode": "colour"}
+    {"cmd": "graph", "action": "run", "file": "graph.json", "out": "work/graph.terrane", "size": 512},
+    {"cmd": "brush", "in": "work/graph.terrane", "out": "work/brushed.terrane", "tool": "raise", "x": 0.5, "y": 0.5},
+    {"cmd": "render", "in": "work/brushed.terrane", "out": "work/brushed.png", "mode": "colour"}
   ]
 }</code></pre>
               </div>
@@ -366,9 +403,9 @@ terrane export --in hills.terrane --out hill.obj --format obj --max-vertices 512
           </div>
 
           <div class="oe-step" id="mcp">
-            <div class="oe-step-head"><span class="oe-step-n">05</span><h2>MCP server: 9 tools over stdio</h2></div>
+            <div class="oe-step-head"><span class="oe-step-n">06</span><h2>MCP server: 12 tools over stdio</h2></div>
             <div class="oe-step-body">
-              <p>Start the server with <code>terrane mcp</code> or the separate <code>terrane-mcp</code> binary. Both speak newline-delimited JSON-RPC 2.0 over stdio: one JSON object per line on stdin, one JSON object per line on stdout. The protocol version reported by <code>initialize</code> is <code>2024-11-05</code>; server info is <code>terrane-mcp</code> version <code>0.1.0</code>; capabilities are <code>tools</code> only. <code>tools/call</code> returns a text block with pretty JSON, plus for <code>terrane_render</code> an image block with base64 PNG. Tool failures return <code>isError: true</code> so a model can correct its arguments.</p>
+              <p>Start the server with <code>terrane mcp</code> or the separate <code>terrane-mcp</code> binary. Both speak newline-delimited JSON-RPC 2.0 over stdio: one JSON object per line on stdin, one JSON object per line on stdout. The protocol version reported by <code>initialize</code> is <code>2024-11-05</code>; server info is <code>terrane-mcp</code> version <code>0.2.0</code>; capabilities are <code>tools</code> only. <code>tools/call</code> returns a text block with pretty JSON, plus for <code>terrane_render</code> an image block with base64 PNG. Tool failures return <code>isError: true</code> so a model can correct its arguments.</p>
               <div class="oe-code">
                 <div class="oe-code-bar">
                   <span class="label">Client config using the start command from docs/MCP.md</span>
@@ -403,8 +440,8 @@ terrane-mcp</code></pre>
               </div>
               <div class="oe2-open-grid" style="margin-top:16px">
                 <div class="oe2-open-card">
-                  <span class="label">The 9 tools</span>
-                  <h3>Same main operations as the CLI.</h3>
+                  <span class="label">The 12 tools</span>
+                  <h3>Same operations as the CLI, plus graph tools.</h3>
                   <ul class="mu-list">
                 <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><code>terrane_list_presets</code></span></li>
                 <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><code>terrane_generate</code></span></li>
@@ -415,8 +452,11 @@ terrane-mcp</code></pre>
                 <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><code>terrane_maps</code></span></li>
                 <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><code>terrane_export</code></span></li>
                 <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><code>terrane_render</code></span></li>
+                <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><code>terrane_graph_validate</code></span></li>
+                <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><code>terrane_graph_run</code></span></li>
+                <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><code>terrane_brush</code></span></li>
                   </ul>
-                  <p class="oe2-source" style="margin-top:8px">Argument names are snake_case and match the CLI long flags. Only required arguments must be present; everything else uses the documented default.</p>
+                  <p class="oe2-source" style="margin-top:8px">Graph tools accept a <code>graph</code> object, a <code>graph_path</code> or an <code>input</code> project. <code>terrane_info</code> reports <code>format_version</code> and a graph summary. <code>terrane_brush</code> keeps any embedded graph. Argument names are snake_case and match the CLI long flags.</p>
                 </div>
                 <div class="oe2-open-card">
                   <span class="label">Session shape</span>
@@ -440,38 +480,38 @@ terrane-mcp</code></pre>
   '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"terrane_info","arguments":{"input":"/tmp/demo.terrane"}}}' \
   | terrane mcp</code></pre>
               </div>
-                  <p class="oe2-source" style="margin-top:8px">The MCP server is a local stdio process. It does not open network ports or authenticate. Run it only from a client you trust and grant only the filesystem access you intend. <a href="https://github.com/opencodepers/terrane/blob/v0.1.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">docs/MCP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+                  <p class="oe2-source" style="margin-top:8px">The MCP server is a local stdio process. It does not open network ports or authenticate. Run it only from a client you trust and grant only the filesystem access you intend. <a href="https://github.com/opencodepers/terrane/blob/v0.2.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">docs/MCP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
                 </div>
               </div>
             </div>
           </div>
 
           <div class="oe-step" id="format">
-            <div class="oe-step-head"><span class="oe-step-n">06</span><h2>The .terrane v1 format</h2></div>
+            <div class="oe-step-head"><span class="oe-step-n">07</span><h2>The .terrane v2 format</h2></div>
             <div class="oe-step-body">
-              <p>All integers are little-endian. A file is the magic <code>TERRANE\0</code>, a <code>u32</code> version, a <code>u32</code> header length, a UTF-8 JSON header, a float32 payload in channel order and a CRC32 over every byte from offset 0 to the end of the payload. <b>Version 1 is the only format version in v0.1.0.</b> There is no stability promise beyond opening v1 files.</p>
+              <p>All integers are little-endian. The layout is unchanged from v1: magic <code>TERRANE\\0</code>, a <code>u32</code> format version, a <code>u32</code> header length, a UTF-8 JSON header, a float32 payload in channel order and a CRC32 over every byte from offset 0 to the end of the payload. <b>Version 2 adds one optional header field, <code>graph</code>, holding the node graph as JSON.</b> Readers accept v1 and v2; writers always write v2. A v1 file opens unchanged and is rewritten as v2 on the next save.</p>
               <div class="oe-code">
                 <div class="oe-code-bar">
-                  <span class="label">.terrane v1 byte layout (little-endian integers)</span>
+                  <span class="label">.terrane v2 byte layout (little-endian integers)</span>
                   <button type="button" data-copy="Offset        Size   Content
 0             8      Magic TERRANE\0
-8             4      u32 format version (1)
+8             4      u32 format version (2; v1 is still read)
 12            4      u32 header length in bytes
-16            N      UTF-8 JSON header
+16            N      UTF-8 JSON header (optional &quot;graph&quot; object)
 16+N          P      f32 payload, channels in header order
 16+N+P        4      CRC32 of every byte from offset 0 to end of payload">Copy</button>
                 </div>
                 <pre><code>Offset        Size   Content
 0             8      Magic TERRANE\0
-8             4      u32 format version (1)
+8             4      u32 format version (2; v1 is still read)
 12            4      u32 header length in bytes
-16            N      UTF-8 JSON header
+16            N      UTF-8 JSON header (optional "graph" object)
 16+N          P      f32 payload, channels in header order
 16+N+P        4      CRC32 of every byte from offset 0 to end of payload</code></pre>
               </div>
               <div class="oe-code">
                 <div class="oe-code-bar">
-                  <span class="label">Header JSON and channel order</span>
+                  <span class="label">Header JSON for v2 with an embedded graph</span>
                   <button type="button" data-copy="{
   &quot;format&quot;: &quot;terrane&quot;,
   &quot;width&quot;: 1024,
@@ -483,6 +523,12 @@ terrane-mcp</code></pre>
     &quot;height_scale_m&quot;: 1150.0,
     &quot;sea_level_m&quot;: 69.0,
     &quot;seed&quot;: 7
+  },
+  &quot;graph&quot;: {
+    &quot;format&quot;: &quot;terrane-graph&quot;,
+    &quot;version&quot;: 1,
+    &quot;nodes&quot;: [],
+    &quot;connections&quot;: []
   }
 }">Copy</button>
                 </div>
@@ -497,75 +543,107 @@ terrane-mcp</code></pre>
     "height_scale_m": 1150.0,
     "sea_level_m": 69.0,
     "seed": 7
+  },
+  "graph": {
+    "format": "terrane-graph",
+    "version": 1,
+    "nodes": [],
+    "connections": []
   }
 }</code></pre>
               </div>
-              <p><code>channels</code> is either <code>["height"]</code> or all five channels in that exact order. <code>height</code> is the normalized heightfield clamped to 0 to 1; <code>erosion</code>, <code>deposition</code>, <code>flow</code> and <code>wetness</code> come from the last hydraulic erosion run. The metadata is name, world size in metres, height scale in metres, sea level in metres and seed. A 1024 x 1024 file with all five channels as float32 is 20,971,520 payload bytes plus the header and checksum; a file with maps at 2048 x 2048 was 83,886,220 bytes in <code>docs/PERFORMANCE.md</code>.</p>
-              <div class="mu-note"><b>Clear errors on bad files:</b> a file shorter than 16 bytes or with the wrong magic, an unknown version (for example 2 or 0), a header length that does not fit the file, invalid UTF-8 or JSON, missing or unknown or duplicate channel names, a non-square zero size, a payload length that is not <code>width * height * channels * 4</code>, non-finite height or map values, metadata that fails validation, and a CRC32 mismatch all return <code>TerraneError::Format</code> with a plain message. <a href="https://github.com/opencodepers/terrane/blob/v0.1.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+              <div class="oe-code">
+                <div class="oe-code-bar">
+                  <span class="label">Node graph schema (from docs/SPEC.md section 2.1, wrapped to fit)</span>
+                  <button type="button" data-copy="{
+  &quot;format&quot;: &quot;terrane-graph&quot;,
+  &quot;version&quot;: 1,
+  &quot;nodes&quot;: [
+    {&quot;id&quot;: &quot;gen1&quot;, &quot;x&quot;: 16.0, &quot;y&quot;: 12.0,
+     &quot;kind&quot;: {&quot;type&quot;: &quot;generator&quot;,
+       &quot;generator&quot;: {&quot;type&quot;: &quot;fbm&quot;, &quot;seed&quot;: 7, &quot;frequency&quot;: 2.6,
+         &quot;octaves&quot;: 8, &quot;lacunarity&quot;: 2.0, &quot;gain&quot;: 0.5, &quot;offset&quot;: 0.0}}},
+    {&quot;id&quot;: &quot;op1&quot;, &quot;x&quot;: 204.0, &quot;y&quot;: 50.0,
+     &quot;kind&quot;: {&quot;type&quot;: &quot;operation&quot;,
+       &quot;op&quot;: {&quot;op&quot;: &quot;blend&quot;, &quot;amount&quot;: 0.42,
+         &quot;layer&quot;: {&quot;kind&quot;: &quot;constant&quot;, &quot;value&quot;: 0.5}}}},
+    {&quot;id&quot;: &quot;out1&quot;, &quot;kind&quot;: {&quot;type&quot;: &quot;output&quot;}, &quot;x&quot;: 204.0, &quot;y&quot;: 500.0}
+  ],
+  &quot;connections&quot;: [
+    {&quot;from&quot;: {&quot;node&quot;: &quot;gen1&quot;, &quot;port&quot;: &quot;height&quot;},
+     &quot;to&quot;: {&quot;node&quot;: &quot;op1&quot;, &quot;port&quot;: &quot;height&quot;}},
+    {&quot;from&quot;: {&quot;node&quot;: &quot;op1&quot;, &quot;port&quot;: &quot;height&quot;},
+     &quot;to&quot;: {&quot;node&quot;: &quot;out1&quot;, &quot;port&quot;: &quot;height&quot;}}
+  ]
+}">Copy</button>
+                </div>
+                <pre><code>{
+  "format": "terrane-graph",
+  "version": 1,
+  "nodes": [
+    {"id": "gen1", "x": 16.0, "y": 12.0,
+     "kind": {"type": "generator",
+       "generator": {"type": "fbm", "seed": 7, "frequency": 2.6,
+         "octaves": 8, "lacunarity": 2.0, "gain": 0.5, "offset": 0.0}}},
+    {"id": "op1", "x": 204.0, "y": 50.0,
+     "kind": {"type": "operation",
+       "op": {"op": "blend", "amount": 0.42,
+         "layer": {"kind": "constant", "value": 0.5}}}},
+    {"id": "out1", "kind": {"type": "output"}, "x": 204.0, "y": 500.0}
+  ],
+  "connections": [
+    {"from": {"node": "gen1", "port": "height"},
+     "to": {"node": "op1", "port": "height"}},
+    {"from": {"node": "op1", "port": "height"},
+     "to": {"node": "out1", "port": "height"}}
+  ]
+}</code></pre>
+              </div>
+              <p><code>channels</code> is either <code>["height"]</code> or all five channels in the exact order <code>height</code>, <code>erosion</code>, <code>deposition</code>, <code>flow</code>, <code>wetness</code>. In the graph, node kinds are <code>generator</code>, <code>scalar</code>, <code>mask</code>, <code>operation</code>, <code>erosion</code>, <code>thermal</code> and <code>output</code>; port types are <code>heightfield</code>, <code>scalar</code> and <code>mask</code>. Port types must match, each input takes at most one connection, the graph must be acyclic and exactly one output node is required. Nodes not reachable from the output are allowed and are not evaluated.</p>
+              <div class="oe-code">
+                <div class="oe-code-bar">
+                  <span class="label">Brush formula (from docs/SPEC.md section 2.2)</span>
+                  <button type="button" data-copy="d = normalized distance from brush centre inside radius (fraction of tile)
+falloff = smoothstep(1 - d); weight = falloff * strength
+raise:   h + weight * 0.25
+lower:   h - weight * 0.25
+smooth:  move toward 3x3 neighbourhood average of pre-stroke heights by weight
+flatten: move toward target (or weighted mean under brush) by weight
+Results clamp to 0..1. Cells with d &gt;= 1 or zero weight are untouched.">Copy</button>
+                </div>
+                <pre><code>d = normalized distance from brush centre inside radius (fraction of tile)
+falloff = smoothstep(1 - d); weight = falloff * strength
+raise:   h + weight * 0.25
+lower:   h - weight * 0.25
+smooth:  move toward 3x3 neighbourhood average of pre-stroke heights by weight
+flatten: move toward target (or weighted mean under brush) by weight
+Results clamp to 0..1. Cells with d >= 1 or zero weight are untouched.</code></pre>
+              </div>
+              <div class="mu-note"><b>Clear errors on bad files:</b> wrong magic, unknown version (v0 or v3+), a header length that does not fit, invalid UTF-8 or JSON, bad channels or size, wrong payload length, non-finite values, invalid metadata, invalid embedded graph and a CRC32 mismatch all return <code>TerraneError::Format</code> with a plain message. Loading or saving a file whose embedded graph fails validation returns an invalid-node-graph error and writes nothing. <a href="https://github.com/opencodepers/terrane/blob/v0.2.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer">docs/SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
             </div>
           </div>
 
           <div class="oe-step" id="reference">
-            <div class="oe-step-head"><span class="oe-step-n">07</span><h2>CLI and MCP reference</h2></div>
+            <div class="oe-step-head"><span class="oe-step-n">08</span><h2>CLI and MCP reference</h2></div>
             <div class="oe-step-body">
-              <p>The <code>terrane</code> binary has <b>12 commands</b> and the MCP server exposes <b>9 tools</b>. Every CLI command except <code>mcp</code> supports <code>--json</code>. <code>render --json</code> reports <code>output</code>, <code>width</code>, <code>height</code>, <code>mode</code>, <code>elapsed_ms</code>, <code>adapter</code> and <code>backend</code>.</p>
-              <div class="oe-code">
-                <div class="oe-code-bar">
-                  <span class="label">All 12 commands</span>
-                  <button type="button" data-copy="terrane new       Create a flat or preset .terrane file
-terrane gen       Generate a heightfield from a generator or preset
-terrane erode     Run hydraulic erosion in place
-terrane thermal   Run thermal erosion (talus relaxation) in place
-terrane info      Report dimensions, metadata, heights and maps
-terrane maps      Write 2D PNG maps
-terrane export    Export PNG16, PNG8, RAW16, RAW32, OBJ or STL
-terrane render    Render a PNG offscreen with wgpu
-terrane set-meta  Change metadata in place or to a new file
-terrane batch     Run a JSON file of jobs
-terrane mcp       Run the built-in MCP server over stdio
-terrane presets   List built-in terrain and erosion presets">Copy</button>
-                </div>
-                <pre><code>terrane new       Create a flat or preset .terrane file
-terrane gen       Generate a heightfield from a generator or preset
-terrane erode     Run hydraulic erosion in place
-terrane thermal   Run thermal erosion (talus relaxation) in place
-terrane info      Report dimensions, metadata, heights and maps
-terrane maps      Write 2D PNG maps
-terrane export    Export PNG16, PNG8, RAW16, RAW32, OBJ or STL
-terrane render    Render a PNG offscreen with wgpu
-terrane set-meta  Change metadata in place or to a new file
-terrane batch     Run a JSON file of jobs
-terrane mcp       Run the built-in MCP server over stdio
-terrane presets   List built-in terrain and erosion presets</code></pre>
-              </div>
-              <div class="oe-code">
-                <div class="oe-code-bar">
-                  <span class="label">Machine-readable output</span>
-                  <button type="button" data-copy="# --json prints machine-readable output for every command except mcp
-terrane info --in island.terrane --json
-terrane render --in island.terrane --out island.png --mode colour --json">Copy</button>
-                </div>
-                <pre><code># --json prints machine-readable output for every command except mcp
-terrane info --in island.terrane --json
-terrane render --in island.terrane --out island.png --mode colour --json</code></pre>
-              </div>
-              <div class="mu-note"><b>Erosion defaults:</b> 150,000 droplets, inertia 0.08, capacity 2.5, erosion rate 0.25, deposition rate 0.3, evaporation 0.02, gravity 4.0, minimum slope 0.001, brush radius 2.0, seed 1, max steps 64 and wave size 512. Thermal defaults: talus 35 degrees, 40 iterations, rate 0.5; <code>--hardness</code> takes an 8-bit grayscale PNG, <code>--strata N</code> takes 1 to 512 procedural layers; use one at a time. Generation is bit-identical for every thread count on the same build and platform; hydraulic erosion is deterministic for any thread count at a fixed wave size. Cross-platform last-bit equality is not claimed.</div>
+              <p>The <code>terrane</code> binary has <b>14 top-level commands</b> and the MCP server exposes <b>12 tools</b>; <code>graph</code> has two subcommands, <code>validate</code> and <code>run</code>. Every CLI command except <code>mcp</code> supports <code>--json</code>. <code>info --json</code> adds <code>format_version</code> and <code>graph</code>. <code>graph run --json</code> returns <code>output</code>, <code>width</code>, <code>height</code>, <code>meta</code>, <code>graph</code>, <code>size_bytes</code> and <code>elapsed_ms</code>; <code>brush --json</code> returns <code>brush</code> with <code>tool</code>, <code>affected_cells</code>, <code>changed_cells</code>, <code>max_delta</code> and <code>mean_delta</code>.</p>
+              <div class="mu-note"><b>Erosion defaults:</b> 150,000 droplets, inertia 0.08, capacity 2.5, erosion rate 0.25, deposition rate 0.3, evaporation 0.02, gravity 4.0, minimum slope 0.001, brush radius 2.0, seed 1, max steps 64 and wave size 512. Thermal defaults: talus 35 degrees, 40 iterations, rate 0.5; <code>--hardness</code> takes an 8-bit grayscale PNG, <code>--strata N</code> takes 1 to 512 procedural layers; use one at a time. Brush defaults: tool <code>raise</code>, centre 0.5, 0.5, radius 0.15, strength 0.2. Generation is bit-identical for every thread count on the same build and platform; hydraulic erosion is deterministic for any thread count at a fixed wave size. The editor, CLI and MCP share one graph evaluator and one brush implementation.</div>
             </div>
           </div>
 
           <div class="oe-step" id="repo-docs">
-            <div class="oe-step-head"><span class="oe-step-n">08</span><h2>Repository docs</h2></div>
+            <div class="oe-step-head"><span class="oe-step-n">09</span><h2>Repository docs</h2></div>
             <div class="oe-step-body">
-              <p>Every feature, flag, format detail and measurement lives in the open repository at tag v0.1.0. The repository is MIT licensed, copyright 2026 Cudic (opencodepers). Read these eight documents for the source of every claim on this site.</p>
+              <p>Every feature, flag, format detail and measurement lives in the open repository at tag v0.2.0. The repository is MIT licensed, copyright 2026 Cudic (opencodepers). Read these eight documents for the source of every claim on this site.</p>
               <div class="oe-doclinks">
-              <a class="oe-doclink" href="https://github.com/opencodepers/terrane/blob/v0.1.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer"><b>SPEC.md</b><span>Heightfield model, .terrane v1 layout and error cases, generators, ops, hydraulic and thermal erosion, maps, mesh export and the offscreen renderer.</span><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/terrane/blob/v0.1.0/docs/CLI.md" target="_blank" rel="noopener noreferrer"><b>CLI.md</b><span>All 12 commands, flags, defaults, the batch JSON plan shape and render JSON fields.</span><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/terrane/blob/v0.1.0/docs/MCP.md" target="_blank" rel="noopener noreferrer"><b>MCP.md</b><span>stdio JSON-RPC 2.0, protocol 2024-11-05, the 9 tools with argument tables, errors and tests.</span><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/terrane/blob/v0.1.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer"><b>ROADMAP.md</b><span>v0.1.0 ticked; v0.2.0 interactive editor and node graph through v1.0.0 parity.</span><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/terrane/blob/v0.1.0/docs/CHANGELOG.md" target="_blank" rel="noopener noreferrer"><b>CHANGELOG.md</b><span>Release notes: the [0.1.0] section is the GitHub release text.</span><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/terrane/blob/v0.1.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer"><b>DECISIONS.md</b><span>Design decisions behind the engine core, format and algorithms.</span><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/terrane/blob/v0.1.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer"><b>PERFORMANCE.md</b><span>The named VM, every single-run timing on this site, method and the earlier-run variation.</span><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i></a>
-              <a class="oe-doclink" href="https://github.com/opencodepers/terrane/blob/v0.1.0/docs/BRAND.md" target="_blank" rel="noopener noreferrer"><b>BRAND.md</b><span>Name, marks and brand notes for Terrane.</span><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/terrane/blob/v0.2.0/docs/SPEC.md" target="_blank" rel="noopener noreferrer"><b>SPEC.md</b><span>Heightfield model, .terrane v1 and v2 layout, error cases, node graph schema, brush formulas, generators, ops, hydraulic and thermal erosion, maps, meshes and the renderer.</span><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/terrane/blob/v0.2.0/docs/CLI.md" target="_blank" rel="noopener noreferrer"><b>CLI.md</b><span>All 14 commands, flags, defaults, the batch JSON plan shape and render JSON fields.</span><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/terrane/blob/v0.2.0/docs/MCP.md" target="_blank" rel="noopener noreferrer"><b>MCP.md</b><span>stdio JSON-RPC 2.0, protocol 2024-11-05, the 12 tools with argument tables, errors and tests.</span><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/terrane/blob/v0.2.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer"><b>ROADMAP.md</b><span>v0.1.0 and v0.2.0 ticked; v0.3.0 masks and splat maps through v1.0.0 parity.</span><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/terrane/blob/v0.2.0/docs/CHANGELOG.md" target="_blank" rel="noopener noreferrer"><b>CHANGELOG.md</b><span>Release notes: the [0.2.0] section is the GitHub release text.</span><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/terrane/blob/v0.2.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer"><b>DECISIONS.md</b><span>Design decisions behind the engine core, format, graph, brushes and editor.</span><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/terrane/blob/v0.2.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer"><b>PERFORMANCE.md</b><span>The named VM, every single-run timing on this site, method and the earlier-run variation.</span><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i></a>
+              <a class="oe-doclink" href="https://github.com/opencodepers/terrane/blob/v0.2.0/docs/BRAND.md" target="_blank" rel="noopener noreferrer"><b>BRAND.md</b><span>Name, marks, Meridian palette and editor look notes for Terrane.</span><i><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></i></a>
               </div>
             </div>
           </div>
@@ -577,11 +655,11 @@ terrane render --in island.terrane --out island.png --mode colour --json</code><
   <section class="oe-cta-band" aria-labelledby="cta-title">
     <div class="wrap">
       <div>
-        <span class="label">Terrane - v0.1.0 - MIT</span>
-        <h2 id="cta-title">Get the build.</h2>
+        <span class="label">Terrane - v0.2.0 - MIT</span>
+        <h2 id="cta-title">Get the build. Build the editor.</h2>
       </div>
       <div class="oe-cta-actions">
-        <a class="btn btn-terrane btn-lg" href="https://github.com/opencodepers/terrane/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">Download v0.1.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        <a class="btn btn-terrane btn-lg" href="https://github.com/opencodepers/terrane/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer">Download v0.2.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         <a class="btn btn-secondary btn-lg" href="./features.html">Take the feature tour</a>
       </div>
     </div>
