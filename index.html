@@ -113,7 +113,7 @@
           <div><span class="n" style="color:var(--accent-grove)">02</span><b>Botanical Systems</b><p>Grove generates procedural trees and plants in Rust + egui with interactive node graphs and LOD controls.</p></div>
           <div><span class="n" style="color:var(--accent-ember)">03</span><b>GPU Simulation</b><p>OpenEmber is a free, open-source real-time smoke and fire simulator powered by Rust and wgpu compute slabs—live now at v0.21.0.</p></div>
           <div><span class="n" style="color:var(--accent-muslin)">04</span><b>Cloth Simulation</b><p>Muslin is a free, MIT-licensed 3D clothing design studio for the core garment loop—live now at v1.0.0. The core-loop release ships a written 33-task matrix against Marvelous Designer (29 yes, 3 partial, 1 no) with a gap list, validation with piece and segment IDs and an editor highlight, an unsaved-changes prompt, millimetre rulers with 5 mm snap, a pattern library with Save As, piece delete and rename, a Line/Cubic toggle, cubic handle drag, internal line and sewing removal, a fit readout, and a full draft-to-export loop through the app, CLI, batch and 25 MCP tools without hand-edited JSON. Plus layered cloth physics, seam-aware UVs, QEM decimation, ASCII FBX, OBJ and glTF/GLB export, a 3D studio with procedural fabric previews and turntables, custom measurements and pose blend, an offline rule-based design assistant and a deterministic 8-scene regression pack.</p></div>
-          <div><span class="n" style="color:var(--accent-gouge)">05</span><b>Sculpting &amp; SDF Meshing</b><p>Gouge is a free, MIT-licensed sculpting engine for tens of millions of polygons in Rust and wgpu—live now at v0.1.0. The first release ships a sparse voxel/SDF engine, eight brushes, X symmetry, undo and redo, remesh, a dual-contouring mesh, OBJ/PLY/STL export, OBJ import, a wgpu viewport, a desktop editor, a headless CLI and a built-in 14-tool MCP server across six crates. 13,570,716 triangles measured on a 2 vCPU software Vulkan VM, with real renders from the engine and honest limits: windowed interaction and hardware GPU speed are unverified.</p></div>
+          <div><span class="n" style="color:var(--accent-gouge)">05</span><b>Sculpting &amp; SDF Meshing</b><p>Gouge is a free, MIT-licensed sculpting engine for tens of millions of polygons in Rust and wgpu—live now at v0.2.0 "Speed and feel". This release runs field edits, remesh and mesh extraction on all CPU cores with the same result for any thread count, moves mesh extraction to a background worker in the editor, stores only the blocks a stroke changed in undo (18.1 MiB instead of about 470 MB for the test stroke), adds native file dialogs and drag-and-drop, and remeshes in millimetres with optional seam smoothing. It still ships a sparse voxel/SDF engine, eight brushes, X symmetry, a dual-contouring mesh, OBJ/PLY/STL export, OBJ import, a wgpu viewport, a desktop editor, a headless CLI and a 16-tool MCP server across six crates. 13,570,716 triangles measured on a 2 vCPU software Vulkan VM; live windowed interaction and GPU speed are unverified.</p></div>
         </div>
       </div>
     </div>
@@ -291,17 +291,17 @@
             <!-- Project 5: Gouge -->
             <article class="h-project-card" data-repo-status="gouge">
               <div class="h-project-media is-shot">
-                <img class="h-project-shot" src="./gouge/assets/showcase/stone-head.webp" width="1200" height="1200" alt="Real Gouge v0.1.0 render of a stylized stone head carved from the built-in head shape, in the stone material on a dark studio floor with a faint grid." decoding="async">
-                <span class="h-project-shot-tag"><span class="sq-mark sq-gouge"></span>Release showcase · gouge v0.1.0</span>
+                <img class="h-project-shot" src="./gouge/assets/showcase/stone-head-detail.webp" width="1200" height="1200" alt="Real Gouge v0.2.0 render: close-up of the carved stone head on a dark studio floor, showing the brows, nose, lips and chin in the stone material." decoding="async">
+                <span class="h-project-shot-tag"><span class="sq-mark sq-gouge"></span>Release showcase · gouge v0.2.0</span>
               </div>
               <div class="h-project-body">
                 <div>
                   <div class="h-project-meta">
                     <span class="label">05 · Sculpting &amp; SDF Meshing</span>
-                    <span class="status-tag gouge"><span class="sq"></span>Live · v0.1.0</span>
+                    <span class="status-tag gouge"><span class="sq"></span>Live · v0.2.0</span>
                   </div>
                   <h3 class="h-project-title"><span class="sq-mark sq-gouge"></span>Gouge</h3>
-                  <p class="h-project-desc">Free, MIT-licensed sculpting engine for tens of millions of polygons in Rust and wgpu—the first release. A sparse voxel/SDF engine, eight brushes, X symmetry, undo and redo, remesh, a dual-contouring mesh, OBJ/PLY/STL export, OBJ import, wgpu viewport, desktop editor, headless CLI and a 14-tool MCP server across six crates. 13,570,716 triangles measured on a 2 vCPU software Vulkan VM; windowed interaction and hardware GPU speed are unverified.</p>
+                  <p class="h-project-desc">Free, MIT-licensed sculpting engine for tens of millions of polygons in Rust and wgpu—v0.2.0 "Speed and feel". Parallel field edits and extraction, local undo, background mesh extraction, native file dialogs, drag-and-drop, and remesh in millimetres with seam smoothing. Still a sparse voxel/SDF engine, eight brushes, X symmetry, a dual-contouring mesh, OBJ/PLY/STL export, OBJ import, wgpu viewport, desktop editor, headless CLI and 16-tool MCP server across six crates. 13,570,716 triangles measured on a 2 vCPU software Vulkan VM; live windowed interaction and GPU speed are unverified.</p>
                   <div class="h-project-status">
                     <div class="st-row"><span class="st-key">Language · Stars</span><span class="st-val"><span data-st-lang>Rust</span> · <span data-st-stars>0 ★</span></span></div>
                     <div class="st-row"><span class="st-key">Last push</span><span class="st-val" data-st-pushed>recent</span></div>
@@ -310,7 +310,7 @@
                 </div>
                 <div class="h-project-foot">
                   <a class="btn btn-gouge btn-sm" href="https://opencodepers.github.io/gouge/">See details</a>
-                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/gouge/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">Downloads ↗</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/gouge/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer">Downloads ↗</a>
                   <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/gouge" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                 </div>
               </div>

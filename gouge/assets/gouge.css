@@ -34,6 +34,7 @@
 .oe2-chip i{background:#A8B4C4;box-shadow:0 0 12px rgba(168,180,196,.9)}
 .oe2-hero h1 i{color:#A8B4C4}
 .oe2-hero-viewport{aspect-ratio:16/10}
+.oe2-hero-viewport img{object-position:50% 42%}
 .oe2-hero-viewport::before{background:radial-gradient(ellipse at 50% 58%,rgba(168,180,196,.12),transparent 62%)}
 .oe2-live i{background:#A8B4C4;box-shadow:0 0 10px rgba(168,180,196,.9)}
 .oe2-hero-side{width:min(640px,100%)}
@@ -44,8 +45,8 @@
 .gg-gallery .oe2-stage-media{aspect-ratio:16/10;background:#08080A}
 .gg-gallery .oe2-stage-media img{object-fit:contain}
 .gg-gallery .oe2-stage-bar{min-height:0}
-.gg-gallery .oe2-thumbs{grid-template-columns:repeat(5,minmax(0,1fr))}
-@media(max-width:900px){.gg-gallery .oe2-thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gg-gallery .oe2-thumbs{grid-template-columns:repeat(8,minmax(0,1fr))}
+@media(max-width:900px){.gg-gallery .oe2-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:520px){.gg-gallery .oe2-thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Feature points */
@@ -133,6 +134,12 @@
 .oe2-open-card pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .oe2-open-card pre code{white-space:inherit}
 
+/* Speed and feel: v0.1.0 vs v0.2.0 deltas */
+.gg-before{color:var(--faint)}
+.gg-after{color:var(--success);font-weight:500}
+.gg-nofps{border:1px solid var(--line-strong);border-left:3px solid var(--accent-ember);border-radius:4px;background:var(--surface);padding:12px 14px;font-size:12.5px;line-height:1.6;color:var(--muted);margin-top:12px}
+.gg-nofps b{color:var(--text);font-weight:500}
+
 /* Brushes and crates tables */
 .gg-kind{font-family:var(--font-mono);font-size:10.5px;color:var(--mu-accent)}
 .gg-crate{font-family:var(--font-mono);font-size:12px;color:var(--text)}
@@ -173,3 +180,15 @@
 }
 
 .mu-point code, .mu-note code, p code, li code, dd code, h3 code, td code { overflow-wrap: anywhere; }
+
+/* Docs step grid: keep long command blocks inside the viewport (scroll inside pre). */
+.oe-steps{grid-template-columns:minmax(0,1fr)}
+.oe-step{min-width:0}
+.oe-code{min-width:0;max-width:100%}
+
+/* Desktop tables: wrap long cells so timings and tool lists fit without sideways scrolling. */
+@media(min-width:901px){
+  table.oe-perf th, table.oe-perf td{white-space:normal;vertical-align:top}
+  table.oe-perf th{overflow-wrap:normal}
+  table.oe-perf td{overflow-wrap:anywhere}
+}
