@@ -93,7 +93,7 @@
       ['Grove — Procedural Tree & Plant Generator', basePath + 'projects/grove.html', 'active · v0.1.0'],
       ['OpenEmber — Real-time Smoke & Fire Simulator', 'https://opencodepers.github.io/openember/', 'live · v0.21.0'],
       ['Muslin — 3D Clothing Design & Cloth Simulation', 'https://opencodepers.github.io/muslin/', 'live · v1.0.0'],
-      ['Gouge — 3D Sculpting Engine for Tens of Millions of Polygons', 'https://opencodepers.github.io/gouge/', 'live · v0.5.0'],
+      ['Gouge — 3D Sculpting Engine for Tens of Millions of Polygons', 'https://opencodepers.github.io/gouge/', 'live · v0.6.0'],
       ['About — cudic · Story, skills & timeline', basePath + 'about.html', 'page'],
       ['Connect — GitHub, Discord & Reddit', basePath + 'connect.html', 'page'],
       ['GitHub — github.com/opencodepers', 'https://github.com/opencodepers', 'external'],
@@ -781,10 +781,33 @@
         label: 'Gouge',
         pageUrl: 'https://opencodepers.github.io/gouge/',
         badgeClass: 'gouge',
-        statusText: 'Live · v0.5.0',
+        statusText: 'Live · v0.6.0',
         accentVar: 'var(--accent-gouge)',
-        fallbackMeta: { language: 'Rust', stargazers_count: 1, pushed_at: '2026-12-18T08:17:27Z', license: { spdx_id: 'MIT' } },
+        fallbackMeta: { language: 'Rust', stargazers_count: 1, pushed_at: '2026-12-18T10:16:11Z', license: { spdx_id: 'MIT' } },
         fallbackCommits: [
+          {
+            sha: '21c2848',
+            date: '2026-12-18T09:19:46Z',
+            message: 'Gouge v0.6.0: offline prompt and image blockout, optional hosted provider, CLI/MCP/editor parity, tests, showcases and docs',
+            stats: { additions: 4087, deletions: 80 },
+            files: [
+              { filename: 'crates/gouge-core/src/blockout.rs', status: 'added', additions: 1373, deletions: 0 },
+              { filename: 'crates/gouge-core/src/provider.rs', status: 'added', additions: 122, deletions: 0 },
+              { filename: 'crates/gouge-core/tests/v06.rs', status: 'added', additions: 481, deletions: 0 },
+              { filename: 'crates/gouge-cli/src/main.rs', status: 'modified', additions: 320, deletions: 1 },
+              { filename: 'crates/gouge-mcp/src/lib.rs', status: 'modified', additions: 156, deletions: 1 },
+              { filename: 'crates/gouge-app/src/app.rs', status: 'modified', additions: 227, deletions: 0 },
+            ],
+          },
+          {
+            sha: '0465b06',
+            date: '2026-12-18T09:19:32Z',
+            message: 'Add temporary v0.6.0 bootstrap workflow',
+            stats: { additions: 34, deletions: 0 },
+            files: [
+              { filename: '.github/workflows/bootstrap.yml', status: 'added', additions: 34, deletions: 0 },
+            ],
+          },
           {
             sha: '52c5398',
             date: '2026-12-18T08:13:08Z',
@@ -792,28 +815,6 @@
             stats: { additions: 0, deletions: 20 },
             files: [
               { filename: '.github/workflows/bootstrap.yml', status: 'removed', additions: 0, deletions: 20 },
-            ],
-          },
-          {
-            sha: '5a48751',
-            date: '2026-12-18T08:12:34Z',
-            message: 'Gouge v0.5.0: polypaint, view colours, cavity masks, insert mesh, editor tabs, docs and showcase',
-            stats: { additions: 4689, deletions: 286 },
-            files: [
-              { filename: 'crates/gouge-core/src/paint.rs', status: 'added', additions: 687, deletions: 0 },
-              { filename: 'crates/gouge-app/src/app.rs', status: 'modified', additions: 778, deletions: 26 },
-              { filename: 'crates/gouge-cli/src/main.rs', status: 'modified', additions: 528, deletions: 6 },
-              { filename: 'crates/gouge-mcp/src/lib.rs', status: 'modified', additions: 338, deletions: 4 },
-              { filename: 'crates/gouge-core/tests/v05.rs', status: 'added', additions: 307, deletions: 0 },
-            ],
-          },
-          {
-            sha: 'fe45e74',
-            date: '2026-12-18T08:11:54Z',
-            message: 'Fix bootstrap download URL',
-            stats: { additions: 2, deletions: 4 },
-            files: [
-              { filename: '.github/workflows/bootstrap.yml', status: 'modified', additions: 2, deletions: 4 },
             ],
           },
         ],
