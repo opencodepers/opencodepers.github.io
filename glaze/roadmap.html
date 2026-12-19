@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roadmap and status - Glaze v0.1.0: milestones, gaps and limits</title>
-<meta name="description" content="Glaze v0.1.0 roadmap and status: v0.1.0 "Graph core, PBR maps and CLI/MCP" shipped, v0.2.0 Interactive editor to v1.0.0 planned (nothing after v0.1.0 is shipped). Gaps and limits read from the repository docs (README Limits, ROADMAP, PERFORMANCE.md, CHANGELOG). No third-party comparison has been measured. All preview numbers are software Vulkan (CPU); no graphical editor yet; macOS and Windows binaries built but never run.">
+<title>Roadmap and status - Glaze v0.2.0: milestones, gaps and limits</title>
+<meta name="description" content="Glaze v0.2.0 roadmap and status: v0.1.0 "Graph core, PBR maps and CLI/MCP" and v0.2.0 "Interactive editor" shipped; v0.3.0 Masks, generators and scattering to v1.0.0 planned (nothing after v0.2.0 is shipped). Gaps and limits read from the repository docs (README Limits, ROADMAP, PERFORMANCE.md, CHANGELOG). No third-party comparison has been measured. All timings are software Vulkan (CPU) on the benchmark VM; the editor was verified only under Xvfb on Linux with Mesa llvmpipe; no hardware GPU or real macOS/Windows run; binaries unsigned; glaze-app needs glibc 2.39.">
 <link rel="canonical" href="https://opencodepers.github.io/glaze/roadmap.html">
-<meta property="og:title" content="Glaze roadmap and status - v0.1.0 shipped, seven milestones planned">
-<meta property="og:description" content="Glaze v0.1.0 shipped: .glaze format v1, 47 nodes, PBR maps, CLI and MCP. v0.2.0 Interactive editor to v1.0.0 planned; nothing after v0.1.0 is shipped. Gaps from the repo docs; no third-party comparison measured; software Vulkan (CPU) numbers only; no editor window yet.">
+<meta property="og:title" content="Glaze roadmap and status - v0.1.0 and v0.2.0 shipped, six milestones planned">
+<meta property="og:description" content="Glaze v0.2.0 shipped: native glaze-app interactive editor, .glaze format v1, 47 nodes, PBR maps, CLI and MCP. v0.3.0 to v1.0.0 planned; nothing after v0.2.0 is shipped. Gaps from the repo docs; no third-party comparison measured; software Vulkan (CPU) numbers only; editor verified only under Xvfb on Linux with llvmpipe.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opencodepers.github.io/glaze/roadmap.html">
 <meta property="og:image" content="https://opencodepers.github.io/glaze/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Real Glaze v0.1.0 lit PBR preview of the brick_wall preset: a 2x2 tiled, lit brick material rendered with wgpu on software Vulkan (llvmpipe).">
+<meta property="og:image:alt" content="Real Glaze v0.2.0 editor window under Xvfb: Brick Wall node graph, live lit preview and 2x2 tiled preview, captured with Mesa llvmpipe (software Vulkan, CPU).">
 <meta property="og:site_name" content="Glaze">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Roadmap and status - Glaze v0.1.0: milestones, gaps and limits">
-<meta name="twitter:description" content="Glaze roadmap: v0.1.0 shipped (graph core, PBR maps, 13 CLI subcommands, 17 MCP tools); v0.2.0 editor to v1.0.0 planned. Gaps list from the repo docs. No third-party comparison measured. No hardware GPU render; no graphical editor yet; macOS and Windows binaries built but never run.">
+<meta name="twitter:title" content="Roadmap and status - Glaze v0.2.0: milestones, gaps and limits">
+<meta name="twitter:description" content="Glaze roadmap: v0.1.0 and v0.2.0 Interactive editor shipped; v0.3.0 Masks, generators and scattering to v1.0.0 planned. Gaps list from the repo docs. No third-party comparison measured. No hardware GPU or real macOS/Windows run; binaries unsigned; glaze-app needs glibc 2.39.">
 <meta name="twitter:image" content="https://opencodepers.github.io/glaze/assets/img/og-image.jpg">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
@@ -105,20 +105,20 @@
       <div class="hero-kicker">
         <a class="label" href="./index.html">Glaze</a>
         <span class="label">/ Roadmap and status</span>
-        <span class="status-tag"><span class="sq" style="background:var(--accent-glaze)"></span>Glaze v0.1.0 - 19 Dec 2026</span>
+        <span class="status-tag"><span class="sq" style="background:var(--accent-glaze)"></span>Glaze v0.2.0 - 19 Dec 2026</span>
       </div>
-      <h1 id="page-title">One milestone shipped. <i>Seven planned.</i></h1>
-      <p class="oe-page-lede">Glaze is a procedural PBR material studio, the next product after OpenEmber, Gouge and Terrane. <b>v0.1.0 "Graph core, PBR maps and CLI/MCP" is shipped</b> (2026-12-19); <b>nothing after it is shipped.</b> This page lists the eight milestones from <code>docs/ROADMAP.md</code>, the gaps and limits from the repository's own docs (README Limits, ROADMAP, PERFORMANCE.md and CHANGELOG), and the verified build status. <b>No third-party comparison has been measured for Glaze</b>, so this page does not invent competitor cells or a competitor matrix: every gap row below comes from the repository's own documentation at tag v0.1.0. The next milestone, v0.2.0 Interactive editor, is the one that adds the editor window; v0.1.0 has no graphical editor. All wgpu previews ran on Mesa llvmpipe (software Vulkan, CPU) only; no hardware GPU render exists. macOS arm64 and Windows x86_64 binaries were built in CI but never run on real machines and are unsigned.</p>
+      <h1 id="page-title">Two milestones shipped. <i>Six planned.</i></h1>
+      <p class="oe-page-lede">Glaze is a procedural PBR material studio, the next product after OpenEmber, Gouge and Terrane. <b>v0.1.0 "Graph core, PBR maps and CLI/MCP" and v0.2.0 "Interactive editor" are shipped</b> (2026-12-19); <b>nothing after v0.2.0 is shipped.</b> This page lists the eight milestones from <code>docs/ROADMAP.md</code>, the gaps and limits from the repository's own docs (README Limits, ROADMAP, PERFORMANCE.md and CHANGELOG), and the verified build status. <b>No third-party comparison has been measured for Glaze</b>, so this page does not invent competitor cells or a competitor matrix: every gap row below comes from the repository's own documentation at tag v0.2.0. v0.2.0 adds the <code>glaze-app</code> editor window. The editor was verified only under Xvfb on Linux with Mesa llvmpipe (software Vulkan, CPU); no hardware GPU run exists and there was no real macOS or Windows run. Release binaries are unsigned. On Linux, <code>glaze</code> and <code>glaze-mcp</code> need glibc 2.35 or newer while <code>glaze-app</code> as published needs glibc 2.39.</p>
       <div class="oe-facts">
-        <div class="oe-fact"><span class="label">Shipped</span><b>v0.1.0 - 19 Dec 2026</b></div>
-        <div class="oe-fact"><span class="label">Milestones</span><b>8 total - 1 shipped, 7 planned</b></div>
-        <div class="oe-fact"><span class="label">Commit</span><b>a41235f (tag and main)</b></div>
+        <div class="oe-fact"><span class="label">Shipped</span><b>v0.1.0 and v0.2.0 - 19 Dec 2026</b></div>
+        <div class="oe-fact"><span class="label">Milestones</span><b>8 total - 2 shipped, 6 planned</b></div>
+        <div class="oe-fact"><span class="label">Commit</span><b>2d6f613 (tag v0.2.0 and main)</b></div>
         <div class="oe-fact"><span class="label">Third-party comparison</span><b>None measured - repo docs only</b></div>
       </div>
       <div class="btn-row" style="margin-top:18px">
-        <a class="btn btn-glaze" href="./index.html#download">Download v0.1.0</a>
-        <a class="btn btn-secondary" href="./features.html">Feature tour <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-right"></use></svg></a>
-        <a class="btn btn-secondary" href="./docs.html">Start guide <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-right"></use></svg></a>
+        <a class="btn btn-glaze" href="./index.html#download">Download v0.2.0</a>
+        <a class="btn btn-secondary" href="./features.html#editor">Editor feature tour <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-right"></use></svg></a>
+        <a class="btn btn-secondary" href="./docs.html#editor-step">Start guide <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-right"></use></svg></a>
       </div>
     </div>
   </section>
@@ -129,26 +129,25 @@
           <span class="label">01 - Status</span>
           <h2 id="status-title">What shipped on 19 December 2026.</h2>
         </div>
-        <p>Read from <code>docs/ROADMAP.md</code>, <code>docs/CHANGELOG.md</code> and the GitHub release at tag v0.1.0. Release id <code>488840531</code>; the release body is the <code>[0.1.0]</code> section of <code>docs/CHANGELOG.md</code>. The Release workflow was re-run several times during delivery; the final successful run <code>50454658461</code> on <code>a41235f</code> published the current nine assets.</p>
+        <p>Read from <code>docs/ROADMAP.md</code>, <code>docs/CHANGELOG.md</code> and the GitHub releases at tags v0.1.0 and v0.2.0. Release id <code>488936447</code> (v0.2.0) and <code>488840531</code> (v0.1.0); the release body is the matching section of <code>docs/CHANGELOG.md</code>.</p>
       </div>
       <div class="gl-status-grid">
         <div class="gl-status-card">
-          <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg>v0.1.0 - shipped <span class="gl-pill">This release</span></h3>
-          <p>Tag <code>v0.1.0</code> and <code>main</code> are the same commit <code>a41235fd57edd8bfcf3d07a46533cb5026abe68c</code>. Release id <code>488840531</code>, title Glaze v0.1.0 "Graph core, PBR maps and CLI/MCP", published 2026-12-19. CI run <code>50454649391</code>, Release run <code>50454658461</code> and Showcase run <code>50453003707</code> are green.</p>
+          <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg>v0.2.0 - shipped <span class="gl-pill">This release</span></h3>
+          <p>Tag <code>v0.2.0</code> and <code>main</code> are the same commit <code>2d6f613615c494ffe935aedaf051d0bc304a7f89</code>. Release id <code>488936447</code>, title Glaze v0.2.0 "Interactive editor", published 2026-12-19T09:09:58Z. CI run <code>50470339538</code> and Release run <code>50470341869</code> are green on <code>2d6f613</code>; Showcase run <code>50469706685</code> built the renders and editor screenshots.</p>
           <ul>
-            <li>Five crates: <code>glaze-core</code>, <code>glaze-render</code>, <code>glaze-cli</code>, <code>glaze-mcp</code>, <code>glaze-app</code> (document model only).</li>
-            <li><code>.glaze</code> format v1: plain versioned JSON, strict validation, stable error codes.</li>
-            <li>47 tileable node types in 6 categories: 17 generator, 6 filter, 7 adjustment, 7 operation, 2 colour, 8 PBR/output.</li>
-            <li>Deterministic evaluation, seamless tiling checks, golden FNV-1a 64 fingerprint test, 48 tests.</li>
-            <li>PBR map export: base colour, height, normal (OpenGL/DirectX), roughness, metallic, AO, packed ORM; 8/16-bit; 2x2 tiled preview; wgpu lit preview (GGX, three lights, studio environment, ACES).</li>
-            <li>13 CLI subcommands, 17 MCP tools, six presets, 72 showcase PNGs (18 top-level plus six full map sets).</li>
+            <li>Native <code>glaze-app</code> editor window (Rust, egui 0.29 on eframe's wgpu renderer; no web wrapper): node canvas with pan/zoom, node placement and selection, connection editing and a searchable palette; per-node inspector; live lit preview and 2x2 tiled preview.</li>
+            <li>Undo/redo, dirty tracking, new from starter or preset, open/save with native file dialogs and shortcuts; export dialog matching the CLI (size 64 to 4096, map selection, 8/16-bit, OpenGL/DirectX normals, previews, output folder); error list linked to nodes and ports with Locate.</li>
+            <li>Automation flags <code>--open</code>, <code>--preset</code>, <code>--view open|edit|export|errors</code>, <code>--screenshot</code>, <code>--size WxH</code>, <code>--frames N</code>, <code>--version</code>.</li>
+            <li>Release archives bundle <code>glaze-app</code> on Linux, macOS and Windows; four real editor screenshots in <code>examples/renders</code>.</li>
+            <li>Carried over from v0.1.0: <code>.glaze</code> format v1, 47 tileable node types in 6 categories, deterministic evaluation, seamless tiling checks, golden FNV-1a 64 fingerprint test, PBR map export (8/16-bit, OpenGL/DirectX, packed ORM), 13 CLI subcommands, 17 MCP tools, six presets.</li>
+            <li>68 workspace tests plus window/UI smoke tests under Xvfb with llvmpipe on Linux.</li>
           </ul>
         </div>
         <div class="gl-status-card">
-          <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg>After v0.1.0 - planned <span class="gl-pill">Not shipped</span></h3>
-          <p><b>Nothing after v0.1.0 is shipped.</b> Seven milestones are listed in <code>docs/ROADMAP.md</code>; none of them is ticked. The next is v0.2.0 Interactive editor, which adds the <code>glaze-app</code> window.</p>
+          <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg>After v0.2.0 - planned <span class="gl-pill">Not shipped</span></h3>
+          <p><b>Nothing after v0.2.0 is shipped.</b> Six milestones are listed in <code>docs/ROADMAP.md</code>; none of them is ticked. The next is v0.3.0 Masks, generators and scattering.</p>
           <ul>
-            <li>v0.2.0 Interactive editor</li>
             <li>v0.3.0 Masks, generators and scattering</li>
             <li>v0.4.0 Post-processing and material layers</li>
             <li>v0.5.0 Export interchange (USD, glTF, Unreal, Unity, EXR)</li>
@@ -158,7 +157,7 @@
           </ul>
         </div>
       </div>
-      <div class="mu-note" style="margin-top:14px"><b>Shipped vs planned:</b> only v0.1.0 is ticked. <b>Not shipped:</b> the interactive editor window (v0.2.0), masks/scattering (v0.3.0), material layers and post-processing (v0.4.0), USD/glTF/Unreal/Unity/EXR export (v0.5.0), plugins (v0.6.0), library browser and batch farm (v0.7.0) and the v1.0.0 parity work. Do not assume any of them exist in v0.1.0. <a href="https://github.com/opencodepers/glaze/blob/v0.1.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md at v0.1.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note" style="margin-top:14px"><b>Shipped vs planned:</b> only v0.1.0 and v0.2.0 are ticked. <b>Not shipped:</b> masks/scattering (v0.3.0), material layers and post-processing (v0.4.0), USD/glTF/Unreal/Unity/EXR export (v0.5.0), plugins (v0.6.0), library browser and batch farm (v0.7.0) and the v1.0.0 parity work. Do not assume any of them exist in v0.2.0. <a href="https://github.com/opencodepers/glaze/blob/v0.2.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md at v0.2.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
     </div>
   </section>
   <section class="oe2-section" id="milestones" aria-labelledby="milestones-title">
@@ -166,16 +165,16 @@
       <div class="oe2-section-head">
         <div>
           <span class="label">02 - Milestones</span>
-          <h2 id="milestones-title">Eight milestones. Tick v0.1.0 only.</h2>
+          <h2 id="milestones-title">Eight milestones. Tick v0.1.0 and v0.2.0 only.</h2>
         </div>
-        <p>Read from <code>docs/ROADMAP.md</code> at tag v0.1.0. Each heading in that file has the form <code>## vX.Y.Z - Title</code>; the release workflow reads the title for the matching tag. The last milestone is v1.0.0, parity with the big material tools. The planned bullets below are what the roadmap promises for each milestone, not features that exist today.</p>
+        <p>Read from <code>docs/ROADMAP.md</code> at tag v0.2.0. Each heading in that file has the form <code>## vX.Y.Z - Title</code>; the release workflow reads the title for the matching tag. The last milestone is v1.0.0, parity with the big material tools. The planned bullets below are what the roadmap promises for each milestone, not features that exist today.</p>
       </div>
       <div class="gl-road">
         <div class="gl-road-row gl-done">
           <span class="gl-rel">v0.1.0</span>
           <div>
             <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg>Graph core, PBR maps and CLI/MCP <span class="gl-pill">Shipped</span></h3>
-            <p>Shipped 2026-12-19. Tag <code>v0.1.0</code> at commit <code>a41235f</code>; release id <code>488840531</code>, title Glaze v0.1.0 "Graph core, PBR maps and CLI/MCP". Five crates, <code>.glaze</code> format v1, 47 tileable node types in 6 categories, deterministic evaluation, seamless tiling checks, PBR map export (base colour, height, normal, roughness, metallic, AO, packed ORM; 8/16-bit; OpenGL/DirectX normals), 2x2 tiled preview, wgpu lit preview, 13 CLI subcommands, 17 MCP tools, six presets, 72 showcase PNGs, 48 tests. There is no graphical editor in this release.</p>
+            <p>Shipped 2026-12-19. Tag <code>v0.1.0</code> at commit <code>a41235f</code>; release id <code>488840531</code>, title Glaze v0.1.0 "Graph core, PBR maps and CLI/MCP". Five crates, <code>.glaze</code> format v1, 47 tileable node types in 6 categories, deterministic evaluation, seamless tiling checks, PBR map export, 2x2 tiled preview, wgpu lit preview, 13 CLI subcommands, 17 MCP tools, six presets and 48 tests. There was no editor window in this release.</p>
             <ul>
             <li>Workspace crates <code>glaze-core</code>, <code>glaze-render</code>, <code>glaze-cli</code>, <code>glaze-mcp</code>, <code>glaze-app</code> (document model only).</li>
             <li><code>.glaze</code> format v1 with strict validation and forward-compatible version checking.</li>
@@ -186,17 +185,20 @@
             </ul>
           </div>
         </div>
-        <div class="gl-road-row gl-planned">
+        <div class="gl-road-row gl-done">
           <span class="gl-rel">v0.2.0</span>
           <div>
-            <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg>Interactive editor <span class="gl-pill">Planned</span></h3>
-            <p>Planned. A native <code>glaze-app</code> window with a node canvas, connection editing, parameter inspector and live lit/tiled viewport. This is the milestone that adds the editor window; v0.1.0 has no editor.</p>
+            <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg>Interactive editor <span class="gl-pill">Shipped</span></h3>
+            <p>Shipped 2026-12-19. Tag <code>v0.2.0</code> and <code>main</code> are the same commit <code>2d6f613</code>; release id <code>488936447</code>, title Glaze v0.2.0 "Interactive editor". Adds the native <code>glaze-app</code> editor window (Rust, egui 0.29 on eframe's wgpu renderer, no web wrapper) to the v0.1.0 graph core: node canvas, inspector, live lit and 2x2 tiled previews, undo/redo, file dialogs, export dialog, error list linked to nodes and ports, and automation flags. Release archives bundle <code>glaze-app</code> on all three platforms. 68 workspace tests plus window/UI smoke tests under Xvfb with llvmpipe on Linux. Verified only under Xvfb on Linux with Mesa llvmpipe (software Vulkan, CPU); no hardware GPU run and no real macOS or Windows run; binaries are unsigned.</p>
             <ul>
-            <li>Native <code>glaze-app</code> window (wgpu + egui or equivalent) with node canvas, pan/zoom, connection editing, parameter inspector and live lit/tiled viewport.</li>
-            <li>Undo/redo wired to the existing document model, dirty tracking, save/reload, file dialogs.</li>
-            <li>Export dialog matching the CLI options (size, bit depth, normal convention, previews).</li>
-            <li>New project from starter or preset inside the app; error list linked to nodes and ports.</li>
-            <li>Headless editor-model tests stay, plus UI smoke tests under Xvfb where possible.</li>
+            <li>Native <code>glaze-app</code> window (Rust, egui 0.29 on eframe's wgpu renderer; no web wrapper, no Python) with node canvas pan/zoom, node placement and selection, connection editing and a searchable node palette.</li>
+            <li>Per-node parameter inspector (float sliders, integers, booleans, enums, colours, text, reset-to-default, label editing, delete node, input connections).</li>
+            <li>Live lit preview and 2x2 tiled preview inside the window (any of the seven maps, OpenGL or DirectX normals); editor previews evaluate at up to 256 px and the lit preview at 320 px.</li>
+            <li>Undo/redo wired to the document model, dirty tracking, new from the starter graph or any preset, open/save with native file dialogs and shortcuts.</li>
+            <li>Export dialog matching the CLI options (map size 64 to 4096, map selection, 8/16-bit data maps, OpenGL/DirectX normals, tiled and lit previews, output folder).</li>
+            <li>Error list linked to nodes and ports with a Locate button (structured <code>node</code>, <code>port</code> and <code>param</code> fields on <code>GlazeError</code>).</li>
+            <li>Automation flags <code>--open</code>, <code>--preset</code>, <code>--view open|edit|export|errors</code>, <code>--screenshot</code>, <code>--size WxH</code>, <code>--frames N</code>, <code>--version</code>.</li>
+            <li>Release archives bundle <code>glaze-app</code> (and <code>glaze-app.exe</code> on Windows); four real editor screenshots in <code>examples/renders</code>; 68 workspace tests plus UI smoke tests under Xvfb with llvmpipe on Linux.</li>
             </ul>
           </div>
         </div>
@@ -204,7 +206,7 @@
           <span class="gl-rel">v0.3.0</span>
           <div>
             <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg>Masks, generators and scattering <span class="gl-pill">Planned</span></h3>
-            <p>Planned. Dedicated mask nodes, more pattern generators and scattering; none of these nodes are in v0.1.0.</p>
+            <p>Planned. Dedicated mask nodes, more pattern generators and scattering; none of these nodes are in v0.2.0.</p>
             <ul>
             <li>Dedicated mask nodes: curve remap, histogram scan, distance, slope, cavity, curvature, edge wear, position/gradient masks.</li>
             <li>More pattern generators: per-tile colour/rotation/scale, scatter on points and along splines, splatter, starburst, pavement and brick variations.</li>
@@ -230,7 +232,7 @@
           <span class="gl-rel">v0.5.0</span>
           <div>
             <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg>Export interchange (USD, glTF, Unreal, Unity, EXR) <span class="gl-pill">Planned</span></h3>
-            <p>Planned. Engine export presets and EXR output; GLB was optional and is not in v0.1.0.</p>
+            <p>Planned. Engine export presets and EXR output; GLB was optional and is not in v0.2.0.</p>
             <ul>
             <li>Export presets for Unreal Engine, Unity, glTF 2.0, USD Preview Surface and generic ORM/DirectX pipelines (packing, naming, colour-space metadata).</li>
             <li>EXR output for 16-bit float and 32-bit float data maps; OpenEXR-compatible writer or crate.</li>
@@ -257,7 +259,7 @@
           <span class="gl-rel">v0.7.0</span>
           <div>
             <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg>Library browser and batch farm <span class="gl-pill">Planned</span></h3>
-            <p>Planned. A material library browser, thumbnail cache and a batch farm; v0.1.0 batch jobs are sequential on one machine.</p>
+            <p>Planned. A material library browser, thumbnail cache and a batch farm; v0.2.0 batch jobs are sequential on one machine.</p>
             <ul>
             <li>Material library browser with tags, search, thumbnails, favourites and import/export of library packs.</li>
             <li>Thumbnail cache and preview grid in the editor.</li>
@@ -292,83 +294,90 @@
           <span class="label">03 - Gaps and limits</span>
           <h2 id="gaps-title">The gaps list. Every row comes from the repository docs.</h2>
         </div>
-        <p>Read from the README Limits section, <code>docs/ROADMAP.md</code>, <code>docs/PERFORMANCE.md</code> and <code>docs/CHANGELOG.md</code> at tag v0.1.0. <b>No third-party comparison has been measured for Glaze.</b> This table is a status and gap list, not a competitor matrix: it has no competitor columns and no competitor cells, and none were invented. The "Planned milestone" column quotes the roadmap; "No milestone promised" means the limit is stated without a promised fix.</p>
+        <p>Read from the README Limits section, <code>docs/CHANGELOG.md</code> Known limits, <code>docs/ROADMAP.md</code> and <code>docs/PERFORMANCE.md</code> at tag v0.2.0. <b>No third-party comparison has been measured for Glaze.</b> This table is a status and gap list, not a competitor matrix: it has no competitor columns and no competitor cells, and none were invented. The "Planned milestone" column quotes the roadmap; "No milestone promised" means the limit is stated without a promised fix.</p>
       </div>
       <div class="oe2-table-wrap" style="overflow-x:auto;border:1px solid var(--line-strong);border-radius:6px">
         <table class="oe-compare" style="width:100%;border-collapse:collapse;font-size:12.5px">
           <thead>
-            <tr><th style="text-align:left;padding:10px 12px">Gap or limit</th><th style="text-align:left;padding:10px 12px">Status in v0.1.0</th><th style="text-align:left;padding:10px 12px">Repo source</th><th style="text-align:left;padding:10px 12px">Planned milestone</th><th style="text-align:left;padding:10px 12px">Detail from the repo docs</th></tr>
+            <tr><th style="text-align:left;padding:10px 12px">Gap or limit</th><th style="text-align:left;padding:10px 12px">Status in v0.2.0</th><th style="text-align:left;padding:10px 12px">Repo source</th><th style="text-align:left;padding:10px 12px">Planned milestone</th><th style="text-align:left;padding:10px 12px">Detail from the repo docs</th></tr>
           </thead>
           <tbody>
-          <tr class="oe-row">
-            <td><b>No graphical editor window</b></td>
-            <td>Not in v0.1.0</td>
-            <td>README Limits; CHANGELOG Known limits</td>
-            <td>v0.2.0 Interactive editor</td>
-            <td><code>glaze-app</code> is the editor document model (selection, edits, undo/redo) tested headless. Authoring happens through <code>.glaze</code> files, the CLI, MCP or <code>glaze-core</code>. An interactive editor is the v0.2.0 milestone.</td>
-          </tr>
           <tr class="oe-row">
             <td><b>Hardware GPU render and timing</b></td>
             <td>Not measured</td>
             <td>README Limits; PERFORMANCE.md; CHANGELOG Known limits</td>
-            <td>v1.0.0 (optional GPU compute paths)</td>
-            <td>wgpu previews ran only on Mesa llvmpipe (software Vulkan, CPU) on the Linux benchmark VM and in Actions. Hardware Vulkan, macOS Metal and Windows DX12 runs were built by CI workflows but were not run on real hardware in this release. No hardware GPU number exists.</td>
+            <td>v1.0.0 (optional GPU compute paths and public benchmark suite)</td>
+            <td>wgpu was exercised only on Mesa llvmpipe (software Vulkan, CPU) on the Linux benchmark VM and in GitHub Actions. The editor ran only under Xvfb on Linux with llvmpipe. Hardware Vulkan, macOS Metal and Windows DX12 runs were not run on real hardware, and no hardware GPU frame time or input-latency benchmark exists.</td>
           </tr>
           <tr class="oe-row">
-            <td><b>macOS arm64 and Windows x86_64 binaries run on real machines</b></td>
-            <td>Built, never run; unsigned</td>
+            <td><b>Real macOS and Windows runs; code signing</b></td>
+            <td>Built in CI, never launched on real machines; unsigned</td>
             <td>README Limits; CHANGELOG Known limits</td>
             <td>No milestone promised</td>
-            <td>Both archives are built in CI on those runners and their archive contents were checked, but they were not smoke-run on those operating systems and are not code-signed.</td>
+            <td>The macOS arm64 and Windows x86_64 archives now include <code>glaze-app</code> and were built by the release workflow, but the editor and CLI binaries were not launched on those operating systems. Release binaries are unsigned.</td>
           </tr>
           <tr class="oe-row">
-            <td><b>Linux compatibility on older distros</b></td>
-            <td>Verified on Debian 12 (glibc 2.36); not tested on older distros</td>
-            <td>README; task delivery note</td>
+            <td><b>Linux glibc floor for the editor</b></td>
+            <td><code>glaze</code>/<code>glaze-mcp</code> need glibc 2.35+; <code>glaze-app</code> as published needs glibc 2.39</td>
+            <td>README Limits; CHANGELOG Known limits</td>
             <td>No milestone promised</td>
-            <td>The Linux binary is built on ubuntu-24.04 and was verified on Linux x86_64 (Debian 12, glibc 2.36), where it prints <code>glaze 0.1.0</code>. Older distributions were not tested.</td>
+            <td>Checked with <code>objdump -T</code> on the published v0.2.0 archive: <code>glaze</code> and <code>glaze-mcp</code> top out at <code>GLIBC_2.35</code>, while <code>glaze-app</code> links glibc symbols up to <code>GLIBC_2.39</code>, so the editor binary as published needs glibc 2.39 (for example Ubuntu 24.04). It was not rebuilt against an older glibc.</td>
           </tr>
           <tr class="oe-row">
-            <td><b>Material blend layers, post-processing stack, graph groups</b></td>
-            <td>Not in v0.1.0</td>
+            <td><b>Editor workflow scope</b></td>
+            <td>No node groups, comments, copy/paste, auto-layout or multi-select yet</td>
             <td>README Limits; ROADMAP v0.4.0</td>
-            <td>v0.4.0 Post-processing and material layers</td>
-            <td>No blend layers, no post-processing stack, no parallax/height-blend yet. Graph groups, comments, frames and reusable subgraphs are planned with a format versioning plan.</td>
+            <td>v0.4.0 (graph groups, comments, frames and reusable subgraphs)</td>
+            <td>Node positions are stored in <code>.glaze</code> <code>position</code> fields (auto-layout is used for nodes without one). Text fields edit in place; drags coalesce into one undo step. Graph groups, comments, frames and reusable subgraphs are planned for v0.4.0.</td>
+          </tr>
+          <tr class="oe-row">
+            <td><b>Editor previews are interactive quality</b></td>
+            <td>Eval up to 256 px, lit preview 320 px; synchronous on the UI thread</td>
+            <td>README Limits; CHANGELOG Known limits; PERFORMANCE.md</td>
+            <td>v1.0.0 (multi-threaded evaluation, optional GPU compute paths)</td>
+            <td>Preview evaluation and lit rendering run synchronously on the UI thread and evaluation is still single-threaded, so large graphs can lag on this VM. Final output comes from the export dialog or CLI at full size (up to 4096 px). Drag, pan and zoom timing was not benchmarked separately.</td>
           </tr>
           <tr class="oe-row">
             <td><b>Dedicated mask nodes and scattering generators</b></td>
-            <td>Not in v0.1.0</td>
+            <td>Not in v0.2.0</td>
             <td>README Limits; ROADMAP v0.3.0</td>
             <td>v0.3.0 Masks, generators and scattering</td>
-            <td>47 nodes cover the first library, but dedicated mask/scatter nodes, scatter on points and splines, splatter and more shape variants are not in v0.1.0.</td>
+            <td>47 nodes cover the first library, but dedicated mask/scatter nodes, scatter on points and splines, splatter, per-tile variation and more shape variants are not in v0.2.0.</td>
+          </tr>
+          <tr class="oe-row">
+            <td><b>Material blend layers, post-processing stack, parallax/height-blend</b></td>
+            <td>Not in v0.2.0</td>
+            <td>README Limits; ROADMAP v0.4.0</td>
+            <td>v0.4.0 Post-processing and material layers</td>
+            <td>No blend layers, no post-processing stack and no parallax/height-blend yet. Preview environment presets (studio, overcast, warm/cool key) are also planned for v0.4.0.</td>
           </tr>
           <tr class="oe-row">
             <td><b>USD, glTF, Unreal, Unity, EXR export and thumbnails</b></td>
-            <td>Not in v0.1.0</td>
+            <td>Not in v0.2.0</td>
             <td>README Limits; ROADMAP v0.5.0</td>
             <td>v0.5.0 Export interchange</td>
             <td>No engine export presets, no EXR (planned for v0.5.0), no GLB material preview (optional and not implemented) and no thumbnails in project files. ORM, OpenGL/DirectX normals and 8/16-bit PNGs are the current export set.</td>
           </tr>
           <tr class="oe-row">
             <td><b>Extensible nodes and plugins</b></td>
-            <td>Not in v0.1.0</td>
+            <td>Not in v0.2.0</td>
             <td>README Limits; ROADMAP v0.6.0</td>
             <td>v0.6.0 Extensible nodes and plugins</td>
             <td>No stable node API, plugin loading, declarative shader-style nodes or third-party node sandbox yet.</td>
           </tr>
           <tr class="oe-row">
             <td><b>Library browser, thumbnail cache and batch farm</b></td>
-            <td>Not in v0.1.0 (batch is sequential on one machine)</td>
+            <td>Not in v0.2.0 (batch is sequential on one machine)</td>
             <td>README Limits; ROADMAP v0.7.0</td>
             <td>v0.7.0 Library browser and batch farm</td>
             <td><code>glaze batch</code> runs jobs one after another on one machine; there is no farm, queue, resumable batches, watch folders or remote headless render mode yet.</td>
           </tr>
           <tr class="oe-row">
             <td><b>Multi-threaded evaluation and 4K interactive budgets</b></td>
-            <td>Not in v0.1.0</td>
+            <td>Not in v0.2.0</td>
             <td>README Limits; PERFORMANCE.md; ROADMAP v1.0.0</td>
             <td>v1.0.0 Performance work</td>
-            <td>Evaluation, filtering, tiling checks and PNG encoding run on one CPU thread. 2048 px maps are slow (5,488 ms for <code>brick_wall</code> on the VM); 4096 px is allowed but expected to be slow and memory-heavy and was not benchmarked.</td>
+            <td>Evaluation, filtering, tiling checks and PNG encoding run on one CPU thread. 2048 px maps are slow (a 2048 px <code>brick_wall</code> evaluation took 5,488 ms on the VM); 4096 px is allowed but expected to be slow and memory-heavy and was not benchmarked.</td>
           </tr>
           <tr class="oe-row">
             <td><b>Cross-platform and cross-compiler bit-identity</b></td>
@@ -379,7 +388,7 @@
           </tr>
           <tr class="oe-row">
             <td><b>Format v2 and v1 migration</b></td>
-            <td>Not in v0.1.0 (writes format v1 only)</td>
+            <td>Not in v0.2.0 (writes format v1 only)</td>
             <td>FORMAT.md Versioning policy; ROADMAP v1.0.0</td>
             <td>v1.0.0 Parity with the big tools</td>
             <td>Format v1 is intentionally small: square textures (any 64 to 4096 px, power-of-two not enforced), no subgraphs, groups, comments, metadata blocks or embedded previews. Format v2 with a published migration from v1 is the v1.0.0 plan.</td>
@@ -387,14 +396,14 @@
           <tr class="oe-row">
             <td><b>Documented feature matrix against established material tools</b></td>
             <td>Not measured</td>
-            <td>ROADMAP v1.0.0; task delivery note</td>
+            <td>ROADMAP v1.0.0</td>
             <td>v1.0.0 Parity with the big tools</td>
             <td>The v1.0.0 milestone calls for a documented parity feature matrix. No third-party comparison has been measured for Glaze, and this page does not invent competitor cells.</td>
           </tr>
           <tr class="oe-row">
             <td><b>Presets as scanned materials</b></td>
             <td>Procedural approximations only</td>
-            <td>README Limits; CHANGELOG Known limits</td>
+            <td>README Limits</td>
             <td>No milestone promised</td>
             <td>The six presets read as brick, timber, corroded steel, concrete, twill cloth and cobbles and they tile, but they are stylised procedural patterns, not scans.</td>
           </tr>
@@ -418,26 +427,42 @@
           <span class="label">04 - What was measured</span>
           <h2 id="measured-title">Software Vulkan (CPU) numbers on a 2 vCPU cloud VM. No hardware GPU result.</h2>
         </div>
-        <p>From <code>docs/PERFORMANCE.md</code> at tag v0.1.0. <b>Machine:</b> Ubuntu 24.04.5, 2 vCPU Intel Xeon E-2386G @ 3.50 GHz, 3.8 GiB RAM, Mesa llvmpipe LLVM 17.0.6, software Vulkan (CPU adapter), rustc 1.100.1. The VM has no hardware GPU; wgpu ran on Mesa llvmpipe, a software rasteriser on the CPU. One warmed-up single run per cell on a shared VM. The full table is on the <a href="./index.html#speed">overview page</a> and the <a href="./features.html#speed">features page</a>.</p>
+        <p>From <code>docs/PERFORMANCE.md</code> at tag v0.2.0. <b>Machine:</b> Ubuntu 24.04.5, Linux 7.0.0-38-generic, 2 vCPU Intel Xeon E-2386G @ 3.50 GHz, 3.8 GiB RAM, Mesa llvmpipe LLVM 17.0.6, software Vulkan (CPU adapter), rustc 1.100.1. The VM has no hardware GPU; wgpu ran on Mesa llvmpipe, a software rasteriser on the CPU. The editor was run under Xvfb (1280 x 800 x 24) with llvmpipe on the same machine. All timings are <b>software Vulkan (CPU)</b>. The full tables are on the <a href="./index.html#speed">overview page</a> and the <a href="./features.html#speed">features page</a>.</p>
       </div>
-      <div class="mu-points">
+      <div class="oe2-table-wrap" style="overflow-x:auto;border:1px solid var(--line-strong);border-radius:6px">
+        <table class="oe-perf" style="width:100%;border-collapse:collapse;font-size:12.5px">
+          <thead><tr><th style="text-align:left;padding:10px 12px">v0.2.0 measurement (brick_wall, software Vulkan (CPU), VM above)</th><th style="text-align:left;padding:10px 12px">Result</th></tr></thead>
+          <tbody>
+          <tr><td><code>glaze bench</code> brick_wall, map 256 px</td><td>eval 66 ms; lit preview 320 x 320 28 ms</td></tr>
+          <tr><td><code>glaze bench</code> brick_wall, map 512 px</td><td>eval 271 ms; lit preview 320 x 320 50 ms</td></tr>
+          <tr><td>Editor frame, <code>--preset brick_wall --view open</code>, 10 frames</td><td>average update 10.47 ms (includes the first-frame preview refresh)</td></tr>
+          <tr><td>Editor frame, <code>--preset brick_wall --view open</code>, 30 frames</td><td>average update 3.73 ms (steady state, no preview change)</td></tr>
+          <tr><td>Editor frame, <code>--preset brick_wall --view edit</code>, 10 frames</td><td>average update 10.43 ms (node added, connected, value edited)</td></tr>
+          <tr><td><code>glaze render</code> brick_wall, 256 px, no previews</td><td>wall time 85 ms</td></tr>
+          <tr><td><code>glaze render</code> brick_wall, 512 px, no previews</td><td>wall time 313 ms</td></tr>
+          <tr><td><code>glaze render</code> brick_wall, 256 px, lit preview 320 x 320</td><td>wall time 125 ms</td></tr>
+          <tr><td><code>glaze render</code> brick_wall, 512 px, default lit preview 768 x 768</td><td>wall time 379 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mu-points" style="margin-top:16px">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span>
           <span class="label">Measured</span>
-          <h3>Evaluation 133 to 1,718 ms; 768 px lit preview 53 to 140 ms; 2048 px brick_wall 5,488 ms</h3>
-          <p>A 512 px map set evaluates in 0.13 to 0.47 s and a 1024 px set in 0.51 to 1.72 s on the VM (single-threaded CPU evaluation, seven floating-point map buffers). The 768 x 768 lit preview takes 53 to 140 ms on llvmpipe including upload and readback. A single-run 2048 px <code>brick_wall</code> evaluation took 5,488 ms (lit preview 64 x 64: 436 ms). <b>These are software Vulkan (CPU) numbers, not hardware GPU timings.</b></p>
+          <h3>v0.2.0: brick_wall eval 66/271 ms, lit preview 28/50 ms, editor update 3.73 to 10.47 ms, export 85 to 379 ms</h3>
+          <p>On the VM, <code>brick_wall</code> (21 nodes, 29 connections) evaluated at 256 px in 66 ms with a 320 x 320 lit preview in 28 ms, and at 512 px in 271 ms with a lit preview in 50 ms. Editor average update time under Xvfb at 1280 x 800 was 10.47 ms over 10 frames (including the first preview refresh), 3.73 ms over 30 steady-state frames and 10.43 ms over 10 frames in the edit run. Export wall time was 85 to 379 ms depending on size and previews. From the v0.1.0 preset table still in the docs: a 512 px map set evaluates in 0.13 to 0.47 s and a 1024 px set in 0.51 to 1.72 s; the 768 x 768 lit preview takes 53 to 140 ms; a 2048 px <code>brick_wall</code> evaluation took 5,488 ms. <b>These are software Vulkan (CPU) numbers, not hardware GPU timings.</b></p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg></span>
           <span class="label">Not measured</span>
-          <h3>No hardware GPU performance, no macOS or Windows timings, no 4096 px, no statistical distribution</h3>
-          <p>No hardware GPU performance (Vulkan, Metal or DX12 on real GPUs) was measured or is claimed. No macOS or Windows timings exist; those platforms were built only in GitHub Actions and never run on real machines. PNG encoding, file I/O, SVG/PNG graph drawing, MCP round trips and CLI startup are outside the benchmark table. No median or percentiles were collected and no 4096 px benchmark was run. Performance work (multi-threaded evaluation, optional GPU compute paths) is a v1.0.0 roadmap item.</p>
+          <h3>No hardware GPU performance, no macOS or Windows timings, no input-latency benchmark, no 4096 px, no statistical distribution</h3>
+          <p>No hardware GPU frame time, no real macOS or Windows editor run and no input-latency benchmark exist. Drag, pan and zoom interaction timing was not benchmarked separately. Only <code>brick_wall</code> was measured for the v0.2.0 editor and export table; the other presets have not been re-timed for v0.2.0. PNG encoding, file I/O, SVG/PNG graph drawing, MCP round trips and CLI startup are outside the benchmark table. No median or percentiles were collected and no 4096 px benchmark was run. Performance work (multi-threaded evaluation, optional GPU compute paths) is a v1.0.0 roadmap item.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-server"></use></svg></span>
           <span class="label">Reproduce it</span>
-          <h3>scripts/bench.sh and glaze bench --json</h3>
-          <p>Reproduce with <code>./scripts/bench.sh</code> (or <code>./scripts/bench.sh --json</code>) on a machine with a wgpu adapter, or <code>glaze bench --size 512,1024 --preview-size 768 --json</code>. <code>glaze bench</code> reports the wgpu adapter name, backend, device type and whether it is a software rasteriser. Results depend on CPU load, compiler and crate versions; rebuild with the locked <code>Cargo.lock</code> for comparable numbers.</p>
+          <h3>scripts/bench.sh, glaze bench --json and the glaze-app automation flags</h3>
+          <p>Reproduce with <code>./scripts/bench.sh</code> (or <code>./scripts/bench.sh --json</code>) on a machine with a wgpu adapter, or <code>glaze bench --size 256,512 --presets brick_wall --preview-size 320 --json</code>. <code>glaze bench</code> reports the wgpu adapter name, backend, device type and whether it is a software rasteriser. Editor frame timings come from the release <code>glaze-app</code> automation run (<code>--size 1280x800</code>, reading <code>avg_update_ms</code> from the smoke line) under Xvfb with llvmpipe. Results depend on CPU load, compiler and crate versions; rebuild with the locked <code>Cargo.lock</code> for comparable numbers.</p>
         </div>
       </div>
     </div>
@@ -452,21 +477,22 @@
         <p>Repository: <a href="https://github.com/opencodepers/glaze" target="_blank" rel="noopener noreferrer">github.com/opencodepers/glaze</a> (MIT). The public page for Glaze lives in the portfolio repository under <code>glaze/</code>. No workflow was added to the glaze repository.</p>
       </div>
       <ul class="mu-list">
-        <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>Tag and main:</b> <code>a41235fd57edd8bfcf3d07a46533cb5026abe68c</code> "Build Linux release on ubuntu-24.04 for glibc compatibility; keep MCP smoke file out of release assets" (2026-12-19T06:30:10Z).</span></li>
-        <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>Release:</b> id <code>488840531</code>, title Glaze v0.1.0 "Graph core, PBR maps and CLI/MCP", tag <code>v0.1.0</code>, published 2026-12-19T06:28:15Z, nine assets.</span></li>
-        <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>Runs (all success on <code>a41235f</code>):</b> Showcase <code>50453003707</code> (built the renders, commit <code>fd47ea6</code>), CI <code>50454649391</code>, Release <code>50454658461</code> (the final successful Release run after several re-runs during delivery).</span></li>
-        <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>Archives checked:</b> all four archives downloaded and <code>sha256sum -c SHA256SUMS.txt</code> passes; the Linux archive unpacks to <code>glaze</code> (prints <code>glaze 0.1.0</code>, 13 subcommands) and <code>glaze-mcp</code>. <b>There is no editor binary.</b></span></li>
-        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Limits kept visible:</b> no graphical editor yet; no hardware GPU render exists; macOS arm64 and Windows x86_64 binaries built in CI but never run on real machines and unsigned; Linux binary built on ubuntu-24.04 and verified on Linux x86_64, not tested on older distros; presets are stylised procedural materials, not scans; evaluation and batch jobs are single-threaded and sequential; determinism is verified within one build only; no thumbnails, GLB or EXR exports yet.</span></li>
+        <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>Tag v0.2.0 and main:</b> <code>2d6f613615c494ffe935aedaf051d0bc304a7f89</code> "Build showcase renders for v0.2.0" (2026-12-19T09:17:42Z, committed by github-actions[bot] after showcase run <code>50469706685</code>).</span></li>
+        <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>Release v0.2.0:</b> id <code>488936447</code>, title Glaze v0.2.0 "Interactive editor", published 2026-12-19T09:09:58Z, nine assets.</span></li>
+        <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>Runs on <code>2d6f613</code> (all success):</b> Showcase <code>50469706685</code> (ran on <code>6f2aec5</code> and built the renders), CI <code>50470339538</code> (68 workspace tests on Linux, macOS and Windows, editor window smoke under Xvfb with llvmpipe on Linux) and Release <code>50470341869</code> (published the nine current assets).</span></li>
+        <li><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg><span><b>Archives checked:</b> all four archives downloaded and <code>sha256sum -c SHA256SUMS.txt</code> passes. The Linux archive unpacks to <code>glaze</code> (prints <code>glaze 0.2.0</code>), <code>glaze-mcp</code> and <code>glaze-app</code> (prints <code>glaze-app 0.2.0</code>); <code>objdump -T</code> shows the highest glibc symbol is <code>GLIBC_2.35</code> for <code>glaze</code> and <code>glaze-mcp</code>, and <code>GLIBC_2.39</code> for <code>glaze-app</code>. The source archive holds 76 PNG renders.</span></li>
+        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Limits kept visible:</b> the editor was verified only under Xvfb on Linux with Mesa llvmpipe (software Vulkan, CPU); no hardware GPU run exists; no real macOS or Windows run exists; release binaries are unsigned; <code>glaze-app</code> as published needs glibc 2.39 while <code>glaze</code> and <code>glaze-mcp</code> need glibc 2.35 or newer; editor previews are interactive quality and run synchronously on the UI thread; no node groups, comments, copy/paste, auto-layout or multi-select yet; presets are stylised procedural materials, not scans; evaluation and batch jobs are single-threaded and sequential; determinism is verified within one build only; no thumbnails, GLB or EXR exports yet.</span></li>
+        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Earlier release:</b> v0.1.0 "Graph core, PBR maps and CLI/MCP", tag <code>a41235f</code>, release id <code>488840531</code>, 48 tests, no editor window. <a href="https://github.com/opencodepers/glaze/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">v0.1.0 release <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span></li>
       </ul>
       <div class="oe2-open-links" style="margin-top:14px">
-        <a class="oe-inline-link" href="https://github.com/opencodepers/glaze/blob/v0.1.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md at v0.1.0 - the eight milestones <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-        <a class="oe-inline-link" href="https://github.com/opencodepers/glaze/blob/v0.1.0/docs/CHANGELOG.md" target="_blank" rel="noopener noreferrer">docs/CHANGELOG.md at v0.1.0 - release notes and known limits <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-        <a class="oe-inline-link" href="https://github.com/opencodepers/glaze/blob/v0.1.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md at v0.1.0 - measured numbers and what is not measured <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-        <a class="oe-inline-link" href="https://github.com/opencodepers/glaze/blob/v0.1.0/README.md" target="_blank" rel="noopener noreferrer">README.md at v0.1.0 - features, quickstart and Limits <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-        <a class="oe-inline-link" href="https://github.com/opencodepers/glaze/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">Release v0.1.0 - nine verified assets <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-        <a class="oe-inline-link" href="https://github.com/opencodepers/glaze/actions/runs/50454658461" target="_blank" rel="noopener noreferrer">Release run 50454658461 - success <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-        <a class="oe-inline-link" href="https://github.com/opencodepers/glaze/actions/runs/50454649391" target="_blank" rel="noopener noreferrer">CI run 50454649391 - success <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-        <a class="oe-inline-link" href="https://github.com/opencodepers/glaze/actions/runs/50453003707" target="_blank" rel="noopener noreferrer">Showcase run 50453003707 - success <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        <a class="oe-inline-link" href="https://github.com/opencodepers/glaze/blob/v0.2.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md at v0.2.0 - the eight milestones <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        <a class="oe-inline-link" href="https://github.com/opencodepers/glaze/blob/v0.2.0/docs/CHANGELOG.md" target="_blank" rel="noopener noreferrer">docs/CHANGELOG.md at v0.2.0 - release notes and known limits <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        <a class="oe-inline-link" href="https://github.com/opencodepers/glaze/blob/v0.2.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md at v0.2.0 - measured numbers and what is not measured <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        <a class="oe-inline-link" href="https://github.com/opencodepers/glaze/blob/v0.2.0/README.md" target="_blank" rel="noopener noreferrer">README.md at v0.2.0 - features, quickstart and Limits <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        <a class="oe-inline-link" href="https://github.com/opencodepers/glaze/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer">Release v0.2.0 - nine verified assets <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        <a class="oe-inline-link" href="https://github.com/opencodepers/glaze/actions/runs/50470341869" target="_blank" rel="noopener noreferrer">Release run 50470341869 - success <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        <a class="oe-inline-link" href="https://github.com/opencodepers/glaze/actions/runs/50470339538" target="_blank" rel="noopener noreferrer">CI run 50470339538 - success <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        <a class="oe-inline-link" href="https://github.com/opencodepers/glaze/actions/runs/50469706685" target="_blank" rel="noopener noreferrer">Showcase run 50469706685 - success <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
       </div>
     </div>
   </section>

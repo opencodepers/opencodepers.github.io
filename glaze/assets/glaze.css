@@ -229,8 +229,8 @@
 
 /* Glaze page specifics */
 .gl-hero-side{width:min(560px,100%)}
-.oe2-hero-viewport{aspect-ratio:1/1}
-.oe2-hero-viewport img{object-fit:cover;object-position:50% 50%}
+.oe2-hero-viewport{aspect-ratio:16/10}
+.oe2-hero-viewport img{object-fit:cover;object-position:50% 42%}
 .gl-gallery .oe2-stage-media{aspect-ratio:16/10;background:#08080A}
 .gl-gallery .oe2-stage-media img{object-fit:contain}
 .gl-gallery .oe2-stage-bar{min-height:0}
@@ -262,3 +262,12 @@
 .gl-stage-grid figure{margin:0;min-width:0}
 .gl-stage-grid .mu-shot{margin:0}
 .gl-stage-grid figcaption{font-size:12px;line-height:1.55;color:var(--muted);margin-top:8px}
+
+/* v0.2.0 editor screenshots */
+.gl-editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.gl-editor-grid figure{margin:0;min-width:0}
+.gl-editor-grid .mu-shot{margin:0}
+.gl-editor-grid .mu-shot img{display:block;width:100%;height:auto}
+.gl-editor-grid figcaption{font-size:12px;line-height:1.55;color:var(--muted);margin-top:8px}
+.gl-editor-hero .mu-shot img{display:block;width:100%;height:auto}
+@media(max-width:900px){.gl-editor-grid{grid-template-columns:minmax(0,1fr)}}
