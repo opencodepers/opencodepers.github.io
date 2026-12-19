@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Features - Glaze v0.3.0: masks, generators, scattering, .glaze format v1, 66 nodes, PBR maps, CLI and MCP</title>
-<meta name="description" content="Glaze v0.3.0 feature tour: nine new mask nodes in a new mask category, ten new generators and shapes (tile_generator, scatter_points, scatter_splines, splatter, starburst, pavement, brick_variants, rounded_polygon, arcs, rings), three new presets (nine total), 66 tileable node types in seven categories, the native glaze-app editor window, .glaze format v1, deterministic evaluation and seamless tiling checks, PBR map export, 13 CLI subcommands, 17 MCP tools, 78 workspace tests, performance tables and honest limits. Editor verified only under Xvfb on Linux with Mesa llvmpipe (software Vulkan, CPU).">
+<title>Features - Glaze v0.4.0: material layers, post-processing, .glaze format v2, 74 nodes, PBR maps, CLI and MCP</title>
+<meta name="description" content="Glaze v0.4.0 "Post-processing and material layers": material layers in .glaze format v2 (8 blend modes, opacity, mute/solo, gray mask), 8 finishing nodes in a new post category, editor Layers panel, 12 presets including painted_metal, layered_stone_wall and laminated_floor, 74 node types in 8 categories, 14 CLI subcommands, 22 MCP tools, 90 tests, 71 top-level renders plus twelve map sets. Editor verified only under Xvfb on Linux with Mesa llvmpipe (software Vulkan, CPU); no hardware GPU run; no real macOS or Windows run; binaries unsigned.">
 <link rel="canonical" href="https://opencodepers.github.io/glaze/features.html">
-<meta property="og:title" content="Glaze v0.3.0 features - masks, generators and scattering, PBR maps, CLI and MCP">
-<meta property="og:description" content="Glaze v0.3.0: 19 new nodes - nine mask nodes in a new mask category and ten generators and shapes - plus three new presets (nine total), 66 nodes in seven categories, 78 tests, 52 top-level renders. Editor verified only under Xvfb on Linux with llvmpipe (software Vulkan, CPU); no hardware GPU or real macOS/Windows run; binaries unsigned.">
+<meta property="og:title" content="Glaze v0.4.0 features - material layers, post-processing and finishing">
+<meta property="og:description" content="Glaze v0.4.0 adds material layers in .glaze format v2, eight post nodes in a new post category, an editor Layers panel and three layered presets (twelve total). 74 nodes in 8 categories, 90 tests, 14 CLI subcommands, 22 MCP tools. Editor verified only under Xvfb on Linux with llvmpipe (software Vulkan, CPU).">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opencodepers.github.io/glaze/features.html">
 <meta property="og:image" content="https://opencodepers.github.io/glaze/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Real Glaze v0.3.0 editor window under Xvfb: Worn Pavement node graph with mask nodes, live lit preview and 2x2 tiled preview, captured with Mesa llvmpipe (software Vulkan, CPU).">
+<meta property="og:image:alt" content="Real Glaze v0.4.0 editor window under Xvfb: Painted Metal node graph with the layers panel open, live lit preview and 2x2 tiled preview, captured with Mesa llvmpipe (software Vulkan, CPU).">
 <meta property="og:site_name" content="Glaze">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Features - Glaze v0.3.0: masks, generators, scattering, .glaze format v1, 66 nodes, PBR maps, CLI and MCP">
-<meta name="twitter:description" content="Glaze v0.3.0: 19 new nodes - nine mask nodes in a new mask category and ten generators and shapes - plus three new presets (nine total), 66 nodes in seven categories, 78 tests, 52 top-level renders. Editor verified only under Xvfb on Linux with llvmpipe (software Vulkan, CPU); no hardware GPU or real macOS/Windows run; binaries unsigned.">
+<meta name="twitter:title" content="Features - Glaze v0.4.0: material layers, post-processing, .glaze format v2, 74 nodes, PBR maps, CLI and MCP">
+<meta name="twitter:description" content="Glaze v0.4.0 "Post-processing and material layers": layers in format v2, 8 post nodes, 74 nodes in 8 categories, 12 presets, 90 tests, 71 top-level renders plus twelve map sets. Editor verified only under Xvfb on Linux with llvmpipe (software Vulkan, CPU); no hardware GPU or real macOS/Windows run; binaries unsigned.">
 <meta name="twitter:image" content="https://opencodepers.github.io/glaze/assets/img/og-image.jpg">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
@@ -105,12 +105,12 @@
       <div class="hero-kicker">
         <a class="label" href="./index.html">Glaze</a>
         <span class="label">/ Feature tour</span>
-        <span class="status-tag"><span class="sq" style="background:var(--accent-glaze)"></span>Glaze v0.3.0 - 19 Dec 2026</span>
+        <span class="status-tag"><span class="sq" style="background:var(--accent-glaze)"></span>Glaze v0.4.0 - 19 Dec 2026</span>
       </div>
-      <h1 id="page-title">Masks. Generators. <i>Scattering.</i></h1>
-      <p class="oe-page-lede">Version 0.3.0 "Masks, generators and scattering" adds <b>19 new nodes</b> to Glaze: nine dedicated mask nodes in a new <b><code>mask</code> category</b> (<code>curve_remap</code>, <code>histogram_scan</code>, <code>distance</code>, <code>slope</code>, <code>cavity</code>, <code>curvature</code>, <code>edge_wear</code>, <code>position_mask</code>, <code>gradient_mask</code>), ten new pattern and shape generators (<code>tile_generator</code>, <code>scatter_points</code>, <code>scatter_splines</code>, <code>splatter</code>, <code>starburst</code>, <code>pavement</code>, <code>brick_variants</code>, <code>rounded_polygon</code>, <code>arcs</code>, <code>rings</code>) and <b>three new presets</b> built with them (<code>worn_pavement</code>, <code>terrazzo_tiles</code>, <code>deco_starburst</code>), for <b>nine presets</b> in total. Glaze is a free, MIT, native procedural PBR material studio in Rust and wgpu: a workspace of <b>5 crates</b> (<code>glaze-core</code>, <code>glaze-render</code>, <code>glaze-cli</code>, <code>glaze-mcp</code>, <code>glaze-app</code>), a CLI with <b>13 subcommands</b> (category filters accept <code>mask</code>), a built-in MCP server with <b>17 tools</b>, <b>66 tileable node types</b> in seven categories, <b>78 workspace tests</b> plus window/UI smoke tests, nine presets, and <b>52 top-level showcase PNGs</b> (27 preset renders, 19 node demo renders and 6 editor screenshots) plus <b>nine map sets</b>. You author a material as a node graph in a plain, versioned <code>.glaze</code> file (format v1, no format change in v0.3.0: UTF-8 JSON, strict validation, stable error codes). Glaze evaluates the graph deterministically, checks that every map tiles seamlessly, writes the full PBR map set (base colour, height, normal in OpenGL or DirectX convention, roughness, metallic, AO and packed ORM at 8 or 16 bits) and renders a wgpu lit preview. The <code>glaze-app</code> editor window (egui 0.29 on eframe's wgpu renderer, no web wrapper) carries over from v0.2.0. <b>The editor was verified only under Xvfb on Linux with Mesa llvmpipe (software Vulkan, CPU); no hardware GPU run exists and there was no real macOS or Windows run.</b> Release binaries are unsigned. On Linux, <code>glaze</code> and <code>glaze-mcp</code> need glibc 2.35 or newer while <code>glaze-app</code> as published needs glibc 2.39. Presets are stylised procedural materials, not scans. Evaluation is single-threaded and batch jobs are sequential; the new mask nodes are CPU work. No GPU or 4096 px benchmark was measured and no third-party comparison has been measured. Determinism is verified within one build only. No thumbnails, GLB or EXR exports yet. <b>Only v0.1.0, v0.2.0 and v0.3.0 are shipped; nothing after v0.3.0 is shipped.</b></p>
+      <h1 id="page-title">Layers. Post-processing. <i>Finishing.</i></h1>
+      <p class="oe-page-lede">Version 0.4.0 "Post-processing and material layers" makes <b>material layers</b> first-class <code>.glaze</code> data in <b>format v2</b>: an ordered layer stack where each layer references a <code>material</code> node and blends with a blend mode (<code>normal</code>, <code>add</code>, <code>multiply</code>, <code>overlay</code>, <code>screen</code>, <code>max</code>, <code>min</code>, <code>height</code>), opacity 0..1, mute/solo and an optional gray mask. It adds a new <b><code>post</code> category</b> with <b>eight finishing nodes</b> (<code>post_levels</code>, <code>box_blur</code>, <code>finish_sharpen</code>, <code>normal_from_height</code>, <code>ao_from_height</code>, <code>color_grade</code>, <code>tonemap</code>, <code>map_splitter</code>), an editor <b>Layers panel</b> with <code>--view layers</code> and <code>--view post</code>, and <b>three layered presets</b> (<code>painted_metal</code>, <code>layered_stone_wall</code>, <code>laminated_floor</code>) for <b>twelve presets</b> in total. Glaze is a free, MIT, native procedural PBR material studio in Rust and wgpu: a workspace of <b>5 crates</b>, a CLI with <b>14 subcommands</b> (including <code>glaze layer</code>), a built-in MCP server with <b>22 tools</b>, <b>74 tileable node types</b> in eight categories, <b>90 workspace tests</b> plus window/UI smoke tests, twelve presets, and <b>71 top-level showcase PNGs</b> (36 preset renders, 27 node demo renders and 8 editor screenshots) plus <b>twelve map sets</b>. You author a material as a node graph in a plain, versioned <code>.glaze</code> file (format v2: UTF-8 JSON, strict validation, stable error codes). Glaze evaluates the graph deterministically, checks that every map tiles seamlessly, writes the full PBR map set (base colour, height, normal in OpenGL or DirectX convention, roughness, metallic, AO and packed ORM at 8 or 16 bits) and renders a wgpu lit preview. The <code>glaze-app</code> editor window (egui 0.29 on eframe's wgpu renderer, no web wrapper) adds the Layers panel, blend preview scope and post nodes in the palette and inspector. <b>Honest limits stay visible:</b> the editor was verified only under Xvfb on Linux with Mesa llvmpipe (software Vulkan, CPU); no hardware GPU run exists and there was no real macOS or Windows run; binaries are unsigned; <code>glaze</code>/<code>glaze-mcp</code> need glibc 2.35+ while <code>glaze-app</code> as published needs glibc 2.39; evaluation and layer blending are single-threaded; no merge/flatten or embedded per-layer subgraph; no drag-and-drop layer reorder; no graph groups, comments or subgraphs; no preview environment presets; no thumbnail sprite export; no EXR or GLB export yet.</p>
       <div class="btn-row" style="margin-top:18px">
-        <a class="btn btn-glaze" href="./index.html#download">Download v0.3.0</a>
+        <a class="btn btn-glaze" href="./index.html#download">Download v0.4.0</a>
         <a class="btn btn-secondary" href="./roadmap.html">Roadmap and gaps <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-right"></use></svg></a>
       </div>
     </div>
@@ -118,30 +118,36 @@
 
   <section class="sec gl-feature-hero" aria-label="Real Glaze editor window">
     <div class="oe2-hero-shot">
-      <img src="./assets/showcase/editor-masks.webp" width="1280" height="800" alt="Real Glaze v0.3.0 editor screenshot: the glaze-app window with the Worn Pavement preset open, showing mask nodes edge_wear, cavity, curve_remap and gradient_mask in the node graph, the new generator nodes in the palette, and the live lit preview of worn flagstones, captured under Xvfb with Mesa llvmpipe (software Vulkan, CPU)." fetchpriority="high" decoding="async">
-      <div class="oe2-hero-shot-bar"><b>editor-masks.png - the real glaze-app window with Worn Pavement open (17 nodes, 28 connections, mask nodes in the graph)</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU) - v0.3.0</span></div>
+      <img src="./assets/showcase/editor-layers.webp" width="1280" height="800" alt="Real Glaze v0.4.0 editor screenshot: the glaze-app window with the Painted Metal preset open, the Layers panel listing Paint coat and Cavity grime with the grime layer selected (multiply, opacity 0.45, mask grime_mask.out), the node graph, and the live lit preview of layered painted steel, captured under Xvfb with Mesa llvmpipe (software Vulkan, CPU)." fetchpriority="high" decoding="async">
+      <div class="oe2-hero-shot-bar"><b>editor-layers.png - the real glaze-app window with Painted Metal open (41 nodes, 52 connections, 2 layers, Layers panel)</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU) - v0.4.0</span></div>
     </div>
   </section>
   <section class="sec" id="format" aria-labelledby="format-title">
     <div class="oe2-section-head">
       <div>
         <span class="label">01 - Project format</span>
-        <h2 id="format-title">A plain JSON project file. Version 1. Strict validation, stable error codes.</h2>
+        <h2 id="format-title">A plain JSON project file. Version 2 adds the layer stack. Strict validation, stable error codes.</h2>
       </div>
-      <p>Glaze v0.3.0 reads and writes format version 1; the <code>.glaze</code> format stays version 1 with no format change. A <code>.glaze</code> file is UTF-8 JSON with <code>"format": "glaze"</code> and <code>"version": 1</code>. Unknown top-level or node fields are rejected on load (<code>E_FORMAT</code> / <code>E_PARSE</code>) while missing optional fields take their defaults, and a file with a newer version returns <code>E_VERSION</code> telling you to upgrade Glaze. Format v2 is planned for the v1.0.0 milestone with a documented converter from v1.</p>
+      <p>Glaze v0.4.0 reads format version 1 and writes format version 2; the <code>.glaze</code> format is version 2 with an optional top-level <code>layers</code> array. A <code>.glaze</code> file is UTF-8 JSON with <code>"format": "glaze"</code> and <code>"version": 2</code>. Unknown top-level or node fields are rejected on load (<code>E_FORMAT</code> / <code>E_PARSE</code>) while missing optional fields take their defaults, and a file with a newer version returns <code>E_VERSION</code> telling you to upgrade Glaze. A v1 file has no <code>layers</code>: it loads with an empty stack, evaluates exactly as before and is saved as v2 next time. A v1 file that declares a non-empty <code>layers</code> array fails validation; older binaries reject v2 with <code>E_VERSION</code>.</p>
     </div>
       <div class="mu-points">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-file-code"></use></svg></span>
           <span class="label">Header fields</span>
-          <h3>format, version, name, description, resolution, seed, nodes, connections</h3>
-          <p><code>format</code> must be exactly <code>glaze</code>; <code>version</code> must be 1; <code>name</code> is required; <code>resolution</code> is a square map size from 64 to 4096 used when <code>render</code>/<code>preview</code> have no <code>--size</code>; <code>seed</code> is an unsigned 64-bit master seed (default 0). Unknown top-level or node fields are rejected, not silently ignored. Format v1 is intentionally small: no subgraphs, groups, comments, metadata blocks or embedded previews.</p>
+          <h3>format, version, name, description, resolution, seed, nodes, connections, layers</h3>
+          <p><code>format</code> must be exactly <code>glaze</code>; <code>version</code> must be 1 or 2; <code>name</code> is required; <code>resolution</code> is a square map size from 64 to 4096 used when <code>render</code>/<code>preview</code> have no <code>--size</code>; <code>seed</code> is an unsigned 64-bit master seed (default 0). <code>layers</code> is optional and omitted on save when empty. Unknown top-level or node fields are rejected, not silently ignored. Format v2 is intentionally small: no subgraphs, groups, comments, metadata blocks or embedded previews.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
+          <span class="label">Layer fields and rules</span>
+          <h3>id, optional name, material reference, mode, opacity 0..1, muted, solo, optional gray mask</h3>
+          <p>Each layer has an <code>id</code>, optional <code>name</code>, a <code>material</code> reference to its own <code>material</code> node (whose upstream nodes are the layer graph), blend <code>mode</code> (<code>normal</code>, <code>add</code>, <code>multiply</code>, <code>overlay</code>, <code>screen</code>, <code>max</code>, <code>min</code>, <code>height</code>), <code>opacity</code> 0..1, <code>muted</code>, <code>solo</code> and an optional gray-output <code>mask</code> (<code>{from_node, from_port}</code>). The base material is the <code>material</code> node no layer references. With layers, the project needs exactly one unreferenced base <code>material</code> node plus one distinct <code>material</code> node per layer; masks must be gray outputs.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-workflow"></use></svg></span>
           <span class="label">Node and connection rules</span>
           <h3>Unique ids and valid ports, gray to color only, acyclic, one material output</h3>
-          <p>Node ids are unique and non-empty; connection endpoints must reference existing nodes and ports. An input takes at most one connection (CLI/MCP connect replaces the old one). Port types are <code>gray</code> and <code>color</code>: gray can feed color by replication, color cannot feed gray. Every required input must be connected. The graph must be acyclic (a cycle error lists the node ids). A project must contain a <code>material</code> node or the fallback set <code>pbr_base_color</code>, <code>pbr_height</code>, <code>pbr_roughness</code>, <code>pbr_metallic</code>, <code>pbr_ao</code>. Nodes may carry a <code>position</code> field, which the editor saves when you drag a node and reads when it opens the file.</p>
+          <p>Node ids are unique and non-empty; connection endpoints must reference existing nodes and ports. An input takes at most one connection (CLI/MCP connect replaces the old one). Port types are <code>gray</code> and <code>color</code>: gray can feed color by replication, color cannot feed gray. Every required input must be connected. The graph must be acyclic. A project must contain a <code>material</code> node or the fallback set <code>pbr_base_color</code>, <code>pbr_height</code>, <code>pbr_roughness</code>, <code>pbr_metallic</code>, <code>pbr_ao</code>. Nodes may carry a <code>position</code> field, which the editor saves when you drag a node.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg></span>
@@ -152,103 +158,145 @@
       </div>
       <div class="oe2-panel" style="margin-top:16px">
         <span class="label">Format reference</span>
-        <h3>A complete small example from docs/FORMAT.md.</h3>
+        <h3>A small format v2 example with one layer (wrapped from docs/FORMAT.md).</h3>
                       <div class="oe-code">
                 <div class="oe-code-bar">
-                  <span class="label">Minimal .glaze v1 file (wrapped from docs/FORMAT.md)</span>
+                  <span class="label">Minimal .glaze v2 file with a layer</span>
                   <button type="button" data-copy="{
   &quot;format&quot;: &quot;glaze&quot;,
-  &quot;version&quot;: 1,
-  &quot;name&quot;: &quot;Brick Wall&quot;,
+  &quot;version&quot;: 2,
+  &quot;name&quot;: &quot;Layered demo&quot;,
   &quot;resolution&quot;: 1024,
   &quot;seed&quot;: 101,
   &quot;nodes&quot;: [
-    {&quot;id&quot;: &quot;bricks&quot;, &quot;type&quot;: &quot;bricks&quot;, &quot;params&quot;: {&quot;rows&quot;: 8, &quot;cols&quot;: 4}},
-    {&quot;id&quot;: &quot;material&quot;, &quot;type&quot;: &quot;material&quot;}
+    {&quot;id&quot;: &quot;base_bricks&quot;, &quot;type&quot;: &quot;bricks&quot;, &quot;params&quot;: {&quot;rows&quot;: 8, &quot;cols&quot;: 4}},
+    {&quot;id&quot;: &quot;base_material&quot;, &quot;type&quot;: &quot;material&quot;},
+    {&quot;id&quot;: &quot;paint_color&quot;, &quot;type&quot;: &quot;uniform&quot;, &quot;params&quot;: {&quot;value&quot;: [0.1, 0.5, 0.6]}},
+    {&quot;id&quot;: &quot;paint_material&quot;, &quot;type&quot;: &quot;material&quot;},
+    {&quot;id&quot;: &quot;paint_mask&quot;, &quot;type&quot;: &quot;gradient_mask&quot;, &quot;params&quot;: {&quot;axis&quot;: &quot;x&quot;}}
   ],
-  &quot;connections&quot;: []
+  &quot;connections&quot;: [
+    {&quot;from_node&quot;: &quot;base_bricks&quot;, &quot;from_port&quot;: &quot;out&quot;, &quot;to_node&quot;: &quot;base_material&quot;, &quot;to_port&quot;: &quot;height&quot;},
+    {&quot;from_node&quot;: &quot;paint_color&quot;, &quot;from_port&quot;: &quot;out&quot;, &quot;to_node&quot;: &quot;paint_material&quot;, &quot;to_port&quot;: &quot;base_color&quot;}
+  ],
+  &quot;layers&quot;: [
+    {&quot;id&quot;: &quot;paint&quot;, &quot;name&quot;: &quot;Paint coat&quot;, &quot;material&quot;: &quot;paint_material&quot;,
+     &quot;mode&quot;: &quot;normal&quot;, &quot;opacity&quot;: 0.8, &quot;muted&quot;: false, &quot;solo&quot;: false,
+     &quot;mask&quot;: {&quot;from_node&quot;: &quot;paint_mask&quot;, &quot;from_port&quot;: &quot;out&quot;}}
+  ]
 }">Copy</button>
                 </div>
                 <pre><code>{
   "format": "glaze",
-  "version": 1,
-  "name": "Brick Wall",
+  "version": 2,
+  "name": "Layered demo",
   "resolution": 1024,
   "seed": 101,
   "nodes": [
-    {"id": "bricks", "type": "bricks", "params": {"rows": 8, "cols": 4}},
-    {"id": "material", "type": "material"}
+    {"id": "base_bricks", "type": "bricks", "params": {"rows": 8, "cols": 4}},
+    {"id": "base_material", "type": "material"},
+    {"id": "paint_color", "type": "uniform", "params": {"value": [0.1, 0.5, 0.6]}},
+    {"id": "paint_material", "type": "material"},
+    {"id": "paint_mask", "type": "gradient_mask", "params": {"axis": "x"}}
   ],
-  "connections": []
+  "connections": [
+    {"from_node": "base_bricks", "from_port": "out", "to_node": "base_material", "to_port": "height"},
+    {"from_node": "paint_color", "from_port": "out", "to_node": "paint_material", "to_port": "base_color"}
+  ],
+  "layers": [
+    {"id": "paint", "name": "Paint coat", "material": "paint_material",
+     "mode": "normal", "opacity": 0.8, "muted": false, "solo": false,
+     "mask": {"from_node": "paint_mask", "from_port": "out"}}
+  ]
 }</code></pre>
               </div>
-        <p style="margin-top:10px">The real presets in <code>examples/materials/</code> are complete graphs of 12 to 28 nodes. <a href="https://github.com/opencodepers/glaze/blob/v0.3.0/docs/FORMAT.md" target="_blank" rel="noopener noreferrer">docs/FORMAT.md at v0.3.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        <p style="margin-top:10px">The real presets in <code>examples/materials/</code> are complete graphs of 12 to 41 nodes. <a href="https://github.com/opencodepers/glaze/blob/v0.4.0/docs/FORMAT.md" target="_blank" rel="noopener noreferrer">docs/FORMAT.md at v0.4.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
       </div>
   </section>
   <section class="sec" id="editor" aria-labelledby="editor-title">
     <div class="oe2-section-head">
       <div>
         <span class="label">02 - Interactive editor</span>
-        <h2 id="editor-title">The native glaze-app window. Six real screenshots from examples/renders.</h2>
+        <h2 id="editor-title">The native glaze-app window. Eight real screenshots from examples/renders.</h2>
       </div>
-      <p>The interactive editor window <code>glaze-app</code> (Rust, egui 0.29 on eframe's wgpu renderer, no web wrapper and no Python) carries over from v0.2.0 unchanged. Release archives bundle <code>glaze-app</code> (and <code>glaze-app.exe</code> on Windows) alongside <code>glaze</code> and <code>glaze-mcp</code>. The six frames below are the real editor screenshots <code>editor-open.png</code>, <code>editor-node-edit.png</code>, <code>editor-export.png</code>, <code>editor-errors.png</code>, <code>editor-masks.png</code> and <code>editor-scatter.png</code> from <code>examples/renders</code> at tag v0.3.0, converted to WebP. They were captured by the <code>glaze-app</code> window under Xvfb on Linux with Mesa llvmpipe (software Vulkan, CPU); <b>no hardware GPU was used and there was no real macOS or Windows editor run</b>.</p>
+      <p>The interactive editor window <code>glaze-app</code> (Rust, egui 0.29 on eframe's wgpu renderer, no web wrapper and no Python) gains a Layers panel, a blend preview scope and post nodes in the palette and inspector. Release archives bundle <code>glaze-app</code> (and <code>glaze-app.exe</code> on Windows) alongside <code>glaze</code> and <code>glaze-mcp</code>. The eight frames below are the real editor screenshots from <code>examples/renders</code> at tag v0.4.0, converted to WebP: <code>editor-layers.png</code>, <code>editor-post.png</code>, <code>editor-open.png</code>, <code>editor-node-edit.png</code>, <code>editor-export.png</code>, <code>editor-errors.png</code>, <code>editor-masks.png</code> and <code>editor-scatter.png</code>. They were captured by the <code>glaze-app</code> window under Xvfb on Linux with Mesa llvmpipe (software Vulkan, CPU); <b>no hardware GPU was used and there was no real macOS or Windows editor run</b>.</p>
     </div>
       <div class="gl-editor-grid">
         <figure class="gl-editor-shot">
           <div class="mu-shot">
-            <img src="./assets/showcase/editor-open.webp" width="1280" height="800" alt="Real Glaze v0.3.0 editor screenshot: the glaze-app window with the Brick Wall preset open, showing the node canvas, searchable node palette, live lit preview, 2x2 tiled preview and project panel, captured under Xvfb with Mesa llvmpipe (software Vulkan, CPU)." loading="lazy" decoding="async">
+            <img src="./assets/showcase/editor-layers.webp" width="1280" height="800" alt="Real Glaze v0.4.0 editor screenshot: the glaze-app window with the Painted Metal preset open, the Layers panel listing Paint coat and Cavity grime with the grime layer selected (multiply, opacity 0.45, mask grime_mask.out), the 41-node graph, and the live lit preview of layered painted steel, captured under Xvfb with Mesa llvmpipe (software Vulkan, CPU)." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>editor-layers.png - Painted Metal open with the layers panel</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU)</span></div>
+          </div>
+          <figcaption>The Painted Metal preset open in the <code>glaze-app</code> editor with the new <b>Layers panel</b> above the node palette: <i>Paint coat</i> (normal, opacity 0.96) and <i>Cavity grime</i> (multiply, opacity 0.45, mask <code>grime_mask.out</code>) are listed bottom to top over the base steel. <i>Cavity grime</i> is selected, so its <code>grime_material</code> node is selected on the canvas and its settings show in the Layers panel (name, blend mode, opacity, mask, Mute, Solo), with the blend preview scope set to <i>composite</i>. The inspector shows <code>grime_material</code> (material), and the live preview shows the layered painted steel. The window prints the llvmpipe adapter note: a software rasteriser with no hardware GPU. Captured under Xvfb on Linux; no real macOS or Windows editor run exists.</figcaption>
+        </figure>
+        <figure class="gl-editor-shot">
+          <div class="mu-shot">
+            <img src="./assets/showcase/editor-post.webp" width="1280" height="800" alt="Real Glaze v0.4.0 editor screenshot: the glaze-app window with the Painted Metal preset open, the post node base_ao (ao_from_height) selected with radius 8 and intensity 2.8 in the inspector, and the live lit preview of layered painted steel, captured under Xvfb with Mesa llvmpipe (software Vulkan, CPU)." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>editor-post.png - Painted Metal with a post node selected</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU)</span></div>
+          </div>
+          <figcaption>The same Painted Metal preset opened with the <code>--view post</code> automation flag: the post node <code>base_ao</code> (<code>ao_from_height</code>) is selected on the canvas and its inspector shows radius 8 and intensity 2.8. The palette lists the <code>post</code> category nodes and the status line reads "Post view: selected post node &#39;base_ao&#39;". The live lit preview shows the layered painted steel as before. Captured under Xvfb on Linux; no real macOS or Windows editor run exists.</figcaption>
+        </figure>
+        <figure class="gl-editor-shot">
+          <div class="mu-shot">
+            <img src="./assets/showcase/editor-open.webp" width="1280" height="800" alt="Real Glaze v0.4.0 editor screenshot: the glaze-app window with the Brick Wall preset open, showing the node canvas, searchable node palette, live lit preview, 2x2 tiled preview and project panel, captured under Xvfb with Mesa llvmpipe (software Vulkan, CPU)." loading="lazy" decoding="async">
             <div class="mu-shot-bar"><b>editor-open.png - Brick Wall open in the editor</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU)</span></div>
           </div>
-          <figcaption>The Brick Wall preset open in the <code>glaze-app</code> editor: node palette on the left (with the new v0.3.0 generator nodes down to <code>rings</code>), the 21-node canvas in the middle, the live lit preview and the 2x2 tiled preview on the right, and the project panel below them. The window itself prints the adapter note: llvmpipe (Vulkan, Cpu) - a software rasteriser with no hardware GPU. This frame was captured under Xvfb on Linux; no real macOS or Windows editor run exists.</figcaption>
+          <figcaption>The Brick Wall preset open in the <code>glaze-app</code> editor: node palette on the left (with the new <code>post</code> nodes further down), the 21-node canvas in the middle, the live lit preview and the 2x2 tiled preview on the right, and the project panel below them. The window itself prints the adapter note: llvmpipe (Vulkan, Cpu) - a software rasteriser with no hardware GPU. This frame was captured under Xvfb on Linux; no real macOS or Windows editor run exists.</figcaption>
         </figure>
         <figure class="gl-editor-shot">
           <div class="mu-shot">
-            <img src="./assets/showcase/editor-node-edit.webp" width="1280" height="800" alt="Real Glaze v0.3.0 editor screenshot: the glaze-app window with an added uniform node connected to the graph, the node inspector open with value 0.42, and a dirty marker in the title bar, captured under Xvfb with Mesa llvmpipe." loading="lazy" decoding="async">
+            <img src="./assets/showcase/editor-node-edit.webp" width="1280" height="800" alt="Real Glaze v0.4.0 editor screenshot: the glaze-app window with an added uniform node connected to the graph, the node inspector open with value 0.42, and a dirty marker in the title bar, captured under Xvfb with Mesa llvmpipe." loading="lazy" decoding="async">
             <div class="mu-shot-bar"><b>editor-node-edit.png - node added, connected and edited</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU)</span></div>
           </div>
-          <figcaption>A node added from the searchable palette (a <code>uniform</code> node), connected to the graph and its value edited to 0.42 in the node inspector. The dirty marker <code>*</code> shows in the title bar and toolbar, and the status line records the undo/redo check. The same editor frame was captured under Xvfb on Linux with llvmpipe (software Vulkan, CPU).</figcaption>
+          <figcaption>A node added from the searchable palette (a <code>uniform</code> node), connected to the graph and its value edited to 0.42 in the node inspector. The dirty marker <code>*</code> shows in the title bar and toolbar, and the status line records the undo/redo check. Captured under Xvfb on Linux with llvmpipe (software Vulkan, CPU).</figcaption>
         </figure>
         <figure class="gl-editor-shot">
           <div class="mu-shot">
-            <img src="./assets/showcase/editor-export.webp" width="1280" height="800" alt="Real Glaze v0.3.0 editor screenshot: the glaze-app export dialog with output folder, map size 1024 px, 8/16-bit data depth, OpenGL normals, previews and map checkboxes, captured under Xvfb with Mesa llvmpipe." loading="lazy" decoding="async">
+            <img src="./assets/showcase/editor-export.webp" width="1280" height="800" alt="Real Glaze v0.4.0 editor screenshot: the glaze-app export dialog with output folder, map size, 8/16-bit data depth, OpenGL normals, previews and map checkboxes, captured under Xvfb with Mesa llvmpipe." loading="lazy" decoding="async">
             <div class="mu-shot-bar"><b>editor-export.png - the export dialog</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU)</span></div>
           </div>
           <figcaption>The export dialog over the Brick Wall graph: output folder, map size (64 to 4096), 8/16-bit data maps, OpenGL or DirectX normals, tiled and lit previews with preview size, map selection and the Export button. It matches the CLI export options. Captured under Xvfb on Linux with llvmpipe (software Vulkan, CPU); no hardware GPU was used.</figcaption>
         </figure>
         <figure class="gl-editor-shot">
           <div class="mu-shot">
-            <img src="./assets/showcase/editor-errors.webp" width="1280" height="800" alt="Real Glaze v0.3.0 editor screenshot: the glaze-app window showing the error list at the bottom with a Locate button for a missing roughness input on the material node, which is highlighted in red with its port, captured under Xvfb with Mesa llvmpipe." loading="lazy" decoding="async">
+            <img src="./assets/showcase/editor-errors.webp" width="1280" height="800" alt="Real Glaze v0.4.0 editor screenshot: the glaze-app window showing the error list at the bottom with a Locate button for a missing roughness input on the material node, highlighted in red, captured under Xvfb with Mesa llvmpipe." loading="lazy" decoding="async">
             <div class="mu-shot-bar"><b>editor-errors.png - error list linked to a node and port</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU)</span></div>
           </div>
           <figcaption>A starter graph with a missing <code>roughness</code> input on the <code>material</code> node. The error list at the bottom names the error code and port (<code>E_VALIDATION missing input &#39;roughness&#39; (gray)</code>), the material node and its roughness port are marked in red, and the Locate button selects the node and centres the canvas. Captured under Xvfb on Linux with llvmpipe (software Vulkan, CPU).</figcaption>
         </figure>
         <figure class="gl-editor-shot">
           <div class="mu-shot">
-            <img src="./assets/showcase/editor-masks.webp" width="1280" height="800" alt="Real Glaze v0.3.0 editor screenshot: the glaze-app window with the Worn Pavement preset open, showing mask nodes edge_wear, cavity, curve_remap and gradient_mask in the node graph, the new generator nodes in the palette, and the live lit preview of worn flagstones, captured under Xvfb with Mesa llvmpipe (software Vulkan, CPU)." loading="lazy" decoding="async">
+            <img src="./assets/showcase/editor-masks.webp" width="1280" height="800" alt="Real Glaze v0.4.0 editor screenshot: the glaze-app window with the Worn Pavement preset open, showing mask nodes edge_wear, cavity, curve_remap and gradient_mask in the node graph, and the live lit preview of worn flagstones, captured under Xvfb with Mesa llvmpipe (software Vulkan, CPU)." loading="lazy" decoding="async">
             <div class="mu-shot-bar"><b>editor-masks.png - Worn Pavement open with its mask nodes</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU)</span></div>
           </div>
-          <figcaption>The Worn Pavement preset open in the <code>glaze-app</code> editor: 17 nodes and 28 connections (seed 202), with the new mask nodes in the graph - <code>edge_wear</code>, <code>cavity</code>, <code>curve_remap</code> and <code>gradient_mask</code> - next to the <code>pavement</code> generator. The left palette lists the new generator nodes down to <code>rings</code>. The live lit preview shows the worn flagstones and the 2x2 tiled preview shows the base colour map. The window prints the llvmpipe adapter note (software rasteriser, no hardware GPU). Captured under Xvfb on Linux; no real macOS or Windows editor run exists.</figcaption>
+          <figcaption>The Worn Pavement preset open in the <code>glaze-app</code> editor: 17 nodes and 28 connections (seed 202), with mask nodes in the graph - <code>edge_wear</code>, <code>cavity</code>, <code>curve_remap</code> and <code>gradient_mask</code> - next to the <code>pavement</code> generator. The live lit preview shows the worn flagstones and the 2x2 tiled preview shows the base colour map. Captured under Xvfb on Linux; no real macOS or Windows editor run exists.</figcaption>
         </figure>
         <figure class="gl-editor-shot">
           <div class="mu-shot">
-            <img src="./assets/showcase/editor-scatter.webp" width="1280" height="800" alt="Real Glaze v0.3.0 editor screenshot: the glaze-app window with the Terrazzo Tiles preset open, showing the tile_generator and scatter_points nodes in the node graph, the new generator nodes in the palette, and the live lit preview of terrazzo tiles, captured under Xvfb with Mesa llvmpipe (software Vulkan, CPU)." loading="lazy" decoding="async">
+            <img src="./assets/showcase/editor-scatter.webp" width="1280" height="800" alt="Real Glaze v0.4.0 editor screenshot: the glaze-app window with the Terrazzo Tiles preset open, showing tile_generator and scatter_points in the node graph and the live lit preview of terrazzo tiles, captured under Xvfb with Mesa llvmpipe." loading="lazy" decoding="async">
             <div class="mu-shot-bar"><b>editor-scatter.png - Terrazzo Tiles with the tile generator and scatter points</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU)</span></div>
           </div>
-          <figcaption>The Terrazzo Tiles preset open in the <code>glaze-app</code> editor: 12 nodes and 20 connections (seed 203), with the <code>tile_generator</code> node (tiles), the <code>scatter_points</code> node (chips) and an fBm speckle node feeding the bases, grout height, roughness and AO. The live lit preview shows the terrazzo tiles and the 2x2 tiled preview shows the base colour map. The window prints the llvmpipe adapter note (software rasteriser, no hardware GPU). Captured under Xvfb on Linux; no real macOS or Windows editor run exists.</figcaption>
+          <figcaption>The Terrazzo Tiles preset open in the <code>glaze-app</code> editor: 12 nodes and 20 connections (seed 203), with the <code>tile_generator</code> node (tiles), the <code>scatter_points</code> node (chips) and an fBm speckle node feeding the bases, grout height, roughness and AO. The live lit preview shows the terrazzo tiles and the 2x2 tiled preview shows the base colour map. Captured under Xvfb on Linux; no real macOS or Windows editor run exists.</figcaption>
         </figure>
       </div>
       <div class="mu-points" style="margin-top:16px">
         <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
+          <span class="label">Layers panel</span>
+          <h3>Add, select, rename, reorder, mute, solo, delete; blend mode, opacity, mask; blend preview scope</h3>
+          <p>The <code>Layers</code> panel sits above the node palette and lists the base material and layers bottom to top, with <code>+ Add layer</code>, per-layer selection, name, blend mode combo, opacity slider, mask combo (<code>none</code> or gray outputs), <code>M</code> (mute), <code>S</code> (solo), <code>^</code>/<code>v</code> reorder and delete. Selecting a layer selects its material node and centres the canvas. A blend preview scope combo truncates the evaluated project to composite, base only, or base plus the first N layers for the live previews. Layer reorder uses buttons, not drag and drop.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-sparkles"></use></svg></span>
+          <span class="label">Post nodes in palette and inspector</span>
+          <h3>post_levels, box_blur, finish_sharpen, normal_from_height, ao_from_height, color_grade, tonemap, map_splitter</h3>
+          <p>The palette lists the new <code>post</code> category and post nodes appear in the inspector like other nodes. <code>glaze-app --view layers</code> opens <code>painted_metal</code> with the last layer selected; <code>--view post</code> opens it with <code>ao_from_height</code> (<code>base_ao</code>) selected.</p>
+        </div>
+        <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-workflow"></use></svg></span>
           <span class="label">Node canvas and connections</span>
           <h3>Pan, zoom, node placement, selection, connection editing, searchable palette</h3>
-          <p>Pan by dragging empty space or with the middle mouse button; zoom with the scroll wheel. Drag nodes to place them; positions are saved in the <code>position</code> field of <code>.glaze</code> files. Add nodes from the searchable palette, with type compatibility checks; the palette now colours and lists the new <code>mask</code> category. Drag from an output to an input to connect; drag a connected input to re-route it; right-click an input or use the inspector to disconnect.</p>
-        </div>
-        <div class="mu-point">
-          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
-          <span class="label">Per-node inspector</span>
-          <h3>Float sliders, integers, booleans, enums, colours, text; reset, rename, delete</h3>
-          <p>The inspector edits float sliders, integers, booleans, enums, colours and text. It has reset-to-default, label editing, delete node and a list of the node's input connections. Text fields edit in place; drags coalesce into one undo step. The new mask and generator nodes expose their parameters the same way (for example the curve points text field of <code>curve_remap</code>).</p>
+          <p>Pan by dragging empty space or with the middle mouse button; zoom with the scroll wheel. Drag nodes to place them; positions are saved in the <code>position</code> field of <code>.glaze</code> files. Add nodes from the searchable palette, with type compatibility checks. Drag from an output to an input to connect; drag a connected input to re-route it; right-click an input or use the inspector to disconnect.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-camera"></use></svg></span>
@@ -260,7 +308,7 @@
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-file-output"></use></svg></span>
           <span class="label">Undo/redo, files and export dialog</span>
           <h3>Dirty tracking, native file dialogs, export matching the CLI</h3>
-          <p>Undo/redo is wired to the editor document model (add/remove node, connect/disconnect, parameter edits, node moves, project settings); dirty tracking shows <code>*</code> in the title bar and toolbar. New starts from the starter graph or any of the nine presets. Open, Save and Save As use native file dialogs (<code>rfd</code>). Shortcuts: Ctrl+Z, Ctrl+Shift+Z / Ctrl+Y, Ctrl+S, Ctrl+O, Ctrl+E and Delete. The export dialog matches the CLI: map size (64 to 4096), map selection, 8/16-bit data maps, OpenGL or DirectX normals, tiled and lit previews with preview size, and an output folder browser.</p>
+          <p>Undo/redo is wired to the editor document model (add/remove node, connect/disconnect, parameter edits, node moves, project settings, layer edits); dirty tracking shows <code>*</code> in the title bar and toolbar. New starts from the starter graph or any of the twelve presets. Open, Save and Save As use native file dialogs (<code>rfd</code>). Shortcuts: Ctrl+Z, Ctrl+Shift+Z / Ctrl+Y, Ctrl+S, Ctrl+O, Ctrl+E and Delete. The export dialog matches the CLI: map size (64 to 4096), map selection, 8/16-bit data maps, OpenGL or DirectX normals, tiled and lit previews with preview size, and an output folder browser.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg></span>
@@ -272,7 +320,7 @@
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-terminal"></use></svg></span>
           <span class="label">Automation flags</span>
           <h3>--open, --preset, --view, --screenshot, --size, --frames, --version</h3>
-          <p><code>glaze-app</code> has command line options for automation and screenshots: <code>--open</code>, <code>--preset</code>, <code>--view open|edit|export|errors</code>, <code>--screenshot</code>, <code>--size WxH</code>, <code>--frames N</code> and <code>--version</code>. The UI smoke tests use them to open the real window, load a graph, edit a parameter, render frames and capture real screenshots under Xvfb with llvmpipe; the editor smoke job also captures the mask and scatter screenshots.</p>
+          <p><code>glaze-app</code> has command line options for automation and screenshots: <code>--open</code>, <code>--preset</code>, <code>--view open|edit|export|errors|layers|post</code>, <code>--screenshot</code>, <code>--size WxH</code>, <code>--frames N</code> and <code>--version</code>. The UI smoke tests use them to open the real window, load a graph, edit a parameter, render frames and capture real screenshots under Xvfb with llvmpipe; the editor smoke job also captures the layers and post screenshots.</p>
         </div>
       </div>
       <div class="oe2-panel" style="margin-top:16px">
@@ -280,99 +328,289 @@
         <h3>Open a preset, or drive the window for screenshots.</h3>
           <div class="oe2-codeblock">
             <div class="oe2-codeblock-bar"><span>Open the native editor</span><button type="button" data-copy="glaze-app                                    # starter graph
-glaze-app --open examples/materials/worn_pavement.glaze
-glaze-app --preset terrazzo_tiles            # new project from a preset
+glaze-app --open examples/materials/painted_metal.glaze
+glaze-app --preset layered_stone_wall        # new project from a preset
 # Automation and screenshots (same window, non-interactive):
-glaze-app --preset worn_pavement --view open --size 1280x800 \
-  --screenshot editor-masks.png
-# --view open|edit|export|errors, --frames N, --version
+glaze-app --preset painted_metal --view layers --size 1280x800 \
+  --screenshot editor-layers.png
+glaze-app --preset painted_metal --view post --size 1280x800 \
+  --screenshot editor-post.png
+# --view open|edit|export|errors|layers|post, --frames N, --version
 # Headless Linux: wrap in xvfb-run -a -s &quot;-screen 0 1280x800x24&quot;">Copy</button></div>
             <pre><code>glaze-app                                    # starter graph
-glaze-app --open examples/materials/worn_pavement.glaze
-glaze-app --preset terrazzo_tiles            # new project from a preset
+glaze-app --open examples/materials/painted_metal.glaze
+glaze-app --preset layered_stone_wall        # new project from a preset
 # Automation and screenshots (same window, non-interactive):
-glaze-app --preset worn_pavement --view open --size 1280x800 \
-  --screenshot editor-masks.png
-# --view open|edit|export|errors, --frames N, --version
+glaze-app --preset painted_metal --view layers --size 1280x800 \
+  --screenshot editor-layers.png
+glaze-app --preset painted_metal --view post --size 1280x800 \
+  --screenshot editor-post.png
+# --view open|edit|export|errors|layers|post, --frames N, --version
 # Headless Linux: wrap in xvfb-run -a -s "-screen 0 1280x800x24"</code></pre>
           </div>
       </div>
-      <div class="mu-note"><b>Editor limits kept visible:</b> verified only under Xvfb on Linux with Mesa llvmpipe (software Vulkan, CPU); no hardware GPU run; no real macOS or Windows run; binaries unsigned. Preview evaluation and lit rendering run synchronously on the UI thread and evaluation is still single-threaded, so large graphs can lag on this VM. The editor has no node groups, comments, copy/paste, auto-layout or multi-select yet. The published Linux <code>glaze-app</code> needs glibc 2.39 (the <code>glaze</code> and <code>glaze-mcp</code> binaries need glibc 2.35 or newer). <a href="./docs.html#editor-step">How to open the editor <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note"><b>Editor limits kept visible:</b> verified only under Xvfb on Linux with Mesa llvmpipe (software Vulkan, CPU); no hardware GPU run; no real macOS or Windows run; binaries unsigned. Preview evaluation and lit rendering run synchronously on the UI thread and evaluation is still single-threaded, so large graphs can lag on this VM. The editor has no node groups, comments, copy/paste, auto-layout or multi-select yet, and layer reorder uses buttons, not drag and drop. The published Linux <code>glaze-app</code> needs glibc 2.39 (the <code>glaze</code> and <code>glaze-mcp</code> binaries need glibc 2.35 or newer). <a href="./docs.html#editor-step">How to open the editor <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
   </section>
-  <section class="sec" id="masks" aria-labelledby="masks-title">
+  <section class="sec" id="layers" aria-labelledby="layers-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">03 - Masks, generators and scattering</span>
-        <h2 id="masks-title">Nineteen new nodes: nine masks, ten generators and shapes. Three new presets.</h2>
+        <span class="label">03 - Material layers and blend modes</span>
+        <h2 id="layers-title">A layer stack in the .glaze file. Mask-driven blends, bottom to top.</h2>
       </div>
-      <p>v0.3.0 adds a new <code>mask</code> category with nine dedicated mask nodes and ten new pattern and shape generators, then builds three new presets with them. Each new node has an entry with ports, parameters, defaults, ranges and an example in <code>docs/NODES.md</code> (regenerated by <code>scripts/gen-nodes-doc.sh</code>), a demo project in <code>examples/nodes/&lt;id&gt;.glaze</code> and a real 2x2 tiled render <code>examples/renders/node_&lt;id&gt;.png</code>. The test suite covers focused behaviour, all output channels, determinism across every node output and tiling of every output. The 19 renders below are real PNGs from <code>examples/renders</code> at tag v0.3.0, converted to WebP; all lit previews ran on Mesa llvmpipe (software Vulkan, CPU).</p>
+      <p>v0.4.0 stores the layer stack in a new optional top-level <code>layers</code> array and bumps the format to version 2. A layer does not embed a second graph: it references a <code>material</code> node, and the nodes upstream of that material are the layer content. The base material is the <code>material</code> node that no layer references. Layers blend in array order over the base material across base colour, height, normal, roughness, metallic and AO; normals are mixed as decoded tangent-space vectors and renormalised for every mode, and ORM is repacked from the blended maps at the end. Evaluation and layer blending are single-threaded. The images below are real renders from <code>examples/renders</code> at tag v0.4.0.</p>
     </div>
       <div class="gl-editor-grid">
-        <figure class="gl-editor-shot">
+        <figure class="gl-map-shot">
           <div class="mu-shot">
-            <img src="./assets/showcase/editor-masks.webp" width="1280" height="800" alt="Real Glaze v0.3.0 editor screenshot: the glaze-app window with the Worn Pavement preset open, showing mask nodes edge_wear, cavity, curve_remap and gradient_mask in the node graph, the new generator nodes in the palette, and the live lit preview of worn flagstones, captured under Xvfb with Mesa llvmpipe (software Vulkan, CPU)." loading="lazy" decoding="async">
-            <div class="mu-shot-bar"><b>editor-masks.png - Worn Pavement open with its mask nodes</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU)</span></div>
+            <img src="./assets/showcase/layered_stone_wall_lit.webp" width="768" height="768" alt="Real Glaze lit preview of the layered_stone_wall preset: a two-layer stone wall with a lapped layer of smaller stones blended by height mode through a band mask." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>layered_stone_wall_lit.png - the mask-driven second layer</b><span>768 x 768 - wgpu lit preview - llvmpipe</span></div>
           </div>
-          <figcaption>The Worn Pavement preset open in the <code>glaze-app</code> editor: 17 nodes and 28 connections (seed 202), with the new mask nodes in the graph - <code>edge_wear</code>, <code>cavity</code>, <code>curve_remap</code> and <code>gradient_mask</code> - next to the <code>pavement</code> generator. The left palette lists the new generator nodes down to <code>rings</code>. The live lit preview shows the worn flagstones and the 2x2 tiled preview shows the base colour map. The window prints the llvmpipe adapter note (software rasteriser, no hardware GPU). Captured under Xvfb on Linux; no real macOS or Windows editor run exists.</figcaption>
+          <figcaption><b>Layered Stone Wall</b> (27 nodes, 37 connections, 1 layer, seed 402): a worn flagstone base with edge-wear dust, and a lapped layer of smaller stones blended in <code>height</code> mode at opacity 0.95 through the gray band mask <code>lapped_mask.out</code>.</figcaption>
         </figure>
-        <figure class="gl-editor-shot">
+        <figure class="gl-map-shot">
           <div class="mu-shot">
-            <img src="./assets/showcase/editor-scatter.webp" width="1280" height="800" alt="Real Glaze v0.3.0 editor screenshot: the glaze-app window with the Terrazzo Tiles preset open, showing the tile_generator and scatter_points nodes in the node graph, the new generator nodes in the palette, and the live lit preview of terrazzo tiles, captured under Xvfb with Mesa llvmpipe (software Vulkan, CPU)." loading="lazy" decoding="async">
-            <div class="mu-shot-bar"><b>editor-scatter.png - Terrazzo Tiles with the tile generator and scatter points</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU)</span></div>
+            <img src="./assets/showcase/laminated_floor_lit.webp" width="768" height="768" alt="Real Glaze lit preview of the laminated_floor preset: a laminated timber floor with a semi-gloss lacquer layer and an overlay sheen band." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>laminated_floor_lit.png - the lacquer and sheen layers</b><span>768 x 768 - wgpu lit preview - llvmpipe</span></div>
           </div>
-          <figcaption>The Terrazzo Tiles preset open in the <code>glaze-app</code> editor: 12 nodes and 20 connections (seed 203), with the <code>tile_generator</code> node (tiles), the <code>scatter_points</code> node (chips) and an fBm speckle node feeding the bases, grout height, roughness and AO. The live lit preview shows the terrazzo tiles and the 2x2 tiled preview shows the base colour map. The window prints the llvmpipe adapter note (software rasteriser, no hardware GPU). Captured under Xvfb on Linux; no real macOS or Windows editor run exists.</figcaption>
+          <figcaption><b>Laminated Floor</b> (38 nodes, 46 connections, 2 layers, seed 403): a plank and grain timber base, a semi-gloss <i>Lacquer coat</i> layer in <code>normal</code> mode at opacity 0.55 masked by a box-blurred mask (<code>lacquer_mask.out</code>, <code>box_blur</code> radius 6), and a <i>Sheen band</i> layer in <code>overlay</code> mode at opacity 0.22 masked by <code>sheen_mask.out</code>.</figcaption>
         </figure>
       </div>
       <div class="mu-points" style="margin-top:16px">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
-          <span class="label">Masks - 9 (new category)</span>
+          <span class="label">layered_stone_wall - the mask-driven second layer</span>
+          <h3>Lapped stones: material lapped_material, mode height, opacity 0.95, mask lapped_mask.out</h3>
+          <p>The base is <code>base_material</code> (flagstone colour, height, roughness, metal, AO with edge-wear dust). The single layer <code>lapped</code> (<i>Lapped stones</i>) references <code>lapped_material</code> and blends in <code>height</code> mode at opacity 0.95 through the gray band mask <code>lapped_mask.out</code>. The <code>height</code> weight is <code>clamp01(0.5 + (layer_height - current_height) * 2)</code>, then the layer mixes as normal. Post nodes sharpen and grade both layers and derive AO from height.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
+          <span class="label">laminated_floor - the lacquer layer</span>
+          <h3>Lacquer coat: material lacquer_material, mode normal, opacity 0.55, mask lacquer_mask.out</h3>
+          <p>The base is plank and grain timber (<code>base_material</code>). The first layer <code>lacquer</code> (<i>Lacquer coat</i>) references <code>lacquer_material</code>, blends in <code>normal</code> mode at opacity 0.55 through <code>lacquer_mask.out</code>, and its mask is a <code>box_blur</code> (radius 6) so the coat fades softly. A second layer <code>sheen</code> (<i>Sheen band</i>) blends in <code>overlay</code> mode at opacity 0.22 through <code>sheen_mask.out</code>. The lacquer colour passes through <code>color_grade</code> and <code>tonemap</code> (ACES); its height is box-blurred and levelled.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
+          <span class="label">painted_metal - normal and multiply layers</span>
+          <h3>Paint coat: normal, 0.96, paint_mask.out; Cavity grime: multiply, 0.45, grime_mask.out</h3>
+          <p><code>painted_metal</code> (41 nodes, 52 connections, 2 layers, seed 401) starts from a brushed dark steel base. <i>Paint coat</i> references <code>paint_material</code> in <code>normal</code> mode at opacity 0.96, chipped at the edges by the edge-wear mask <code>paint_mask.out</code>. <i>Cavity grime</i> references <code>grime_material</code> in <code>multiply</code> mode at opacity 0.45 through the cavity mask <code>grime_mask.out</code>.</p>
+        </div>
+      </div>
+      <div class="oe2-panel" style="margin-top:16px">
+        <span class="label">Blend modes (docs/FORMAT.md, docs/DECISIONS.md D22)</span>
+        <h3>Eight blend modes. Per-pixel weight is opacity x mask x mode weight.</h3>
+        <ul class="mu-list">
+          <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg><span><b><code>normal</code></b> - mixes the layer straight over the current result by weight <code>opacity x mask</code>. Used by the painted_metal paint coat and the laminated_floor lacquer coat.</span></li>
+          <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg><span><b><code>add</code></b> - adds the layer value to the current value (brighter).</span></li>
+          <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg><span><b><code>multiply</code></b> - multiplies the current value by the layer value (darker). Used by the painted_metal cavity grime.</span></li>
+          <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg><span><b><code>overlay</code></b> - contrast blend: darkens dark values and lightens light values. Used by the laminated_floor sheen band.</span></li>
+          <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg><span><b><code>screen</code></b> - inverse multiply: lightens both values without clipping as hard as add.</span></li>
+          <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg><span><b><code>max</code></b> - keeps the per-pixel larger value of the two.</span></li>
+          <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg><span><b><code>min</code></b> - keeps the per-pixel smaller value of the two.</span></li>
+          <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg><span><b><code>height</code></b> - sets the weight to <code>clamp01(0.5 + (layer_height - current_height) x 2)</code> and then mixes as normal. Used by the layered_stone_wall lapped stones.</span></li>
+        </ul>
+        <p style="margin-top:10px">Muted layers are skipped; if any layer is <code>solo</code>, only solo layers blend over the base. A missing mask equals 1. There is no separate normal-based blend mode: normals are blended as decoded vectors and renormalised in every mode, and ORM is repacked at the end. There is no merge-down or flatten command; layers evaluate at render time. <a href="https://github.com/opencodepers/glaze/blob/v0.4.0/docs/FORMAT.md" target="_blank" rel="noopener noreferrer">docs/FORMAT.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+      </div>
+      <div class="oe2-panel" style="margin-top:16px">
+        <span class="label">Layer commands</span>
+        <h3>List, add, set, reorder and remove layers from the CLI.</h3>
+          <div class="oe2-codeblock">
+            <div class="oe2-codeblock-bar"><span>Layer commands and layer details</span><button type="button" data-copy="glaze layer list examples/materials/painted_metal.glaze
+glaze layer add demo.glaze --name &quot;Coat&quot; --mode multiply --opacity 0.4
+glaze layer set demo.glaze &lt;layer-id&gt; --mode overlay --opacity 0.6
+glaze layer set demo.glaze &lt;layer-id&gt; --mute
+glaze layer reorder demo.glaze &lt;layer-id&gt; 0
+glaze layer remove demo.glaze &lt;layer-id&gt;
+glaze info examples/materials/laminated_floor.glaze --json">Copy</button></div>
+            <pre><code>glaze layer list examples/materials/painted_metal.glaze
+glaze layer add demo.glaze --name "Coat" --mode multiply --opacity 0.4
+glaze layer set demo.glaze <layer-id> --mode overlay --opacity 0.6
+glaze layer set demo.glaze <layer-id> --mute
+glaze layer reorder demo.glaze <layer-id> 0
+glaze layer remove demo.glaze <layer-id>
+glaze info examples/materials/laminated_floor.glaze --json</code></pre>
+          </div>
+      </div>
+  </section>
+  <section class="sec" id="post" aria-labelledby="post-title">
+    <div class="oe2-section-head">
+      <div>
+        <span class="label">04 - Post-processing and finishing</span>
+        <h2 id="post-title">Eight finishing nodes in a new post category. The painted_metal chain and map_splitter.</h2>
+      </div>
+      <p>The new <code>post</code> category (<code>NodeCategory::Post</code>) holds eight finishing nodes that run per-node on the CPU: <code>post_levels</code> (levels, gamma, contrast), <code>box_blur</code> (wrapping separable box blur), <code>finish_sharpen</code> (thresholded unsharp mask), <code>normal_from_height</code> (OpenGL normal with optional detail height), <code>ao_from_height</code> (wrapped-blur cavity AO), <code>color_grade</code> (temperature, tint, saturation, contrast, lift, gain), <code>tonemap</code> (exposure plus Reinhard, ACES or filmic) and <code>map_splitter</code> (base colour, height and optional roughness/metallic/AO to the canonical seven outputs). Every post output is tested for determinism and seamless tiling and has an example and a demo project in <code>examples/nodes/</code>. The eight renders below are real PNGs from <code>examples/renders</code> at tag v0.4.0, converted to WebP.</p>
+    </div>
+      <div class="gl-editor-grid">
+        <figure class="gl-editor-shot">
+          <div class="mu-shot">
+            <img src="./assets/showcase/editor-post.webp" width="1280" height="800" alt="Real Glaze v0.4.0 editor screenshot: the glaze-app window with the Painted Metal preset open, the post node base_ao (ao_from_height) selected with radius 8 and intensity 2.8 in the inspector, and the live lit preview of layered painted steel, captured under Xvfb with Mesa llvmpipe (software Vulkan, CPU)." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>editor-post.png - Painted Metal with a post node selected</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU)</span></div>
+          </div>
+          <figcaption>The same Painted Metal preset opened with the <code>--view post</code> automation flag: the post node <code>base_ao</code> (<code>ao_from_height</code>) is selected on the canvas and its inspector shows radius 8 and intensity 2.8. The palette lists the <code>post</code> category nodes and the status line reads "Post view: selected post node &#39;base_ao&#39;". The live lit preview shows the layered painted steel as before. Captured under Xvfb on Linux; no real macOS or Windows editor run exists.</figcaption>
+        </figure>
+        <figure class="gl-map-shot">
+          <div class="mu-shot">
+            <img src="./assets/showcase/painted_metal_lit.webp" width="768" height="768" alt="Real Glaze lit preview of the painted_metal preset: layered painted steel with a teal paint coat, cavity grime and post finishing." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>painted_metal_lit.png - the layered, post-finished steel</b><span>768 x 768 - wgpu lit preview - llvmpipe</span></div>
+          </div>
+          <figcaption><b>Painted Metal</b> (41 nodes, 52 connections, 2 layers, seed 401): the brushed steel base is finished through <code>map_splitter</code>, and the paint and grime layers pass through <code>post_levels</code>, <code>finish_sharpen</code>, <code>ao_from_height</code>, <code>color_grade</code> and <code>tonemap</code>. The lit preview is the wgpu GGX studio shader on Mesa llvmpipe (software Vulkan, CPU).</figcaption>
+        </figure>
+      </div>
+      <div class="mu-points" style="margin-top:16px">
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-workflow"></use></svg></span>
+          <span class="label">The painted_metal post chain</span>
+          <h3>post_levels, finish_sharpen, ao_from_height, color_grade, tonemap, map_splitter</h3>
+          <p>Base steel: <code>base_ao</code> (<code>ao_from_height</code>, radius 8, intensity 2.8), <code>steel_grade</code> (<code>color_grade</code>, temperature -0.06, saturation 0.88), <code>steel_color</code> (<code>tonemap</code>, ACES, exposure 0.05) and <code>base_split</code> (<code>map_splitter</code>, normal strength 7.0) which produces the canonical seven maps for the base <code>material</code> node. Paint layer: <code>paint_height</code> (<code>finish_sharpen</code>, amount 1.3, radius 2.5), <code>paint_grade</code> (<code>color_grade</code>), <code>paint_color</code> (<code>tonemap</code>, ACES) and <code>paint_ao</code> (<code>ao_from_height</code>, radius 6, intensity 2.2). Grime layer: <code>grime_height</code> (<code>post_levels</code>, output range 0.28 to 0.62) and <code>grime_color</code> (<code>color_grade</code>).</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-file-output"></use></svg></span>
+          <span class="label">map_splitter</span>
+          <h3>base_color, height and optional roughness, metallic, ao in; basecolor, height, normal, roughness, metallic, ao, orm out</h3>
+          <p><code>map_splitter</code> takes base colour, height and optional roughness (default 0.5), metallic (default 0) and AO (default 1) and outputs the complete consistent map set in canonical export order. The normal is generated from height with wrapped Sobel slopes; ORM packs R = AO, G = roughness, B = metallic. It lets graphs that are not built around a <code>material</code> gather node produce the same seven-map contract, including inside layer graphs. The <code>node_map_splitter.png</code> demo is the last image below.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg></span>
+          <span class="label">Post scope</span>
+          <h3>Finishing nodes run per-node on the CPU; the preview shader tone map is separate</h3>
+          <p>Some post ideas (for example local dodge/burn or resolution-dependent grain) are not included. The preview shader's tone mapping is separate from the <code>tonemap</code> node. Post nodes use wrapped sampling and periodic parameters so every output tiles.</p>
+        </div>
+      </div>
+      <div class="oe2-panel" style="margin-top:16px">
+        <span class="label">Post category commands</span>
+        <h3>Browse the new category and read any node's example.</h3>
+          <div class="oe2-codeblock">
+            <div class="oe2-codeblock-bar"><span>Browse the post category</span><button type="button" data-copy="glaze nodes --category post
+glaze nodes post_levels --full      # ports, parameters, defaults, example
+glaze nodes map_splitter --full
+glaze nodes --category post --json">Copy</button></div>
+            <pre><code>glaze nodes --category post
+glaze nodes post_levels --full      # ports, parameters, defaults, example
+glaze nodes map_splitter --full
+glaze nodes --category post --json</code></pre>
+          </div>
+      </div>
+      <div class="oe2-section-head" style="margin-top:28px">
+        <div>
+          <span class="label">Node demo renders - 8 post nodes</span>
+          <h3 style="margin:6px 0 0">One real 2x2 tiled preview per new post node.</h3>
+        </div>
+        <p>Each render is <code>examples/renders/node_&lt;id&gt;.png</code> (1024 x 1024, 2x2 tiled base colour) from <code>examples/nodes/&lt;id&gt;.glaze</code>, rendered on Mesa llvmpipe (software Vulkan, CPU).</p>
+      </div>
+      <div class="mu-quad">
+        <figure class="gl-map-shot">
+          <div class="mu-shot">
+            <img src="./assets/showcase/node_post_levels.webp" width="1024" height="1024" alt="Real Glaze node demo render for the post_levels node: Levels with gamma and contrast around mid-grey: maps an input range to an output range, then applies gamma and contrast." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>node_post_levels.png - Finishing levels demo</b><span>post node - 2x2 tiled preview - llvmpipe</span></div>
+          </div>
+          <figcaption><b>Finishing levels</b> (<code>post_levels</code>, <code>post</code> category): Levels with gamma and contrast around mid-grey: maps an input range to an output range, then applies gamma and contrast. Rendered from <code>examples/nodes/post_levels.glaze</code> on Mesa llvmpipe (software Vulkan, CPU).</figcaption>
+        </figure>
+        <figure class="gl-map-shot">
+          <div class="mu-shot">
+            <img src="./assets/showcase/node_box_blur.webp" width="1024" height="1024" alt="Real Glaze node demo render for the box_blur node: Separable box blur with wrapping coordinates; the radius rounds to whole pixels at the render resolution." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>node_box_blur.png - Box blur demo</b><span>post node - 2x2 tiled preview - llvmpipe</span></div>
+          </div>
+          <figcaption><b>Box blur</b> (<code>box_blur</code>, <code>post</code> category): Separable box blur with wrapping coordinates; the radius rounds to whole pixels at the render resolution. Rendered from <code>examples/nodes/box_blur.glaze</code> on Mesa llvmpipe (software Vulkan, CPU).</figcaption>
+        </figure>
+        <figure class="gl-map-shot">
+          <div class="mu-shot">
+            <img src="./assets/showcase/node_finish_sharpen.webp" width="1024" height="1024" alt="Real Glaze node demo render for the finish_sharpen node: Unsharp mask with an optional threshold; sharpens detail against a wrapped Gaussian blur." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>node_finish_sharpen.png - Finishing sharpen demo</b><span>post node - 2x2 tiled preview - llvmpipe</span></div>
+          </div>
+          <figcaption><b>Finishing sharpen</b> (<code>finish_sharpen</code>, <code>post</code> category): Unsharp mask with an optional threshold; sharpens detail against a wrapped Gaussian blur. Rendered from <code>examples/nodes/finish_sharpen.glaze</code> on Mesa llvmpipe (software Vulkan, CPU).</figcaption>
+        </figure>
+        <figure class="gl-map-shot">
+          <div class="mu-shot">
+            <img src="./assets/showcase/node_normal_from_height.webp" width="1024" height="1024" alt="Real Glaze node demo render for the normal_from_height node: Builds an OpenGL tangent-space normal map from a height field with an optional detail height and normal strength." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>node_normal_from_height.png - Normal from height demo</b><span>post node - 2x2 tiled preview - llvmpipe</span></div>
+          </div>
+          <figcaption><b>Normal from height</b> (<code>normal_from_height</code>, <code>post</code> category): Builds an OpenGL tangent-space normal map from a height field with an optional detail height and normal strength. Rendered from <code>examples/nodes/normal_from_height.glaze</code> on Mesa llvmpipe (software Vulkan, CPU).</figcaption>
+        </figure>
+        <figure class="gl-map-shot">
+          <div class="mu-shot">
+            <img src="./assets/showcase/node_ao_from_height.webp" width="1024" height="1024" alt="Real Glaze node demo render for the ao_from_height node: Finishing ambient occlusion from height: concave areas where a wrapped blur is higher than the height are darkened." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>node_ao_from_height.png - AO from height demo</b><span>post node - 2x2 tiled preview - llvmpipe</span></div>
+          </div>
+          <figcaption><b>AO from height</b> (<code>ao_from_height</code>, <code>post</code> category): Finishing ambient occlusion from height: concave areas where a wrapped blur is higher than the height are darkened. Rendered from <code>examples/nodes/ao_from_height.glaze</code> on Mesa llvmpipe (software Vulkan, CPU).</figcaption>
+        </figure>
+        <figure class="gl-map-shot">
+          <div class="mu-shot">
+            <img src="./assets/showcase/node_color_grade.webp" width="1024" height="1024" alt="Real Glaze node demo render for the color_grade node: Colour grading for colour inputs: temperature, tint, saturation, contrast, lift and gain." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>node_color_grade.png - Colour grade demo</b><span>post node - 2x2 tiled preview - llvmpipe</span></div>
+          </div>
+          <figcaption><b>Colour grade</b> (<code>color_grade</code>, <code>post</code> category): Colour grading for colour inputs: temperature, tint, saturation, contrast, lift and gain. Rendered from <code>examples/nodes/color_grade.glaze</code> on Mesa llvmpipe (software Vulkan, CPU).</figcaption>
+        </figure>
+        <figure class="gl-map-shot">
+          <div class="mu-shot">
+            <img src="./assets/showcase/node_tonemap.webp" width="1024" height="1024" alt="Real Glaze node demo render for the tonemap node: Tonemaps a colour input after exposure with Reinhard, ACES or filmic curves and an optional saturation pass." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>node_tonemap.png - Tonemap demo</b><span>post node - 2x2 tiled preview - llvmpipe</span></div>
+          </div>
+          <figcaption><b>Tonemap</b> (<code>tonemap</code>, <code>post</code> category): Tonemaps a colour input after exposure with Reinhard, ACES or filmic curves and an optional saturation pass. Rendered from <code>examples/nodes/tonemap.glaze</code> on Mesa llvmpipe (software Vulkan, CPU).</figcaption>
+        </figure>
+        <figure class="gl-map-shot">
+          <div class="mu-shot">
+            <img src="./assets/showcase/node_map_splitter.webp" width="1024" height="1024" alt="Real Glaze node demo render for the map_splitter node: Final map splitter: takes base colour, height and optional roughness, metallic and AO and outputs the canonical basecolor, height, normal, roughness, metallic, ao and orm maps." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>node_map_splitter.png - Map splitter demo</b><span>post node - 2x2 tiled preview - llvmpipe</span></div>
+          </div>
+          <figcaption><b>Map splitter</b> (<code>map_splitter</code>, <code>post</code> category): Final map splitter: takes base colour, height and optional roughness, metallic and AO and outputs the canonical basecolor, height, normal, roughness, metallic, ao and orm maps. Rendered from <code>examples/nodes/map_splitter.glaze</code> on Mesa llvmpipe (software Vulkan, CPU).</figcaption>
+        </figure>
+      </div>
+  </section>
+  <section class="sec" id="masks" aria-labelledby="masks-title">
+    <div class="oe2-section-head">
+      <div>
+        <span class="label">05 - Masks, generators and scattering</span>
+        <h2 id="masks-title">From v0.3.0: nineteen nodes - nine masks, ten generators and shapes.</h2>
+      </div>
+      <p>The v0.3.0 nodes carry over unchanged. Each has an entry with ports, parameters, defaults, ranges and an example in <code>docs/NODES.md</code>, a demo project in <code>examples/nodes/&lt;id&gt;.glaze</code> and a real 2x2 tiled render <code>examples/renders/node_&lt;id&gt;.png</code>. The 19 renders below are real PNGs from <code>examples/renders</code> at tag v0.4.0, converted to WebP; all lit previews ran on Mesa llvmpipe (software Vulkan, CPU).</p>
+    </div>
+      <div class="mu-points" style="margin-top:0">
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
+          <span class="label">Masks - 9</span>
           <h3>curve_remap, histogram_scan, distance, slope, cavity, curvature, edge_wear, position_mask, gradient_mask</h3>
-          <p>Each outputs a seamless gray mask usable as a blend weight and, where it makes sense, as a height input for normal maps. <code>curve_remap</code> remaps through a smooth multi-point curve; <code>histogram_scan</code> ranks pixels against the input histogram; <code>distance</code> measures the wrapped distance to a threshold boundary with a periodic jump-flooding distance transform; <code>slope</code> uses wrapped Sobel slopes; <code>cavity</code> compares height with a wrapped Gaussian blur; <code>curvature</code> takes a wrapped Laplacian (convex, concave or both); <code>edge_wear</code> wears convex edges, optionally broken up by a noise input; <code>position_mask</code> builds x, y, radial, angle, mirror_x and mirror_y masks; <code>gradient_mask</code> runs along an integer lattice direction with linear, sine or smooth profiles.</p>
+          <p>Each outputs a seamless gray mask usable as a blend weight, a layer mask or a height input for normal maps. <code>curve_remap</code> remaps through a smooth multi-point curve; <code>histogram_scan</code> ranks pixels against the input histogram; <code>distance</code> measures the wrapped distance to a threshold boundary with a periodic jump-flooding distance transform; <code>slope</code> uses wrapped Sobel slopes; <code>cavity</code> compares height with a wrapped Gaussian blur; <code>curvature</code> takes a wrapped Laplacian; <code>edge_wear</code> wears convex edges, optionally broken up by a noise input; <code>position_mask</code> builds x, y, radial, angle, mirror_x and mirror_y masks; <code>gradient_mask</code> runs along an integer lattice direction with linear, sine or smooth profiles.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-sparkles"></use></svg></span>
           <span class="label">Scattering, tiles and pavements - 10</span>
           <h3>tile_generator, scatter_points, scatter_splines, splatter, starburst, pavement, brick_variants, rounded_polygon, arcs, rings</h3>
-          <p><code>tile_generator</code> gives each tile its own colour between two colours, random rotation and random scale, with gaps and rounded corners (outputs colour and tile mask). <code>scatter_points</code> places dots, squares, diamonds or stars on a periodic jittered grid; <code>scatter_splines</code> places dots along wrapped wavy splines. <code>splatter</code>, <code>starburst</code>, <code>pavement</code> and <code>brick_variants</code> add new patterns. <code>rounded_polygon</code> and <code>arcs</code> output a fill and an edge channel; <code>rings</code> outputs all, even and odd rings.</p>
+          <p><code>tile_generator</code> gives each tile its own colour between two colours, random rotation and random scale, with gaps and rounded corners. <code>scatter_points</code> places dots, squares, diamonds or stars on a periodic jittered grid; <code>scatter_splines</code> places dots along wrapped wavy splines. <code>splatter</code>, <code>starburst</code>, <code>pavement</code> and <code>brick_variants</code> add new patterns. <code>rounded_polygon</code> and <code>arcs</code> output a fill and an edge channel; <code>rings</code> outputs all, even and odd rings.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-box"></use></svg></span>
-          <span class="label">Three new presets - nine total</span>
+          <span class="label">Three v0.3.0 presets - nine total at v0.3.0</span>
           <h3>worn_pavement, terrazzo_tiles, deco_starburst</h3>
-          <p><code>worn_pavement</code> (17 nodes, 28 connections) uses pavement, edge wear, cavity, curve remap and gradient mask. <code>terrazzo_tiles</code> (12 nodes, 20 connections) uses the tile generator, scatter points and fBm speckle. <code>deco_starburst</code> (13 nodes, 20 connections) uses starburst and a gradient mask. All nine presets are validated, evaluated, tiling-checked and fingerprint-tested in the suite; they are stylised procedural approximations, not scans.</p>
+          <p><code>worn_pavement</code> (17 nodes, 28 connections) uses pavement, edge wear, cavity, curve remap and gradient mask. <code>terrazzo_tiles</code> (12 nodes, 20 connections) uses the tile generator, scatter points and fBm speckle. <code>deco_starburst</code> (13 nodes, 20 connections) uses starburst and a gradient mask. All presets are validated, evaluated, tiling-checked and fingerprint-tested in the suite; they are stylised procedural approximations, not scans.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-terminal"></use></svg></span>
-          <span class="label">CLI and MCP accept mask</span>
-          <h3>glaze nodes --category mask; MCP stays at 17 tools</h3>
-          <p><code>glaze nodes --category mask</code> lists the nine mask nodes, <code>glaze nodes &lt;id&gt; --full</code> prints ports, parameters and the example, and <code>glaze nodes --category generator --json</code> is machine-readable. The MCP <code>glaze_get_node</code> tool returns the new <code>example</code> field and the category filter accepts <code>mask</code>. The MCP tool count stays at 17.</p>
+          <span class="label">CLI and MCP accept mask and post</span>
+          <h3>glaze nodes --category mask; glaze nodes --category post</h3>
+          <p><code>glaze nodes --category mask</code> lists the nine mask nodes, <code>glaze nodes &lt;id&gt; --full</code> prints ports, parameters and the example, and <code>glaze nodes --category generator --json</code> is machine-readable. The MCP <code>glaze_get_node</code> tool returns the <code>example</code> field and the category filter accepts <code>mask</code> and <code>post</code>.</p>
         </div>
       </div>
       <div class="oe2-panel" style="margin-top:16px">
         <span class="label">Mask category commands</span>
-        <h3>Browse the new category and read any node's example.</h3>
+        <h3>Browse the category and read any node's example.</h3>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>Browse the mask category and call a node example</span><button type="button" data-copy="glaze nodes --category mask
+            <div class="oe2-codeblock-bar"><span>Browse the mask and generator categories</span><button type="button" data-copy="glaze nodes --category mask
 glaze nodes curve_remap --full      # ports, parameters, defaults, example
 glaze nodes distance --full
 glaze nodes scatter_splines --full
-glaze nodes --category generator --json
-glaze nodes --category mask --json">Copy</button></div>
+glaze nodes --category generator --json">Copy</button></div>
             <pre><code>glaze nodes --category mask
 glaze nodes curve_remap --full      # ports, parameters, defaults, example
 glaze nodes distance --full
 glaze nodes scatter_splines --full
-glaze nodes --category generator --json
-glaze nodes --category mask --json</code></pre>
+glaze nodes --category generator --json</code></pre>
           </div>
       </div>
       <div class="oe2-section-head" style="margin-top:28px">
         <div>
-          <span class="label">Node demo renders - 19 new nodes</span>
-          <h3 style="margin:6px 0 0">One real 2x2 tiled preview per new node.</h3>
+          <span class="label">Node demo renders - 19 v0.3.0 nodes</span>
+          <h3 style="margin:6px 0 0">One real 2x2 tiled preview per mask, generator and shape node.</h3>
         </div>
-        <p>Each render is <code>examples/renders/node_&lt;id&gt;.png</code> (1024 x 1024, 2x2 tiled base colour) from <code>examples/nodes/&lt;id&gt;.glaze</code>, rendered on Mesa llvmpipe (software Vulkan, CPU). Masks first, then the generator and shape nodes.</p>
+        <p>Each render is <code>examples/renders/node_&lt;id&gt;.png</code> (1024 x 1024, 2x2 tiled base colour) from <code>examples/nodes/&lt;id&gt;.glaze</code>, rendered on Mesa llvmpipe (software Vulkan, CPU).</p>
       </div>
       <div class="mu-quad">
         <figure class="gl-map-shot">
@@ -509,28 +747,28 @@ glaze nodes --category mask --json</code></pre>
           <figcaption><b>Rings</b> (<code>rings</code>, <code>generator</code> category): Repeating grid of concentric rings; outputs all, even and odd ring channels. Rendered from <code>examples/nodes/rings.glaze</code> on Mesa llvmpipe (software Vulkan, CPU).</figcaption>
         </figure>
       </div>
-      <div class="mu-note"><b>Mask semantics (from docs/NODES.md):</b> mask nodes output seamless gray masks; pattern sizes are specified at 512 px where pixel-sized (for example the <code>cavity</code>, <code>curvature</code> and <code>edge_wear</code> radii) and scale with the render resolution. <code>distance</code> tiles exactly through periodic jump flooding. <a href="https://github.com/opencodepers/glaze/blob/v0.3.0/docs/NODES.md" target="_blank" rel="noopener noreferrer">docs/NODES.md at v0.3.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note"><b>Mask semantics (from docs/NODES.md):</b> mask nodes output seamless gray masks; pattern sizes are specified at 512 px where pixel-sized (for example the <code>cavity</code>, <code>curvature</code> and <code>edge_wear</code> radii) and scale with the render resolution. <code>distance</code> tiles exactly through periodic jump flooding. <a href="https://github.com/opencodepers/glaze/blob/v0.4.0/docs/NODES.md" target="_blank" rel="noopener noreferrer">docs/NODES.md at v0.4.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
   </section>
   <section class="sec" id="nodes" aria-labelledby="nodes-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">04 - Node library</span>
-        <h2 id="nodes-title">66 tileable node types in seven categories. Every one documented and tested.</h2>
+        <span class="label">06 - Node library</span>
+        <h2 id="nodes-title">74 tileable node types in eight categories. Every one documented and tested.</h2>
       </div>
-      <p>Generated from the <code>glaze-core</code> node registry into <code>docs/NODES.md</code>. All generators tile on the unit square; pixel-sized parameters (blur radii, mask radii, AO radius) are specified at 512 px and scaled to the render resolution. The library now covers generators, masks, filters, adjustments, operations, colour and PBR output, but material blend layers, a post-processing stack, parallax/height-blend and user-defined nodes are later roadmap milestones.</p>
+      <p>Generated from the <code>glaze-core</code> node registry into <code>docs/NODES.md</code>. All generators tile on the unit square; pixel-sized parameters (blur radii, mask radii, AO radius) are specified at 512 px and scaled to the render resolution. The library now covers generators, masks, filters, adjustments, operations, colour, post-processing and PBR output, but parallax/height-blend, user-defined nodes, export interchange presets and a library/farm are later roadmap milestones.</p>
     </div>
       <div class="mu-points">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-box"></use></svg></span>
           <span class="label">Generators - 27</span>
           <h3>uniform, gradient, radial, shape, bricks, tiles, hex, checker, perlin, simplex, value_noise, voronoi, fbm, ridged, turbulence, clouds, wave, tile_generator, scatter_points, scatter_splines, splatter, starburst, pavement, brick_variants, rounded_polygon, arcs, rings</h3>
-          <p>Pattern and noise sources. The original 17 cover <code>bricks</code>, <code>tiles</code>, <code>hex</code>, <code>shape</code>, periodic Perlin and simplex, value noise, Voronoi (f1, f2-f1 and cell), fBm, ridged, turbulence, clouds, a cosine gradient and a wave. New in v0.3.0: <code>tile_generator</code>, <code>scatter_points</code>, <code>scatter_splines</code>, <code>splatter</code>, <code>starburst</code>, <code>pavement</code>, <code>brick_variants</code>, <code>rounded_polygon</code>, <code>arcs</code> and <code>rings</code>.</p>
+          <p>Pattern and noise sources. The original 17 cover <code>bricks</code>, <code>tiles</code>, <code>hex</code>, <code>shape</code>, periodic Perlin and simplex, value noise, Voronoi (f1, f2-f1 and cell), fBm, ridged, turbulence, clouds, a cosine gradient and a wave. v0.3.0 added <code>tile_generator</code>, <code>scatter_points</code>, <code>scatter_splines</code>, <code>splatter</code>, <code>starburst</code>, <code>pavement</code>, <code>brick_variants</code>, <code>rounded_polygon</code>, <code>arcs</code> and <code>rings</code>.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
-          <span class="label">Masks - 9 (new)</span>
+          <span class="label">Masks - 9</span>
           <h3>curve_remap, histogram_scan, distance, slope, cavity, curvature, edge_wear, position_mask, gradient_mask</h3>
-          <p>Dedicated mask nodes in the new <code>mask</code> category. Each output is a seamless gray mask for blend weights and normal-map height inputs; <code>distance</code> uses periodic jump flooding, <code>histogram_scan</code> ranks against the input histogram, and <code>slope</code>, <code>cavity</code>, <code>curvature</code> and <code>edge_wear</code> derive masks from a height field.</p>
+          <p>Dedicated mask nodes in the <code>mask</code> category. Each output is a seamless gray mask for blend weights, layer masks and normal-map height inputs; <code>distance</code> uses periodic jump flooding, <code>histogram_scan</code> ranks against the input histogram, and <code>slope</code>, <code>cavity</code>, <code>curvature</code> and <code>edge_wear</code> derive masks from a height field.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-chevrons-left-right"></use></svg></span>
@@ -557,34 +795,40 @@ glaze nodes --category mask --json</code></pre>
           <p><code>hsv</code> shifts hue (-180 to 180) and scales saturation and value (gray promoted to colour); <code>color_ramp</code> maps grayscale through stops with linear, smooth or stepped interpolation.</p>
         </div>
         <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-sparkles"></use></svg></span>
+          <span class="label">Post-processing - 8, new in v0.4.0</span>
+          <h3>post_levels, box_blur, finish_sharpen, normal_from_height, ao_from_height, color_grade, tonemap, map_splitter</h3>
+          <p>Finishing nodes in the new <code>post</code> category: levels with gamma and contrast, wrapping separable box blur, thresholded unsharp sharpen, OpenGL normal from height with optional detail, cavity AO from height, colour grade (temperature, tint, saturation, contrast, lift, gain), tonemap (exposure plus Reinhard, ACES or filmic) and <code>map_splitter</code> for the canonical seven-map output.</p>
+        </div>
+        <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-file-output"></use></svg></span>
           <span class="label">PBR and output - 8</span>
           <h3>material, pbr_base_color, pbr_height, pbr_normal, pbr_roughness, pbr_metallic, pbr_ao, ambient_occlusion</h3>
-          <p><code>material</code> gathers base colour, height, optional normal, roughness, metallic and AO and emits packed ORM; when no normal is wired it generates one from height (<code>normal_strength</code> default 4, range 0.1 to 16). <code>pbr_normal</code> builds a tangent-space normal from height; <code>ambient_occlusion</code> computes cavity AO from height against a wrapped blur. The <code>pbr_*</code> markers are a fallback output style.</p>
+          <p><code>material</code> gathers base colour, height, optional normal, roughness, metallic and AO and emits packed ORM; when no normal is wired it generates one from height (<code>normal_strength</code> default 4, range 0.1 to 16). Each layer references its own <code>material</code> node; the unreferenced one is the base. <code>pbr_normal</code> builds a tangent-space normal from height; <code>ambient_occlusion</code> computes cavity AO from height against a wrapped blur. The <code>pbr_*</code> markers are a fallback output style.</p>
         </div>
       </div>
-      <div class="mu-note"><b>Browse the library:</b> <code>glaze nodes</code> lists all 66 in seven categories (27 generator, 9 mask, 6 filter, 7 adjustment, 7 operation, 2 colour, 8 PBR/output); <code>glaze nodes curve_remap --full</code> prints ports, parameters, defaults, ranges and the example; <code>glaze nodes --category mask --json</code> is machine-readable. The generated reference is <a href="https://github.com/opencodepers/glaze/blob/v0.3.0/docs/NODES.md" target="_blank" rel="noopener noreferrer">docs/NODES.md {ic("arrow-up-right")}</a>.</div>
+      <div class="mu-note"><b>Browse the library:</b> <code>glaze nodes</code> lists all 74 in eight categories (27 generator, 9 mask, 6 filter, 7 adjustment, 7 operation, 2 colour, 8 post-processing, 8 PBR/output); <code>glaze nodes map_splitter --full</code> prints ports, parameters, defaults, ranges and the example; <code>glaze nodes --category post --json</code> is machine-readable. The generated reference is <a href="https://github.com/opencodepers/glaze/blob/v0.4.0/docs/NODES.md" target="_blank" rel="noopener noreferrer">docs/NODES.md {ic("arrow-up-right")}</a>.</div>
   </section>
   <section class="sec" id="evaluation" aria-labelledby="evaluation-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">05 - Determinism and seamless tiling</span>
-        <h2 id="evaluation-title">Fixed topological order. Periodic noise. Seam checks on every node and preset.</h2>
+        <span class="label">07 - Determinism and seamless tiling</span>
+        <h2 id="evaluation-title">Fixed topological order. Periodic noise. Seam checks on every node, layer stack and preset.</h2>
       </div>
-      <p>Evaluation visits nodes in deterministic topological order (ready nodes are picked by ascending id). Every noise node combines the project seed, the node id and the node's <code>seed</code> parameter through a fold hash; noise functions use periodic integer-lattice hashes and wrap in both axes; there is no wall clock, threading or unordered map iteration in the evaluation path. The new mask, scatter, pavement and shape nodes are covered by the same determinism and tiling tests on every output channel.</p>
+      <p>Evaluation visits nodes in deterministic topological order (ready nodes are picked by ascending id). Every noise node combines the project seed, the node id and the node's <code>seed</code> parameter through a fold hash; noise functions use periodic integer-lattice hashes and wrap in both axes; there is no wall clock, threading or unordered map iteration in the evaluation path. Layer stacks blend in array order on wrapped buffers, and the new post nodes are covered by the same determinism and tiling tests on every output channel.</p>
     </div>
       <div class="mu-points">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span>
           <span class="label">Golden fingerprint</span>
           <h3>FNV-1a 64 at 128 x 128; reversing node and connection order does not change output</h3>
-          <p>The same file, seed, resolution and Glaze build give bit-identical image buffers, PNG bytes and FNV-1a fingerprints. The test suite asserts a golden fingerprint at 128 x 128 and checks that reversing node and connection order does not change the output. New preset renders and node demo renders are showcase output, not golden fixtures; lit previews on llvmpipe may differ in the last bit between runs.</p>
+          <p>The same file, seed, resolution and Glaze build give bit-identical image buffers, PNG bytes and FNV-1a fingerprints. The test suite asserts a golden fingerprint at 128 x 128 and checks that reversing node and connection order does not change the output. The original six presets and their v0.1/v0.2 golden fingerprints are untouched. New preset renders and node demo renders are showcase output, not golden fixtures; lit previews on llvmpipe may differ in the last bit between runs.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
           <span class="label">Seamless wrapping</span>
-          <h3>Periodic hash noise, wrapping generators and wrapped filters and samplers</h3>
-          <p>Generators tile on the unit square; <code>distance</code> uses a periodic jump-flooding distance transform, <code>gradient_mask</code> quantises its direction to the tile lattice, and the scatter, pavement and brick loops work on periodic cells. Filters, warps, <code>tile_sampler</code> and <code>transform</code> wrap at the edges. This is checked in the test suite for every node output and every preset, and is available as <code>glaze tile-check</code>.</p>
+          <h3>Periodic hash noise, wrapping generators, wrapped filters, samplers and layer blending</h3>
+          <p>Generators tile on the unit square; <code>distance</code> uses a periodic jump-flooding distance transform, <code>gradient_mask</code> quantises its direction to the tile lattice, and the scatter, pavement and brick loops work on periodic cells. Filters, warps, <code>tile_sampler</code>, <code>transform</code> and every post node wrap at the edges. Layer blending is per pixel on wrapped buffers, so layer stacks tile. This is checked in the test suite for every node output, every layer stack and every preset, and is available as <code>glaze tile-check</code>.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg></span>
@@ -593,39 +837,39 @@ glaze nodes --category mask --json</code></pre>
           <p>Evaluation uses f32 math. Same binary and inputs give bit-identical results, but different CPUs, compilers or future Glaze versions may differ in the last bit of a float. The format version and changelog mark deliberate node-math changes. Determinism is verified within one build, not across platforms or compilers.</p>
         </div>
       </div>
-      <div class="mu-note"><b>Tile check rule (docs/CLI.md):</b> for each of the seven maps and each axis, <code>glaze tile-check</code> compares the worst pixel jump across the wrap seam with the worst jump between ordinary neighbours inside the image. A map passes when <code>seam &lt;= interior * 1.35 + 0.01</code> on both axes. The exit code is non-zero if any map fails. <a href="https://github.com/opencodepers/glaze/blob/v0.3.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">docs/CLI.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note"><b>Tile check rule (docs/CLI.md):</b> for each of the seven maps and each axis, <code>glaze tile-check</code> compares the worst pixel jump across the wrap seam with the worst jump between ordinary neighbours inside the image. A map passes when <code>seam &lt;= interior * 1.35 + 0.01</code> on both axes. The exit code is non-zero if any map fails. <a href="https://github.com/opencodepers/glaze/blob/v0.4.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">docs/CLI.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
   </section>
   <section class="sec" id="maps" aria-labelledby="maps-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">06 - PBR map export</span>
+        <span class="label">08 - PBR map export</span>
         <h2 id="maps-title">Seven maps plus previews and a manifest. 8 or 16 bits. OpenGL or DirectX normals.</h2>
       </div>
-      <p><code>glaze render</code>, the MCP <code>glaze_export</code> tool and the editor export dialog write a folder with the seven PBR maps, a 2x2 tiled base colour preview, a wgpu lit preview (unless previews are disabled) and <code>manifest.json</code>. The <code>material</code> node gathers the channels and packs ORM; marker nodes <code>pbr_*</code> are a fallback output style. There are nine full 512 px map sets in <code>examples/renders</code>, one per preset.</p>
+      <p><code>glaze render</code>, the MCP <code>glaze_export</code> tool and the editor export dialog write a folder with the seven PBR maps, a 2x2 tiled base colour preview, a wgpu lit preview (unless previews are disabled) and <code>manifest.json</code>. With layers, the base and layer materials are evaluated and blended, then ORM is repacked from the blended maps. There are twelve full 512 px map sets in <code>examples/renders</code>, one per preset.</p>
     </div>
       <div class="gl-swatch">
-        <figure><div class="mu-shot"><img src="./assets/showcase/brick_wall-basecolor.webp" width="512" height="512" alt="Real Glaze output: the brick_wall basecolor.png map." loading="lazy" decoding="async"></div><figcaption>basecolor.png</figcaption></figure>
-        <figure><div class="mu-shot"><img src="./assets/showcase/brick_wall-height.webp" width="512" height="512" alt="Real Glaze output: the brick_wall height.png map." loading="lazy" decoding="async"></div><figcaption>height.png</figcaption></figure>
-        <figure><div class="mu-shot"><img src="./assets/showcase/brick_wall-normal.webp" width="512" height="512" alt="Real Glaze output: the brick_wall normal.png map in the OpenGL convention." loading="lazy" decoding="async"></div><figcaption>normal.png</figcaption></figure>
-        <figure><div class="mu-shot"><img src="./assets/showcase/brick_wall-roughness.webp" width="512" height="512" alt="Real Glaze output: the brick_wall roughness.png map." loading="lazy" decoding="async"></div><figcaption>roughness.png</figcaption></figure>
-        <figure><div class="mu-shot"><img src="./assets/showcase/brick_wall-metallic.webp" width="512" height="512" alt="Real Glaze output: the brick_wall metallic.png map." loading="lazy" decoding="async"></div><figcaption>metallic.png</figcaption></figure>
-        <figure><div class="mu-shot"><img src="./assets/showcase/brick_wall-ao.webp" width="512" height="512" alt="Real Glaze output: the brick_wall ao.png map." loading="lazy" decoding="async"></div><figcaption>ao.png</figcaption></figure>
-        <figure><div class="mu-shot"><img src="./assets/showcase/brick_wall-orm.webp" width="512" height="512" alt="Real Glaze output: the brick_wall orm.png packed map." loading="lazy" decoding="async"></div><figcaption>orm.png</figcaption></figure>
+        <figure><div class="mu-shot"><img src="./assets/showcase/painted_metal-basecolor.webp" width="512" height="512" alt="Real Glaze output: the painted_metal basecolor.png map." loading="lazy" decoding="async"></div><figcaption>basecolor.png</figcaption></figure>
+        <figure><div class="mu-shot"><img src="./assets/showcase/painted_metal-height.webp" width="512" height="512" alt="Real Glaze output: the painted_metal height.png map." loading="lazy" decoding="async"></div><figcaption>height.png</figcaption></figure>
+        <figure><div class="mu-shot"><img src="./assets/showcase/painted_metal-normal.webp" width="512" height="512" alt="Real Glaze output: the painted_metal normal.png map in the OpenGL convention." loading="lazy" decoding="async"></div><figcaption>normal.png</figcaption></figure>
+        <figure><div class="mu-shot"><img src="./assets/showcase/painted_metal-roughness.webp" width="512" height="512" alt="Real Glaze output: the painted_metal roughness.png map." loading="lazy" decoding="async"></div><figcaption>roughness.png</figcaption></figure>
+        <figure><div class="mu-shot"><img src="./assets/showcase/painted_metal-metallic.webp" width="512" height="512" alt="Real Glaze output: the painted_metal metallic.png map." loading="lazy" decoding="async"></div><figcaption>metallic.png</figcaption></figure>
+        <figure><div class="mu-shot"><img src="./assets/showcase/painted_metal-ao.webp" width="512" height="512" alt="Real Glaze output: the painted_metal ao.png map." loading="lazy" decoding="async"></div><figcaption>ao.png</figcaption></figure>
+        <figure><div class="mu-shot"><img src="./assets/showcase/painted_metal-orm.webp" width="512" height="512" alt="Real Glaze output: the painted_metal orm.png packed map." loading="lazy" decoding="async"></div><figcaption>orm.png</figcaption></figure>
       </div>
       <div class="gl-pair" style="margin-top:16px">
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/brick_wall_tiled.webp" width="1024" height="1024" alt="Real Glaze output: the brick_wall preset base colour repeated 2x2, 1024 x 1024." loading="lazy" decoding="async">
-            <div class="mu-shot-bar"><b>brick_wall_tiled.png - 2x2 tiled base colour</b><span>1024 x 1024 - glaze render preview_tiled - sRGB</span></div>
+            <img src="./assets/showcase/painted_metal_tiled.webp" width="1024" height="1024" alt="Painted Metal tiled" loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>Painted Metal 2x2 tiled base colour</b><span>1024 x 1024 - glaze render preview_tiled - sRGB</span></div>
           </div>
-          <figcaption>The 512 px base colour map repeated 2 x 2, written as <code>preview_tiled.png</code> by <code>glaze render</code>.</figcaption>
+          <figcaption>Real Glaze 2x2 tiled base colour preview of the painted_metal preset, written by glaze render: Layered painted steel: brushed dark steel base, a teal paint coat chipped at edges by an edge-wear mask (normal blend, opacity 0.96) and a cavity grime layer in multiply mode (opacity 0.45), finished with post nodes and a map splitter. The 512 px base colour map repeated 2 x 2.</figcaption>
         </figure>
         <figure>
           <div class="mu-shot">
-            <img src="./assets/showcase/brick_wall_lit.webp" width="768" height="768" alt="Real Glaze lit PBR preview of the brick_wall preset rendered on software Vulkan (llvmpipe)." loading="lazy" decoding="async">
-            <div class="mu-shot-bar"><b>brick_wall_lit.png - the wgpu lit PBR preview of Brick Wall</b><span>768 x 768 - wgpu lit preview - llvmpipe</span></div>
+            <img src="./assets/showcase/painted_metal_lit.webp" width="768" height="768" alt="Painted Metal lit" loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>Painted Metal lit PBR preview (768 x 768, 2x2 tiled maps)</b><span>768 x 768 - wgpu lit preview - software Vulkan (llvmpipe)</span></div>
           </div>
-          <figcaption>The Brick Wall preset's lit preview on the GGX studio shader, rendered offscreen on llvmpipe.</figcaption>
+          <figcaption>Real Glaze lit PBR preview of the painted_metal preset: Layered painted steel: brushed dark steel base, a teal paint coat chipped at edges by an edge-wear mask (normal blend, opacity 0.96) and a cavity grime layer in multiply mode (opacity 0.45), finished with post nodes and a map splitter. Rendered offscreen with the wgpu GGX studio shader over the 2x2 tiled maps on Mesa llvmpipe (software Vulkan, CPU), not on a hardware GPU.</figcaption>
         </figure>
       </div>
       <div class="mu-points" style="margin-top:16px">
@@ -652,22 +896,22 @@ glaze nodes --category mask --json</code></pre>
         <span class="label">Render commands</span>
         <h3>One command for the full map set.</h3>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>Validate, check tiling and render the full map set</span><button type="button" data-copy="glaze new demo.glaze --preset worn_pavement
+            <div class="oe2-codeblock-bar"><span>Validate, check tiling and render the full map set</span><button type="button" data-copy="glaze new demo.glaze --preset laminated_floor
 glaze validate demo.glaze
 glaze tile-check demo.glaze --size 512
-glaze render demo.glaze --out out/pavement --size 1024 \
+glaze render demo.glaze --out out/floor --size 1024 \
   --bit-depth 16 --normal opengl
-glaze preview demo.glaze --out out/pavement_lit.png --mode lit --preview-size 768
-glaze preview demo.glaze --out out/pavement_height_tiled.png \
+glaze preview demo.glaze --out out/floor_lit.png --mode lit --preview-size 768
+glaze preview demo.glaze --out out/floor_height_tiled.png \
   --mode tiled --map height --size 512
 glaze graph demo.glaze --format png --output out/graph.png">Copy</button></div>
-            <pre><code>glaze new demo.glaze --preset worn_pavement
+            <pre><code>glaze new demo.glaze --preset laminated_floor
 glaze validate demo.glaze
 glaze tile-check demo.glaze --size 512
-glaze render demo.glaze --out out/pavement --size 1024 \
+glaze render demo.glaze --out out/floor --size 1024 \
   --bit-depth 16 --normal opengl
-glaze preview demo.glaze --out out/pavement_lit.png --mode lit --preview-size 768
-glaze preview demo.glaze --out out/pavement_height_tiled.png \
+glaze preview demo.glaze --out out/floor_lit.png --mode lit --preview-size 768
+glaze preview demo.glaze --out out/floor_height_tiled.png \
   --mode tiled --map height --size 512
 glaze graph demo.glaze --format png --output out/graph.png</code></pre>
           </div>
@@ -676,12 +920,35 @@ glaze graph demo.glaze --format png --output out/graph.png</code></pre>
   <section class="sec" id="preview" aria-labelledby="preview-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">07 - wgpu lit preview</span>
+        <span class="label">09 - wgpu lit preview</span>
         <h2 id="preview-title">GGX specular, three lights, a studio environment and ACES tone mapping. Software Vulkan (CPU) only here.</h2>
       </div>
-      <p>The offscreen wgpu shader renders the 2x2 tiled maps at any preview size with GGX specular, three lights, a procedural studio environment and ACES tone mapping. It prints <code>note: the wgpu adapter is a software rasteriser; no hardware GPU acceleration was used.</code> when wgpu picks llvmpipe. On the build VM and in GitHub Actions it ran only on Mesa llvmpipe (software Vulkan, CPU); the editor previews use the same wgpu shader. <b>No hardware GPU render exists.</b> The shader is a material-judging preview, not a path tracer: it does not match Substance Designer, Unreal, Unity or Blender lighting. <code>glaze-render</code> stays on wgpu 22 in v0.3.0.</p>
+      <p>The offscreen wgpu shader renders the 2x2 tiled maps at any preview size with GGX specular, three lights, a procedural studio environment and ACES tone mapping. It prints <code>note: the wgpu adapter is a software rasteriser; no hardware GPU acceleration was used.</code> when wgpu picks llvmpipe. On the build VM and in GitHub Actions it ran only on Mesa llvmpipe (software Vulkan, CPU); the editor previews use the same wgpu shader. <b>No hardware GPU render exists.</b> The shader is a material-judging preview, not a path tracer: it does not match Substance Designer, Unreal, Unity or Blender lighting. The preview shader tone mapping is separate from the <code>tonemap</code> node. <code>glaze-render</code> stays on wgpu 22 in v0.4.0.</p>
     </div>
       <div class="gl-stage-grid">
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/painted_metal_lit.webp" width="768" height="768" alt="Painted Metal lit" loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>Painted Metal lit PBR preview (768 x 768, 2x2 tiled maps)</b><span>768 x 768 - wgpu lit preview - software Vulkan (llvmpipe)</span></div>
+          </div>
+          <figcaption>Real Glaze lit PBR preview of the painted_metal preset: Layered painted steel: brushed dark steel base, a teal paint coat chipped at edges by an edge-wear mask (normal blend, opacity 0.96) and a cavity grime layer in multiply mode (opacity 0.45), finished with post nodes and a map splitter. Rendered offscreen with the wgpu GGX studio shader over the 2x2 tiled maps on Mesa llvmpipe (software Vulkan, CPU), not on a hardware GPU.</figcaption>
+        </figure>
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/layered_stone_wall_lit.webp" width="768" height="768" alt="Layered Stone Wall lit" loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>Layered Stone Wall lit PBR preview (768 x 768, 2x2 tiled maps)</b><span>768 x 768 - wgpu lit preview - software Vulkan (llvmpipe)</span></div>
+          </div>
+          <figcaption>Real Glaze lit PBR preview of the layered_stone_wall preset: Two-layer stone wall: worn flagstone base with edge-wear dust and a lapped layer of smaller stones (height blend, opacity 0.95) driven by a band mask, with post nodes. Rendered offscreen with the wgpu GGX studio shader over the 2x2 tiled maps on Mesa llvmpipe (software Vulkan, CPU), not on a hardware GPU.</figcaption>
+        </figure>
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/laminated_floor_lit.webp" width="768" height="768" alt="Laminated Floor lit" loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>Laminated Floor lit PBR preview (768 x 768, 2x2 tiled maps)</b><span>768 x 768 - wgpu lit preview - software Vulkan (llvmpipe)</span></div>
+          </div>
+          <figcaption>Real Glaze lit PBR preview of the laminated_floor preset: Laminated timber floor: plank and grain base, a semi-gloss lacquer coat softened by box blur (normal blend, opacity 0.55, blurred mask) and a sheen overlay band (overlay, opacity 0.22). Rendered offscreen with the wgpu GGX studio shader over the 2x2 tiled maps on Mesa llvmpipe (software Vulkan, CPU), not on a hardware GPU.</figcaption>
+        </figure>
+      </div>
+      <div class="gl-stage-grid" style="margin-top:14px">
         <figure>
           <div class="mu-shot">
             <img src="./assets/showcase/worn_pavement_lit.webp" width="768" height="768" alt="Worn Pavement lit" loading="lazy" decoding="async">
@@ -704,45 +971,22 @@ glaze graph demo.glaze --format png --output out/graph.png</code></pre>
           <figcaption>Real Glaze lit PBR preview of the deco_starburst preset: Art-deco inlay: gold starbursts scattered on a deep teal field. A diagonal gradient mask and the starburst mask steer height, roughness, metallic and a cavity AO pass. Rendered offscreen with the wgpu GGX studio shader over the 2x2 tiled maps on Mesa llvmpipe (software Vulkan, CPU), not on a hardware GPU.</figcaption>
         </figure>
       </div>
-      <div class="gl-stage-grid" style="margin-top:14px">
-        <figure>
-          <div class="mu-shot">
-            <img src="./assets/showcase/brick_wall_lit.webp" width="768" height="768" alt="Brick Wall lit" loading="lazy" decoding="async">
-            <div class="mu-shot-bar"><b>Brick Wall lit PBR preview (768 x 768, 2x2 tiled maps)</b><span>768 x 768 - wgpu lit preview - software Vulkan (llvmpipe)</span></div>
-          </div>
-          <figcaption>Real Glaze lit PBR preview of the brick_wall preset: Running-bond clay bricks with worn mortar, per-brick colour variation, coarse surface relief, grime stains and a subtle hand-made wobble. Rendered offscreen with the wgpu GGX studio shader over the 2x2 tiled maps on Mesa llvmpipe (software Vulkan, CPU), not on a hardware GPU.</figcaption>
-        </figure>
-        <figure>
-          <div class="mu-shot">
-            <img src="./assets/showcase/rusted_metal_lit.webp" width="768" height="768" alt="Rusted Metal lit" loading="lazy" decoding="async">
-            <div class="mu-shot-bar"><b>Rusted Metal lit PBR preview (768 x 768, 2x2 tiled maps)</b><span>768 x 768 - wgpu lit preview - software Vulkan (llvmpipe)</span></div>
-          </div>
-          <figcaption>Real Glaze lit PBR preview of the rusted_metal preset: Dark steel plates with brushed scratches and spreading ragged corrosion. Rust is matte and non-metallic; clean steel stays metallic with low roughness. Rendered offscreen with the wgpu GGX studio shader over the 2x2 tiled maps on Mesa llvmpipe (software Vulkan, CPU), not on a hardware GPU.</figcaption>
-        </figure>
-        <figure>
-          <div class="mu-shot">
-            <img src="./assets/showcase/fabric_weave_lit.webp" width="768" height="768" alt="Fabric Weave lit" loading="lazy" decoding="async">
-            <div class="mu-shot-bar"><b>Fabric Weave lit PBR preview (768 x 768, 2x2 tiled maps)</b><span>768 x 768 - wgpu lit preview - software Vulkan (llvmpipe)</span></div>
-          </div>
-          <figcaption>Real Glaze lit PBR preview of the fabric_weave preset: Indigo denim cloth in a diagonal twill weave: wavy twill ridges cross fine warp and weft ribs, softened with fibre fuzz and slubs. Rendered offscreen with the wgpu GGX studio shader over the 2x2 tiled maps on Mesa llvmpipe (software Vulkan, CPU), not on a hardware GPU.</figcaption>
-        </figure>
-      </div>
-      <div class="mu-note"><b>Limits kept visible:</b> wgpu was exercised only on Mesa llvmpipe (software Vulkan, CPU) on the Linux benchmark VM and in Actions; no hardware GPU was available. macOS and Windows binaries are built in CI on those platforms but were not launched on real Mac or Windows machines. On a machine without a Vulkan, Metal or DX12 adapter, map export and tile checks still work, but <code>glaze_preview</code> and export with previews report <code>E_RENDER</code>. Lit previews need a working wgpu backend; map evaluation, export, tiling checks and tiled previews are CPU only. New preset renders and node demo renders are showcase output, not golden fixtures.</div>
+      <div class="mu-note"><b>Limits kept visible:</b> wgpu was exercised only on Mesa llvmpipe (software Vulkan, CPU) on the Linux benchmark VM and in Actions; no hardware GPU was available. macOS and Windows binaries are built in CI on those platforms but were not launched on real Mac or Windows machines. On a machine without a Vulkan, Metal or DX12 adapter, map export and tile checks still work, but <code>glaze_preview</code> and export with previews report <code>E_RENDER</code>. Lit previews need a working wgpu backend; map evaluation, layer blending, export, tiling checks and tiled previews are CPU only. New preset renders and node demo renders are showcase output, not golden fixtures.</div>
   </section>
   <section class="sec" id="cli" aria-labelledby="cli-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">08 - CLI</span>
-        <h2 id="cli-title">13 subcommands. Category filters accept mask. Stable error codes.</h2>
+        <span class="label">10 - CLI</span>
+        <h2 id="cli-title">14 subcommands with layer commands. Category filters accept post and mask. Stable error codes.</h2>
       </div>
-      <p>Binary: <code>glaze</code> (crate <code>glaze-cli</code>). Run <code>glaze --help</code> or <code>glaze &lt;command&gt; --help</code>. <code>glaze --version</code> prints <code>glaze 0.3.0</code>. All commands exit 0 on success and non-zero on failure. No command modifies a file unless you point it at an output path; <code>new</code> refuses to overwrite unless <code>--force</code> is given. New in v0.3.0: <code>glaze nodes</code> accepts <code>--category mask</code>, and every new node's example is printed by <code>glaze nodes &lt;id&gt; --full</code> and returned by <code>--json</code>.</p>
+      <p>Binary: <code>glaze</code> (crate <code>glaze-cli</code>). Run <code>glaze --help</code> or <code>glaze &lt;command&gt; --help</code>. <code>glaze --version</code> prints <code>glaze 0.4.0</code>. All commands exit 0 on success and non-zero on failure. No command modifies a file unless you point it at an output path; <code>new</code> refuses to overwrite unless <code>--force</code> is given. New in v0.4.0: <code>glaze layer list|add|remove|reorder|set</code> (mask as <code>node.port</code> or <code>none</code>; mute/solo/name/mode/opacity; starter layer graph creation; exclusive-node pruning on remove), <code>glaze nodes --category post</code>, and layer details in <code>glaze info</code> and <code>info --json</code>.</p>
     </div>
       <div class="oe2-panel">
         <span class="label">Command list</span>
-        <h3>Thirteen subcommands, one engine.</h3>
+        <h3>Fourteen subcommands, one engine.</h3>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>All 13 top-level subcommands</span><button type="button" data-copy="glaze new         Create a .glaze project (starter graph or built-in preset)
-glaze info        Show project metadata, graph size, output and validation status
+            <div class="oe2-codeblock-bar"><span>All 14 top-level subcommands</span><button type="button" data-copy="glaze new         Create a .glaze project (starter graph or built-in preset)
+glaze info        Show project metadata, graph size, layers, output and validation status
 glaze validate    Validate a project strictly and report every problem
 glaze graph       Show or draw the node graph (text, DOT, Mermaid, SVG or PNG)
 glaze nodes       Browse or search the node library, or print the node reference
@@ -750,12 +994,13 @@ glaze render      Render a full PBR map set (PNG + manifest + previews)
 glaze preview     Render a preview PNG: lit PBR preview (wgpu) or 2x2 tiled map
 glaze tile-check  Check that all PBR maps tile seamlessly across their edges
 glaze batch       Run a batch of jobs from a JSON job file
+glaze layer       List, add, remove, reorder or set material layers
 glaze mcp         Run the MCP server on stdio
 glaze mcp-docs    Print the MCP tool reference (docs/MCP.md)
 glaze presets     List built-in material presets or write them to a folder
 glaze bench       Benchmark evaluation and lit preview for the built-in presets">Copy</button></div>
             <pre><code>glaze new         Create a .glaze project (starter graph or built-in preset)
-glaze info        Show project metadata, graph size, output and validation status
+glaze info        Show project metadata, graph size, layers, output and validation status
 glaze validate    Validate a project strictly and report every problem
 glaze graph       Show or draw the node graph (text, DOT, Mermaid, SVG or PNG)
 glaze nodes       Browse or search the node library, or print the node reference
@@ -763,6 +1008,7 @@ glaze render      Render a full PBR map set (PNG + manifest + previews)
 glaze preview     Render a preview PNG: lit PBR preview (wgpu) or 2x2 tiled map
 glaze tile-check  Check that all PBR maps tile seamlessly across their edges
 glaze batch       Run a batch of jobs from a JSON job file
+glaze layer       List, add, remove, reorder or set material layers
 glaze mcp         Run the MCP server on stdio
 glaze mcp-docs    Print the MCP tool reference (docs/MCP.md)
 glaze presets     List built-in material presets or write them to a folder
@@ -774,46 +1020,50 @@ glaze bench       Benchmark evaluation and lit preview for the built-in presets<
   <section class="sec" id="mcp" aria-labelledby="mcp-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">09 - MCP server</span>
-        <h2 id="mcp-title">17 tools over stdio JSON-RPC 2.0. Stateless and file-path based.</h2>
+        <span class="label">11 - MCP server</span>
+        <h2 id="mcp-title">22 tools over stdio JSON-RPC 2.0. Stateless and file-path based.</h2>
       </div>
-      <p>The <code>glaze-mcp</code> binary (or <code>glaze mcp</code>) is a Model Context Protocol server over newline-delimited JSON-RPC 2.0 on stdin/stdout, protocol revision <code>2024-11-05</code>. Stdout carries protocol messages only; diagnostics go to stderr. Supported methods: <code>initialize</code>, <code>notifications/initialized</code>, <code>ping</code>, <code>tools/list</code>, <code>tools/call</code>, <code>resources/list</code>, <code>prompts/list</code>. Tool failures return a normal result with <code>isError: true</code> and a message starting with a stable code such as <code>E_VALIDATION</code>. The MCP tool count stays at 17 in v0.3.0; the category filter accepts <code>mask</code> and <code>glaze_get_node</code> returns the new <code>example</code> field.</p>
+      <p>The <code>glaze-mcp</code> binary (or <code>glaze mcp</code>) is a Model Context Protocol server over newline-delimited JSON-RPC 2.0 on stdin/stdout, protocol revision <code>2024-11-05</code>. Stdout carries protocol messages only; diagnostics go to stderr. Supported methods: <code>initialize</code>, <code>notifications/initialized</code>, <code>ping</code>, <code>tools/list</code>, <code>tools/call</code>, <code>resources/list</code>, <code>prompts/list</code>. Tool failures return a normal result with <code>isError: true</code> and a message starting with a stable code such as <code>E_VALIDATION</code>. v0.4.0 adds five layer tools for 22 tools total; layer fields also appear in <code>info</code> and <code>edit_result</code>.</p>
     </div>
       <div class="gl-status-grid">
         <div class="oe2-panel">
           <span class="label">MCP tools</span>
-          <h3>Author, validate, render and check tiling from a client.</h3>
+          <h3>Author, validate, layer, render and check tiling from a client.</h3>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>The 17 MCP tools (from docs/MCP.md)</span><button type="button" data-copy="glaze_list_nodes         glaze_get_node          glaze_list_presets
+            <div class="oe2-codeblock-bar"><span>The 22 MCP tools (from docs/MCP.md)</span><button type="button" data-copy="glaze_list_nodes         glaze_get_node          glaze_list_presets
 glaze_create_project     glaze_read_project      glaze_project_info
 glaze_validate_project   glaze_add_node          glaze_remove_node
 glaze_set_param          glaze_connect           glaze_disconnect
 glaze_update_project     glaze_render            glaze_preview
-glaze_tile_check         glaze_export">Copy</button></div>
+glaze_tile_check         glaze_export            glaze_list_layers
+glaze_add_layer          glaze_remove_layer      glaze_reorder_layer
+glaze_set_layer">Copy</button></div>
             <pre><code>glaze_list_nodes         glaze_get_node          glaze_list_presets
 glaze_create_project     glaze_read_project      glaze_project_info
 glaze_validate_project   glaze_add_node          glaze_remove_node
 glaze_set_param          glaze_connect           glaze_disconnect
 glaze_update_project     glaze_render            glaze_preview
-glaze_tile_check         glaze_export</code></pre>
+glaze_tile_check         glaze_export            glaze_list_layers
+glaze_add_layer          glaze_remove_layer      glaze_reorder_layer
+glaze_set_layer</code></pre>
           </div>
         </div>
         <div class="oe2-panel">
           <span class="label">Editing behaviour and limits</span>
           <h3>Edits validate before saving.</h3>
-          <p><code>glaze_add_node</code>, <code>glaze_connect</code> and <code>glaze_remove_node</code> save the project and return <code>{valid, errors}</code>. Adds and connects that would make the graph structurally invalid are rejected with <code>isError: true</code> and the file is not changed. <code>glaze_disconnect</code> always saves and returns <code>valid: false</code> until the input is reconnected. <code>glaze_set_param</code> rejects out-of-range values and leaves the file unchanged.</p>
+          <p><code>glaze_add_node</code>, <code>glaze_connect</code> and <code>glaze_remove_node</code> save the project and return <code>{valid, errors}</code>. Adds and connects that would make the graph structurally invalid are rejected with <code>isError: true</code> and the file is not changed. <code>glaze_disconnect</code> always saves and returns <code>valid: false</code> until the input is reconnected. <code>glaze_set_param</code> rejects out-of-range values and leaves the file unchanged. The layer tools list, add, remove, reorder and set layers with the same validation.</p>
           <p><b>Limits:</b> paths only (no tool returns an image inline; render tools write PNG files and return paths); no undo history is kept by the server; one request at a time in arrival order; on a machine without a Vulkan, Metal or DX12 adapter, <code>glaze_preview</code> and export with previews report <code>E_RENDER</code>.</p>
         </div>
       </div>
-      <div class="mu-note"><b>Reference:</b> <a href="https://github.com/opencodepers/glaze/blob/v0.3.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">docs/MCP.md at v0.3.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> (generated by <code>glaze mcp-docs</code>) - 17 tools, protocol details and client config. The v0.3.0 suite adds an MCP stdio test that adds, connects, tile-checks and exports a project with new mask and scatter nodes.</div>
+      <div class="mu-note"><b>Reference:</b> <a href="https://github.com/opencodepers/glaze/blob/v0.4.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">docs/MCP.md at v0.4.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> (generated by <code>glaze mcp-docs</code>) - 22 tools, protocol details and client config. The v0.4.0 suite adds stdio tests for the layer tools.</div>
   </section>
   <section class="sec" id="presets" aria-labelledby="presets-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">10 - Presets</span>
-        <h2 id="presets-title">Nine built-in materials. Procedural approximations, not scans.</h2>
+        <span class="label">12 - Presets</span>
+        <h2 id="presets-title">Twelve built-in materials. Procedural approximations, not scans.</h2>
       </div>
-      <p>The nine presets live in <code>examples/materials/*.glaze</code> and ship inside every release archive. <code>glaze presets</code> lists them, <code>glaze presets --write DIR</code> writes the files into a folder and <code>glaze presets --json</code> returns counts. The editor can start a new project from any preset. Each image below is the real lit preview from <code>examples/renders</code>, rendered on Mesa llvmpipe (software Vulkan, CPU). The three new v0.3.0 presets were built with the new nodes: worn_pavement with pavement, edge wear, cavity, curve remap and gradient mask; terrazzo_tiles with tile generator, scatter points and fBm speckle; deco_starburst with starburst and gradient mask.</p>
+      <p>The twelve presets live in <code>examples/materials/*.glaze</code> and ship inside every release archive. <code>glaze presets</code> lists them, <code>glaze presets --write DIR</code> writes the files into a folder and <code>glaze presets --json</code> returns counts. The editor can start a new project from any preset. Each image below is the real lit preview from <code>examples/renders</code>, rendered on Mesa llvmpipe (software Vulkan, CPU). The three new v0.4.0 presets use material layers and post nodes: painted_metal (paint coat and cavity grime layers, post chain and map splitter), layered_stone_wall (height-blended lapped stone layer through a band mask) and laminated_floor (box-blurred lacquer layer and sheen overlay band).</p>
     </div>
       <div class="gl-stage-grid">
         <figure>
@@ -879,47 +1129,101 @@ glaze_tile_check         glaze_export</code></pre>
           </div>
           <figcaption><b>Deco Starburst</b>: Art-deco inlay: gold starbursts scattered on a deep teal field. A diagonal gradient mask and the starburst mask steer height, roughness, metallic and a cavity AO pass. Stylised procedural pattern, not a scan.</figcaption>
         </figure>
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/painted_metal_lit.webp" width="768" height="768" alt="Real Glaze lit PBR preview of the painted_metal preset: Layered painted steel: brushed dark steel base, a teal paint coat chipped at edges by an edge-wear mask (normal blend, opacity 0.96) and a cavity grime layer in multiply mode (opacity 0.45), finished with post nodes and a map splitter." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>painted_metal_lit.png - Painted Metal</b><span>768 x 768 - wgpu lit preview - llvmpipe</span></div>
+          </div>
+          <figcaption><b>Painted Metal</b>: Layered painted steel: brushed dark steel base, a teal paint coat chipped at edges by an edge-wear mask (normal blend, opacity 0.96) and a cavity grime layer in multiply mode (opacity 0.45), finished with post nodes and a map splitter. Stylised procedural pattern, not a scan.</figcaption>
+        </figure>
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/layered_stone_wall_lit.webp" width="768" height="768" alt="Real Glaze lit PBR preview of the layered_stone_wall preset: Two-layer stone wall: worn flagstone base with edge-wear dust and a lapped layer of smaller stones (height blend, opacity 0.95) driven by a band mask, with post nodes." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>layered_stone_wall_lit.png - Layered Stone Wall</b><span>768 x 768 - wgpu lit preview - llvmpipe</span></div>
+          </div>
+          <figcaption><b>Layered Stone Wall</b>: Two-layer stone wall: worn flagstone base with edge-wear dust and a lapped layer of smaller stones (height blend, opacity 0.95) driven by a band mask, with post nodes. Stylised procedural pattern, not a scan.</figcaption>
+        </figure>
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/laminated_floor_lit.webp" width="768" height="768" alt="Real Glaze lit PBR preview of the laminated_floor preset: Laminated timber floor: plank and grain base, a semi-gloss lacquer coat softened by box blur (normal blend, opacity 0.55, blurred mask) and a sheen overlay band (overlay, opacity 0.22)." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>laminated_floor_lit.png - Laminated Floor</b><span>768 x 768 - wgpu lit preview - llvmpipe</span></div>
+          </div>
+          <figcaption><b>Laminated Floor</b>: Laminated timber floor: plank and grain base, a semi-gloss lacquer coat softened by box blur (normal blend, opacity 0.55, blurred mask) and a sheen overlay band (overlay, opacity 0.22). Stylised procedural pattern, not a scan.</figcaption>
+        </figure>
       </div>
   </section>
   <section class="sec" id="tests" aria-labelledby="tests-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">11 - Tests, workflows and builds</span>
-        <h2 id="tests-title">78 workspace tests plus UI smoke tests. CI, Showcase and Release are green on 68793ae.</h2>
+        <span class="label">13 - Tests, workflows and builds</span>
+        <h2 id="tests-title">90 workspace tests plus UI smoke tests. CI, Showcase and Release are green on dcb9d87.</h2>
       </div>
-      <p>The automated workspace tests need no GPU. The suite covers noise periodicity and math, image wrapping, blend math, graph validation and version handling, a golden fingerprint, all 66 node types (evaluation, determinism and seamless tiling of every output), focused tests for the new mask, generator and shape nodes, all nine presets (validation, evaluation, tiling, distinct fingerprints), PNG bit depth and normal-convention layout, CLI commands against the real binary, MCP stdio protocol (including a new-node mask/scatter project), the editor document model, canvas transforms/layout/hit tests, the export runner and the window/UI smoke tests under Xvfb with Mesa llvmpipe.</p>
+      <p>The automated workspace tests need no GPU. The suite covers noise periodicity and math, image wrapping, blend math, graph validation and version handling, a golden fingerprint, all 74 node types (evaluation, determinism and seamless tiling of every output), layer evaluation and ordering, opacity, masks, mute/solo, all eight blend modes including height weight, format v1 to v2 migration and validation, layer helpers, post node existence and every post output's determinism and tiling, the three layered presets, PNG bit depth and normal-convention layout, CLI commands against the real binary, MCP stdio protocol (including the layer tools), the editor document model, canvas transforms/layout/hit tests, the export runner and the window/UI smoke tests under Xvfb with Mesa llvmpipe.</p>
     </div>
       <div class="mu-points">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span>
-          <span class="label">78 workspace tests</span>
-          <h3>Every node type, every preset, CLI, MCP, editor model, canvas and export runner</h3>
-          <p>78 workspace tests pass across the crates. New in v0.3.0: focused tests for the new mask, generator and shape nodes (behaviour and all channels), determinism across every node output, tiling of every output, CLI coverage of the <code>mask</code> category and new presets, and an MCP stdio test that adds, connects, tile-checks and exports a project with new mask and scatter nodes. The window/UI smoke tests (<code>crates/glaze-app/tests/ui_smoke.rs</code>) open the real window under Xvfb with llvmpipe on Linux and also capture the mask and scatter screenshots.</p>
+          <span class="label">90 workspace tests</span>
+          <h3>Every node type, every preset, layers, CLI, MCP, editor model, canvas and export runner</h3>
+          <p>90 workspace tests pass across the crates. New in v0.4.0: tests for layer evaluation and ordering, opacity, masks, mute/solo, all eight blend modes including height weight, format v1 to v2 migration and validation, layer helpers, post node existence and every post output's determinism and tiling, and the three layered presets. The window/UI smoke tests (<code>crates/glaze-app/tests/ui_smoke.rs</code>) open the real window under Xvfb with llvmpipe on Linux and also capture the layers and post screenshots. <code>cargo fmt --all</code> and <code>cargo clippy</code> with <code>-D warnings</code> are clean locally; CI keeps no fmt/clippy job.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-workflow"></use></svg></span>
-          <span class="label">Green runs on 68793ae</span>
-          <h3>CI 50474715285, Showcase 50474715238, Release 50475000578</h3>
-          <p>Showcase run <code>50474715238</code> (success) built the renders and committed them as <code>68793ae</code> (earlier Showcase run <code>50474367699</code> on <code>8e2eb3d</code>). CI run <code>50474715285</code> (success) ran on <code>68793ae</code> (10:10:58Z to 10:12:33Z) on Linux, macOS and Windows, including the docs checks and the Linux editor window smoke job under Xvfb. Release run <code>50475000578</code> (success) ran on tag <code>v0.3.0</code> at <code>68793ae</code> (10:14:01Z to 10:17:53Z).</p>
+          <span class="label">Green runs on dcb9d87</span>
+          <h3>CI 50481275162, Showcase 50481283690, Release 50481286565</h3>
+          <p>Showcase run <code>50481283690</code> (success, 11:22:32Z to 11:24:46Z) checked the 71-render inventory on <code>dcb9d87</code> without auto-committing renders. CI run <code>50481275162</code> (success, 11:22:26Z to 11:24:15Z) ran on <code>dcb9d87</code> on Linux, macOS and Windows, including the docs checks and the Linux editor window smoke job under Xvfb. Release run <code>50481286565</code> (success, 11:22:34Z to 11:26:25Z) ran on tag <code>v0.4.0</code> at <code>dcb9d87</code>.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-server"></use></svg></span>
           <span class="label">9 release assets</span>
           <h3>Four archives, four .sha256 files and SHA256SUMS.txt; glaze-app in every binary archive</h3>
-          <p>Linux x86_64, macOS arm64, Windows x86_64 and source archives, each with its own <code>.sha256</code>, plus <code>SHA256SUMS.txt</code> (388 bytes, SHA-256 <code>{SUMS_SHA}</code>). All four archives were downloaded and <code>sha256sum -c</code> passes. The Linux archive unpacks to <code>glaze</code> (prints <code>glaze 0.3.0</code>), <code>glaze-mcp</code> and <code>glaze-app</code> (prints <code>glaze-app 0.3.0</code>). <code>glaze</code> and <code>glaze-mcp</code> need glibc 2.35 or newer; <code>glaze-app</code> as published needs glibc 2.39. macOS and Windows binaries were built by CI and their contents checked, but never launched on real machines and are unsigned. The source archive holds 52 top-level PNG renders and nine map sets.</p>
+          <p>Linux x86_64, macOS arm64, Windows x86_64 and source archives, each with its own <code>.sha256</code>, plus <code>SHA256SUMS.txt</code> (388 bytes, SHA-256 <code>{SUMS_SHA}</code>). The release creator verified <code>sha256sum -c</code> on the downloaded Linux, macOS and Windows archives (OK). The Linux archive unpacks to <code>glaze</code> (prints <code>glaze 0.4.0</code>, 74 node types, 12 presets), <code>glaze-mcp</code> and <code>glaze-app</code> (prints <code>glaze-app 0.4.0</code>). <code>glaze</code> and <code>glaze-mcp</code> need glibc 2.35 or newer; <code>glaze-app</code> as published needs glibc 2.39. macOS and Windows binaries were built by CI and their contents checked, but never launched on real machines and are unsigned. The source archive holds 71 top-level PNG renders and twelve map sets.</p>
         </div>
       </div>
-      <div class="mu-note"><b>Honest limits of the build:</b> the editor was verified only under Xvfb on Linux with Mesa llvmpipe (software Vulkan, CPU); no hardware GPU run exists; no real macOS or Windows run exists; binaries are unsigned; <code>glaze</code>/<code>glaze-mcp</code> need glibc 2.35+, <code>glaze-app</code> as published needs glibc 2.39; determinism within one build only; editor previews are interactive quality; evaluation is single-threaded and the new mask nodes are CPU work; no node groups, comments, copy/paste, auto-layout or multi-select yet; no thumbnails, GLB or EXR exports yet.</div>
+      <div class="mu-note"><b>Honest limits of the build:</b> the editor was verified only under Xvfb on Linux with Mesa llvmpipe (software Vulkan, CPU); no hardware GPU run exists; no real macOS or Windows run exists; binaries are unsigned; <code>glaze</code>/<code>glaze-mcp</code> need glibc 2.35+, <code>glaze-app</code> as published needs glibc 2.39; determinism within one build only; editor previews are interactive quality; evaluation and layer blending are single-threaded; no merge/flatten or embedded per-layer subgraph; no drag-and-drop layer reorder; no graph groups, comments or subgraphs; no preview environment presets; no thumbnail sprite export; no EXR or GLB exports yet.</div>
   </section>
   <section class="sec" id="speed" aria-labelledby="speed-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">12 - Performance</span>
+        <span class="label">14 - Performance</span>
         <h2 id="speed-title">Software Vulkan (CPU) numbers only. No hardware GPU timing exists.</h2>
       </div>
-      <p>From <code>docs/PERFORMANCE.md</code>, measured on the Freebuff cloud VM that built Glaze v0.1.0, v0.2.0 and v0.3.0. <b>Machine:</b> Ubuntu 24.04.5, Linux 7.0.0-38-generic, 2 vCPU Intel Xeon E-2386G @ 3.50 GHz, 3.8 GiB RAM, Mesa llvmpipe LLVM 17.0.6, software Vulkan (CPU adapter), rustc 1.100.1. The editor was run under Xvfb (1280 x 800 x 24) with llvmpipe on the same machine. Every timing is <b>software Vulkan (CPU)</b>, not a hardware GPU number. Each cell is a single warmed-up run, not a statistical distribution.</p>
+      <p>From <code>docs/PERFORMANCE.md</code>, measured on the Freebuff cloud VM that built Glaze v0.1.0, v0.2.0, v0.3.0 and v0.4.0. <b>Machine:</b> Ubuntu 24.04.5, Linux 7.0.0-38-generic, 2 vCPU Intel Xeon E-2386G @ 3.50 GHz, 3.8 GiB RAM, Mesa llvmpipe LLVM 17.0.6, software Vulkan (CPU adapter), rustc 1.100.1. The editor was run under Xvfb (1280 x 800 x 24) with llvmpipe on the same machine. Every timing is <b>software Vulkan (CPU)</b>, not a hardware GPU number. Each cell is a single warmed-up run, not a statistical distribution.</p>
     </div>
-      <h3 style="margin:0 0 8px;font-size:16px">v0.3.0 new presets: evaluation and lit preview (<code>glaze bench --preview-size 320</code>)</h3>
+      <h3 style="margin:0 0 8px;font-size:16px">v0.4.0 new layered presets: evaluation and lit preview (<code>glaze bench --preview-size 320</code>)</h3>
+      <div class="oe2-table-wrap" style="overflow-x:auto;border:1px solid var(--line-strong);border-radius:6px">
+        <table class="oe-perf" style="width:100%;border-collapse:collapse;font-size:12.5px">
+          <thead><tr><th style="text-align:left;padding:10px 12px">v0.4.0 preset</th><th style="text-align:left;padding:10px 12px">Nodes / connections / layers</th><th style="text-align:left;padding:10px 12px">Map size</th><th style="text-align:left;padding:10px 12px">Eval (ms) - software CPU</th><th style="text-align:left;padding:10px 12px">Lit preview 320 x 320 (ms) - llvmpipe</th></tr></thead>
+          <tbody>
+          <tr><td><code>painted_metal</code></td><td>41 / 52 / 2</td><td>256</td><td>110 ms</td><td>27 ms</td></tr>
+          <tr><td><code>painted_metal</code></td><td>41 / 52 / 2</td><td>512</td><td>458 ms</td><td>38 ms</td></tr>
+          <tr><td><code>painted_metal</code></td><td>41 / 52 / 2</td><td>1024</td><td>2,114 ms</td><td>81 ms</td></tr>
+          <tr><td><code>layered_stone_wall</code></td><td>27 / 37 / 1</td><td>256</td><td>64 ms</td><td>58 ms</td></tr>
+          <tr><td><code>layered_stone_wall</code></td><td>27 / 37 / 1</td><td>512</td><td>280 ms</td><td>42 ms</td></tr>
+          <tr><td><code>layered_stone_wall</code></td><td>27 / 37 / 1</td><td>1024</td><td>1,397 ms</td><td>82 ms</td></tr>
+          <tr><td><code>laminated_floor</code></td><td>38 / 46 / 2</td><td>256</td><td>54 ms</td><td>38 ms</td></tr>
+          <tr><td><code>laminated_floor</code></td><td>38 / 46 / 2</td><td>512</td><td>220 ms</td><td>36 ms</td></tr>
+          <tr><td><code>laminated_floor</code></td><td>38 / 46 / 2</td><td>1024</td><td>1,048 ms</td><td>83 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mu-note" style="margin-top:12px"><b>v0.4.0 export wall time and editor frames:</b> export wall time is the whole process including startup, evaluation, layer blending, PNG encoding and disk writes. Editor average update comes from the release <code>glaze-app</code> automation run (<code>--size 1280x800 --frames 10</code>, no screenshot) and includes the first-frame preview evaluation and 320 x 320 llvmpipe lit preview. <code>painted_metal</code> (41 nodes, 2 layers, post nodes) is the heaviest of the three; the 256 px stone row (58 ms) ran slower than its 512 px row (42 ms), which shows the single-run noise. All evaluation and layer blending is single-threaded. <a href="https://github.com/opencodepers/glaze/blob/v0.4.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="oe2-table-wrap" style="margin-top:12px;overflow-x:auto;border:1px solid var(--line-strong);border-radius:6px">
+        <table class="oe-perf" style="width:100%;border-collapse:collapse;font-size:12.5px">
+          <thead><tr><th style="text-align:left;padding:10px 12px">v0.4.0 measurement (software Vulkan (CPU), VM above)</th><th style="text-align:left;padding:10px 12px">Result</th></tr></thead>
+          <tbody>
+          <tr><td>painted_metal, 512 px, no previews / lit 768 x 768</td><td>wall time 515 ms / 592 ms</td></tr>
+          <tr><td>layered_stone_wall, 512 px, no previews / lit 768 x 768</td><td>wall time 376 ms / 428 ms</td></tr>
+          <tr><td>laminated_floor, 512 px, no previews / lit 768 x 768</td><td>wall time 306 ms / 460 ms</td></tr>
+          <tr><td>Editor frame, <code>--preset painted_metal --view open</code>, 10 frames</td><td>average update 15.41 ms</td></tr>
+          <tr><td>Editor frame, <code>--preset painted_metal --view layers</code>, 10 frames</td><td>average update 15.78 ms</td></tr>
+          <tr><td>Editor frame, <code>--preset painted_metal --view post</code>, 10 frames</td><td>average update 15.26 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mu-note"><b>What is not measured for v0.4.0:</b> no hardware GPU, no macOS or Windows timing and no 4096 px run were measured; the editor was run only under Xvfb on Linux with llvmpipe. Only the three new v0.4.0 presets were benchmarked; the older nine presets were not re-run on the v0.4.0 binary. Individual layer and post node costs (for example box blur at 1024 px or layer blend alone) were not tabulated separately. No third-party comparison has been measured.</div>
+
+      <h3 style="margin:24px 0 8px;font-size:16px">v0.3.0 measurement (kept from docs/PERFORMANCE.md, same VM): worn_pavement, terrazzo_tiles and deco_starburst</h3>
       <div class="oe2-table-wrap" style="overflow-x:auto;border:1px solid var(--line-strong);border-radius:6px">
         <table class="oe-perf" style="width:100%;border-collapse:collapse;font-size:12.5px">
           <thead><tr><th style="text-align:left;padding:10px 12px">v0.3.0 preset</th><th style="text-align:left;padding:10px 12px">Nodes / connections</th><th style="text-align:left;padding:10px 12px">Map size</th><th style="text-align:left;padding:10px 12px">Eval (ms) - software CPU</th><th style="text-align:left;padding:10px 12px">Lit preview 320 x 320 (ms) - llvmpipe</th></tr></thead>
@@ -936,24 +1240,19 @@ glaze_tile_check         glaze_export</code></pre>
           </tbody>
         </table>
       </div>
-      <div class="mu-note" style="margin-top:12px"><b>v0.3.0 export wall time and editor frames:</b> export wall time is the whole process including startup, evaluation, PNG encoding and disk writes. Editor average update comes from the release <code>glaze-app</code> automation run (<code>--size 1280x800 --frames 10</code>, no screenshot) and includes the first-frame 256 px preview evaluation and 320 x 320 llvmpipe lit preview. The mask-heavy <code>worn_pavement</code> is the most expensive of the three new presets; <code>deco_starburst</code> is the cheapest because its masks are closed-form. All evaluation is single-threaded; the new mask nodes (<code>distance</code> jump flooding, <code>histogram_scan</code> and the per-pixel scatter, pavement and brick loops) are CPU work. <a href="https://github.com/opencodepers/glaze/blob/v0.3.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
       <div class="oe2-table-wrap" style="margin-top:12px;overflow-x:auto;border:1px solid var(--line-strong);border-radius:6px">
         <table class="oe-perf" style="width:100%;border-collapse:collapse;font-size:12.5px">
           <thead><tr><th style="text-align:left;padding:10px 12px">v0.3.0 measurement (software Vulkan (CPU), VM above)</th><th style="text-align:left;padding:10px 12px">Result</th></tr></thead>
           <tbody>
-          <tr><td>worn_pavement, 512 px, no previews</td><td>wall time 251 ms</td></tr>
-          <tr><td>worn_pavement, 512 px, lit preview 768 x 768</td><td>wall time 342 ms</td></tr>
-          <tr><td>terrazzo_tiles, 512 px, no previews</td><td>wall time 193 ms</td></tr>
-          <tr><td>terrazzo_tiles, 512 px, lit preview 768 x 768</td><td>wall time 278 ms</td></tr>
-          <tr><td>deco_starburst, 512 px, no previews</td><td>wall time 122 ms</td></tr>
-          <tr><td>deco_starburst, 512 px, lit preview 768 x 768</td><td>wall time 209 ms</td></tr>
-          <tr><td>Editor frame, <code>--preset worn_pavement --view open</code>, 10 frames</td><td>average update 8.77 ms (includes the first-frame preview refresh)</td></tr>
-          <tr><td>Editor frame, <code>--preset terrazzo_tiles --view open</code>, 10 frames</td><td>average update 8.15 ms (includes the first-frame preview refresh)</td></tr>
-          <tr><td>Editor frame, <code>--preset deco_starburst --view open</code>, 10 frames</td><td>average update 5.80 ms (includes the first-frame preview refresh)</td></tr>
+          <tr><td>worn_pavement, 512 px, no previews / lit 768 x 768</td><td>wall time 251 ms / 342 ms</td></tr>
+          <tr><td>terrazzo_tiles, 512 px, no previews / lit 768 x 768</td><td>wall time 193 ms / 278 ms</td></tr>
+          <tr><td>deco_starburst, 512 px, no previews / lit 768 x 768</td><td>wall time 122 ms / 209 ms</td></tr>
+          <tr><td>Editor frame, <code>--preset worn_pavement --view open</code>, 10 frames</td><td>average update 8.77 ms</td></tr>
+          <tr><td>Editor frame, <code>--preset terrazzo_tiles --view open</code>, 10 frames</td><td>average update 8.15 ms</td></tr>
+          <tr><td>Editor frame, <code>--preset deco_starburst --view open</code>, 10 frames</td><td>average update 5.80 ms</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="mu-note"><b>What is not measured for v0.3.0:</b> no hardware GPU, no macOS or Windows timing and no 4096 px run were measured; the editor was run only under Xvfb on Linux with llvmpipe. Only the three new presets were benchmarked for v0.3.0; the six older presets were not re-run on the v0.3.0 binary. Individual node-level timings (for example <code>distance</code> at 1024 px or <code>scatter_splines</code> at high line counts) were not tabulated separately. No third-party comparison has been measured.</div>
 
       <h3 style="margin:24px 0 8px;font-size:16px">v0.2.0 measurement (kept from docs/PERFORMANCE.md): brick_wall bench, editor update and export</h3>
       <div class="oe2-table-wrap" style="overflow-x:auto;border:1px solid var(--line-strong);border-radius:6px">
@@ -994,26 +1293,28 @@ glaze_tile_check         glaze_export</code></pre>
           </tbody>
         </table>
       </div>
-      <div class="mu-note"><b>Software Vulkan (CPU) only.</b> A 512 px map set evaluates in 0.13 to 0.47 s and a 1024 px set in 0.51 to 1.72 s on this VM for the six v0.1.0 presets; evaluation scales a little worse than linearly with pixel count and is single-threaded. The lit preview at 768 x 768 takes 53 to 140 ms on the llvmpipe software rasteriser. A single-run check of <code>brick_wall</code> at 2048 px took <b>5,488 ms</b> to evaluate (lit preview 64 x 64: 436 ms). Not measured: hardware GPU performance (Vulkan, Metal or DX12 on real GPUs), macOS or Windows timings, PNG encoding and file I/O in the table, statistical distributions, and 4096 px. Performance work (multi-threaded evaluation, optional GPU compute paths) is a v1.0.0 roadmap item, not part of v0.3.0. <a href="https://github.com/opencodepers/glaze/blob/v0.3.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note"><b>Software Vulkan (CPU) only.</b> A 512 px map set evaluates in 0.13 to 0.47 s and a 1024 px set in 0.51 to 1.72 s on this VM for the six v0.1.0 presets; evaluation scales a little worse than linearly with pixel count and is single-threaded. The lit preview at 768 x 768 takes 53 to 140 ms on the llvmpipe software rasteriser. A single-run check of <code>brick_wall</code> at 2048 px took <b>5,488 ms</b> to evaluate (lit preview 64 x 64: 436 ms). Not measured: hardware GPU performance (Vulkan, Metal or DX12 on real GPUs), macOS or Windows timings, PNG encoding and file I/O in the table, statistical distributions, and 4096 px. Performance work (multi-threaded evaluation, optional GPU compute paths) is a v1.0.0 roadmap item, not part of v0.4.0. <a href="https://github.com/opencodepers/glaze/blob/v0.4.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
   </section>
   <section class="sec" id="notyet" aria-labelledby="notyet-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">13 - Not in v0.3.0</span>
-        <h2 id="notyet-title">What v0.3.0 does not do. The gaps list.</h2>
+        <span class="label">15 - Not in v0.4.0</span>
+        <h2 id="notyet-title">What v0.4.0 does not do. The gaps list.</h2>
       </div>
-      <p>Read from the README Limits section, the CHANGELOG Known limits, docs/ROADMAP.md and docs/PERFORMANCE.md at tag v0.3.0. No third-party comparison has been measured for Glaze; the <a href="./roadmap.html">roadmap and gaps page</a> lists milestones and gaps from the repository's own docs only.</p>
+      <p>Read from the README Limits section, the CHANGELOG Known limits, docs/ROADMAP.md and docs/PERFORMANCE.md at tag v0.4.0. No third-party comparison has been measured for Glaze; the <a href="./roadmap.html">roadmap and gaps page</a> lists milestones and gaps from the repository's own docs only.</p>
     </div>
       <ul class="mu-list">
         <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg><span><b>No hardware GPU run and no real macOS or Windows run.</b> The editor was run and screenshotted only under Xvfb on Linux with Mesa llvmpipe (software Vulkan, CPU). The macOS and Windows editor binaries are built by the release workflow but were not launched on those operating systems. Release binaries are unsigned.</span></li>
-        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Linux glibc floor.</b> In the published v0.3.0 Linux archive, <code>glaze</code> and <code>glaze-mcp</code> need glibc 2.35 or newer (highest symbol <code>GLIBC_2.35</code>). <code>glaze-app</code> as published links glibc symbols up to <code>GLIBC_2.39</code>, so it needs glibc 2.39 (for example Ubuntu 24.04) and was not rebuilt against an older glibc.</span></li>
+        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Linux glibc floor.</b> In the published v0.4.0 Linux archive, <code>glaze</code> and <code>glaze-mcp</code> need glibc 2.35 or newer (highest symbol <code>GLIBC_2.35</code>). <code>glaze-app</code> as published links glibc symbols up to <code>GLIBC_2.39</code>, so it needs glibc 2.39 (for example Ubuntu 24.04) and was not rebuilt against an older glibc.</span></li>
+        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Layer design scope.</b> A layer references a <code>material</code> node in the shared project graph; all layer nodes share one canvas and one graph. There is no embedded per-layer subgraph and no merge-down or flatten command; layers evaluate at render time. There is no drag-and-drop layer reorder in the editor (use the <code>^</code>/<code>v</code> buttons) and no separate normal-based blend mode: normals are mixed as vectors in every mode.</span></li>
+        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Not shipped from the v0.4 sketch.</b> Graph groups, comments, frames and reusable subgraphs; preview environment presets; and thumbnail sprite export did not ship in v0.4.0 and move to later milestones. There are no EXR or GLB exports yet.</span></li>
         <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Editor previews are interactive quality.</b> The editor evaluates previews at up to 256 px and renders the lit preview at 320 px; preview evaluation and lit rendering run synchronously on the UI thread, and evaluation is single-threaded, so large graphs can lag. Final output comes from the export dialog or CLI at full size.</span></li>
         <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg><span><b>Editor workflow scope.</b> No node groups, comments, copy/paste, auto-layout or multi-select yet. Node positions are stored in <code>.glaze</code> <code>position</code> fields; auto-layout is used for nodes without one. Text fields edit in place; drags coalesce into one undo step.</span></li>
-        <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg><span><b>Preview shader, not a DCC renderer.</b> A compact GGX studio shader for judging materials, not a path tracer; it does not match Substance Designer, Unreal, Unity or Blender lighting.</span></li>
-        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>CPU evaluation, single-threaded; batch sequential.</b> Evaluation, filtering, tiling checks and PNG encoding run on one CPU thread; the new mask nodes (<code>distance</code> jump flooding, <code>histogram_scan</code> and the per-pixel scatter, pavement and brick loops) are CPU work. <code>glaze batch</code> runs jobs one after another on one machine. 2048 px maps are slow (5,488 ms for <code>brick_wall</code> on the VM); no 4096 px benchmark and no GPU evaluation were measured.</span></li>
-        <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg><span><b>Presets are procedural approximations, not scans.</b> Nine stylised materials (brick, timber, corroded steel, concrete, twill cloth, cobbles, worn flagstones, terrazzo tiles and deco starbursts) that tile; not captured textures.</span></li>
-        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Node library scope.</b> 66 nodes cover generators, masks, filters, adjustments, operations, colour and PBR output, but there are no material blend layers, no post-processing stack, no parallax/height-blend and no user-defined nodes yet (later milestones).</span></li>
-        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Format v1 is intentionally small.</b> The <code>.glaze</code> format stays version 1 with no format change. Textures are square, power-of-two is not enforced (any 64 to 4096 px), and there are no subgraphs, groups, comments, metadata blocks or embedded previews.</span></li>
+        <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg><span><b>Preview shader, not a DCC renderer.</b> A compact GGX studio shader for judging materials, not a path tracer; it does not match Substance Designer, Unreal, Unity or Blender lighting. The preview shader tone mapping is separate from the <code>tonemap</code> node.</span></li>
+        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>CPU evaluation and layer blending, single-threaded; batch sequential.</b> Evaluation, layer blending, filtering, tiling checks and PNG encoding run on one CPU thread. <code>glaze batch</code> runs jobs one after another on one machine. 2048 px maps are slow (5,488 ms for <code>brick_wall</code> on the VM); no 4096 px benchmark and no GPU evaluation were measured.</span></li>
+        <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg><span><b>Presets are procedural approximations, not scans.</b> Twelve stylised materials that tile; not captured textures.</span></li>
+        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Node library scope.</b> 74 nodes cover generators, masks, filters, adjustments, operations, colour, post-processing and PBR output, but there are no parallax/height-blend nodes, no user-defined nodes, no export interchange presets and no library/farm yet (later milestones).</span></li>
+        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Format v2 is intentionally small.</b> The <code>.glaze</code> format is version 2 with an optional <code>layers</code> array. v1 files load with an empty stack and save as v2. Textures are square, power-of-two is not enforced (any 64 to 4096 px), and there are no subgraphs, groups, comments, metadata blocks or embedded previews.</span></li>
         <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Determinism is within one build.</b> Same binary and inputs give bit-identical results; different CPUs, compilers or future Glaze versions may differ in the last bit of a float. Not verified across platforms or compilers. New preset and node demo renders are showcase output, not golden fixtures.</span></li>
         <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg><span><b>No thumbnails in project files, no GLB or EXR export.</b> GLB was optional and is not implemented; EXR is v0.5.0.</span></li>
         <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg><span><b>No third-party comparison has been measured.</b> No benchmark or competitor matrix against other material tools was measured; all performance values are single runs on the software Vulkan VM.</span></li>
@@ -1022,10 +1323,10 @@ glaze_tile_check         glaze_export</code></pre>
   <section class="sec" id="roadmap" aria-labelledby="roadmap-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">14 - Roadmap</span>
-        <h2 id="roadmap-title">v0.1.0, v0.2.0 and v0.3.0 shipped. Nothing after v0.3.0 is shipped.</h2>
+        <span class="label">16 - Roadmap</span>
+        <h2 id="roadmap-title">v0.1.0 to v0.4.0 shipped. Nothing after v0.4.0 is shipped.</h2>
       </div>
-      <p>Read from <code>docs/ROADMAP.md</code> at tag v0.3.0. Eight milestones: v0.1.0 to v1.0.0. v0.1.0, v0.2.0 and v0.3.0 are ticked. The next milestone is v0.4.0 Post-processing and material layers. The gaps list is on the <a href="./roadmap.html">roadmap and gaps page</a>.</p>
+      <p>Read from <code>docs/ROADMAP.md</code> at tag v0.4.0. Eight milestones: v0.1.0 to v1.0.0. v0.1.0, v0.2.0, v0.3.0 and v0.4.0 are ticked. The next milestone is v0.5.0 Export interchange (USD, glTF, Unreal, Unity, EXR). The gaps list is on the <a href="./roadmap.html">roadmap and gaps page</a>.</p>
     </div>
       <div class="gl-road">
         <div class="gl-road-row gl-done">
@@ -1046,21 +1347,21 @@ glaze_tile_check         glaze_export</code></pre>
           <span class="gl-rel">v0.3.0</span>
           <div>
             <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg>Masks, generators and scattering <span class="gl-pill">Shipped</span></h3>
-            <p>Shipped 2026-12-19. Tag <code>v0.3.0</code> and <code>main</code> are the same commit <code>68793ae</code>; release id <code>488981803</code>, title Glaze v0.3.0 "Masks, generators and scattering" (the release body is the <code>[0.3.0]</code> section of <code>docs/CHANGELOG.md</code>). Adds nine dedicated mask nodes in a new <code>mask</code> category, ten new pattern and shape generators, and three new presets (nine total) built with them, on top of the v0.2.0 editor and the v0.1.0 graph core. 66 node types in seven categories, 78 workspace tests, 52 top-level renders (27 preset, 19 node demos, six editor screenshots) plus nine full map sets. <code>.glaze</code> format stays version 1. Verified only under Xvfb on Linux with Mesa llvmpipe (software Vulkan, CPU); no hardware GPU run and no real macOS or Windows run; binaries are unsigned.</p>
+            <p>Shipped 2026-12-19. Tag <code>v0.3.0</code> at commit <code>68793ae</code>; release id <code>488981803</code>, title Glaze v0.3.0 "Masks, generators and scattering". Adds nine dedicated mask nodes in a new <code>mask</code> category, ten new pattern and shape generators, and three new presets (nine total) built with them. 66 node types in seven categories, 78 workspace tests, 52 top-level renders (27 preset, 19 node demos, six editor screenshots) plus nine full map sets. <code>.glaze</code> format stayed version 1. Fixed the <code>docs/ROADMAP.md</code> v0.2.0 heading to a single line. Verified only under Xvfb on Linux with Mesa llvmpipe (software Vulkan, CPU); no hardware GPU run and no real macOS or Windows run; binaries are unsigned.</p>
           </div>
         </div>
-        <div class="gl-road-row gl-planned">
+        <div class="gl-road-row gl-done">
           <span class="gl-rel">v0.4.0</span>
           <div>
-            <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg>Post-processing and material layers <span class="gl-pill">Planned</span></h3>
-            <p>Planned. The next milestone after v0.3.0: material blend layers, a post-processing stack, graph groups and preview environments. None of it is in v0.3.0.</p>
+            <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg>Post-processing and material layers <span class="gl-pill">Shipped</span></h3>
+            <p>Shipped 2026-12-19. Tag <code>v0.4.0</code> and <code>main</code> are the same commit <code>dcb9d87</code>; release id <code>489014925</code>, title Glaze v0.4.0 "Post-processing and material layers" (the release body is the <code>[0.4.0]</code> section of <code>docs/CHANGELOG.md</code>). Material layers become first-class <code>.glaze</code> data in format version 2, eight finishing nodes arrive in a new <code>post</code> category, and the editor gains a Layers panel. 74 node types in eight categories, 12 presets, 90 workspace tests, 71 top-level renders (36 preset, 27 node demos, eight editor screenshots) plus 12 map sets, 22 MCP tools. Verified only under Xvfb on Linux with Mesa llvmpipe (software Vulkan, CPU); no hardware GPU run and no real macOS or Windows run; binaries are unsigned.</p>
           </div>
         </div>
         <div class="gl-road-row gl-planned">
           <span class="gl-rel">v0.5.0</span>
           <div>
             <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg>Export interchange (USD, glTF, Unreal, Unity, EXR) <span class="gl-pill">Planned</span></h3>
-            <p>Planned. Engine export presets and EXR output; GLB was optional and is not in v0.3.0.</p>
+            <p>Next. The next milestone after v0.4.0: engine export presets and EXR output; GLB was optional and is not in v0.4.0. None of it is shipped.</p>
           </div>
         </div>
         <div class="gl-road-row gl-planned">
@@ -1074,14 +1375,14 @@ glaze_tile_check         glaze_export</code></pre>
           <span class="gl-rel">v0.7.0</span>
           <div>
             <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg>Library browser and batch farm <span class="gl-pill">Planned</span></h3>
-            <p>Planned. A material library browser, thumbnail cache and a batch farm; v0.3.0 batch jobs are sequential on one machine.</p>
+            <p>Planned. A material library browser, thumbnail cache and a batch farm; v0.4.0 batch jobs are sequential on one machine.</p>
           </div>
         </div>
         <div class="gl-road-row gl-planned">
           <span class="gl-rel">v1.0.0</span>
           <div>
             <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg>Parity with the big tools <span class="gl-pill">Planned</span></h3>
-            <p>Planned. The last milestone in docs/ROADMAP.md: stable format v2 with migration, editor builds in the release archives, a curated library, performance work (multi-threaded evaluation, optional GPU compute paths), a public benchmark suite with reproducible hardware results and a documented feature matrix against established material authoring tools.</p>
+            <p>Planned. The last milestone in docs/ROADMAP.md: stable format v2 (introduced in v0.4.0) with migration, curated library, performance work (multi-threaded evaluation, optional GPU compute paths), a public benchmark suite with reproducible hardware results and a documented feature matrix against established material authoring tools.</p>
           </div>
         </div>
       </div>
