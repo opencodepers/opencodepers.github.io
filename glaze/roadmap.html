@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roadmap and status - Glaze v0.6.0: extensible nodes and plugins shipped, v0.7.0 library next, gaps and limits</title>
-<meta name="description" content="Glaze roadmap and status at v0.6.0 "Extensible nodes and plugins": six of eight milestones shipped (v0.1.0 to v0.6.0), v0.7.0 Library browser and batch farm next, then v1.0.0 Parity. Gap list read from the repository docs: no hardware GPU or Xvfb-only editor checks; macOS/Windows binaries built but not launched; unsigned; single-threaded evaluation with no performance claim; declarative JSON plugins only, no native dynamic-library plugins; nested-group navigation not implemented; no top-level plugins folder in archives; output never opened in real Unity, Unreal Engine or USD tools; no ICC profiles; no FBX/OBJ and no texture decoding on import.">
+<title>Roadmap and status - Glaze v0.7.0: library browser and batch farm shipped, v1.0.0 planned, gaps and limits</title>
+<meta name="description" content="Glaze roadmap and status at v0.7.0 "Library browser and batch farm": seven of eight milestones shipped (v0.1.0 to v0.7.0), v1.0.0 Parity with the big tools is the last and only planned milestone. Gap list read from the repository docs at tag v0.7.0: no hardware GPU (Mesa llvmpipe software paths); editor verified only under Xvfb; macOS/Windows binaries built but not launched; unsigned; library thumbnails are small base-colour renders; declarative JSON plugins only; each batch job evaluates single-threaded and only independent jobs run in parallel; no competitor comparison measured; output never opened in real Unity, Unreal Engine or USD tools; no ICC profiles; no FBX/OBJ and no texture decoding on import. Batch timings on benchmark VM 358t8yl4um: 1,374 / 782 / 550 ms with 1 / 2 / 4 workers.">
 <link rel="canonical" href="https://opencodepers.github.io/glaze/roadmap.html">
-<meta property="og:title" content="Glaze roadmap and gaps - v0.6.0 Extensible nodes and plugins shipped">
-<meta property="og:description" content="Six milestones shipped (v0.1.0 to v0.6.0), two planned: v0.7.0 Library browser and batch farm next, v1.0.0 Parity. Gap rows read from the repo docs; no third-party comparison measured.">
+<meta property="og:title" content="Glaze roadmap and gaps - v0.7.0 Library browser and batch farm shipped">
+<meta property="og:description" content="Seven milestones shipped (v0.1.0 to v0.7.0), one planned: v1.0.0 Parity with the big tools. Batch farm on VM 358t8yl4um: 1,374 / 782 / 550 ms with 1 / 2 / 4 workers, no comparison with another tool. Gap rows read from the repo docs; no third-party comparison measured.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opencodepers.github.io/glaze/roadmap.html">
 <meta property="og:image" content="https://opencodepers.github.io/glaze/assets/img/og-image.jpg">
@@ -16,8 +16,8 @@
 <meta property="og:image:alt" content="Real Glaze v0.5.0 editor window under Xvfb: Engine Trim node graph with the Export interchange panel open, live lit preview and 2x2 tiled preview, captured with Mesa llvmpipe (software Vulkan, CPU).">
 <meta property="og:site_name" content="Glaze">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Roadmap and status - Glaze v0.6.0: extensible nodes and plugins shipped, v0.7.0 library next, gaps and limits">
-<meta name="twitter:description" content="Six milestones shipped (v0.1.0 to v0.6.0), two planned: v0.7.0 Library browser and batch farm next, v1.0.0 Parity. Gap rows read from the repo docs; no third-party comparison measured.">
+<meta name="twitter:title" content="Roadmap and status - Glaze v0.7.0: library browser and batch farm shipped, v1.0.0 planned, gaps and limits">
+<meta name="twitter:description" content="Seven milestones shipped (v0.1.0 to v0.7.0), one planned: v1.0.0 Parity with the big tools. Batch farm on VM 358t8yl4um: 1,374 / 782 / 550 ms with 1 / 2 / 4 workers, no comparison with another tool. Gap rows read from the repo docs; no third-party comparison measured.">
 <meta name="twitter:image" content="https://opencodepers.github.io/glaze/assets/img/og-image.jpg">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
@@ -105,56 +105,55 @@
       <div class="hero-kicker">
         <a class="label" href="./index.html">Glaze</a>
         <span class="label">/ Roadmap and status</span>
-        <span class="status-tag"><span class="sq" style="background:var(--accent-glaze)"></span>Glaze v0.6.0 - 19 Dec 2026</span>
+        <span class="status-tag"><span class="sq" style="background:var(--accent-glaze)"></span>Glaze v0.7.0 - 19 Dec 2026</span>
       </div>
-      <h1 id="page-title">Six milestones shipped. <i>Two planned.</i></h1>
-      <p class="oe-page-lede">Glaze is a procedural PBR material studio, the next product after OpenEmber, Gouge and Terrane. <b>v0.1.0 "Graph core, PBR maps and CLI/MCP", v0.2.0 "Interactive editor", v0.3.0 "Masks, generators and scattering", v0.4.0 "Post-processing and material layers", v0.5.0 "Export interchange" and v0.6.0 "Extensible nodes and plugins" are shipped</b> (2026-12-19); <b>nothing after v0.6.0 is shipped.</b> This page lists the eight milestones from <code>docs/ROADMAP.md</code>, the gaps and limits from the repository's own docs (README Limits, docs/GROUPS.md, docs/PLUGINS.md, docs/EXPORT.md, ROADMAP, PERFORMANCE.md and CHANGELOG), and the verified build status. <b>No third-party comparison has been measured for Glaze</b>, so this page does not invent competitor cells or a competitor matrix: every gap row below comes from the repository's own documentation at tag v0.6.0. v0.6.0 adds node groups in core with <code>.glaze</code> format v3 and declarative JSON plugins, the editor Groups and Plugins panels, the CLI <code>groups</code> and <code>plugins</code> commands and new MCP tools (30 total), plus the grouped <code>terrain_material</code> preset (fourteen presets). Limits: no hardware GPU (rendering and editor checks used Mesa llvmpipe software paths); editor only under Xvfb, not a real desktop driver; macOS and Windows binaries built by the release workflow but not launched, only Linux launched; unsigned binaries; evaluation single-threaded with no performance claim; plugins are declarative JSON only with no native dynamic-library plugins; the editor nested-group view opens top-level groups read-only and navigating nested groups is not implemented; published archives have no top-level <code>plugins/</code> directory; output never opened in real Unity, Unreal Engine or USD tools. On Linux, <code>glaze</code> and <code>glaze-mcp</code> need glibc 2.35 or newer while <code>glaze-app</code> as published needs glibc 2.39.</p>
+      <h1 id="page-title">Seven milestones shipped. <i>One planned.</i></h1>
+      <p class="oe-page-lede">Glaze is a procedural PBR material studio, the next product after OpenEmber, Gouge and Terrane. <b>v0.1.0 "Graph core, PBR maps and CLI/MCP", v0.2.0 "Interactive editor", v0.3.0 "Masks, generators and scattering", v0.4.0 "Post-processing and material layers", v0.5.0 "Export interchange", v0.6.0 "Extensible nodes and plugins" and v0.7.0 "Library browser and batch farm" are shipped</b> (2026-12-19); <b>nothing after v0.7.0 is shipped.</b> This page lists the eight milestones from <code>docs/ROADMAP.md</code>, the gaps and limits from the repository's own docs (README Limits, docs/LIBRARY.md, docs/BATCH.md, docs/GROUPS.md, docs/PLUGINS.md, docs/EXPORT.md, ROADMAP, PERFORMANCE.md and CHANGELOG), and the verified build status. <b>No third-party comparison has been measured for Glaze</b>, so this page does not invent competitor cells or a competitor matrix: every gap row below comes from the repository's own documentation at tag v0.7.0. v0.7.0 adds a material library (<code>glaze library scan|list|thumbnails|export</code>, the editor Library panel) and a batch farm (<code>glaze batch validate|run --jobs N</code>, <code>batch-report.json</code>, the editor Batch panel), plus four library MCP tools (34 total). Limits: no hardware GPU (rendering and editor checks used Mesa llvmpipe software paths); editor verified only under Xvfb, not a real desktop driver; macOS and Windows binaries built by the release workflow but not launched, only Linux launched; unsigned binaries; library thumbnails are small base-colour renders; plugins are declarative JSON only with no native dynamic-library plugins; each batch job evaluates single-threaded and only independent jobs run in parallel; output never opened in real Unity, Unreal Engine or USD tools. On Linux, <code>glaze</code> and <code>glaze-mcp</code> need glibc 2.35 or newer while <code>glaze-app</code> as published needs glibc 2.39.</p>
       <div class="oe-facts">
-        <div class="oe-fact"><span class="label">Shipped</span><b>v0.1.0 to v0.6.0 - 19 Dec 2026</b></div>
-        <div class="oe-fact"><span class="label">Milestones</span><b>8 total - 6 shipped, 2 planned</b></div>
-        <div class="oe-fact"><span class="label">Commit</span><b>000005c (tag v0.6.0 and main)</b></div>
+        <div class="oe-fact"><span class="label">Shipped</span><b>v0.1.0 to v0.7.0 - 19 Dec 2026</b></div>
+        <div class="oe-fact"><span class="label">Milestones</span><b>8 total - 7 shipped, 1 planned</b></div>
+        <div class="oe-fact"><span class="label">Commit</span><b>649b5da (tag v0.7.0 and main)</b></div>
         <div class="oe-fact"><span class="label">Third-party comparison</span><b>None measured - repo docs only</b></div>
       </div>
       <div class="btn-row" style="margin-top:18px">
-        <a class="btn btn-glaze" href="./index.html#download">Download v0.6.0</a>
-        <a class="btn btn-secondary" href="./features.html#extend">Groups and plugins <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-right"></use></svg></a>
-        <a class="btn btn-secondary" href="./docs.html#render-step">Start guide <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-right"></use></svg></a>
+        <a class="btn btn-glaze" href="./index.html#download">Download v0.7.0</a>
+        <a class="btn btn-secondary" href="./features.html#library">Library and batch <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-right"></use></svg></a>
+        <a class="btn btn-secondary" href="./docs.html#library-step">Start guide <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-right"></use></svg></a>
       </div>
     </div>
-  </section>
-  <section class="oe2-section" id="status" aria-labelledby="status-title">
+  </section>  <section class="oe2-section" id="status" aria-labelledby="status-title">
     <div class="oe2-wrap">
       <div class="oe2-section-head">
         <div>
           <span class="label">01 - Status</span>
           <h2 id="status-title">What shipped on 19 December 2026.</h2>
         </div>
-        <p>Read from <code>docs/ROADMAP.md</code>, <code>docs/CHANGELOG.md</code> and the GitHub releases at tags v0.1.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0 and v0.6.0. Release ids <code>489111771</code> (v0.6.0), <code>489055776</code> (v0.5.0), <code>489014925</code> (v0.4.0), <code>488981803</code> (v0.3.0), <code>488936447</code> (v0.2.0) and <code>488840531</code> (v0.1.0); each release body is the matching section of <code>docs/CHANGELOG.md</code>.</p>
+        <p>Read from <code>docs/ROADMAP.md</code>, <code>docs/CHANGELOG.md</code> and the GitHub releases at tags v0.1.0 to v0.7.0. Release ids <code>489180851</code> (v0.7.0), <code>489111771</code> (v0.6.0), <code>489055776</code> (v0.5.0), <code>489014925</code> (v0.4.0), <code>488981803</code> (v0.3.0), <code>488936447</code> (v0.2.0) and <code>488840531</code> (v0.1.0); each release body is the matching section of <code>docs/CHANGELOG.md</code>.</p>
       </div>
       <div class="gl-status-grid">
         <div class="gl-status-card">
-          <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg>v0.6.0 - shipped <span class="gl-pill">This release</span></h3>
-          <p>Tag <code>v0.6.0</code> and <code>main</code> are the same commit <code>000005c48bc5e552f0628b25d2c96febe91e256d</code>. Release id <code>489111771</code>, title Glaze v0.6.0 "Extensible nodes and plugins".</p>
+          <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg>v0.7.0 - shipped <span class="gl-pill">This release</span></h3>
+          <p>Tag <code>v0.7.0</code> and <code>main</code> are the same commit <code>649b5da98f82245adcca562ec1bb8e5dce780083</code>. Release id <code>489180851</code>, title Glaze v0.7.0 "Library browser and batch farm". CI run <code>50501141697</code>, Showcase run <code>50501168751</code> and Release run <code>50501683456</code> are green on <code>649b5da</code>.</p>
           <ul>
-            <li>Node groups in core and <code>.glaze</code> format v3: saved subgraphs with named exposed inputs, outputs and parameters, nestable, expanded deterministically so results match the ungrouped graph. <code>glaze groups list|create|expand</code>.</li>
-            <li>Declarative JSON plugins with strictly validated specs, typed parameters and a numeric expression form, no native code; a plugin cannot shadow a built-in node id, and a bad spec is reported and skipped. Shipped example plugin <code>cudic_checker_tile</code> supplies node <code>plugin_checker_tile</code> with four parameters. <code>glaze plugins list|validate|install|remove|example</code>.</li>
-            <li>Editor Groups panel and Plugins panel; new real screenshots <code>editor-groups.png</code> and <code>editor-plugins.png</code>. New preset <code>terrain_material</code> built from the <code>stone_base</code> group reused twice.</li>
-            <li>74 built-in node types in eight categories plus plugin-supplied nodes, 14 presets, 30 MCP tools, 119 workspace tests, 7 editor UI smoke tests under Xvfb on llvmpipe, 19 CLI subcommands, clippy clean.</li>
-            <li>Output stability: <code>brick_wall</code> and <code>painted_metal</code> render hashes and <code>engine_trim</code> glTF png16 maps are unchanged from v0.5.0; only the generator string changed from <code>glaze 0.5.0</code> to <code>glaze 0.6.0</code>.</li>
-            <li>Showcase: 80 top-level PNGs (42 preset renders, 27 node demos, 11 editor screenshots) plus 14 map sets.</li>
-            <li>Limits: no hardware GPU (rendering and editor checks used Mesa llvmpipe software paths); editor only exercised under Xvfb; macOS/Windows binaries built by the release workflow and not launched, only Linux launched; unsigned; evaluation single-threaded with no performance claim; plugins are declarative JSON only, no native dynamic-library plugins; the editor nested-group view opens top-level groups read-only and nested navigation is not implemented; published archives have no top-level <code>plugins/</code> directory; output never opened in real Unity, Unreal Engine or USD tools; no ICC profiles; no FBX/OBJ and no texture decoding on import.</li>
+            <li>Material library: <code>glaze library scan|list|thumbnails|export</code> indexes all 14 presets, every <code>.glaze</code> project under a folder recursively and saved groups; search and filters by name, description, tags, category, preset and group source; real base-colour thumbnails cached and regenerated when the source content hash changes; source projects are never modified. Scanning <code>examples/library</code> gives 20 entries (14 presets, 4 projects, 2 groups), 0 skipped, and 20 real 64 px thumbnails (rerun: 0 generated, 20 reused, 0 failed).</li>
+            <li>Batch farm: strict jobs JSON, <code>glaze batch validate</code> then <code>glaze batch run &lt;jobs.json&gt; --jobs N</code>: parallel workers across independent jobs, <code>batch-report.json</code> with per-job status, wall/export times, sizes and per-file hashes, continues after failures and exits non-zero if any job failed, cancellation leaves a valid partial report. Published run of <code>examples/batch/jobs.json</code> with <code>--jobs 2</code>: 3 ok, 0 failed, 21 ms, 155,728 bytes; 23 output files byte-identical with <code>--jobs 1</code>, <code>2</code> and <code>4</code>.</li>
+            <li>Editor Library panel and Batch panel, with real screenshots <code>editor-library.png</code> and <code>editor-batch.png</code>; four library sample renders (<code>examples/renders/library/</code>).</li>
+            <li>Batch clocked on benchmark VM <code>358t8yl4um</code> (Ubuntu 24.04.5, 4 vCPU Intel Xeon E-2386G @ 3.50 GHz, 7.8 GiB RAM, no GPU, release build, 4 independent glTF png16 512 px jobs, median of 3): 1,374 ms with 1 worker, 782 ms with 2, 550 ms with 4, identical per-job output hashes. No comparison with another tool is claimed.</li>
+            <li>Counts: 135 tests, 34 MCP tools (four new library tools), 14 presets, 19 top-level CLI commands, <code>.glaze</code> format v3, 74 built-in node types in eight categories plus plugin-supplied ones, 82 top-level PNGs (42 preset, 27 node, 13 editor) plus 14 map sets and 4 library sample renders.</li>
+            <li>New docs <code>docs/LIBRARY.md</code> and <code>docs/BATCH.md</code>. v0.6.0 groups and declarative JSON plugins and the v0.5.0 export interchange sections are kept.</li>
+            <li>Limits: no hardware GPU (rendering and editor checks used Mesa llvmpipe software paths; editor verified under Xvfb only); macOS and Windows archives built by the release workflow but not launched, only Linux launched; unsigned binaries; library thumbnails are small base-colour renders; plugins are declarative JSON only, no native dynamic-library plugins; each batch job evaluates single-threaded and only independent jobs run in parallel; output never opened in real Unity, Unreal Engine or USD tools; no ICC profiles; no FBX/OBJ and no texture decoding on import.</li>
           </ul>
         </div>
         <div class="gl-status-card">
-          <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg>After v0.6.0 - planned <span class="gl-pill">Not shipped</span></h3>
-          <p><b>Nothing after v0.6.0 is shipped.</b> Two milestones are listed in <code>docs/ROADMAP.md</code>; neither is ticked. The next is v0.7.0 Library browser and batch farm.</p>
+          <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg>After v0.7.0 - planned <span class="gl-pill">Not shipped</span></h3>
+          <p><b>Nothing after v0.7.0 is shipped.</b> One milestone is still listed unticked in <code>docs/ROADMAP.md</code>: <b>v1.0.0 Parity with the big tools</b>. Seven of the eight milestones are shipped (v0.1.0 to v0.7.0).</p>
           <ul>
-            <li>v0.7.0 Library browser and batch farm (next milestone)</li>
-            <li>v1.0.0 Parity with the big tools</li>
+            <li>v1.0.0 Parity with the big tools (last milestone, planned)</li>
+            <li>Roadmap promises there: documented parity feature matrix, performance work (multi-threaded evaluation, optional GPU compute paths, public benchmark suite), library/plugin packs, favourites/ratings/collections, batch dependency graph, retries, remote workers and watch folders.</li>
           </ul>
         </div>
       </div>
-      <div class="mu-note" style="margin-top:14px"><b>Shipped vs planned:</b> only v0.1.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0 and v0.6.0 are ticked. <b>Not shipped:</b> library browser and batch farm (v0.7.0, the next milestone) and the v1.0.0 parity work. Do not assume any of them exist in v0.6.0. <a href="https://github.com/opencodepers/glaze/blob/v0.6.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md at v0.6.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note" style="margin-top:14px"><b>Shipped vs planned:</b> only v0.1.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0, v0.6.0 and v0.7.0 are ticked. <b>Not shipped:</b> the v1.0.0 parity work, the last and only planned milestone. Do not assume any of it exists in v0.7.0. <a href="https://github.com/opencodepers/glaze/blob/v0.7.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md at v0.7.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
     </div>
   </section>
   <section class="oe2-section" id="milestones" aria-labelledby="milestones-title">
@@ -162,9 +161,9 @@
       <div class="oe2-section-head">
         <div>
           <span class="label">02 - Milestones</span>
-          <h2 id="milestones-title">Eight milestones. Tick v0.1.0 to v0.6.0 only.</h2>
+          <h2 id="milestones-title">Eight milestones. Tick v0.1.0 to v0.7.0 only.</h2>
         </div>
-        <p>Read from <code>docs/ROADMAP.md</code> at tag v0.6.0. Each heading in that file has the form <code>## vX.Y.Z - Title</code>; the release workflow reads the title for the matching tag. The last milestone is v1.0.0, parity with the big material tools. The next milestone is v0.7.0 Library browser and batch farm. The planned bullets below are what the roadmap promises for each milestone, not features that exist today.</p>
+        <p>Read from <code>docs/ROADMAP.md</code> at tag v0.7.0. Each heading in that file has the form <code>## vX.Y.Z - Title</code>; the release workflow reads the title for the matching tag. Seven milestones are ticked as shipped (v0.1.0 to v0.7.0). The last milestone, v1.0.0 "Parity with the big tools", is the only planned one. The planned bullets below are what the roadmap promises, not features that exist today.</p>
       </div>
       <div class="gl-road">
         <div class="gl-road-row gl-done">
@@ -263,17 +262,20 @@
             </ul>
           </div>
         </div>
-        <div class="gl-road-row gl-planned">
+        <div class="gl-road-row gl-done">
           <span class="gl-rel">v0.7.0</span>
           <div>
-            <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg>Library browser and batch farm <span class="gl-pill">Planned</span></h3>
-            <p>Next. Planned in docs/ROADMAP.md at tag v0.6.0: a material library browser with reusable group/plugin packs, a thumbnail cache and preview grid, and a batch farm with parallel workers and resumable batches. None of it is shipped.</p>
+            <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg>Library browser and batch farm <span class="gl-pill">Shipped</span></h3>
+            <p>Shipped 2026-12-19. Tag <code>v0.7.0</code> and <code>main</code> are the same commit <code>649b5da</code>; release id <code>489180851</code>, title Glaze v0.7.0 \"Library browser and batch farm\" (the release body is the <code>[0.7.0]</code> section of <code>docs/CHANGELOG.md</code>). Adds a material library in core and the editor Library panel, and a batch farm in core and the editor Batch panel. 74 built-in node types in eight categories plus plugin-supplied nodes, 14 presets, 19 top-level CLI commands (<code>glaze library scan|list|thumbnails|export</code>, <code>glaze batch validate|run</code>), 34 MCP tools, 135 workspace tests, 7 editor UI smoke tests, 82 top-level showcase PNGs (42 preset renders, 27 node demos, 13 editor screenshots) plus 14 map sets and 4 library sample renders. Output stability: v0.6.0 <code>brick_wall</code>/<code>painted_metal</code> render hashes, v0.6.0 <code>engine_trim</code> glTF png16 map hashes and the older outputs stay pinned (only the generator string changes to <code>glaze 0.7.0</code>).</p>
             <ul>
-            <li>Material library browser with tags, search, thumbnails, favourites and import/export of library packs, including reusable group/plugin packs across projects.</li>
-            <li>Thumbnail cache and preview grid in the editor.</li>
-            <li>Batch farm: job queues with parallel workers, resumable batches, progress reporting, per-job logs, watch folders.</li>
-            <li>Remote/headless render mode using the same job format as <code>glaze batch</code>.</li>
-            <li>Remaining v0.6.0 limits carried forward: no hardware GPU verification (editor remains Xvfb + llvmpipe on the benchmark VM), macOS/Windows binaries built but not launched, unsigned binaries, single-threaded evaluation unless a parallel path is implemented and measured, no native dynamic-library plugins, and no editor nested-group editing beyond the top-level Groups panel.</li>
+            <li><b>Material library in core and editor.</b> <code>glaze library scan &lt;dir&gt;</code> indexes all 14 built-in presets, every <code>.glaze</code> file found recursively under the folder and every saved group, reading plain metadata without modifying source files. Scanning <code>examples/library</code> gives <b>20 entries (14 presets, 4 projects, 2 groups), 0 skipped files</b>. Entries have deterministic IDs and ordering and plain metadata (name, description, kind, source, file, preset, group id/source, category, tags, source hash, node/group counts, resolution); unreadable or invalid files are listed as skipped with a reason and never stop the scan.</li>
+            <li><b>Search, filters, thumbnails and export.</b> <code>glaze library list</code> searches and filters by <code>--query</code>, <code>--tag</code>, <code>--category</code>, <code>--preset</code> and <code>--group-source</code>; <code>glaze library thumbnails</code> renders real base-colour PNG thumbnails (default 128 px, minimum 64) into the library folder (default <code>.glaze-library/</code>, <code>GLAZE_LIBRARY_DIR</code> or <code>--library</code>), reuses them when the source hash matches and regenerates them when the source content changes; scanning <code>examples/library</code> gives 20 real 64 x 64 thumbnails. <code>glaze library export &lt;id&gt; --out &lt;dir&gt;</code> writes a valid <code>.glaze</code> project for a preset, project or saved group and copies the cached thumbnail as <code>&lt;stem&gt;_thumb.png</code>. Source projects are never modified (hashed before and after in tests and in the published-binary run here).</li>
+            <li><b>Editor Library panel.</b> Thumbnail grid of real cached renders, search box and category, tag, preset and group-source filters, details preview and Open project / New from preset / Insert group actions; scanning and thumbnail rendering run on a background worker thread. Real screenshot <code>editor-library.png</code>.</li>
+            <li><b>Batch farm in core and editor.</b> Strict JSON job files (<code>jobs</code> array; each job has <code>project</code>, <code>out</code>, <code>target</code>, <code>format</code>, <code>size</code>, optional unique <code>id</code>, <code>maps</code> and <code>material</code>; unknown fields rejected). <code>glaze batch validate &lt;jobs.json&gt;</code> checks the file without rendering. <code>glaze batch run &lt;jobs.json&gt; [--jobs N]</code> runs up to N independent jobs at once (default 1; each job evaluates single-threaded), prints per-job status, wall and export time, file count and bytes, continues after failing jobs, writes <code>batch-report.json</code> next to the job file with per-job status (<code>ok</code>/<code>failed</code>/<code>cancelled</code>), timings, sizes and sorted per-file FNV-1a 64 hashes, exits non-zero if any job failed, and leaves a valid partial report on cancellation. Published run of <code>examples/batch/jobs.json</code> with <code>--jobs 2</code>: 3 ok, 0 failed, wall 21 ms, 155,728 bytes over 23 output files. The same 3 jobs run with <code>--jobs 1</code>, <code>--jobs 2</code> and <code>--jobs 4</code> wrote 23 byte-identical output files.</li>
+            <li><b>Editor Batch panel.</b> Loads a job file, shows the queue with id, project, target, format, size and status, has Start/Stop in a background worker and shows the finished or partial report. Real screenshot <code>editor-batch.png</code>.</li>
+            <li><b>Measured parallel timings on benchmark VM <code>358t8yl4um</code></b> (Ubuntu 24.04.5 LTS, 4 vCPU Intel Xeon E-2386G @ 3.50 GHz, 7.8 GiB RAM, no GPU, release build, 4 independent jobs, glTF png16, 512 px, all 7 maps with material, median of 3 runs): <b>--jobs 1 = 1,374 ms, --jobs 2 = 782 ms, --jobs 4 = 550 ms</b>, identical per-job output hashes. No comparison with another tool is claimed.</li>
+            <li>CLI <code>glaze library scan|list|thumbnails|export</code> and <code>glaze batch validate|run</code> (legacy op-based <code>glaze batch &lt;jobs.json&gt;</code> kept); four new MCP library tools (<code>glaze_scan_library</code>, <code>glaze_list_library</code>, <code>glaze_get_library_entry</code>, <code>glaze_create_project_from_library</code>; 34 tools total); 135 workspace tests (up from 119) and 7 editor UI smoke tests. New docs <code>docs/LIBRARY.md</code> and <code>docs/BATCH.md</code>.</li>
+            <li>Limits: no hardware GPU (library thumbnails are CPU renders; the editor was verified only under Xvfb with Mesa llvmpipe); macOS and Windows binaries built by the release workflow but not launched, only Linux launched; unsigned binaries; library thumbnails are small base-colour renders only (no normal/ORM thumbnails, not embedded in <code>.glaze</code>); no favourites, ratings, collections or library/plugin pack import or export; scanning is explicit (no folder watching); each batch job evaluates single-threaded and only independent jobs run in parallel; no job dependency graph, retries, priority queue, resumable batches, per-job logs, watch folders or remote/headless workers; plugins stay declarative JSON only; output verified with Glaze tests, image readers, JSON parsing and Glaze's material parser, never opened in real Unity, Unreal Engine or USD tools; no ICC profiles; no FBX/OBJ and no texture decoding on import.</li>
             </ul>
           </div>
         </div>
@@ -281,7 +283,7 @@
           <span class="gl-rel">v1.0.0</span>
           <div>
             <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg>Parity with the big tools <span class="gl-pill">Planned</span></h3>
-            <p>Planned. The last milestone in docs/ROADMAP.md at tag v0.6.0: stable format v3 with published migrations from v1 and v2, a curated library, performance work (multi-threaded evaluation, optional GPU compute paths), a public benchmark suite with reproducible hardware results and a documented feature matrix against established material authoring tools. None of it is shipped.</p>
+            <p>Planned. The last milestone in docs/ROADMAP.md at tag v0.7.0: stable format v3 with published migrations from v1 and v2, a curated library, performance work (multi-threaded evaluation, optional GPU compute paths), a public benchmark suite with reproducible hardware results and a documented feature matrix against established material authoring tools. Also moved forward from the original v0.7.0 sketch: favourites and star ratings, import/export of library packs and cross-project plugin packs, resumable batches by job id, per-job log files, watch folders, per-job progress bars and remote/headless render workers. None of it is shipped.</p>
             <ul>
             <li>Stable <code>.glaze</code> format v3 (introduced in v0.6.0 for groups) with published lossless migrations from v1 and v2 and a compatibility guarantee.</li>
             <li>Editor builds shipped in release archives for Linux, macOS and Windows, with installers/packages where practical.</li>
@@ -303,12 +305,12 @@
           <span class="label">03 - Gaps and limits</span>
           <h2 id="gaps-title">The gaps list. Every row comes from the repository docs.</h2>
         </div>
-        <p>Read from the README Limits section, <code>docs/CHANGELOG.md</code> Known limits, <code>docs/GROUPS.md</code>, <code>docs/PLUGINS.md</code>, <code>docs/EXPORT.md</code>, <code>docs/ROADMAP.md</code> and <code>docs/PERFORMANCE.md</code> at tag v0.6.0. <b>No third-party comparison has been measured for Glaze.</b> This table is a status and gap list, not a competitor matrix: it has no competitor columns and no competitor cells, and none were invented. The "Planned milestone" column quotes the roadmap; "No milestone promised" means the limit is stated without a promised fix.</p>
+        <p>Read from the README Limits section, <code>docs/CHANGELOG.md</code> Known limits, <code>docs/LIBRARY.md</code>, <code>docs/BATCH.md</code>, <code>docs/GROUPS.md</code>, <code>docs/PLUGINS.md</code>, <code>docs/EXPORT.md</code>, <code>docs/ROADMAP.md</code> and <code>docs/PERFORMANCE.md</code> at tag v0.7.0. <b>No third-party comparison has been measured for Glaze.</b> This table is a status and gap list, not a competitor matrix: it has no competitor columns and no competitor cells, and none were invented. The "Planned milestone" column quotes the roadmap; "No milestone promised" means the limit is stated without a promised fix.</p>
       </div>
       <div class="oe2-table-wrap" style="overflow-x:auto;border:1px solid var(--line-strong);border-radius:6px">
         <table class="oe-compare" style="width:100%;border-collapse:collapse;font-size:12.5px">
           <thead>
-            <tr><th style="text-align:left;padding:10px 12px">Gap or limit</th><th style="text-align:left;padding:10px 12px">Status in v0.6.0</th><th style="text-align:left;padding:10px 12px">Repo source</th><th style="text-align:left;padding:10px 12px">Planned milestone</th><th style="text-align:left;padding:10px 12px">Detail from the repo docs</th></tr>
+            <tr><th style="text-align:left;padding:10px 12px">Gap or limit</th><th style="text-align:left;padding:10px 12px">Status in v0.7.0</th><th style="text-align:left;padding:10px 12px">Repo source</th><th style="text-align:left;padding:10px 12px">Planned milestone</th><th style="text-align:left;padding:10px 12px">Detail from the repo docs</th></tr>
           </thead>
           <tbody>
           <tr class="oe-row">
@@ -326,39 +328,39 @@
             <td>Only the Linux build was launched. The macOS arm64 and Windows x86_64 archives include <code>glaze-app</code> and were built by the release workflow, but the binaries were not launched on those operating systems. No macOS or Windows timing was measured. Release binaries are unsigned.</td>
           </tr>
           <tr class="oe-row">
-            <td><b>Evaluation, group expansion and plugin expansion are single-threaded</b></td>
-            <td>No parallel evaluation or speed claim</td>
-            <td>README Limits; CHANGELOG Known limits; PERFORMANCE.md</td>
+            <td><b>Evaluation inside a job is single-threaded; only independent batch jobs run in parallel</b></td>
+            <td>Batch farm runs independent jobs on N workers; each job evaluates on one CPU thread</td>
+            <td>README Limits; CHANGELOG Known limits; docs/BATCH.md; PERFORMANCE.md</td>
             <td>v1.0.0 Performance work</td>
-            <td>Group expansion, plugin expansion, evaluation, layer blending and PNG encoding run on one CPU thread. v0.6.0 makes no new performance claim and adds no new timing table; the performance notes in <code>docs/PERFORMANCE.md</code> remain the earlier software-Vulkan (CPU) runs.</td>
+            <td>Within any one job, evaluation, layer blending and PNG encoding run on one CPU thread. The v0.7.0 batch farm runs independent jobs in parallel with <code>--jobs N</code>; on benchmark VM <code>358t8yl4um</code> four glTF png16 512 px jobs took 1,374 / 782 / 550 ms with 1 / 2 / 4 workers (median of 3), with identical per-job output hashes. There is no multi-threaded evaluation inside a single material and no comparison with another tool was measured. The earlier interchange-export timings in <code>docs/PERFORMANCE.md</code> remain the v0.5.0 runs.</td>
           </tr>
           <tr class="oe-row">
             <td><b>Native dynamic-library plugins and arbitrary code</b></td>
             <td>Not supported by design; plugins are declarative JSON only</td>
             <td>CHANGELOG Known limits; docs/PLUGINS.md</td>
             <td>Moved forward; native dynamic-library plugins remain out of scope by design</td>
-            <td>Glaze does not load <code>.so</code>/<code>.dylib</code>/<code>.dll</code> files or run arbitrary code. Plugin specs are JSON data restricted to composing built-in nodes and numeric parameter expressions; there are no loops, conditionals, strings, colours or custom per-pixel shaders in expressions. A native Rust node API for external crates registered at runtime and a shader-style per-pixel expression language did not ship in v0.6.0 and moved to the v0.7.0 list or limits.</td>
+            <td>Glaze does not load <code>.so</code>/<code>.dylib</code>/<code>.dll</code> files or run arbitrary code. Plugin specs are JSON data restricted to composing built-in nodes and numeric parameter expressions; there are no loops, conditionals, strings, colours or custom per-pixel shaders in expressions. A native Rust node API for external crates registered at runtime and a shader-style per-pixel expression language did not ship in v0.6.0 or v0.7.0 and remain out of scope or in the limits.</td>
           </tr>
           <tr class="oe-row">
             <td><b>Plugin validation and resource limits</b></td>
             <td>Schema/declarative boundary only; no per-plugin resource quotas or sandbox for native code (there is none)</td>
             <td>CHANGELOG Known limits; docs/PLUGINS.md; ROADMAP v0.6.0</td>
-            <td>Remaining v0.6.0 limits carried into v0.7.0</td>
+            <td>Remaining limits carried forward; no milestone promised</td>
             <td>Strict validation checks the spec schema, not resource use. Plugins can still compose expensive built-in nodes; there are no per-plugin resource quotas beyond the normal project resolution and evaluator limits. Plugin templates cannot contain <code>material</code>, <code>pbr_*</code> output markers or <code>map_splitter</code>.</td>
           </tr>
           <tr class="oe-row">
             <td><b>Plugin distribution and hot reload</b></td>
             <td>Folder-local only; no registry or remote install; reload via the Plugins panel or restart</td>
             <td>CHANGELOG Known limits; docs/PLUGINS.md</td>
-            <td>v0.7.0 (library packs including reusable group/plugin packs)</td>
-            <td>Plugins are folder-local: no registry, remote install, project-embedded plugin definitions or automatic sync. Running editors reload only through the Plugins panel Reload button or a restart. Published archives include docs and examples but no top-level <code>plugins/</code> directory: use <code>glaze plugins example --out DIR</code> or the repository <code>plugins/</code> folder.</td>
+            <td>v1.0.0 (library packs including reusable group/plugin packs)</td>
+            <td>Plugins are folder-local: no registry, remote install, project-embedded plugin definitions or automatic sync. Running editors reload only through the Plugins panel Reload button or a restart. Published v0.7.0 archives now include the example plugin at top level as <code>plugins/plugin_checker_tile.json</code>; <code>glaze plugins example --out DIR</code> writes it elsewhere. The v0.7.0 library indexes presets, projects and saved groups, not plugin packs.</td>
           </tr>
           <tr class="oe-row">
             <td><b>Group scope</b></td>
-            <td>No terminal nodes or layer materials in groups; exposed parameters target direct internal built-in/plugin nodes only; no cross-file library or cycles</td>
-            <td>CHANGELOG Known limits; docs/GROUPS.md</td>
-            <td>v0.7.0 (reusable group packs across projects)</td>
-            <td>Groups cannot contain terminal material/output nodes or layer materials. Exposed parameters target direct internal built-in or plugin nodes, not nested groups. Groups cannot cross project files or contain cycles, and there are no group-local transforms, comments or frames.</td>
+            <td>No terminal nodes or layer materials in groups; exposed parameters target direct internal built-in/plugin nodes only; no cross-file group references or cycles</td>
+            <td>CHANGELOG Known limits; docs/GROUPS.md; docs/LIBRARY.md</td>
+            <td>v1.0.0 (reusable group packs across projects)</td>
+            <td>Groups cannot contain terminal material/output nodes or layer materials. Exposed parameters target direct internal built-in or plugin nodes, not nested groups. Groups cannot cross project files or contain cycles, and there are no group-local transforms, comments or frames. v0.7.0 indexes groups found in presets and project files and can export one as a standalone <code>.glaze</code> project, but a project still cannot reference a group defined in another file.</td>
           </tr>
           <tr class="oe-row">
             <td><b>Editor nested-group view</b></td>
@@ -404,24 +406,24 @@
           </tr>
           <tr class="oe-row">
             <td><b>Output stability across versions</b></td>
-            <td>Pinned for brick_wall, painted_metal and engine_trim glTF png16 maps; generator string changed to glaze 0.6.0</td>
-            <td>CHANGELOG 0.6.0 Changed; docs/CHANGELOG.md; tests</td>
+            <td>Pinned for brick_wall, painted_metal and engine_trim glTF png16 maps; generator string changed to glaze 0.7.0</td>
+            <td>CHANGELOG 0.7.0 Changed; docs/CHANGELOG.md; tests</td>
             <td>No milestone promised</td>
-            <td><code>brick_wall</code> and <code>painted_metal</code> render hashes are unchanged from v0.5.0, and <code>engine_trim</code> glTF png16 maps are byte-identical to v0.5.0; only the generator string in the glTF and manifest changed from <code>glaze 0.5.0</code> to <code>glaze 0.6.0</code>. Determinism is verified within one build only; different CPUs, compilers or future versions may differ in the last bit of a float.</td>
+            <td><code>brick_wall</code> and <code>painted_metal</code> render hashes are unchanged from v0.5.0/v0.6.0, and <code>engine_trim</code> glTF png16 maps are byte-identical to v0.6.0; only the generator string in the glTF and manifest changed from <code>glaze 0.6.0</code> to <code>glaze 0.7.0</code>. The batch farm wrote 23 byte-identical output files with 1, 2 and 4 workers. Determinism is verified within one build only; different CPUs, compilers or future versions may differ in the last bit of a float.</td>
           </tr>
           <tr class="oe-row">
             <td><b>Hardware GPU benchmark coverage and export timing scope</b></td>
-            <td>Only engine_trim at 512 px, single warmed-up runs; no engine-import timing; no v0.6.0 timings added</td>
-            <td>docs/PERFORMANCE.md</td>
+            <td>Only engine_trim at 512 px, single warmed-up runs; no engine-import timing; batch farm timings on VM 358t8yl4um only</td>
+            <td>docs/PERFORMANCE.md; docs/BATCH.md</td>
             <td>v1.0.0 (public benchmark suite)</td>
-            <td>Only <code>engine_trim</code> at 512 px was timed for interchange export on the 2 vCPU software-Vulkan VM. Other presets, 1024/2048/4096 px, <code>--maps</code> subsets, the editor Export interchange panel and <code>glaze import</code> were not benchmarked. No timing inside Unity, Unreal Engine or a USD host exists. v0.6.0 adds no new timing table.</td>
+            <td>Only <code>engine_trim</code> at 512 px was timed for interchange export on the 2 vCPU software-Vulkan VM. Other presets, 1024/2048/4096 px, <code>--maps</code> subsets, the editor Export interchange panel and <code>glaze import</code> were not benchmarked. The v0.7.0 batch farm timings cover one workload only (4 independent jobs, glTF png16, 512 px, all maps with material, median of 3 runs on benchmark VM <code>358t8yl4um</code>, no GPU) and make no comparison with another tool. No timing inside Unity, Unreal Engine or a USD host exists.</td>
           </tr>
           <tr class="oe-row">
             <td><b>Linux glibc floor for the editor</b></td>
             <td><code>glaze</code>/<code>glaze-mcp</code> need glibc 2.35+; <code>glaze-app</code> as published needs glibc 2.39</td>
             <td>README Limits; CHANGELOG Known limits</td>
             <td>No milestone promised</td>
-            <td>The v0.6.0 glibc floor is unchanged: <code>glaze</code> and <code>glaze-mcp</code> need glibc 2.35 or newer (highest symbol <code>GLIBC_2.35</code>), while <code>glaze-app</code> as published links glibc symbols up to <code>GLIBC_2.39</code> (for example Ubuntu 24.04). It was not rebuilt against an older glibc.</td>
+            <td>The v0.6.0 glibc floor is unchanged in v0.7.0: <code>glaze</code> and <code>glaze-mcp</code> need glibc 2.35 or newer (highest symbol <code>GLIBC_2.35</code>), while <code>glaze-app</code> as published links glibc symbols up to <code>GLIBC_2.39</code> (for example Ubuntu 24.04). It was not rebuilt against an older glibc.</td>
           </tr>
           <tr class="oe-row">
             <td><b>Layer design scope</b></td>
@@ -431,11 +433,18 @@
             <td>All layer nodes share one canvas and one graph; node ids are project-global. Layers evaluate and blend at render time; there is no merge-down or flatten step. Layer reorder in the editor uses <code>^</code>/<code>v</code> buttons, not drag and drop. Layers are not allowed inside groups.</td>
           </tr>
           <tr class="oe-row">
-            <td><b>Library browser, thumbnail cache and batch farm</b></td>
-            <td>Not shipped in v0.6.0 (batch is sequential; no batch op for interchange targets)</td>
-            <td>README Limits; ROADMAP v0.7.0</td>
-            <td>v0.7.0 Library browser and batch farm (next milestone)</td>
-            <td><code>glaze batch</code> runs jobs one after another on one machine and has no batch op for interchange targets. There is no material library browser, thumbnail cache, farm, queue, resumable batches, watch folders or remote headless render mode yet.</td>
+            <td><b>Material library scope</b></td>
+            <td>v0.7.0 indexes presets, projects and saved groups; thumbnails are small base-colour renders</td>
+            <td>docs/LIBRARY.md; CHANGELOG Known limits</td>
+            <td>v1.0.0 (favourites, ratings, collections, library/plugin packs)</td>
+            <td><code>glaze library scan</code> indexes the 14 built-in presets, every <code>.glaze</code> file under the folder recursively and saved groups (<code>examples/library</code>: 20 entries - 14 presets, 4 projects, 2 groups, 0 skipped). Thumbnails are small base-colour PNG renders only (default 128 px, minimum 64), cached in the library folder and regenerated when the source content hash changes; there are no normal/ORM thumbnails, no embedded thumbnails, no folder watching and no sync between machines. Group previews use default parameters and synthetic inputs. There are no favourites, ratings, collections, remote or curated library, and no library/plugin packs in v0.7.0. Source projects are never modified.</td>
+          </tr>
+          <tr class="oe-row">
+            <td><b>Batch farm scope</b></td>
+            <td>v0.7.0 runs independent export jobs in parallel; each job evaluates single-threaded</td>
+            <td>docs/BATCH.md; CHANGELOG Known limits</td>
+            <td>v1.0.0 (dependency graph, retries, priority queue, remote workers, watch folders, resumable batches)</td>
+            <td><code>glaze batch validate|run &lt;jobs.json&gt; --jobs N</code> runs independent interchange export jobs on N worker threads (default 1, <code>0</code> rejected) and writes <code>batch-report.json</code> next to the job file. Each job evaluates single-threaded; only independent jobs run in parallel. There are no job dependencies, retries, priorities, queue, remote workers, watch folders, per-job log files or resumable batches. The report overwrites the previous one, and cancellation marks unstarted jobs cancelled in a valid partial report. The legacy op-based <code>glaze batch &lt;jobs.json&gt;</code> runner stays sequential.</td>
           </tr>
           <tr class="oe-row">
             <td><b>Editor previews are interactive quality; editor workflow scope</b></td>
@@ -461,7 +470,7 @@
           </tbody>
         </table>
       </div>
-      <div class="mu-note"><b>No third-party comparison has been measured.</b> Glaze has no competitor matrix in its repository, and this page does not add one. To compare Glaze with other material tools, run <code>glaze bench</code>, <code>glaze export</code> and the node and map pipelines on your own machines and measure them yourself. The only measured performance numbers in the repository are from the VM above, on software Vulkan (CPU); the interchange export timings use CPU only. v0.6.0 adds no new timing table.</div>
+      <div class="mu-note"><b>No third-party comparison has been measured.</b> Glaze has no competitor matrix in its repository, and this page does not add one. To compare Glaze with other material tools, run <code>glaze bench</code>, <code>glaze export</code> and the node and map pipelines on your own machines and measure them yourself. The only measured performance numbers in the repository are from the VMs named above: software Vulkan (CPU) for the earlier tables, and benchmark VM 358t8yl4um (no GPU) for the v0.7.0 batch farm timings; interchange export timings use CPU only. v0.7.0 adds no new interchange-export timing table.</div>
     </div>
   </section>
   <section class="oe2-section" id="measured" aria-labelledby="measured-title">
@@ -469,11 +478,25 @@
       <div class="oe2-section-head">
         <div>
           <span class="label">04 - What was measured</span>
-          <h2 id="measured-title">Software Vulkan (CPU) numbers on a 2 vCPU cloud VM. No hardware GPU result and no engine-import timing.</h2>
+          <h2 id="measured-title">Batch farm numbers on benchmark VM 358t8yl4um (no GPU) and the earlier software Vulkan (CPU) numbers. No hardware GPU result and no engine-import timing.</h2>
         </div>
-        <p>From <code>docs/PERFORMANCE.md</code> at tag v0.6.0. <b>Machine:</b> Ubuntu 24.04.5, Linux 7.0.0-38-generic, 2 vCPU Intel Xeon E-2386G @ 3.50 GHz, 3.8 GiB RAM, Mesa llvmpipe LLVM 17.0.6, software Vulkan (CPU adapter), rustc 1.100.1. The VM has no hardware GPU; wgpu ran on Mesa llvmpipe, a software rasteriser on the CPU. The editor was run under Xvfb (1280 x 800 x 24) with llvmpipe on the same machine. All timings are <b>software Vulkan (CPU)</b>, each cell a single warmed-up run of the release binary. The full tables are on the <a href="./index.html#speed">overview page</a> and the <a href="./features.html#speed">features page</a>.</p>
+        <p>From <code>docs/PERFORMANCE.md</code> and <code>docs/BATCH.md</code> at tag v0.7.0. <b>Benchmark VM for v0.7.0 batch timings:</b> benchmark VM 358t8yl4um: Ubuntu 24.04.5 LTS, Linux 7.0.0 x86_64, 4 vCPU Intel Xeon E-2386G @ 3.50 GHz, 7.8 GiB RAM, no GPU, release build. <b>Machine for the earlier tables:</b> Ubuntu 24.04.5, Linux 7.0.0-38-generic, 2 vCPU Intel Xeon E-2386G @ 3.50 GHz, 3.8 GiB RAM, Mesa llvmpipe LLVM 17.0.6, software Vulkan (CPU adapter), rustc 1.100.1. The VM has no hardware GPU; wgpu ran on Mesa llvmpipe, a software rasteriser on the CPU. The editor was run under Xvfb (1280 x 800 x 24) with llvmpipe on the same machine. All timings are <b>software Vulkan (CPU)</b>, each cell a single warmed-up run of the release binary. The full tables are on the <a href="./index.html#speed">overview page</a> and the <a href="./features.html#speed">features page</a>.</p>
       </div>
-      <h3 style="margin:0 0 8px;font-size:16px">v0.5.0 interchange export on engine_trim, 512 px, single warmed-up run of the release binary (kept in v0.6.0)</h3>
+      <h3 style="margin:0 0 8px;font-size:16px">v0.7.0 batch farm on benchmark VM 358t8yl4um, 4 independent jobs, glTF png16, 512 px, release build, median of 3 runs</h3>
+      <p style="margin:0 0 10px;font-size:13px">VM <code>358t8yl4um</code>: Ubuntu 24.04.5 LTS, 4 vCPU Intel Xeon E-2386G @ 3.50 GHz, 7.8 GiB RAM, <b>no GPU</b>. Workload: <code>brick_wall</code>, <code>painted_metal</code>, <code>engine_trim</code> and <code>terrain_material</code>, each exported to glTF with png16, 512 px, all 7 maps and material. Metric: <code>total_wall_ms</code> from <code>batch-report.json</code>. <b>There is no comparison with another tool.</b> Each job evaluates single-threaded; only independent jobs run in parallel.</p>
+      <div class="oe2-table-wrap" style="overflow-x:auto;border:1px solid var(--line-strong);border-radius:6px">
+        <table class="oe-perf" style="width:100%;border-collapse:collapse;font-size:12.5px">
+          <thead><tr><th style="text-align:left;padding:10px 12px">Worker count</th><th style="text-align:left;padding:10px 12px">Median wall time</th><th style="text-align:left;padding:10px 12px">Three runs (ms)</th><th style="text-align:left;padding:10px 12px">Output</th></tr></thead>
+          <tbody>
+          <tr><td><code>--jobs 1</code></td><td>1,374 ms</td><td>1,622 / 1,374 / 1,364</td><td>4 jobs x 7 maps + material, 23 files, per-job hashes identical</td></tr>
+          <tr><td><code>--jobs 2</code></td><td>782 ms</td><td>762 / 782 / 879</td><td>identical per-job output hashes</td></tr>
+          <tr><td><code>--jobs 4</code></td><td>550 ms</td><td>584 / 550 / 514</td><td>identical per-job output hashes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mu-note" style="margin-top:10px"><b>v0.7.0 scope:</b> one workload on benchmark VM <code>358t8yl4um</code>; no 1024/2048/4096 px batch run, no GPU, no filesystem-cold run and no measurement against another tool. The published <code>examples/batch/jobs.json</code> run with <code>--jobs 2</code> reports 3 ok, 0 failed, 21 ms and 155,728 bytes. <a href="https://github.com/opencodepers/glaze/blob/v0.7.0/docs/BATCH.md" target="_blank" rel="noopener noreferrer">docs/BATCH.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+
+      <h3 style="margin:24px 0 8px;font-size:16px">v0.5.0 interchange export on engine_trim, 512 px, single warmed-up run of the release binary (kept in v0.7.0)</h3>
       <div class="oe2-table-wrap" style="overflow-x:auto;border:1px solid var(--line-strong);border-radius:6px">
         <table class="oe-perf" style="width:100%;border-collapse:collapse;font-size:12.5px">
           <thead><tr><th style="text-align:left;padding:10px 12px">v0.5.0 target / format / options</th><th style="text-align:left;padding:10px 12px">Eval (ms)</th><th style="text-align:left;padding:10px 12px">Export encode + write (ms)</th><th style="text-align:left;padding:10px 12px">Wall time (ms)</th><th style="text-align:left;padding:10px 12px">Files (no manifest)</th><th style="text-align:left;padding:10px 12px">Total output</th></tr></thead>
@@ -491,7 +514,7 @@
           </tbody>
         </table>
       </div>
-      <div class="mu-note" style="margin-top:10px"><b>v0.5.0 scope:</b> <code>glaze export examples/materials/engine_trim.glaze --size 512 --out &lt;dir&gt; --json</code> with the options in the first column; eval and export are the process's own reported ms, wall time includes startup and argument parsing, files exclude <code>manifest.json</code> and the total includes it. All rows evaluate the same 41-node <code>engine_trim</code> layered material; export encode and write take 20 to 41 ms at 512 px on this VM. Not measured: timing inside Unity, Unreal Engine or a USD host; other presets; 1024/2048/4096 px; <code>--maps</code> subsets; the editor Export interchange panel; <code>glaze import</code>. v0.6.0 adds no new timings; group and plugin expansion are single-threaded and no speed claim is made. <a href="https://github.com/opencodepers/glaze/blob/v0.6.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note" style="margin-top:10px"><b>v0.5.0 scope:</b> <code>glaze export examples/materials/engine_trim.glaze --size 512 --out &lt;dir&gt; --json</code> with the options in the first column; eval and export are the process's own reported ms, wall time includes startup and argument parsing, files exclude <code>manifest.json</code> and the total includes it. All rows evaluate the same 41-node <code>engine_trim</code> layered material; export encode and write take 20 to 41 ms at 512 px on this VM. Not measured: timing inside Unity, Unreal Engine or a USD host; other presets; 1024/2048/4096 px; <code>--maps</code> subsets; the editor Export interchange panel; <code>glaze import</code>. v0.7.0 adds no new interchange-export timings; group and plugin expansion and evaluation inside each job are single-threaded and no further speed claim is made. <a href="https://github.com/opencodepers/glaze/blob/v0.7.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
 
       <h3 style="margin:24px 0 8px;font-size:16px">v0.4.0 measurement (kept from docs/PERFORMANCE.md, same VM): layered presets, render export wall time and editor frames</h3>
       <div class="oe2-table-wrap" style="overflow-x:auto;border:1px solid var(--line-strong);border-radius:6px">
@@ -563,7 +586,7 @@
       <div class="mu-points" style="margin-top:16px">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span>
-          <span class="label">Measured for v0.5.0 (kept in v0.6.0; no new v0.6.0 timings)</span>
+          <span class="label">Measured for v0.5.0 (kept in v0.7.0; no new interchange-export timings)</span>
           <h3>engine_trim 512 px: wall 485 to 513 ms, eval 455 to 466 ms, export 20 to 41 ms across ten target/format rows</h3>
           <p>unity-png8 497 / 458 / 30 ms (8 files, 1,779 KiB), unity-png16 513 / 462 / 41 (8, 5,770), unreal-png8 485 / 455 / 22 (7, 1,414), gltf-png16-material 493 / 455 / 29 (7, 4,623), usd-png8-material 486 / 456 / 21 (7, 1,417), generic-png16 496 / 458 / 29 (7, 4,621), generic-exr-half 490 / 456 / 24 (7, 3,916), generic-exr-float 507 / 459 / 38 (7, 12,438), generic-tiff8 496 / 466 / 20 (7, 3,332), generic-tiff16 493 / 461 / 23 (7, 6,660). Files exclude manifest.json; KiB includes it. <b>CPU only, same 2 vCPU software-Vulkan VM; not hardware GPU timings.</b></p>
         </div>
@@ -571,13 +594,19 @@
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span>
           <span class="label">Kept from v0.4.0, v0.3.0, v0.2.0 and v0.1.0</span>
           <h3>painted_metal 110/458/2114 ms; worn_pavement 46/194/945 ms; brick_wall eval 66/271 ms; export 85 to 379 ms</h3>
-          <p>From v0.4.0 (not re-run on v0.5.0): <code>painted_metal</code> 110 / 458 / 2114 ms, <code>layered_stone_wall</code> 64 / 280 / 1397 ms, <code>laminated_floor</code> 54 / 220 / 1048 ms at 256 / 512 / 1024 px with 320 x 320 lit previews of 27/38/81, 58/42/82 and 38/36/83 ms; legacy render wall time 515 / 592, 376 / 428 and 306 / 460 ms; editor average update 15.41 / 15.78 / 15.26 ms. From v0.3.0: <code>worn_pavement</code> 46 / 194 / 945 ms, <code>terrazzo_tiles</code> 34 / 130 / 572 ms, <code>deco_starburst</code> 13 / 61 / 319 ms; editor update 8.77 / 8.15 / 5.80 ms; export 122 to 342 ms. From v0.2.0: <code>brick_wall</code> evaluated at 256 px in 66 ms and 512 px in 271 ms; editor update 10.47 ms over 10 frames, 3.73 ms over 30 steady-state frames, 10.43 ms over 10 edit frames; export 85 to 379 ms. From the v0.1.0 preset table: a 512 px map set evaluates in 0.13 to 0.47 s, a 1024 px set in 0.51 to 1.72 s, the 768 x 768 lit preview takes 53 to 140 ms, and a 2048 px <code>brick_wall</code> evaluation took 5,488 ms. These older tables were not re-run on the v0.6.0 binary.</p>
+          <p>From v0.4.0 (not re-run on v0.5.0): <code>painted_metal</code> 110 / 458 / 2114 ms, <code>layered_stone_wall</code> 64 / 280 / 1397 ms, <code>laminated_floor</code> 54 / 220 / 1048 ms at 256 / 512 / 1024 px with 320 x 320 lit previews of 27/38/81, 58/42/82 and 38/36/83 ms; legacy render wall time 515 / 592, 376 / 428 and 306 / 460 ms; editor average update 15.41 / 15.78 / 15.26 ms. From v0.3.0: <code>worn_pavement</code> 46 / 194 / 945 ms, <code>terrazzo_tiles</code> 34 / 130 / 572 ms, <code>deco_starburst</code> 13 / 61 / 319 ms; editor update 8.77 / 8.15 / 5.80 ms; export 122 to 342 ms. From v0.2.0: <code>brick_wall</code> evaluated at 256 px in 66 ms and 512 px in 271 ms; editor update 10.47 ms over 10 frames, 3.73 ms over 30 steady-state frames, 10.43 ms over 10 edit frames; export 85 to 379 ms. From the v0.1.0 preset table: a 512 px map set evaluates in 0.13 to 0.47 s, a 1024 px set in 0.51 to 1.72 s, the 768 x 768 lit preview takes 53 to 140 ms, and a 2048 px <code>brick_wall</code> evaluation took 5,488 ms. These older tables were not re-run on the v0.7.0 binary.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span>
+          <span class="label">Measured for v0.7.0 batch farm on benchmark VM 358t8yl4um (no GPU)</span>
+          <h3>1,374 ms with 1 worker, 782 ms with 2, 550 ms with 4 (median of 3); identical per-job output hashes</h3>
+          <p>4 independent glTF png16 512 px jobs with all 7 maps and material, release build of glaze 0.7.0, <code>total_wall_ms</code> from batch-report.json: --jobs 1 1,622 / 1,374 / 1,364 ms; --jobs 2 762 / 782 / 879 ms; --jobs 4 584 / 550 / 514 ms. VM 358t8yl4um: Ubuntu 24.04.5 LTS, 4 vCPU Intel Xeon E-2386G @ 3.50 GHz, 7.8 GiB RAM, no GPU. <b>Each job evaluates single-threaded; only independent jobs run in parallel. No comparison with another tool is claimed.</b></p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg></span>
           <span class="label">Not measured</span>
-          <h3>No hardware GPU performance, no macOS or Windows timings, no 4096 px run, no engine-import timing, no layer/node-level table, no statistical distribution</h3>
-          <p>No hardware GPU frame time, no real macOS or Windows run and no input-latency benchmark exist. Only <code>engine_trim</code> at 512 px was timed for interchange export; other presets, 1024/2048/4096 px, <code>--maps</code> subsets, the editor Export panel and <code>glaze import</code> were not benchmarked. No median or percentiles were collected and no 4096 px benchmark was run. No third-party comparison has been measured. Performance work (multi-threaded evaluation and export, optional GPU compute paths) is a v1.0.0 roadmap item. Group expansion, plugin expansion and evaluation are single-threaded in v0.6.0, and no new performance claim or timing table was added. Every number here is a single warmed-up run on the shared 2 vCPU software-Vulkan VM.</p>
+          <h3>No hardware GPU performance, no macOS or Windows timings, no 4096 px run, no engine-import timing, no competitor comparison</h3>
+          <p>No hardware GPU frame time, no real macOS or Windows run and no input-latency benchmark exist. Only <code>engine_trim</code> at 512 px was timed for interchange export; other presets, 1024/2048/4096 px, <code>--maps</code> subsets, the editor Export panel and <code>glaze import</code> were not benchmarked. The batch farm timing covers one workload on VM 358t8yl4um only, with no comparison with another tool. No 4096 px batch run was done. Performance work (multi-threaded evaluation inside a job and export, optional GPU compute paths, public benchmark suite) is a v1.0.0 roadmap item. Each batch job evaluates single-threaded in v0.7.0; only independent jobs run in parallel, and no interchange-export timing table was added. Every earlier number here is a single warmed-up run on the shared 2 vCPU software-Vulkan VM.</p>
         </div>
       </div>
     </div>

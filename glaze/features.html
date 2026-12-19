@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Features - Glaze v0.6.0: node groups, .glaze v3, declarative plugins, Groups and Plugins panels, plus export interchange and PBR maps</title>
-<meta name="description" content="Glaze v0.6.0 "Extensible nodes and plugins": node groups in core with .glaze format v3 and lossless v2 to v3 migration, declarative JSON plugins with strict validation and no native code, editor Groups and Plugins panels, the stone_base group used twice in the terrain_material preset, 14 presets, 74 built-in nodes in 8 categories plus plugin-supplied nodes, 19 CLI subcommands, 30 MCP tools, 119 tests, 80 top-level renders plus fourteen map sets. Export interchange from v0.5.0 kept. Limits: no hardware GPU (Mesa llvmpipe software paths); editor only under Xvfb, not a real desktop driver; macOS/Windows binaries built but not launched; unsigned; single-threaded evaluation, no performance claim; declarative JSON plugins only, no native dynamic-library plugins; nested-group navigation not implemented; no top-level plugins folder in archives; output never opened in real Unity, Unreal Engine or USD tools; no ICC profiles; no FBX/OBJ and no texture decoding on import.">
+<title>Features - Glaze v0.7.0: material library, batch farm, Library and Batch panels, plus node groups, plugins, export interchange and PBR maps</title>
+<meta name="description" content="Glaze v0.7.0 "Library browser and batch farm": material library (glaze library scan|list|thumbnails|export; 20 entries and 20 real 64 px thumbnails from examples/library, 0 skipped, source files never modified), batch farm (strict jobs JSON, glaze batch validate|run --jobs N, batch-report.json, 3 ok and 155,728 bytes from examples/batch/jobs.json, 23 byte-identical output files for --jobs 1, 2 and 4), editor Library and Batch panels. Measured on VM 358t8yl4um (4 vCPU Xeon E-2386G, 7.8 GiB RAM, no GPU): 1,374 / 782 / 550 ms for 1 / 2 / 4 workers, no comparison with another tool. 135 workspace tests, 7 UI smoke tests, 34 MCP tools, 14 presets, 19 top-level CLI commands, 74 built-in nodes in 8 categories plus plugin-supplied nodes, .glaze format v3, 82 top-level renders plus fourteen map sets. v0.6.0 groups/plugins and v0.5.0 export interchange kept. Limits: no hardware GPU (Mesa llvmpipe software paths); editor only under Xvfb, not a real desktop driver; macOS/Windows binaries built but not launched; unsigned; library thumbnails are small base-colour renders; declarative JSON plugins only; each batch job evaluates single-threaded and only independent jobs run in parallel; output never opened in real Unity, Unreal Engine or USD tools; no ICC profiles; no FBX/OBJ and no texture decoding on import.">
 <link rel="canonical" href="https://opencodepers.github.io/glaze/features.html">
-<meta property="og:title" content="Glaze v0.6.0 features - node groups, .glaze v3 and declarative plugins">
-<meta property="og:description" content="Glaze v0.6.0 adds node groups in core (.glaze format v3, lossless v2 to v3 migration), declarative JSON plugins with strict validation and no native code, editor Groups and Plugins panels, the terrain_material preset built from the stone_base group used twice, 14 presets, 30 MCP tools, 119 tests. Limits: no hardware GPU, editor under Xvfb + llvmpipe only; declarative JSON plugins only; nested-group navigation not implemented.">
+<meta property="og:title" content="Glaze v0.7.0 features - material library and batch farm">
+<meta property="og:description" content="Glaze v0.7.0 adds a material library (scan presets, projects and saved groups; search; real cached thumbnails; export) and a batch farm (strict jobs JSON, validate, parallel --jobs N, batch-report.json), plus editor Library and Batch panels. 135 tests, 34 MCP tools, 14 presets. Limits: no hardware GPU, editor under Xvfb + llvmpipe only; thumbnails are small base-colour renders; each batch job single-threaded; declarative JSON plugins only.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opencodepers.github.io/glaze/features.html">
 <meta property="og:image" content="https://opencodepers.github.io/glaze/assets/img/og-image.jpg">
@@ -16,8 +16,8 @@
 <meta property="og:image:alt" content="Real Glaze v0.5.0 editor window under Xvfb: Engine Trim node graph with the Export interchange panel open, live lit preview and 2x2 tiled preview, captured with Mesa llvmpipe (software Vulkan, CPU).">
 <meta property="og:site_name" content="Glaze">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Features - Glaze v0.6.0: node groups, .glaze v3, declarative plugins, Groups and Plugins panels, plus export interchange and PBR maps">
-<meta name="twitter:description" content="Glaze v0.6.0 "Extensible nodes and plugins": node groups, .glaze v3, declarative JSON plugins, Groups and Plugins panels, terrain_material preset (14 presets), 30 MCP tools, 119 tests, 80 top-level renders plus fourteen map sets. No hardware GPU; editor only under Xvfb + llvmpipe; declarative JSON plugins only; binaries unsigned.">
+<meta name="twitter:title" content="Features - Glaze v0.7.0: material library, batch farm, Library and Batch panels, plus node groups, plugins, export interchange and PBR maps">
+<meta name="twitter:description" content="Glaze v0.7.0 "Library browser and batch farm": glaze library scan|list|thumbnails|export (20 real 64 px thumbnails from examples/library), glaze batch validate|run --jobs N (3 ok, 155,728 bytes, 23 byte-identical files for 1/2/4 workers), editor Library and Batch panels, 135 tests, 34 MCP tools, 14 presets. No hardware GPU; editor only under Xvfb + llvmpipe; each batch job single-threaded; thumbnails are base-colour only; binaries unsigned.">
 <meta name="twitter:image" content="https://opencodepers.github.io/glaze/assets/img/og-image.jpg">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
@@ -105,13 +105,13 @@
       <div class="hero-kicker">
         <a class="label" href="./index.html">Glaze</a>
         <span class="label">/ Feature tour</span>
-        <span class="status-tag"><span class="sq" style="background:var(--accent-glaze)"></span>Glaze v0.6.0 - 19 Dec 2026</span>
+        <span class="status-tag"><span class="sq" style="background:var(--accent-glaze)"></span>Glaze v0.7.0 - 19 Dec 2026</span>
       </div>
-      <h1 id="page-title">Extensible nodes and plugins. <i>Groups in core. Declarative plugins.</i></h1>
-      <p class="oe-page-lede">Version 0.6.0 "Extensible nodes and plugins" adds <b>node groups in core</b> and <code>.glaze</code> <b>format v3</b>: a group is a saved subgraph with named exposed inputs, outputs and parameters, stored in the document, nestable, and expanded deterministically so results match the ungrouped graph (<code>glaze groups list|create|expand</code>). It adds <b>declarative JSON plugins</b>: a strictly validated spec with typed parameters and a small expression form over built-in operations, no native code; a plugin cannot shadow a built-in node id, and a bad spec is reported and skipped. The shipped example plugin <code>cudic_checker_tile</code> supplies the node <code>plugin_checker_tile</code> with four parameters (cells, gap, bevel, variation). The editor gains a <b>Groups panel</b> and a <b>Plugins panel</b>, and a new preset <code>terrain_material</code> reuses the <code>stone_base</code> group twice with different parameters. Glaze is a free, MIT, native procedural PBR material studio in Rust and wgpu: a workspace of <b>5 crates</b>, a CLI with <b>19 subcommands</b>, <b>74 built-in node types</b> in eight categories plus plugin-supplied nodes, <b>14 presets</b>, <b>30 MCP tools</b>, and <b>119 workspace tests</b> plus <b>7 editor UI smoke tests</b> under Xvfb on llvmpipe. <b>80 top-level showcase PNGs</b> (42 preset renders, 27 node demo renders, 11 editor screenshots) plus <b>14 map sets</b>. The v0.5.0 <b>Export interchange</b> tour is kept. <b>Honest limits:</b> no hardware GPU (rendering and editor checks used Mesa llvmpipe software paths); the editor only under Xvfb, not a real desktop driver; macOS and Windows binaries were built by the release workflow but not launched, only Linux was launched; binaries are unsigned; evaluation stays single-threaded and no performance claim is made; plugins are declarative JSON only, no native dynamic-library plugins; the editor nested-group view opens top-level groups read-only and navigating nested groups is not implemented; published archives have no top-level <code>plugins/</code> directory; output never opened in real Unity, Unreal Engine or USD tools; no ICC profiles; no FBX/OBJ and no texture decoding on import.</p>
+      <h1 id="page-title">Library browser and batch farm. <i>Real thumbnails. Parallel jobs.</i></h1>
+      <p class="oe-page-lede">Version 0.7.0 "Library browser and batch farm" adds a <b>material library</b>: <code>glaze library scan|list|thumbnails|export</code> indexes all 14 presets, every <code>.glaze</code> file under a folder recursively and every saved group; search and filters cover name, description, tags, category, preset and group source; thumbnails are real base-colour renders cached under the library folder and regenerated when the source content hash changes; source projects are never modified. Scanning <code>examples/library</code> gives <b>20 entries (14 presets, 4 projects, 2 groups), 0 skipped files</b> and <b>20 real 64 x 64 thumbnails</b>. It adds a <b>batch farm</b>: strict jobs JSON, <code>glaze batch validate</code> then <code>glaze batch run &lt;jobs.json&gt; --jobs N</code> runs independent jobs in parallel, writes <code>batch-report.json</code> with per-job status, wall and export times, sizes and per-file hashes, continues after failures, exits non-zero if any job fails and leaves a valid partial report on cancellation. The published run of <code>examples/batch/jobs.json</code> with <code>--jobs 2</code> gives <b>3 ok, 0 failed, 21 ms, 155,728 bytes</b> over 23 output files, and the same 3 jobs with <code>--jobs 1</code>, <code>--jobs 2</code> and <code>--jobs 4</code> wrote <b>23 byte-identical output files</b>. The editor gains a <b>Library panel</b> and a <b>Batch panel</b>. Glaze is a free, MIT, native procedural PBR material studio in Rust and wgpu: a workspace of <b>5 crates</b>, a CLI with <b>19 top-level commands</b>, <b>74 built-in node types</b> in eight categories plus plugin-supplied nodes, <b>14 presets</b>, <b>34 MCP tools</b>, <b>135 workspace tests</b> plus <b>7 editor UI smoke tests</b> under Xvfb on llvmpipe, <code>.glaze</code> <b>format v3</b>, and <b>82 top-level showcase PNGs</b> (42 preset renders, 27 node demo renders, 13 editor screenshots) plus <b>14 map sets</b> and 4 library sample renders. The v0.6.0 <b>Groups and plugins</b> and v0.5.0 <b>Export interchange</b> tours are kept. <b>Honest limits:</b> no hardware GPU (rendering and editor checks used Mesa llvmpipe software paths); the editor only under Xvfb, not a real desktop driver; macOS and Windows binaries were built by the release workflow but not launched, only Linux was launched; binaries are unsigned; library thumbnails are small base-colour renders; plugins stay declarative JSON only, no native dynamic-library plugins; each batch job evaluates single-threaded and only independent jobs run in parallel; output was verified with Glaze tests, image readers, JSON parsing and Glaze's material parser, never opened in real Unity, Unreal Engine or USD tools; no ICC profiles; no FBX/OBJ and no texture decoding on import.</p>
       <div class="btn-row" style="margin-top:18px">
-        <a class="btn btn-glaze" href="./index.html#download">Download v0.6.0</a>
-        <a class="btn btn-secondary" href="#extend">Groups and plugins <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-right"></use></svg></a>
+        <a class="btn btn-glaze" href="./index.html#download">Download v0.7.0</a>
+        <a class="btn btn-secondary" href="#library">Library and batch <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-right"></use></svg></a>
         <a class="btn btn-secondary" href="./roadmap.html">Roadmap and gaps <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-right"></use></svg></a>
       </div>
     </div>
@@ -119,17 +119,17 @@
 
   <section class="sec gl-feature-hero" aria-label="Real Glaze editor window">
     <div class="oe2-hero-shot">
-      <img src="./assets/showcase/editor-groups.webp" width="1280" height="800" alt="Real Glaze v0.6.0 editor screenshot: the glaze-app window with the Terrain Material preset open and the Groups panel showing the Lower Stone Base and Upper Stone Base group nodes on the canvas, the Stone Base group definition with exposed ports, and the live lit preview, captured under Xvfb with Mesa llvmpipe (software Vulkan, CPU)." fetchpriority="high" decoding="async">
-      <div class="oe2-hero-shot-bar"><b>editor-groups.png - the real glaze-app window with Terrain Material open (9 nodes, 17 connections, 1 saved group, 2 instances) and the Groups panel</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU) - v0.6.0</span></div>
+      <img src="./assets/showcase/editor-library.webp" width="1280" height="800" alt="Real Glaze v0.7.0 editor screenshot: the glaze-app window with the Terrain Material preset open behind the Library panel showing 20 entries (5 thumbnails rendered, 15 reused, 0 failed, 0 skipped), search and filters, real cached base-colour thumbnails with Brick Wall selected and its details, captured under Xvfb with Mesa llvmpipe (software Vulkan, CPU)." fetchpriority="high" decoding="async">
+      <div class="oe2-hero-shot-bar"><b>editor-library.png - the real glaze-app window with the Library panel over Terrain Material (20 entries, 5 thumbnails rendered, 15 reused, 0 failed, 0 skipped)</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU) - v0.7.0</span></div>
     </div>
   </section>
   <section class="sec" id="format" aria-labelledby="format-title">
     <div class="oe2-section-head">
       <div>
         <span class="label">01 - Project format</span>
-        <h2 id="format-title">A plain JSON project file. Format v3 adds saved groups. Strict validation, stable error codes.</h2>
+        <h2 id="format-title">A plain JSON project file. Format v3 with layers and saved groups. Strict validation, stable error codes.</h2>
       </div>
-      <p>Glaze v0.6.0 saves <code>.glaze</code> as <b>format version 3</b>. A file is UTF-8 JSON with <code>"format": "glaze"</code>, <code>"version": 3</code>, optional top-level <code>layers</code> (from v0.4.0) and, new in v0.6.0, an optional top-level <code>groups</code> array of saved subgraph definitions. A <code>type: "group"</code> node names its definition through <code>group</code> and its parameter overrides through <code>params</code>. Version 1 and version 2 files load losslessly with an empty <code>groups</code> array and no group fields, keep every existing node, parameter, position, connection and layer, and are written as version 3 on save. Newer versions still fail with <code>E_VERSION</code> before field parsing, and groups in a file older than version 3 are rejected. Unknown top-level or node fields are rejected on load (<code>E_FORMAT</code> / <code>E_PARSE</code>) while missing optional fields take their defaults. Interchange export writes its own <code>manifest.json</code> (<code>format: "glaze-export"</code>) and does not change project files.</p>
+      <p>Glaze v0.7.0 saves <code>.glaze</code> as <b>format version 3</b> (unchanged from v0.6.0). A file is UTF-8 JSON with <code>"format": "glaze"</code>, <code>"version": 3</code>, optional top-level <code>layers</code> (from v0.4.0) and an optional top-level <code>groups</code> array of saved subgraph definitions (from v0.6.0). A <code>type: "group"</code> node names its definition through <code>group</code> and its parameter overrides through <code>params</code>. Version 1 and version 2 files load losslessly with an empty <code>groups</code> array and no group fields, keep every existing node, parameter, position, connection and layer, and are written as version 3 on save. Newer versions still fail with <code>E_VERSION</code> before field parsing, and groups in a file older than version 3 are rejected. Unknown top-level or node fields are rejected on load (<code>E_FORMAT</code> / <code>E_PARSE</code>) while missing optional fields take their defaults. Interchange export writes its own <code>manifest.json</code> (<code>format: "glaze-export"</code>) and does not change project files.</p>
     </div>
       <div class="mu-points">
         <div class="mu-point">
@@ -173,89 +173,59 @@
   &quot;format&quot;: &quot;glaze&quot;,
   &quot;version&quot;: 3,
   &quot;name&quot;: &quot;Layered and grouped demo&quot;,
-  &quot;resolution&quot;: 1024,
-  &quot;seed&quot;: 101,
-  &quot;nodes&quot;: [
-    {&quot;id&quot;: &quot;base_bricks&quot;, &quot;type&quot;: &quot;bricks&quot;, &quot;params&quot;: {&quot;rows&quot;: 8, &quot;cols&quot;: 4}},
-    {&quot;id&quot;: &quot;base_material&quot;, &quot;type&quot;: &quot;material&quot;},
-    {&quot;id&quot;: &quot;paint_color&quot;, &quot;type&quot;: &quot;uniform&quot;, &quot;params&quot;: {&quot;value&quot;: [0.1, 0.5, 0.6]}},
-    {&quot;id&quot;: &quot;paint_material&quot;, &quot;type&quot;: &quot;material&quot;},
-    {&quot;id&quot;: &quot;paint_mask&quot;, &quot;type&quot;: &quot;gradient_mask&quot;, &quot;params&quot;: {&quot;axis&quot;: &quot;x&quot;}}
-  ],
-  &quot;connections&quot;: [
-    {&quot;from_node&quot;: &quot;base_bricks&quot;, &quot;from_port&quot;: &quot;out&quot;, &quot;to_node&quot;: &quot;base_material&quot;, &quot;to_port&quot;: &quot;height&quot;},
-    {&quot;from_node&quot;: &quot;paint_color&quot;, &quot;from_port&quot;: &quot;out&quot;, &quot;to_node&quot;: &quot;paint_material&quot;, &quot;to_port&quot;: &quot;base_color&quot;}
-  ],
-  &quot;layers&quot;: [
-    {&quot;id&quot;: &quot;paint&quot;, &quot;name&quot;: &quot;Paint coat&quot;, &quot;material&quot;: &quot;paint_material&quot;,
-     &quot;mode&quot;: &quot;normal&quot;, &quot;opacity&quot;: 0.8, &quot;muted&quot;: false, &quot;solo&quot;: false,
-     &quot;mask&quot;: {&quot;from_node&quot;: &quot;paint_mask&quot;, &quot;from_port&quot;: &quot;out&quot;}}
-  ],
-  &quot;groups&quot;: [
-    {&quot;id&quot;: &quot;tint&quot;, &quot;name&quot;: &quot;Tint&quot;,
-     &quot;inputs&quot;: [], &quot;outputs&quot;: [{&quot;name&quot;: &quot;out&quot;, &quot;node&quot;: &quot;c&quot;, &quot;port&quot;: &quot;out&quot;}],
-     &quot;params&quot;: [{&quot;name&quot;: &quot;value&quot;, &quot;node&quot;: &quot;c&quot;, &quot;param&quot;: &quot;value&quot;}],
-     &quot;nodes&quot;: [{&quot;id&quot;: &quot;c&quot;, &quot;type&quot;: &quot;uniform&quot;, &quot;params&quot;: {&quot;value&quot;: 0.5}}],
-     &quot;connections&quot;: []}
-  ]
+  &quot;nodes&quot;: [{&quot;id&quot;: &quot;base_material&quot;, &quot;type&quot;: &quot;material&quot;}],
+  &quot;layers&quot;: [],
+  &quot;groups&quot;: []
 }">Copy</button>
                 </div>
                 <pre><code>{
   "format": "glaze",
   "version": 3,
   "name": "Layered and grouped demo",
-  "resolution": 1024,
-  "seed": 101,
-  "nodes": [
-    {"id": "base_bricks", "type": "bricks", "params": {"rows": 8, "cols": 4}},
-    {"id": "base_material", "type": "material"},
-    {"id": "paint_color", "type": "uniform", "params": {"value": [0.1, 0.5, 0.6]}},
-    {"id": "paint_material", "type": "material"},
-    {"id": "paint_mask", "type": "gradient_mask", "params": {"axis": "x"}}
-  ],
-  "connections": [
-    {"from_node": "base_bricks", "from_port": "out", "to_node": "base_material", "to_port": "height"},
-    {"from_node": "paint_color", "from_port": "out", "to_node": "paint_material", "to_port": "base_color"}
-  ],
-  "layers": [
-    {"id": "paint", "name": "Paint coat", "material": "paint_material",
-     "mode": "normal", "opacity": 0.8, "muted": false, "solo": false,
-     "mask": {"from_node": "paint_mask", "from_port": "out"}}
-  ],
-  "groups": [
-    {"id": "tint", "name": "Tint",
-     "inputs": [], "outputs": [{"name": "out", "node": "c", "port": "out"}],
-     "params": [{"name": "value", "node": "c", "param": "value"}],
-     "nodes": [{"id": "c", "type": "uniform", "params": {"value": 0.5}}],
-     "connections": []}
-  ]
+  "nodes": [{"id": "base_material", "type": "material"}],
+  "layers": [],
+  "groups": []
 }</code></pre>
               </div>
-        <p style="margin-top:10px">The real presets in <code>examples/materials/</code> are complete graphs of 9 to 41 nodes; <code>terrain_material.glaze</code> is a real grouped v3 file. <a href="https://github.com/opencodepers/glaze/blob/v0.6.0/docs/FORMAT.md" target="_blank" rel="noopener noreferrer">docs/FORMAT.md at v0.6.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        <p style="margin-top:10px">The real presets in <code>examples/materials/</code> are complete graphs of 9 to 41 nodes; <code>terrain_material.glaze</code> is a real grouped v3 file. <a href="https://github.com/opencodepers/glaze/blob/v0.7.0/docs/FORMAT.md" target="_blank" rel="noopener noreferrer">docs/FORMAT.md at v0.6.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
       </div>
   </section>
   <section class="sec" id="editor" aria-labelledby="editor-title">
     <div class="oe2-section-head">
       <div>
         <span class="label">02 - Interactive editor</span>
-        <h2 id="editor-title">The native glaze-app window. Eleven real screenshots from examples/renders.</h2>
+        <h2 id="editor-title">The native glaze-app window. Thirteen real screenshots from examples/renders.</h2>
       </div>
-      <p>The interactive editor window <code>glaze-app</code> (Rust, egui 0.29 on eframe's wgpu renderer, no web wrapper and no Python). v0.6.0 adds the <b>Groups panel</b> (select top-level nodes, create a group, edit exposed ports, ungroup; group nodes draw as one node with their exposed ports and open into a nested view) and the <b>Plugins panel</b> (installed plugins and nodes, validation errors from bad spec files, reload). The Export interchange panel from v0.5.0, the Layers panel, blend preview scope and post nodes are kept. Release archives bundle <code>glaze-app</code> (and <code>glaze-app.exe</code> on Windows) alongside <code>glaze</code> and <code>glaze-mcp</code>. The eleven frames below are the real editor screenshots from <code>examples/renders</code> at tag v0.6.0, converted to WebP: <code>editor-groups.png</code> and <code>editor-plugins.png</code> (new in v0.6.0), <code>editor-export-panel.png</code>, <code>editor-export.png</code>, <code>editor-open.png</code>, <code>editor-node-edit.png</code>, <code>editor-layers.png</code>, <code>editor-post.png</code>, <code>editor-masks.png</code>, <code>editor-scatter.png</code> and <code>editor-errors.png</code>. They were captured under Xvfb on Linux with Mesa llvmpipe (software Vulkan, CPU); <b>no hardware GPU was used and there was no real macOS or Windows editor run</b>.</p>
+      <p>The interactive editor window <code>glaze-app</code> (Rust, egui 0.29 on eframe's wgpu renderer, no web wrapper and no Python). v0.7.0 adds the <b>Library panel</b> (thumbnail grid of real cached renders, search, filters, details preview and Open project / New from preset / Insert group; scanning and thumbnail rendering run on a background worker thread) and the <b>Batch panel</b> (job file, queue with status, Load / Stop / Start on a background worker and the finished or partial report). The Groups and Plugins panels from v0.6.0, the Export interchange panel from v0.5.0, the Layers panel, blend preview scope and post nodes are kept. Release archives bundle <code>glaze-app</code> (and <code>glaze-app.exe</code> on Windows) alongside <code>glaze</code> and <code>glaze-mcp</code>. The thirteen frames below are the real editor screenshots from <code>examples/renders</code> at tag v0.7.0, converted to WebP: <code>editor-library.png</code> and <code>editor-batch.png</code> (new in v0.7.0), <code>editor-groups.png</code> and <code>editor-plugins.png</code> (from v0.6.0), then <code>editor-export-panel.png</code>, <code>editor-export.png</code>, <code>editor-open.png</code>, <code>editor-node-edit.png</code>, <code>editor-layers.png</code>, <code>editor-post.png</code>, <code>editor-masks.png</code>, <code>editor-scatter.png</code> and <code>editor-errors.png</code>. They were captured under Xvfb on Linux with Mesa llvmpipe (software Vulkan, CPU); <b>no hardware GPU was used and there was no real macOS or Windows editor run</b>.</p>
     </div>
       <div class="gl-editor-grid">
+        <figure class="gl-editor-shot">
+          <div class="mu-shot">
+            <img src="./assets/showcase/editor-library.webp" width="1280" height="800" alt="Real Glaze v0.7.0 editor screenshot: the glaze-app Library panel over the Terrain Material preset, with a grid of real cached base-colour thumbnails, search and filter fields, a details preview for Brick Wall and the live lit preview, captured under Xvfb with Mesa llvmpipe (software Vulkan, CPU)." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>editor-library.png - Terrain Material with the Library panel</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU)</span></div>
+          </div>
+          <figcaption>The new v0.7.0 <b>Library panel</b> over the Terrain Material graph (the two group nodes <i>Lower Stone Base</i> and <i>Upper Stone Base</i> and <code>blend_mask</code> are visible on the canvas behind it). The panel shows the scan folder <code>examples/library</code>, the local cache folder, \"20 entries: 5 thumbnails rendered, 15 reused, 0 failed, 0 skipped file(s)\", a search box, Tag, Category (<i>all</i>), Preset id and Group source filters, a grid of real cached base-colour thumbnails (Brick Wall selected, Cobblestone, Concrete, Deco Starburst, Engine Trim, Fabric Weave and more), and a details preview for the selected entry: <i>Brick Wall</i>, <code>preset - id preset:brick_wall - 21 node(s), 0 group(s)</code>, source builtin, tags, and the buttons <b>Open project</b> and <b>New from preset</b>. The status line reads \"Library: 20 entries; 5 thumbnails rendered, 15 reused, 0 failed, 0 skipped file(s)\" and the graph is valid. Captured under Xvfb on Linux with Mesa llvmpipe; no real macOS or Windows editor run exists.</figcaption>
+        </figure>
+        <figure class="gl-editor-shot">
+          <div class="mu-shot">
+            <img src="./assets/showcase/editor-batch.webp" width="1280" height="800" alt="Real Glaze v0.7.0 editor screenshot: the glaze-app Batch panel over the Brick Wall preset showing the queue for examples/batch/jobs.json, 3 ok jobs, the finished report with wall and export times, 155728 bytes and per-file sizes and hashes, captured under Xvfb with Mesa llvmpipe (software Vulkan, CPU)." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>editor-batch.png - Brick Wall with the Batch panel</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU)</span></div>
+          </div>
+          <figcaption>The new v0.7.0 <b>Batch panel</b> over the Brick Wall graph (21 nodes, 29 connections, 1024 px, seed 101). It shows job file <code>examples/batch/jobs.json</code>, workers 1, \"Loaded report: 3 ok, 0 failed, 0 cancelled, 3 job(s)\", the queue table with <code>brick_gltf</code> (gltf, png16, 64, ok), <code>painted_unity</code> (unity, png8, 64, ok) and <code>engine_usd</code> (usd, png8, 64, ok), and the finished report: 3 ok, 0 failed, 0 cancelled, wall 104 ms, export 12 ms, 155728 bytes, with per-file names, sizes and hashes for the first job (for example <code>Brick_Wall.gltf</code> 1952 bytes <code>f00e6234cdd86885</code> and <code>Brick_Wall_baseColor.png</code> 24708 bytes <code>01594c164f139680</code>). Load, Stop and Start buttons sit at the top; the status line reads \"Batch view: Loaded report: 3 ok, 0 failed, 0 cancelled, 3 job(s)\" and the graph is valid. Automated screenshot mode does not auto-run jobs; it shows the real report from an earlier run. Captured under Xvfb on Linux with Mesa llvmpipe; no real macOS or Windows editor run exists.</figcaption>
+        </figure>
         <figure class="gl-editor-shot">
           <div class="mu-shot">
             <img src="./assets/showcase/editor-groups.webp" width="1280" height="800" alt="Real Glaze v0.6.0 editor screenshot: the glaze-app Groups panel over the Terrain Material preset, with the Lower Stone Base and Upper Stone Base group nodes on the canvas, the Stone Base group definition and its exposed ports, and the live lit preview, captured under Xvfb with Mesa llvmpipe (software Vulkan, CPU)." loading="lazy" decoding="async">
             <div class="mu-shot-bar"><b>editor-groups.png - Terrain Material with the Groups panel</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU)</span></div>
           </div>
-          <figcaption>The new v0.6.0 <b>Groups panel</b> over the Terrain Material preset (9 nodes, 17 connections, 1 group definition with 2 instances). On the canvas the two group instances <i>Lower Stone Base</i> and <i>Upper Stone Base</i> draw as single nodes with their exposed ports <code>base_color</code>, <code>height</code>, <code>roughness</code> and <code>ao</code>, each labelled <code>group: stone_base</code>. The panel lists the top-level nodes that can be grouped, the group definition <i>Stone Base (stone_base) - 6 node(s)</i> with its exposed outputs and parameters, and the two group instances with <b>Open</b> and <b>Ungroup</b> buttons. The status line reads "Groups view: 1 group definition(s), 2 group instance(s)"; the live lit preview shows the two stone bands blended by the gradient mask. The window prints the llvmpipe adapter note: a software rasteriser with no hardware GPU. Captured under Xvfb on Linux; no real macOS or Windows editor run exists.</figcaption>
+          <figcaption>The <b>Groups panel</b> (from v0.6.0) over the Terrain Material preset (9 nodes, 17 connections, 1 group definition with 2 instances). On the canvas the two group instances <i>Lower Stone Base</i> and <i>Upper Stone Base</i> draw as single nodes with their exposed ports <code>base_color</code>, <code>height</code>, <code>roughness</code> and <code>ao</code>, each labelled <code>group: stone_base</code>. The panel lists the top-level nodes that can be grouped, the group definition <i>Stone Base (stone_base) - 6 node(s)</i> with its exposed outputs and parameters, and the two group instances with <b>Open</b> and <b>Ungroup</b> buttons. The status line reads "Groups view: 1 group definition(s), 2 group instance(s)"; the live lit preview shows the two stone bands blended by the gradient mask. The window prints the llvmpipe adapter note: a software rasteriser with no hardware GPU. Captured under Xvfb on Linux; no real macOS or Windows editor run exists.</figcaption>
         </figure>
         <figure class="gl-editor-shot">
           <div class="mu-shot">
             <img src="./assets/showcase/editor-plugins.webp" width="1280" height="800" alt="Real Glaze v0.6.0 editor screenshot: the glaze-app Plugins panel listing the installed cudic_checker_tile plugin and its plugin_checker_tile node over the Terrain Material preset, with the live lit preview, captured under Xvfb with Mesa llvmpipe." loading="lazy" decoding="async">
             <div class="mu-shot-bar"><b>editor-plugins.png - Terrain Material with the Plugins panel</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU)</span></div>
           </div>
-          <figcaption>The new v0.6.0 <b>Plugins panel</b> over the same Terrain Material graph. It shows folder <code>plugins</code>, "1 installed plugin(s) - 1 node type(s) - 0 validation issue(s)", the installed plugin <i>Checker Tile Pack</i> (<code>id: cudic_checker_tile</code>, <code>plugins/plugin_checker_tile.json</code>), node <code>plugin_checker_tile</code> in category <i>generator</i> marked <i>plugin-supplied</i> with 4 parameter(s) and outputs height:gray, mask:gray, and a Reload button. The panel text reads "Plugins are signed-off plain JSON specs. No native code is loaded or executed. A malformed spec is reported here and skipped; it never crashes the editor." The status line reads "Plugins view: 1 plugin(s), 1 node type(s), 0 validation issue(s)". Captured under Xvfb on Linux with llvmpipe (software Vulkan, CPU); no hardware GPU was used.</figcaption>
+          <figcaption>The <b>Plugins panel</b> (from v0.6.0) over the same Terrain Material graph. It shows folder <code>plugins</code>, "1 installed plugin(s) - 1 node type(s) - 0 validation issue(s)", the installed plugin <i>Checker Tile Pack</i> (<code>id: cudic_checker_tile</code>, <code>plugins/plugin_checker_tile.json</code>), node <code>plugin_checker_tile</code> in category <i>generator</i> marked <i>plugin-supplied</i> with 4 parameter(s) and outputs height:gray, mask:gray, and a Reload button. The panel text reads "Plugins are signed-off plain JSON specs. No native code is loaded or executed. A malformed spec is reported here and skipped; it never crashes the editor." The status line reads "Plugins view: 1 plugin(s), 1 node type(s), 0 validation issue(s)". Captured under Xvfb on Linux with llvmpipe (software Vulkan, CPU); no hardware GPU was used.</figcaption>
         </figure>
         <figure class="gl-editor-shot">
           <div class="mu-shot">
@@ -324,19 +294,31 @@
       <div class="mu-points" style="margin-top:16px">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
-          <span class="label">Groups panel - new in v0.6.0</span>
+          <span class="label">Library panel - new in v0.7.0</span>
+          <h3>Thumbnail grid, search, category/tag/preset/group-source filters, details preview, Open project / New from preset / Insert group</h3>
+          <p>The <code>Library</code> panel lists the scan folder and the local cache folder, entry counts and thumbnail results, a search box (name, tag or text), Tag, Category, Preset id and Group source filters, a grid of real cached base-colour thumbnails and a details preview with the entry id, node and group counts, description, source and tags. Actions: <b>Open project</b> for project entries, <b>New from preset</b> for preset entries and <b>Insert group</b> for saved-group entries (copies the group and nested dependencies into the open graph, allocates unique ids, wires default uniform sources for exposed inputs and is undoable). Scanning and thumbnail generation run on a background worker thread.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-server"></use></svg></span>
+          <span class="label">Batch panel - new in v0.7.0</span>
+          <h3>Job file, queue table, Load / Stop / Start, finished or partial report</h3>
+          <p>The <code>Batch</code> panel loads a job file (default <code>examples/batch/jobs.json</code>, or <code>GLAZE_BATCH_FILE</code> / <code>--jobs-file</code>), shows the queue table with job id, project, target, format, size and status, and has Load, Stop and Start buttons. Jobs run on a background worker thread so the canvas stays responsive; the panel polls progress without blocking and loads <code>batch-report.json</code> when finished, showing summary counts, per-job wall/export times, output bytes and per-file sizes and hashes. Stop sets the core cancellation flag: unstarted jobs become <code>cancelled</code>, the job already running finishes, and a valid partial report is written. Automated screenshot mode does not auto-run jobs; it loads the existing report.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
+          <span class="label">Groups panel - from v0.6.0</span>
           <h3>Select top-level nodes, create a group, edit exposed ports, ungroup; group nodes open into a nested view</h3>
           <p>The <code>Groups</code> panel lists the top-level nodes that can be grouped, the saved group definitions with their exposed ports and parameters, and the group instances with <b>Open</b> and <b>Ungroup</b> buttons. Group nodes draw as a single node on the canvas with one pin per exposed port; double-click or Open enters the nested view of the group's internal nodes and connections. The nested view opens top-level groups read-only; navigating groups nested inside groups is not implemented, and create, exposed-port editing and ungroup live in the panel at top level.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-server"></use></svg></span>
-          <span class="label">Plugins panel - new in v0.6.0</span>
+          <span class="label">Plugins panel - from v0.6.0</span>
           <h3>Installed plugins and nodes, validation errors from bad specs, Reload</h3>
-          <p>The <code>Plugins</code> panel shows the plugins folder, the number of installed plugins, node types and validation issues, and each plugin with its id, file path, nodes, categories, parameters and outputs. Validation errors from bad spec files are listed; Reload re-reads the plugins folder. Plugins are folder-local: no registry, remote install, project-embedded definitions or automatic sync, and running editors reload only through the Reload button or a restart.</p>
+          <p>The <code>Plugins</code> panel shows the plugins folder, the number of installed plugins, node types and validation issues, and each plugin with its id, file path, nodes, categories, parameters and outputs. Validation errors from bad spec files are listed; Reload re-reads the plugins folder. Plugins are folder-local: no registry, remote install, project-embedded definitions or automatic sync.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-file-output"></use></svg></span>
-          <span class="label">Export interchange panel</span>
+          <span class="label">Export interchange panel - from v0.5.0</span>
           <h3>Target, format, colour space, map size, normal, material, maps, previews, destination, Files to write</h3>
           <p>The panel uses the same target export path and file-naming rules as <code>glaze export</code>; tests compare the planned names against the written files for every target. Defaults: target Unity, format png8, colour space auto, material on, previews on. The planned-file list updates as you change target, format, maps or material; the panel can also write the tiled and lit previews.</p>
         </div>
@@ -345,12 +327,6 @@
           <span class="label">Layers panel</span>
           <h3>Add, select, rename, reorder, mute, solo, delete; blend mode, opacity, mask; blend preview scope</h3>
           <p>The <code>Layers</code> panel sits above the node palette and lists the base material and layers bottom to top, with <code>+ Add layer</code>, per-layer selection, name, blend mode combo, opacity slider, mask combo (<code>none</code> or gray outputs), <code>M</code> (mute), <code>S</code> (solo), <code>^</code>/<code>v</code> reorder and delete. A blend preview scope combo truncates the evaluated project to composite, base only, or base plus the first N layers for the live previews. Layer reorder uses buttons, not drag and drop.</p>
-        </div>
-        <div class="mu-point">
-          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-sparkles"></use></svg></span>
-          <span class="label">Post nodes in palette and inspector</span>
-          <h3>post_levels, box_blur, finish_sharpen, normal_from_height, ao_from_height, color_grade, tonemap, map_splitter</h3>
-          <p>The palette lists the <code>post</code> category and post nodes appear in the inspector like other nodes. <code>glaze-app --view layers</code> opens <code>painted_metal</code> with the last layer selected; <code>--view post</code> opens it with <code>ao_from_height</code> (<code>base_ao</code>) selected; <code>--view export</code> opens the Export interchange panel; <code>--view groups</code> and <code>--view plugins</code> open the new panels on <code>terrain_material</code>.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-workflow"></use></svg></span>
@@ -365,12 +341,6 @@
           <p>Inside the window, the wgpu lit preview and a 2x2 tiled preview (any of the seven maps, OpenGL or DirectX normals) refresh when the graph or a parameter changes. The editor evaluates previews at up to 256 px and renders the lit preview at 320 px; final output comes from the Export interchange panel or CLI at full size (up to 4096 px). The window shows the wgpu adapter with a software-rasteriser note.</p>
         </div>
         <div class="mu-point">
-          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-file-output"></use></svg></span>
-          <span class="label">Undo/redo and files</span>
-          <h3>Dirty tracking, native file dialogs, Ctrl+E opens Export interchange</h3>
-          <p>Undo/redo is wired to the editor document model (add/remove node, connect/disconnect, parameter edits, node moves, project settings, layer edits, group edits); dirty tracking shows <code>*</code> in the title bar and toolbar. New starts from the starter graph or any of the fourteen presets. Open, Save and Save As use native file dialogs (<code>rfd</code>). Shortcuts: Ctrl+Z, Ctrl+Shift+Z / Ctrl+Y, Ctrl+S, Ctrl+O, Ctrl+E and Delete.</p>
-        </div>
-        <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg></span>
           <span class="label">Error list linked to nodes and ports</span>
           <h3>Structured error fields and a Locate button</h3>
@@ -379,8 +349,8 @@
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-terminal"></use></svg></span>
           <span class="label">Automation flags</span>
-          <h3>--open, --preset, --view, --screenshot, --size, --frames, --version</h3>
-          <p><code>glaze-app</code> has command line options for automation and screenshots: <code>--open</code>, <code>--preset</code>, <code>--view open|edit|export|errors|layers|post|groups|plugins</code>, <code>--screenshot</code>, <code>--size WxH</code>, <code>--frames N</code> and <code>--version</code>. The 7 UI smoke tests use them to open the real window, load a graph, edit a parameter, render frames and capture real screenshots under Xvfb with llvmpipe; the editor smoke job also captures the groups and plugins panel screenshots.</p>
+          <h3>--open, --preset, --view, --screenshot, --size, --frames, --library-source, --library-dir, --jobs-file, --version</h3>
+          <p><code>glaze-app</code> has command line options for automation and screenshots: <code>--open</code>, <code>--preset</code>, <code>--view open|edit|export|errors|layers|post|groups|plugins|library|batch</code>, <code>--screenshot</code>, <code>--size WxH</code>, <code>--frames N</code>, <code>--library-source DIR</code>, <code>--library-dir DIR</code>, <code>--jobs-file PATH</code> and <code>--version</code>. The 7 UI smoke tests use them to open the real window, load a graph, edit a parameter, render frames and capture real screenshots under Xvfb with llvmpipe; the editor smoke job also captures the library and batch panel screenshots.</p>
         </div>
       </div>
       <div class="oe2-panel" style="margin-top:16px">
@@ -409,7 +379,7 @@ glaze-app --preset brick_wall --view export --size 1280x800 \
 # Headless Linux: wrap in xvfb-run -a -s "-screen 0 1280x800x24"</code></pre>
           </div>
       </div>
-      <div class="mu-note"><b>Editor limits kept visible:</b> verified only under Xvfb on Linux with Mesa llvmpipe (software Vulkan, CPU), not a real desktop driver; no hardware GPU run; macOS and Windows binaries built by the release workflow and never launched on those machines; binaries unsigned. Preview evaluation and lit rendering run synchronously on the UI thread and evaluation is still single-threaded, so large graphs can lag on this VM. The nested-group view opens top-level groups read-only and navigating groups nested inside groups is not implemented; the editor has no comments, copy/paste or auto-layout, and layer reorder uses buttons, not drag and drop. The published Linux <code>glaze-app</code> needs glibc 2.39 (the <code>glaze</code> and <code>glaze-mcp</code> binaries need glibc 2.35 or newer). <a href="./docs.html#editor-step">How to open the editor <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note"><b>Editor limits kept visible:</b> verified only under Xvfb on Linux with Mesa llvmpipe (software Vulkan, CPU), not a real desktop driver; no hardware GPU run; macOS and Windows binaries built by the release workflow and never launched on those machines; binaries unsigned. Editor previews evaluate synchronously on the UI thread; library scanning/thumbnails and batch jobs run on background workers, and each batch job evaluates single-threaded. The nested-group view opens top-level groups read-only and navigating groups nested inside groups is not implemented. The published Linux <code>glaze-app</code> needs glibc 2.39 (the <code>glaze</code> and <code>glaze-mcp</code> binaries need glibc 2.35 or newer). <a href="./docs.html#editor-step">How to open the editor <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
   </section>
   <section class="sec" id="layers" aria-labelledby="layers-title">
     <div class="oe2-section-head">
@@ -468,7 +438,7 @@ glaze-app --preset brick_wall --view export --size 1280x800 \
           <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg><span><b><code>min</code></b> - keeps the per-pixel smaller value of the two.</span></li>
           <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg><span><b><code>height</code></b> - sets the weight to <code>clamp01(0.5 + (layer_height - current_height) x 2)</code> and then mixes as normal. Used by the layered_stone_wall lapped stones.</span></li>
         </ul>
-        <p style="margin-top:10px">Muted layers are skipped; if any layer is <code>solo</code>, only solo layers blend over the base. A missing mask equals 1. There is no separate normal-based blend mode: normals are blended as decoded vectors and renormalised in every mode, and ORM is repacked at the end. There is no merge-down or flatten command; layers evaluate at render time. <a href="https://github.com/opencodepers/glaze/blob/v0.6.0/docs/FORMAT.md" target="_blank" rel="noopener noreferrer">docs/FORMAT.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        <p style="margin-top:10px">Muted layers are skipped; if any layer is <code>solo</code>, only solo layers blend over the base. A missing mask equals 1. There is no separate normal-based blend mode: normals are blended as decoded vectors and renormalised in every mode, and ORM is repacked at the end. There is no merge-down or flatten command; layers evaluate at render time. <a href="https://github.com/opencodepers/glaze/blob/v0.7.0/docs/FORMAT.md" target="_blank" rel="noopener noreferrer">docs/FORMAT.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
       </div>
       <div class="oe2-panel" style="margin-top:16px">
         <span class="label">Layer commands</span>
@@ -621,7 +591,7 @@ glaze nodes --category post --json</code></pre>
         <span class="label">05 - Extend: groups and plugins</span>
         <h2 id="extend-title">A real saved group used twice, a group node on the canvas, and a real plugin spec.</h2>
       </div>
-      <p>Read from <code>docs/GROUPS.md</code>, <code>docs/PLUGINS.md</code>, <code>docs/FORMAT.md</code> and <code>examples/materials/terrain_material.glaze</code> at tag v0.6.0, plus output from the published v0.6.0 Linux binary run here. The group listing, expansion and plugin validation messages below are copied from that real output. <b>Plugins are declarative JSON only: no native code and no dynamic libraries are loaded.</b></p>
+      <p>Read from <code>docs/GROUPS.md</code>, <code>docs/PLUGINS.md</code>, <code>docs/FORMAT.md</code> and <code>examples/materials/terrain_material.glaze</code> at tag v0.7.0, plus output from the published v0.7.0 Linux binary run here. The group listing, expansion and plugin validation messages below are copied from that real output. <b>Plugins are declarative JSON only: no native code and no dynamic libraries are loaded.</b></p>
     </div>
       <div class="gl-status-grid" style="margin-top:0">
         <div class="oe2-panel">
@@ -707,15 +677,15 @@ glaze nodes --category post --json</code></pre>
           <h3>Each instance draws as one node with its exposed ports.</h3>
           <figure class="gl-map-shot">
             <div class="mu-shot">
-              <img src="./assets/showcase/editor-groups.webp" width="1280" height="800" alt="Real Glaze v0.6.0 editor screenshot: the Terrain Material preset with Lower Stone Base and Upper Stone Base drawn as single group nodes with exposed ports base_color, height, roughness and ao, the Groups panel listing the Stone Base group definition and the two instances, and the live lit preview of two blended stone bands, captured under Xvfb with Mesa llvmpipe." loading="lazy" decoding="async">
+              <img src="./assets/showcase/editor-groups.webp" width="1280" height="800" alt="Real Glaze v0.7.0 editor screenshot: the Terrain Material preset with Lower Stone Base and Upper Stone Base drawn as single group nodes with exposed ports base_color, height, roughness and ao, the Groups panel listing the Stone Base group definition and the two instances, and the live lit preview of two blended stone bands, captured under Xvfb with Mesa llvmpipe." loading="lazy" decoding="async">
               <div class="mu-shot-bar"><b>editor-groups.png - Terrain Material with the Groups panel</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU)</span></div>
             </div>
-            <figcaption>Real <code>editor-groups.png</code> from <code>examples/renders</code> at tag v0.6.0. The Groups panel lists the top-level nodes that can be grouped, the group definition <i>Stone Base (stone_base) - 6 node(s)</i> with its exposed ports and parameters, and the two instances <i>Lower Stone Base</i> and <i>Upper Stone Base</i> with <b>Open</b> and <b>Ungroup</b> buttons. Create, exposed-port editing and ungroup live in the panel at top level; the nested view opens top-level groups read-only and navigating groups nested inside groups is not implemented. Captured under Xvfb on Linux; no real desktop driver or hardware GPU run exists.</figcaption>
+            <figcaption>Real <code>editor-groups.png</code> from <code>examples/renders</code> at tag v0.7.0. The Groups panel lists the top-level nodes that can be grouped, the group definition <i>Stone Base (stone_base) - 6 node(s)</i> with its exposed ports and parameters, and the two instances <i>Lower Stone Base</i> and <i>Upper Stone Base</i> with <b>Open</b> and <b>Ungroup</b> buttons. Create, exposed-port editing and ungroup live in the panel at top level; the nested view opens top-level groups read-only and navigating groups nested inside groups is not implemented. Captured under Xvfb on Linux; no real desktop driver or hardware GPU run exists.</figcaption>
           </figure>
-          <p style="margin-top:10px">The same preset rendered by the real v0.6.0 binary: both group instances, blended by the gradient mask.</p>
+          <p style="margin-top:10px">The same preset rendered by the real v0.7.0 binary: both group instances, blended by the gradient mask.</p>
           <figure class="gl-map-shot">
             <div class="mu-shot">
-              <img src="./assets/showcase/terrain_material_lit.webp" width="768" height="768" alt="Real Glaze v0.6.0 lit PBR preview of the terrain_material preset: two bands of stone blocks built from one stone_base group with different rows, gap, variation and colour ramp, blended by a directional gradient mask, rendered with wgpu on software Vulkan (llvmpipe)." loading="lazy" decoding="async">
+              <img src="./assets/showcase/terrain_material_lit.webp" width="768" height="768" alt="Real Glaze v0.7.0 lit PBR preview of the terrain_material preset: two bands of stone blocks built from one stone_base group with different rows, gap, variation and colour ramp, blended by a directional gradient mask, rendered with wgpu on software Vulkan (llvmpipe)." loading="lazy" decoding="async">
               <div class="mu-shot-bar"><b>terrain_material_lit.png - the grouped preset</b><span>768 x 768 - wgpu lit preview - software Vulkan (llvmpipe)</span></div>
             </div>
             <figcaption>Real lit PBR preview of <code>terrain_material</code> rendered offscreen on Mesa llvmpipe (software Vulkan, CPU). The upper band uses <code>upper_stone</code> (rows 5, gap 0.1, lighter ramp), the lower band <code>lower_stone</code> (rows 8, gap 0.07, darker ramp).</figcaption>
@@ -846,14 +816,14 @@ Loaded 0 plugin(s) supplying 0 node type(s); 1 invalid spec(s) reported and skip
           <p style="margin-top:10px">Strict validation rejects unknown fields at any level, built-in node id shadowing, reserved or duplicate ids, unknown categories, invalid ranges/defaults/types, unknown template node types, terminal <code>material</code>/<code>pbr_*</code>/<code>map_splitter</code> nodes in templates, invalid connections or typing, cycles, bad expressions, functions or division by zero, duplicate or missing input bindings, optional inputs bound to required template inputs, and missing outputs. A bad plugin is reported with its file path and reason and skipped; it never crashes the app or affects unrelated evaluation.</p>
           <figure class="gl-map-shot" style="margin-top:12px">
             <div class="mu-shot">
-              <img src="./assets/showcase/editor-plugins.webp" width="1280" height="800" alt="Real Glaze v0.6.0 editor screenshot: the Plugins panel over the Terrain Material preset showing folder plugins, 1 installed plugin, 1 node type, 0 validation issues, the cudic_checker_tile Checker Tile Pack plugin with plugin_checker_tile marked plugin-supplied, a Reload button and the live lit preview, captured under Xvfb with Mesa llvmpipe." loading="lazy" decoding="async">
+              <img src="./assets/showcase/editor-plugins.webp" width="1280" height="800" alt="Real Glaze v0.7.0 editor screenshot: the Plugins panel over the Terrain Material preset showing folder plugins, 1 installed plugin, 1 node type, 0 validation issues, the cudic_checker_tile Checker Tile Pack plugin with plugin_checker_tile marked plugin-supplied, a Reload button and the live lit preview, captured under Xvfb with Mesa llvmpipe." loading="lazy" decoding="async">
               <div class="mu-shot-bar"><b>editor-plugins.png - Terrain Material with the Plugins panel</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU)</span></div>
             </div>
-            <figcaption>Real <code>editor-plugins.png</code> from <code>examples/renders</code> at tag v0.6.0: 1 installed plugin, 1 node type, 0 validation issues. The panel lists installed plugins and nodes, shows validation errors from bad spec files and reloads the plugins folder. Captured under Xvfb on Linux; no real desktop driver or hardware GPU run exists.</figcaption>
+            <figcaption>Real <code>editor-plugins.png</code> from <code>examples/renders</code> at tag v0.7.0: 1 installed plugin, 1 node type, 0 validation issues. The panel lists installed plugins and nodes, shows validation errors from bad spec files and reloads the plugins folder. Captured under Xvfb on Linux; no real desktop driver or hardware GPU run exists.</figcaption>
           </figure>
         </div>
       </div>
-      <div class="mu-note"><b>Limits kept visible:</b> plugins are declarative JSON only, with no native dynamic-library plugins and no arbitrary code execution; plugin expressions cover numeric parameters, non-numeric template parameters must be literals, plugin enum parameters are not usable in expressions, and plugin templates cannot contain <code>material</code>, <code>pbr_*</code> output markers or <code>map_splitter</code>. Plugins are folder-local: no registry, remote install, project-embedded definitions or automatic sync. Published archives include docs and examples but no top-level <code>plugins/</code> directory; use <code>glaze plugins example --out DIR</code> or the repository <code>plugins/</code> folder. <a href="https://github.com/opencodepers/glaze/blob/v0.6.0/docs/GROUPS.md" target="_blank" rel="noopener noreferrer">docs/GROUPS.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - <a href="https://github.com/opencodepers/glaze/blob/v0.6.0/docs/PLUGINS.md" target="_blank" rel="noopener noreferrer">docs/PLUGINS.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note"><b>Limits kept visible:</b> plugins are declarative JSON only, with no native dynamic-library plugins and no arbitrary code execution; plugin expressions cover numeric parameters, non-numeric template parameters must be literals, plugin enum parameters are not usable in expressions, and plugin templates cannot contain <code>material</code>, <code>pbr_*</code> output markers or <code>map_splitter</code>. Plugins are folder-local: no registry, remote install, project-embedded definitions or automatic sync. Published archives include docs and examples but no top-level <code>plugins/</code> directory; use <code>glaze plugins example --out DIR</code> or the repository <code>plugins/</code> folder. <a href="https://github.com/opencodepers/glaze/blob/v0.7.0/docs/GROUPS.md" target="_blank" rel="noopener noreferrer">docs/GROUPS.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - <a href="https://github.com/opencodepers/glaze/blob/v0.7.0/docs/PLUGINS.md" target="_blank" rel="noopener noreferrer">docs/PLUGINS.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
       <div class="oe2-panel" style="margin-top:16px">
         <span class="label">Groups and plugins from the CLI</span>
         <h3>List, create and expand groups; validate, install and list plugins.</h3>
@@ -883,13 +853,450 @@ glaze nodes plugin_checker_tile --full     # after install</code></pre>
           </div>
       </div>
   </section>
+  <section class="sec" id="library" aria-labelledby="library-title">
+    <div class="oe2-section-head">
+      <div>
+        <span class="label">06 - Material library</span>
+        <h2 id="library-title">Scan presets, projects and saved groups. Real thumbnails, search and export.</h2>
+      </div>
+      <p>Read from <code>docs/LIBRARY.md</code>, <code>examples/library/README.md</code> and <code>docs/CHANGELOG.md</code> at tag v0.7.0, plus real output from the published v0.7.0 Linux binary run here. The scan, list, thumbnail, filter and export output below is copied from that run. <b>The library reads <code>.glaze</code> files and never writes to them.</b></p>
+    </div>
+      <div class="gl-status-grid" style="margin-top:0">
+        <div class="oe2-panel">
+          <span class="label">What the library indexes - real scan of examples/library</span>
+          <h3>20 entries: 14 presets, 4 projects and 2 saved stone_base groups.</h3>
+          <p><code>examples/library/</code> holds four <code>.glaze</code> projects generated from built-in presets at resolution 256 (<code>brick_sample</code>, <code>painted_metal_sample</code>, <code>wood_sample</code>, <code>terrain_sample</code>). They are generated demo data, not hand-authored materials. Scanning that folder indexes all fourteen built-in presets, those four projects and two saved <code>stone_base</code> groups (one from <code>terrain_sample.glaze</code>, one from the <code>terrain_material</code> preset) and skips nothing.</p>
+          <div class="oe2-codeblock">
+            <div class="oe2-codeblock-bar"><span>Real output: glaze library scan examples/library --library .lib64</span><button type="button" data-copy="Scanned examples/library into .lib64/index.json: 20 entries (14 presets, 4 projects, 2 groups).
+Skipped 0 files.">Copy</button></div>
+            <pre><code>Scanned examples/library into .lib64/index.json: 20 entries (14 presets, 4 projects, 2 groups).
+Skipped 0 files.</code></pre>
+          </div>
+          <p style="margin-top:10px">Entries carry plain metadata (id, name, description, kind, source, file, preset, group id and source, category, tags, source hash, node and group counts, resolution) and sort deterministically by kind (preset, project, group), then lowercase name, then id. A file that cannot be read, is not valid JSON, fails the format/version check or fails strict validation is listed under skipped files with its path and reason and never stops the scan. Scanning writes only <code>index.json</code>, <code>thumbnails/</code> and <code>thumbnails.json</code> under the library folder (<code>--library</code>, <code>GLAZE_LIBRARY_DIR</code> or <code>.glaze-library</code>).</p>
+          <div class="oe2-codeblock">
+            <div class="oe2-codeblock-bar"><span>Real output: glaze library thumbnails --size 64 --library .lib64</span><button type="button" data-copy="Thumbnails in .lib64 (64x64): 20 generated, 0 reused, 0 failed.
+  generated: preset:brick_wall
+  generated: preset:cobblestone
+  ... (all 20 entries; first 3 and last 2 shown)
+  generated: group:stone_base-5d00a8b0
+  generated: group:stone_base-e8c21986
+
+# Second run reuses the cache because no source hash changed:
+Thumbnails in .lib64 (64x64): 0 generated, 20 reused, 0 failed.">Copy</button></div>
+            <pre><code>Thumbnails in .lib64 (64x64): 20 generated, 0 reused, 0 failed.
+  generated: preset:brick_wall
+  generated: preset:cobblestone
+  ... (all 20 entries; first 3 and last 2 shown)
+  generated: group:stone_base-5d00a8b0
+  generated: group:stone_base-e8c21986
+
+# Second run reuses the cache because no source hash changed:
+Thumbnails in .lib64 (64x64): 0 generated, 20 reused, 0 failed.</code></pre>
+          </div>
+          <p style="margin-top:10px">Thumbnails are always real Glaze renders of the base colour map: presets and projects evaluate at the requested size; a saved group builds a small preview project that embeds the group, instantiates it with default parameters and wires default uniforms and material inputs. A cached thumbnail is reused when its recorded source hash equals the current entry hash and regenerated when the source content changes. Here the first run generated 20 thumbnails at 64 x 64 (8-bit RGB PNG) and the second reused 20. Source files were hashed before and after: all four unchanged.</p>
+          <div class="oe2-codeblock">
+            <div class="oe2-codeblock-bar"><span>Real output: glaze library list --library .lib64 (abridged)</span><button type="button" data-copy="Library: .lib64
+ID                         KIND     CATEGORY  NAME                     PRESET/GROUP SOURCE  THUMB
+preset:brick_wall          preset   preset    Brick Wall               brick_wall           yes
+preset:cobblestone         preset   preset    Cobblestone              cobblestone          yes
+... (14 presets in all)
+project:brick_sample-e13e45c0 project  material  Brick Wall               -                    yes
+project:painted_metal_sample-f5c61d28 project  material  Painted Metal            -                    yes
+project:terrain_sample-5d00a8b0 project  material  Terrain Material         -                    yes
+project:wood_sample-4283c299 project  material  Wood Planks              -                    yes
+group:stone_base-5d00a8b0  group    group     Stone Base               examples/library/terrain_sample.glaze yes
+group:stone_base-e8c21986  group    group     Stone Base               preset:terrain_material yes
+20 entries.">Copy</button></div>
+            <pre><code>Library: .lib64
+ID                         KIND     CATEGORY  NAME                     PRESET/GROUP SOURCE  THUMB
+preset:brick_wall          preset   preset    Brick Wall               brick_wall           yes
+preset:cobblestone         preset   preset    Cobblestone              cobblestone          yes
+... (14 presets in all)
+project:brick_sample-e13e45c0 project  material  Brick Wall               -                    yes
+project:painted_metal_sample-f5c61d28 project  material  Painted Metal            -                    yes
+project:terrain_sample-5d00a8b0 project  material  Terrain Material         -                    yes
+project:wood_sample-4283c299 project  material  Wood Planks              -                    yes
+group:stone_base-5d00a8b0  group    group     Stone Base               examples/library/terrain_sample.glaze yes
+group:stone_base-e8c21986  group    group     Stone Base               preset:terrain_material yes
+20 entries.</code></pre>
+          </div>
+        </div>
+        <div class="oe2-panel">
+          <span class="label">Search, filters, export and skipped files</span>
+          <h3>Case-insensitive search over name, description, tags, preset and group source.</h3>
+          <div class="oe2-codeblock">
+            <div class="oe2-codeblock-bar"><span>Real filter output for groups and for the stone_base tag</span><button type="button" data-copy="$ glaze library list --library .lib64 --category group
+group:stone_base-5d00a8b0  group    group     Stone Base               examples/library/terrain_sample.glaze yes
+group:stone_base-e8c21986  group    group     Stone Base               preset:terrain_material yes
+2 entries.
+
+$ glaze library list --library .lib64 --group-source preset:terrain_material
+group:stone_base-e8c21986  group    group     Stone Base               preset:terrain_material yes
+1 entries.
+
+$ glaze library list --library .lib64 --tag stone_base
+preset:terrain_material    preset   preset    Terrain Material         terrain_material     yes
+project:terrain_sample-5d00a8b0 project  material  Terrain Material         -                    yes
+group:stone_base-5d00a8b0  group    group     Stone Base               examples/library/terrain_sample.glaze yes
+group:stone_base-e8c21986  group    group     Stone Base               preset:terrain_material yes
+4 entries.">Copy</button></div>
+            <pre><code>$ glaze library list --library .lib64 --category group
+group:stone_base-5d00a8b0  group    group     Stone Base               examples/library/terrain_sample.glaze yes
+group:stone_base-e8c21986  group    group     Stone Base               preset:terrain_material yes
+2 entries.
+
+$ glaze library list --library .lib64 --group-source preset:terrain_material
+group:stone_base-e8c21986  group    group     Stone Base               preset:terrain_material yes
+1 entries.
+
+$ glaze library list --library .lib64 --tag stone_base
+preset:terrain_material    preset   preset    Terrain Material         terrain_material     yes
+project:terrain_sample-5d00a8b0 project  material  Terrain Material         -                    yes
+group:stone_base-5d00a8b0  group    group     Stone Base               examples/library/terrain_sample.glaze yes
+group:stone_base-e8c21986  group    group     Stone Base               preset:terrain_material yes
+4 entries.</code></pre>
+          </div>
+          <p style="margin-top:10px"><code>--tag</code>, <code>--category</code>, <code>--preset</code> and <code>--group-source</code> are case-insensitive filters that preserve the deterministic index order; <code>--json</code> prints the filtered entries and their count. <code>glaze library export &lt;id&gt; --out &lt;dir&gt;</code> writes a valid <code>.glaze</code> project for a preset, project or saved group and copies the cached thumbnail beside it as <code>&lt;stem&gt;_thumb.png</code>:</p>
+          <div class="oe2-codeblock">
+            <div class="oe2-codeblock-bar"><span>Real output: glaze library export preset:brick_wall --out lib-out</span><button type="button" data-copy="Exported library entry &#x27;preset:brick_wall&#x27; (preset, Brick Wall) from builtin to lib-out/brick_wall.glaze.
+Copied thumbnail to lib-out/brick_wall_thumb.png.
+# lib-out/brick_wall.glaze       7353 bytes (same as examples/materials/brick_wall.glaze)
+# lib-out/brick_wall_thumb.png  31651 bytes (the cached 128 x 128 thumbnail)">Copy</button></div>
+            <pre><code>Exported library entry 'preset:brick_wall' (preset, Brick Wall) from builtin to lib-out/brick_wall.glaze.
+Copied thumbnail to lib-out/brick_wall_thumb.png.
+# lib-out/brick_wall.glaze       7353 bytes (same as examples/materials/brick_wall.glaze)
+# lib-out/brick_wall_thumb.png  31651 bytes (the cached 128 x 128 thumbnail)</code></pre>
+          </div>
+          <p style="margin-top:10px"><b>Bad files are skipped, never fatal.</b> A bad file never stops the scan and never crashes the command or the editor. The index and thumbnail cache are local files under the library folder; no external metadata service, remote requests or stock images are used.</p>
+          <div class="oe2-codeblock">
+            <div class="oe2-codeblock-bar"><span>Material library: scan, search, thumbnails and export</span><button type="button" data-copy="# Index all 14 presets, every .glaze under a folder recursively and every saved group
+glaze library scan examples/library
+# Search and filter (name, description, tags, category, preset and group source)
+glaze library list --query brick
+glaze library list --tag stone_base
+glaze library list --category group
+glaze library list --preset terrain_material
+glaze library list --group-source preset:terrain_material
+glaze library list --query wood --json
+# Cache real base-colour thumbnails (default 128 px, minimum 64)
+glaze library thumbnails --size 64
+# Write a valid .glaze project for any entry and copy its cached thumbnail
+glaze library export preset:brick_wall --out out/library
+glaze library export group:stone_base-5d00a8b0 --out out/library
+# Cache folder: --library DIR, GLAZE_LIBRARY_DIR, or .glaze-library">Copy</button></div>
+            <pre><code># Index all 14 presets, every .glaze under a folder recursively and every saved group
+glaze library scan examples/library
+# Search and filter (name, description, tags, category, preset and group source)
+glaze library list --query brick
+glaze library list --tag stone_base
+glaze library list --category group
+glaze library list --preset terrain_material
+glaze library list --group-source preset:terrain_material
+glaze library list --query wood --json
+# Cache real base-colour thumbnails (default 128 px, minimum 64)
+glaze library thumbnails --size 64
+# Write a valid .glaze project for any entry and copy its cached thumbnail
+glaze library export preset:brick_wall --out out/library
+glaze library export group:stone_base-5d00a8b0 --out out/library
+# Cache folder: --library DIR, GLAZE_LIBRARY_DIR, or .glaze-library</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="oe2-section-head" style="margin-top:28px;margin-bottom:12px">
+        <div>
+          <span class="label">Real Library panel and real library sample renders</span>
+          <h3 style="margin:6px 0 0">One editor frame, four sample renders from examples/renders/library.</h3>
+        </div>
+        <p>The four images below are the real sample renders <code>examples/renders/library/*.png</code> at tag v0.7.0 (1024 x 1024 each), rendered from the generated <code>examples/library/*.glaze</code> projects on Mesa llvmpipe (software Vulkan, CPU). The Library panel frame above shows the same panel with 20 cached thumbnails and Brick Wall selected.</p>
+      </div>
+      <div class="gl-stage-grid">
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/library_brick_sample.webp" width="1024" height="1024" alt="Real Glaze render of the brick_sample example library project: running-bond clay bricks with worn mortar." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>library/brick_sample.png - example library project render</b><span>1024 x 1024 - glaze render - llvmpipe (CPU)</span></div>
+          </div>
+          <figcaption>Real render of <code>examples/library/brick_sample.glaze</code>, generated from the <code>brick_wall</code> preset at resolution 256 (shipped at 1024 x 1024 in <code>examples/renders/library</code>).</figcaption>
+        </figure>
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/library_painted_metal_sample.webp" width="1024" height="1024" alt="Real Glaze render of the painted_metal_sample example library project: layered painted steel with chipped teal paint." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>library/painted_metal_sample.png - example library project render</b><span>1024 x 1024 - glaze render - llvmpipe (CPU)</span></div>
+          </div>
+          <figcaption>Real render of <code>examples/library/painted_metal_sample.glaze</code>, generated from the <code>painted_metal</code> preset at resolution 256.</figcaption>
+        </figure>
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/library_terrain_sample.webp" width="1024" height="1024" alt="Real Glaze render of the terrain_sample example library project: two blended bands of stone blocks." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>library/terrain_sample.png - example library project render</b><span>1024 x 1024 - glaze render - llvmpipe (CPU)</span></div>
+          </div>
+          <figcaption>Real render of <code>examples/library/terrain_sample.glaze</code>, generated from the grouped <code>terrain_material</code> preset at resolution 256. It contains the <code>stone_base</code> group that the scan indexes a second time.</figcaption>
+        </figure>
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/library_wood_sample.webp" width="1024" height="1024" alt="Real Glaze render of the wood_sample example library project: weathered timber boards with ring grain." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>library/wood_sample.png - example library project render</b><span>1024 x 1024 - glaze render - llvmpipe (CPU)</span></div>
+          </div>
+          <figcaption>Real render of <code>examples/library/wood_sample.glaze</code>, generated from the <code>wood_planks</code> preset at resolution 256.</figcaption>
+        </figure>
+      </div>
+      <div class="mu-note"><b>Library limits kept visible:</b> thumbnails are small base-colour renders only (default 128 px, minimum 64; the 64 px run here produced 20 real PNGs) - there are no normal/ORM thumbnails and thumbnails are not embedded in <code>.glaze</code> files. Scanning is explicit: there is no folder watching, so run scan again after editing or adding files. Group previews use default parameters and synthetic uniform inputs. The index and cache are local files under the library folder and are not synchronized between machines. There are no favourites, star ratings, collections or library/plugin pack import or export. Source projects are never modified. <a href="https://github.com/opencodepers/glaze/blob/v0.7.0/docs/LIBRARY.md" target="_blank" rel="noopener noreferrer">docs/LIBRARY.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+  </section>
+  <section class="sec" id="batch" aria-labelledby="batch-title">
+    <div class="oe2-section-head">
+      <div>
+        <span class="label">07 - Batch farm</span>
+        <h2 id="batch-title">Strict job files. Validate first, then run independent jobs in parallel.</h2>
+      </div>
+      <p>Read from <code>docs/BATCH.md</code>, <code>examples/batch/jobs.json</code> and <code>docs/CHANGELOG.md</code> at tag v0.7.0, plus real output from the published v0.7.0 Linux binary run here. The published release records a run of <code>examples/batch/jobs.json</code> with <code>--jobs 2</code> at 3 ok, 0 failed, wall 21 ms, 155,728 bytes over 23 output files. <b>Each batch job evaluates single-threaded; only independent jobs run in parallel.</b></p>
+    </div>
+      <div class="gl-status-grid" style="margin-top:0">
+        <div class="oe2-panel">
+          <span class="label">Validate, run and read the report</span>
+          <h3>3 ok, 0 failed, 23 output files, 155,728 bytes.</h3>
+          <p>The worked example runs three real jobs at 64 px: <code>brick_wall</code> to glTF png16 with material, <code>painted_metal</code> to Unity png8, and <code>engine_trim</code> to USD png8. A job file is strict JSON: unknown fields are rejected at the top level and inside each job; each job has required <code>project</code>, <code>out</code>, <code>target</code>, <code>format</code> and <code>size</code> (64 to 4096) and optional unique <code>id</code>, <code>maps</code> and <code>material</code>; relative paths resolve against the folder that contains the job file. <code>glaze batch validate</code> checks all of that without rendering or creating files.</p>
+          <div class="oe2-codeblock">
+            <div class="oe2-codeblock-bar"><span>examples/batch/jobs.json - the real three-job example</span><button type="button" data-copy="{
+  &quot;jobs&quot;: [
+    {
+      &quot;id&quot;: &quot;brick_gltf&quot;,
+      &quot;project&quot;: &quot;../materials/brick_wall.glaze&quot;,
+      &quot;out&quot;: &quot;../../batch-out/brick_gltf&quot;,
+      &quot;target&quot;: &quot;gltf&quot;,
+      &quot;format&quot;: &quot;png16&quot;,
+      &quot;size&quot;: 64,
+      &quot;maps&quot;: [&quot;basecolor&quot;, &quot;height&quot;, &quot;normal&quot;, &quot;roughness&quot;, &quot;metallic&quot;, &quot;ao&quot;, &quot;orm&quot;],
+      &quot;material&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;painted_unity&quot;,
+      &quot;project&quot;: &quot;../materials/painted_metal.glaze&quot;,
+      &quot;out&quot;: &quot;../../batch-out/painted_unity&quot;,
+      &quot;target&quot;: &quot;unity&quot;,
+      &quot;format&quot;: &quot;png8&quot;,
+      &quot;size&quot;: 64,
+      &quot;maps&quot;: [&quot;basecolor&quot;, &quot;normal&quot;, &quot;orm&quot;, &quot;height&quot;],
+      &quot;material&quot;: true
+    },
+    {
+      &quot;id&quot;: &quot;engine_usd&quot;,
+      &quot;project&quot;: &quot;../materials/engine_trim.glaze&quot;,
+      &quot;out&quot;: &quot;../../batch-out/engine_usd&quot;,
+      &quot;target&quot;: &quot;usd&quot;,
+      &quot;format&quot;: &quot;png8&quot;,
+      &quot;size&quot;: 64,
+      &quot;maps&quot;: [&quot;basecolor&quot;, &quot;height&quot;, &quot;normal&quot;, &quot;roughness&quot;, &quot;metallic&quot;, &quot;ao&quot;],
+      &quot;material&quot;: true
+    }
+  ]
+}">Copy</button></div>
+            <pre><code>{
+  "jobs": [
+    {
+      "id": "brick_gltf",
+      "project": "../materials/brick_wall.glaze",
+      "out": "../../batch-out/brick_gltf",
+      "target": "gltf",
+      "format": "png16",
+      "size": 64,
+      "maps": ["basecolor", "height", "normal", "roughness", "metallic", "ao", "orm"],
+      "material": true
+    },
+    {
+      "id": "painted_unity",
+      "project": "../materials/painted_metal.glaze",
+      "out": "../../batch-out/painted_unity",
+      "target": "unity",
+      "format": "png8",
+      "size": 64,
+      "maps": ["basecolor", "normal", "orm", "height"],
+      "material": true
+    },
+    {
+      "id": "engine_usd",
+      "project": "../materials/engine_trim.glaze",
+      "out": "../../batch-out/engine_usd",
+      "target": "usd",
+      "format": "png8",
+      "size": 64,
+      "maps": ["basecolor", "height", "normal", "roughness", "metallic", "ao"],
+      "material": true
+    }
+  ]
+}</code></pre>
+          </div>
+          <p style="margin-top:10px">Real run here with the published v0.7.0 Linux binary (timings vary with CPU load and cache; this run took 48 ms wall, while the published release records 21 ms for the same file):</p>
+          <div class="oe2-codeblock">
+            <div class="oe2-codeblock-bar"><span>Real output: validate, then run examples/batch/jobs.json with --jobs 2</span><button type="button" data-copy="$ glaze batch validate examples/batch/jobs.json
+VALID batch job file &#x27;examples/batch/jobs.json&#x27;: 3 job(s), no issues.
+
+$ glaze batch run examples/batch/jobs.json --jobs 2
+[ok] brick_gltf: wall 14 ms, export 2 ms, 9 file(s), 82353 bytes -&gt; ../../batch-out/brick_gltf
+[ok] painted_unity: wall 29 ms, export 3 ms, 5 file(s), 30452 bytes -&gt; ../../batch-out/painted_unity
+[ok] engine_usd: wall 31 ms, export 3 ms, 9 file(s), 42923 bytes -&gt; ../../batch-out/engine_usd
+Batch finished: 3 ok, 0 failed, 0 cancelled, 3 total; 2 worker(s); wall 48 ms; output 155728 bytes.
+Report: examples/batch/batch-report.json">Copy</button></div>
+            <pre><code>$ glaze batch validate examples/batch/jobs.json
+VALID batch job file 'examples/batch/jobs.json': 3 job(s), no issues.
+
+$ glaze batch run examples/batch/jobs.json --jobs 2
+[ok] brick_gltf: wall 14 ms, export 2 ms, 9 file(s), 82353 bytes -> ../../batch-out/brick_gltf
+[ok] painted_unity: wall 29 ms, export 3 ms, 5 file(s), 30452 bytes -> ../../batch-out/painted_unity
+[ok] engine_usd: wall 31 ms, export 3 ms, 9 file(s), 42923 bytes -> ../../batch-out/engine_usd
+Batch finished: 3 ok, 0 failed, 0 cancelled, 3 total; 2 worker(s); wall 48 ms; output 155728 bytes.
+Report: examples/batch/batch-report.json</code></pre>
+          </div>
+        </div>
+        <div class="oe2-panel">
+          <span class="label">Real batch-report.json and failure handling</span>
+          <h3>Per-job status, timings, sizes and sorted per-file FNV-1a 64 hashes.</h3>
+          <p><code>glaze batch run &lt;jobs.json&gt; [--jobs N]</code> validates first, then runs up to N independent jobs at once (default 1; <code>0</code> is rejected). Results and report order follow job file order even when jobs finish in a different order. Every run writes <code>batch-report.json</code> next to the job file:</p>
+          <div class="oe2-codeblock">
+            <div class="oe2-codeblock-bar"><span>batch-report.json excerpt (real output, --jobs 2)</span><button type="button" data-copy="{
+  &quot;version&quot;: 1,
+  &quot;job_file&quot;: &quot;examples/batch/jobs.json&quot;,
+  &quot;workers&quot;: 2,
+  &quot;total_jobs&quot;: 3,
+  &quot;ok&quot;: 3,
+  &quot;failed&quot;: 0,
+  &quot;cancelled&quot;: 0,
+  &quot;total_wall_ms&quot;: 48,
+  &quot;total_export_ms&quot;: 8,
+  &quot;total_output_bytes&quot;: 155728,
+  &quot;jobs&quot;: [
+    {
+      &quot;id&quot;: &quot;brick_gltf&quot;,
+      &quot;project&quot;: &quot;../materials/brick_wall.glaze&quot;,
+      &quot;out&quot;: &quot;../../batch-out/brick_gltf&quot;,
+      &quot;target&quot;: &quot;gltf&quot;,
+      &quot;format&quot;: &quot;png16&quot;,
+      &quot;size&quot;: 64,
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;wall_ms&quot;: 14,
+      &quot;export_ms&quot;: 2,
+      &quot;output_bytes&quot;: 82353,
+      &quot;files&quot;: [
+        { &quot;name&quot;: &quot;Brick_Wall.gltf&quot;, &quot;size&quot;: 1952, &quot;fnv1a64&quot;: &quot;f00e6234cdd86885&quot; },
+        { &quot;name&quot;: &quot;Brick_Wall_ao.png&quot;, &quot;size&quot;: 4115, &quot;fnv1a64&quot;: &quot;0ec4a73730862934&quot; },
+        { &quot;name&quot;: &quot;Brick_Wall_baseColor.png&quot;, &quot;size&quot;: 24708, &quot;fnv1a64&quot;: &quot;01594c164f139680&quot; }
+        /* ... 9 files in all, sorted by name */
+      ]
+    }
+  ]
+}">Copy</button></div>
+            <pre><code>{
+  "version": 1,
+  "job_file": "examples/batch/jobs.json",
+  "workers": 2,
+  "total_jobs": 3,
+  "ok": 3,
+  "failed": 0,
+  "cancelled": 0,
+  "total_wall_ms": 48,
+  "total_export_ms": 8,
+  "total_output_bytes": 155728,
+  "jobs": [
+    {
+      "id": "brick_gltf",
+      "project": "../materials/brick_wall.glaze",
+      "out": "../../batch-out/brick_gltf",
+      "target": "gltf",
+      "format": "png16",
+      "size": 64,
+      "status": "ok",
+      "wall_ms": 14,
+      "export_ms": 2,
+      "output_bytes": 82353,
+      "files": [
+        { "name": "Brick_Wall.gltf", "size": 1952, "fnv1a64": "f00e6234cdd86885" },
+        { "name": "Brick_Wall_ao.png", "size": 4115, "fnv1a64": "0ec4a73730862934" },
+        { "name": "Brick_Wall_baseColor.png", "size": 24708, "fnv1a64": "01594c164f139680" }
+        /* ... 9 files in all, sorted by name */
+      ]
+    }
+  ]
+}</code></pre>
+          </div>
+          <p style="margin-top:10px">A failing job is recorded with status <code>failed</code> and its error; the other jobs still run and the command exits non-zero at the end if any job failed. Cancellation marks unstarted jobs <code>cancelled</code>; the job already running finishes and a valid partial report is still written. A bad job file is rejected before anything renders, with every issue and a non-zero exit:</p>
+          <div class="oe2-codeblock">
+            <div class="oe2-codeblock-bar"><span>Real rejection output: unknown field and a missing project</span><button type="button" data-copy="$ glaze batch validate bad-jobs.json ; echo &quot;exit=$?&quot;
+error: E_PARSE: bad-jobs.json: batch job file &#x27;bad-jobs.json&#x27; is not valid JSON or does not match the job schema: unknown field `bogus`, expected one of `id`, `project`, `out`, `target`, `format`, `size`, `maps`, `material` at line 1 column 133
+exit=1
+
+$ glaze batch run fail-jobs.json --jobs 2 ; echo &quot;exit=$?&quot;
+INVALID batch job file &#x27;fail-jobs.json&#x27;: 1 validation problem(s):
+  job bad: project: project file &#x27;examples/materials/missing.glaze&#x27; does not exist (resolved to &#x27;./examples/materials/missing.glaze&#x27;)
+exit=1">Copy</button></div>
+            <pre><code>$ glaze batch validate bad-jobs.json ; echo "exit=$?"
+error: E_PARSE: bad-jobs.json: batch job file 'bad-jobs.json' is not valid JSON or does not match the job schema: unknown field `bogus`, expected one of `id`, `project`, `out`, `target`, `format`, `size`, `maps`, `material` at line 1 column 133
+exit=1
+
+$ glaze batch run fail-jobs.json --jobs 2 ; echo "exit=$?"
+INVALID batch job file 'fail-jobs.json': 1 validation problem(s):
+  job bad: project: project file 'examples/materials/missing.glaze' does not exist (resolved to './examples/materials/missing.glaze')
+exit=1</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="gl-status-grid" style="margin-top:16px">
+        <div class="oe2-panel">
+          <span class="label">Real Editor Batch panel - editor-batch.png</span>
+          <h3>Load a job file, Start or Stop, read the finished report.</h3>
+          <figure class="gl-map-shot">
+            <div class="mu-shot">
+              <img src="./assets/showcase/editor-batch.webp" width="1280" height="800" alt="Real Glaze v0.7.0 editor screenshot: the Batch panel over the Brick Wall preset showing job file examples/batch/jobs.json, workers 1, 3 ok jobs in the queue (brick_gltf, painted_unity, engine_usd), the finished report 3 ok, 0 failed, 0 cancelled, wall 104 ms, export 12 ms, 155728 bytes and per-file sizes and hashes, captured under Xvfb with Mesa llvmpipe." loading="lazy" decoding="async">
+              <div class="mu-shot-bar"><b>editor-batch.png - the Batch panel over Brick Wall</b><span>1280 x 800 - glaze-app under Xvfb - Mesa llvmpipe (software Vulkan, CPU)</span></div>
+            </div>
+            <figcaption>Real <code>editor-batch.png</code> from <code>examples/renders</code> at tag v0.7.0: queue rows for <code>brick_gltf</code>, <code>painted_unity</code> and <code>engine_usd</code> all marked <code>ok</code>, and the loaded report (3 ok, 0 failed, 0 cancelled, wall 104 ms, export 12 ms, 155728 bytes) with per-file sizes and hashes. Automated screenshot mode loads the existing report and does not auto-run jobs. Captured under Xvfb on Linux; no real desktop driver or hardware GPU run exists.</figcaption>
+          </figure>
+        </div>
+        <div class="oe2-panel">
+          <span class="label">Determinism across worker counts and measured timings</span>
+          <h3>Same 23 files for --jobs 1, 2 and 4. Measured on VM 358t8yl4um.</h3>
+          <div class="oe2-codeblock">
+            <div class="oe2-codeblock-bar"><span>Determinism check run here: all 23 output files are byte-identical</span><button type="button" data-copy="# Same jobs run with --jobs 1, --jobs 2 and --jobs 4 on the published Linux binary:
+$ (cd batch-out-j1 &amp;&amp; find . -type f | sort | xargs sha256sum) &gt; j1.sha
+$ (cd batch-out-j2 &amp;&amp; find . -type f | sort | xargs sha256sum) &gt; j2.sha
+$ (cd batch-out-j4 &amp;&amp; find . -type f | sort | xargs sha256sum) &gt; j4.sha
+$ diff j1.sha j2.sha &amp;&amp; diff j1.sha j4.sha &amp;&amp; wc -l j1.sha &amp;&amp; sha256sum j1.sha j2.sha j4.sha
+23 j1.sha
+c01b2084322f29e6ffb396dd55df1de65d93fae31a458384f951f3928f341dd5  j1.sha
+c01b2084322f29e6ffb396dd55df1de65d93fae31a458384f951f3928f341dd5  j2.sha
+c01b2084322f29e6ffb396dd55df1de65d93fae31a458384f951f3928f341dd5  j4.sha">Copy</button></div>
+            <pre><code># Same jobs run with --jobs 1, --jobs 2 and --jobs 4 on the published Linux binary:
+$ (cd batch-out-j1 && find . -type f | sort | xargs sha256sum) > j1.sha
+$ (cd batch-out-j2 && find . -type f | sort | xargs sha256sum) > j2.sha
+$ (cd batch-out-j4 && find . -type f | sort | xargs sha256sum) > j4.sha
+$ diff j1.sha j2.sha && diff j1.sha j4.sha && wc -l j1.sha && sha256sum j1.sha j2.sha j4.sha
+23 j1.sha
+c01b2084322f29e6ffb396dd55df1de65d93fae31a458384f951f3928f341dd5  j1.sha
+c01b2084322f29e6ffb396dd55df1de65d93fae31a458384f951f3928f341dd5  j2.sha
+c01b2084322f29e6ffb396dd55df1de65d93fae31a458384f951f3928f341dd5  j4.sha</code></pre>
+          </div>
+          <p style="margin-top:10px">Measured parallel timings from <code>docs/BATCH.md</code> and <code>docs/CHANGELOG.md</code> at tag v0.7.0. <b>VM:</b> benchmark VM <code>358t8yl4um</code>, Ubuntu 24.04.5 LTS, Linux 7.0.0 x86_64, 4 vCPU Intel Xeon E-2386G @ 3.50 GHz, 7.8 GiB RAM, no GPU. <b>Workload:</b> 4 independent jobs (<code>brick_wall</code>, <code>painted_metal</code>, <code>engine_trim</code>, <code>terrain_material</code>), glTF target, png16, 512 px, all 7 maps with material, release build of <code>glaze</code> 0.7.0, each worker count run 3 times; metric is <code>total_wall_ms</code> from <code>batch-report.json</code> (median of 3 runs). <b>There is no comparison with another tool.</b></p>
+          <div class="oe2-table-wrap" style="overflow-x:auto;border:1px solid var(--line-strong);border-radius:6px;margin-top:10px">
+            <table class="oe-perf" style="width:100%;border-collapse:collapse;font-size:12.5px">
+              <thead><tr><th style="text-align:left;padding:10px 12px">Workers (--jobs)</th><th style="text-align:left;padding:10px 12px">Median wall</th><th style="text-align:left;padding:10px 12px">Runs (ms)</th><th style="text-align:left;padding:10px 12px">Per-job output hashes</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>1,374 ms</td><td>1,622 / 1,374 / 1,364</td><td>identical</td></tr>
+                <tr><td>2</td><td>782 ms</td><td>762 / 782 / 879</td><td>identical to 1 worker</td></tr>
+                <tr><td>4</td><td>550 ms</td><td>584 / 550 / 514</td><td>identical to 1 worker</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:10px">The small example file measured 25 ms (1 worker), 16 ms (2 workers) and 10 ms (4 workers) in single release-build runs on the same VM in the published notes. Each job's evaluation remains single-threaded; parallelism comes only from running independent jobs at the same time. No speed win over another application is claimed.</p>
+        </div>
+      </div>
+      <div class="mu-note"><b>Batch limits kept visible:</b> each job evaluates and exports on one CPU thread; parallelism is across independent jobs only. There is no job dependency graph, retry policy, priority queue, remote worker, watch folder, distributed queue or resumable resume-by-id in v0.7.0. Cancellation stops new jobs from starting; a job already in progress completes before the run returns and writes the partial report. The farm runs interchange export jobs only; the legacy op-based <code>glaze batch</code> runner stays for legacy ops and runs sequentially. <code>batch-report.json</code> is written next to the job file and overwrites the previous report. No hardware GPU is used. <a href="https://github.com/opencodepers/glaze/blob/v0.7.0/docs/BATCH.md" target="_blank" rel="noopener noreferrer">docs/BATCH.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+  </section>
   <section class="sec" id="export" aria-labelledby="export-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">06 - Export interchange</span>
+        <span class="label">08 - Export interchange</span>
         <h2 id="export-title">Five engine targets, six formats, colour-space conversion, material files and import.</h2>
       </div>
-      <p>Kept from the v0.5.0 feature tour; the real exported files were regenerated with the published v0.6.0 Linux binary and the exported map PNGs are byte-identical to v0.5.0 (only the generator string in the glTF and manifest changed to glaze 0.6.0). v0.5.0 added an interchange export path beside the original PNG map-set export. <code>glaze export</code> evaluates the project once at <code>--size</code>, writes the target files and <code>manifest.json</code> (<code>format: "glaze-export"</code>, version 1), and needs no GPU. Legacy <code>glaze render</code> is untouched and its 8-bit PNG bytes are pinned byte-identical to v0.4.0 for <code>brick_wall</code> and <code>painted_metal</code>. <b>The exported files were verified with Glaze's own tests, independent image readers, JSON parsing and Glaze's material parser, and were not opened in real Unity, Unreal Engine or USD tools.</b></p>
+      <p>Kept from the v0.5.0 feature tour; the real exported files were regenerated with the published v0.7.0 Linux binary and the exported map PNGs are byte-identical to v0.5.0 and v0.6.0 (only the generator string in the glTF and manifest changed to glaze 0.7.0). v0.5.0 added an interchange export path beside the original PNG map-set export. <code>glaze export</code> evaluates the project once at <code>--size</code>, writes the target files and <code>manifest.json</code> (<code>format: "glaze-export"</code>, version 1), and needs no GPU. Legacy <code>glaze render</code> is untouched and its 8-bit PNG bytes are pinned byte-identical to v0.4.0 for <code>brick_wall</code> and <code>painted_metal</code>. <b>The exported files were verified with Glaze's own tests, independent image readers, JSON parsing and Glaze's material parser, and were not opened in real Unity, Unreal Engine or USD tools.</b></p>
     </div>
       <div class="gl-stage-grid">
         <figure class="gl-map-shot">
@@ -977,12 +1384,12 @@ glaze import out/engine_gltf/Engine_Trim.gltf --out out/engine_starter.glaze
 # colour space: auto | linear | srgb   normal: opengl | directx</code></pre>
           </div>
       </div>
-      <div class="mu-note"><b>Exported bytes are deterministic for equal inputs.</b> The v0.5.0 test suite checks colour-space conversion values, EXR read-back of every map with the correct channel count and sample type for half and float, Unity mask packing, Unreal ORM and normal-green packing, glTF JSON and USD parsing, material import round trips, exported byte determinism for every format, planned file names matching written files for every target, and unchanged v0.4.0 8-bit PNG hashes for two presets. <a href="https://github.com/opencodepers/glaze/blob/v0.6.0/docs/EXPORT.md" target="_blank" rel="noopener noreferrer">docs/EXPORT.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note"><b>Exported bytes are deterministic for equal inputs.</b> The v0.5.0 test suite checks colour-space conversion values, EXR read-back of every map with the correct channel count and sample type for half and float, Unity mask packing, Unreal ORM and normal-green packing, glTF JSON and USD parsing, material import round trips, exported byte determinism for every format, planned file names matching written files for every target, and unchanged v0.4.0 8-bit PNG hashes for two presets. <a href="https://github.com/opencodepers/glaze/blob/v0.7.0/docs/EXPORT.md" target="_blank" rel="noopener noreferrer">docs/EXPORT.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
   </section>
   <section class="sec" id="masks" aria-labelledby="masks-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">07 - Masks, generators and scattering</span>
+        <span class="label">09 - Masks, generators and scattering</span>
         <h2 id="masks-title">From v0.3.0: nineteen nodes - nine masks, ten generators and shapes.</h2>
       </div>
       <p>The v0.3.0 nodes carry over unchanged. Each has an entry with ports, parameters, defaults, ranges and an example in <code>docs/NODES.md</code>, a demo project in <code>examples/nodes/&lt;id&gt;.glaze</code> and a real 2x2 tiled render <code>examples/renders/node_&lt;id&gt;.png</code>. The 19 renders below are real PNGs from <code>examples/renders</code> at tag v0.5.0, converted to WebP; all lit previews ran on Mesa llvmpipe (software Vulkan, CPU).</p>
@@ -1171,12 +1578,12 @@ glaze nodes --category generator --json</code></pre>
           <figcaption><b>Rings</b> (<code>rings</code>, <code>generator</code> category): Repeating grid of concentric rings; outputs all, even and odd ring channels. Rendered from <code>examples/nodes/rings.glaze</code> on Mesa llvmpipe (software Vulkan, CPU).</figcaption>
         </figure>
       </div>
-      <div class="mu-note"><b>Mask semantics (from docs/NODES.md):</b> mask nodes output seamless gray masks; pattern sizes are specified at 512 px where pixel-sized (for example the <code>cavity</code>, <code>curvature</code> and <code>edge_wear</code> radii) and scale with the render resolution. <code>distance</code> tiles exactly through periodic jump flooding. <a href="https://github.com/opencodepers/glaze/blob/v0.6.0/docs/NODES.md" target="_blank" rel="noopener noreferrer">docs/NODES.md at v0.5.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note"><b>Mask semantics (from docs/NODES.md):</b> mask nodes output seamless gray masks; pattern sizes are specified at 512 px where pixel-sized (for example the <code>cavity</code>, <code>curvature</code> and <code>edge_wear</code> radii) and scale with the render resolution. <code>distance</code> tiles exactly through periodic jump flooding. <a href="https://github.com/opencodepers/glaze/blob/v0.7.0/docs/NODES.md" target="_blank" rel="noopener noreferrer">docs/NODES.md at v0.5.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
   </section>
   <section class="sec" id="nodes" aria-labelledby="nodes-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">08 - Node library</span>
+        <span class="label">10 - Node library</span>
         <h2 id="nodes-title">74 tileable node types in eight categories. Every one documented and tested.</h2>
       </div>
       <p>Generated from the <code>glaze-core</code> node registry into <code>docs/NODES.md</code>. All generators tile on the unit square; pixel-sized parameters (blur radii, mask radii, AO radius) are specified at 512 px and scaled to the render resolution. The library covers generators, masks, filters, adjustments, operations, colour, post-processing and PBR output. In v0.6.0 the built-in library is still 74 node types in eight categories. A group node is a saved subgraph that expands into built-in nodes; a plugin node expands into its built-in template graph. With the shipped example plugin installed, <code>glaze nodes</code> lists one more node, <code>plugin_checker_tile</code>, in the generator category marked plugin-supplied (75 node types: 74 built-in, 1 plugin-supplied). Parallax/height-blend nodes and a library/farm remain later roadmap milestones.</p>
@@ -1231,12 +1638,12 @@ glaze nodes --category generator --json</code></pre>
           <p><code>material</code> gathers base colour, height, optional normal, roughness, metallic and AO and emits packed ORM; when no normal is wired it generates one from height (<code>normal_strength</code> default 4, range 0.1 to 16). Each layer references its own <code>material</code> node; the unreferenced one is the base. <code>pbr_normal</code> builds a tangent-space normal from height; <code>ambient_occlusion</code> computes cavity AO from height against a wrapped blur. The <code>pbr_*</code> markers are a fallback output style.</p>
         </div>
       </div>
-      <div class="mu-note"><b>Browse the library:</b> <code>glaze nodes</code> lists all 74 built-in types in eight categories (27 generator, 9 mask, 6 filter, 7 adjustment, 7 operation, 2 colour, 8 post-processing, 8 PBR/output) plus any installed plugin-supplied nodes; <code>glaze nodes map_splitter --full</code> prints ports, parameters, defaults, ranges and the example; <code>glaze nodes --category post --json</code> is machine-readable. The generated reference is <a href="https://github.com/opencodepers/glaze/blob/v0.6.0/docs/NODES.md" target="_blank" rel="noopener noreferrer">docs/NODES.md {ic("arrow-up-right")}</a>.</div>
+      <div class="mu-note"><b>Browse the library:</b> <code>glaze nodes</code> lists all 74 built-in types in eight categories (27 generator, 9 mask, 6 filter, 7 adjustment, 7 operation, 2 colour, 8 post-processing, 8 PBR/output) plus any installed plugin-supplied nodes; <code>glaze nodes map_splitter --full</code> prints ports, parameters, defaults, ranges and the example; <code>glaze nodes --category post --json</code> is machine-readable. The generated reference is <a href="https://github.com/opencodepers/glaze/blob/v0.7.0/docs/NODES.md" target="_blank" rel="noopener noreferrer">docs/NODES.md {ic("arrow-up-right")}</a>.</div>
   </section>
   <section class="sec" id="evaluation" aria-labelledby="evaluation-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">09 - Determinism and seamless tiling</span>
+        <span class="label">11 - Determinism and seamless tiling</span>
         <h2 id="evaluation-title">Fixed topological order. Periodic noise. Seam checks on every node, layer stack and preset.</h2>
       </div>
       <p>Evaluation visits nodes in deterministic topological order (ready nodes are picked by ascending id). Every noise node combines the project seed, the node id and the node's <code>seed</code> parameter through a fold hash; noise functions use periodic integer-lattice hashes and wrap in both axes; there is no wall clock, threading or unordered map iteration in the evaluation path. Layer stacks blend in array order on wrapped buffers, every post node output is covered by the same determinism and tiling tests, and interchange export bytes are pinned by tests for every format. The v0.6.0 suite adds group round trip, nested groups, ungrouping, exposed port/parameter editing, the lossless v2 to v3 migration, plugin spec validation and malformed-spec rejection, deterministic plugin output (the same map rendered twice byte-identically, changing when a plugin parameter changes), the grouped <code>terrain_material</code> preset, and unchanged v0.5.0 outputs (<code>brick_wall</code> and <code>painted_metal</code> render PNGs, <code>engine_trim</code> glTF png16 map PNGs) without a GPU.</p>
@@ -1261,12 +1668,12 @@ glaze nodes --category generator --json</code></pre>
           <p>Evaluation uses f32 math. Same binary and inputs give bit-identical results, but different CPUs, compilers or future Glaze versions may differ in the last bit of a float. The format version and changelog mark deliberate node-math changes. Determinism is verified within one build, not across platforms or compilers.</p>
         </div>
       </div>
-      <div class="mu-note"><b>Tile check rule (docs/CLI.md):</b> for each of the seven maps and each axis, <code>glaze tile-check</code> compares the worst pixel jump across the wrap seam with the worst jump between ordinary neighbours inside the image. A map passes when <code>seam &lt;= interior * 1.35 + 0.01</code> on both axes. The exit code is non-zero if any map fails. <a href="https://github.com/opencodepers/glaze/blob/v0.6.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">docs/CLI.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note"><b>Tile check rule (docs/CLI.md):</b> for each of the seven maps and each axis, <code>glaze tile-check</code> compares the worst pixel jump across the wrap seam with the worst jump between ordinary neighbours inside the image. A map passes when <code>seam &lt;= interior * 1.35 + 0.01</code> on both axes. The exit code is non-zero if any map fails. <a href="https://github.com/opencodepers/glaze/blob/v0.7.0/docs/CLI.md" target="_blank" rel="noopener noreferrer">docs/CLI.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
   </section>
   <section class="sec" id="maps" aria-labelledby="maps-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">10 - PBR map export</span>
+        <span class="label">12 - PBR map export</span>
         <h2 id="maps-title">Seven maps plus previews and a manifest. 8 or 16 bits. OpenGL or DirectX normals.</h2>
       </div>
       <p><code>glaze render</code>, the MCP <code>glaze_export</code> tool and the editor previews write a folder with the seven PBR maps, a 2x2 tiled base colour preview, a wgpu lit preview (unless previews are disabled) and <code>manifest.json</code>. With layers, the base and layer materials are evaluated and blended, then ORM is repacked from the blended maps. There are fourteen full 512 px map sets in <code>examples/renders</code>, one per preset. The legacy path is unchanged in v0.6.0; section 06 covers the separate engine-bound <code>glaze export</code> path.</p>
@@ -1344,7 +1751,7 @@ glaze graph demo.glaze --format png --output out/graph.png</code></pre>
   <section class="sec" id="preview" aria-labelledby="preview-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">11 - wgpu lit preview</span>
+        <span class="label">13 - wgpu lit preview</span>
         <h2 id="preview-title">GGX specular, three lights, a studio environment and ACES tone mapping. Software Vulkan (CPU) only here.</h2>
       </div>
       <p>The offscreen wgpu shader renders the 2x2 tiled maps at any preview size with GGX specular, three lights, a procedural studio environment and ACES tone mapping. It prints <code>note: the wgpu adapter is a software rasteriser; no hardware GPU acceleration was used.</code> when wgpu picks llvmpipe. On the build VM and in GitHub Actions it ran only on Mesa llvmpipe (software Vulkan, CPU); the editor previews use the same wgpu shader. <b>No hardware GPU render exists.</b> The shader is a material-judging preview, not a path tracer: it does not match Substance Designer, Unreal, Unity or Blender lighting. The preview shader tone mapping is separate from the <code>tonemap</code> node. <code>glaze-render</code> stays on wgpu 22 in v0.6.0.</p>
@@ -1400,14 +1807,14 @@ glaze graph demo.glaze --format png --output out/graph.png</code></pre>
   <section class="sec" id="cli" aria-labelledby="cli-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">12 - CLI</span>
-        <h2 id="cli-title">19 subcommands with groups and plugins. Category filters accept post and mask. Stable error codes.</h2>
+        <span class="label">14 - CLI</span>
+        <h2 id="cli-title">19 top-level commands with library and batch farm. Category filters accept post and mask. Stable error codes.</h2>
       </div>
-      <p>Binary: <code>glaze</code> (crate <code>glaze-cli</code>). Run <code>glaze --help</code> or <code>glaze &lt;command&gt; --help</code>. <code>glaze --version</code> prints <code>glaze 0.6.0</code>. All commands exit 0 on success and non-zero on failure. No command modifies a file unless you point it at an output path; <code>new</code> refuses to overwrite unless <code>--force</code> is given. New in v0.6.0: <code>glaze groups list|create|expand</code> and <code>glaze plugins list|validate|install|remove|example</code>; <code>glaze nodes</code> lists installed plugin nodes in their category marked plugin-supplied. All earlier commands, including <code>export</code>, <code>import</code>, <code>render</code> and <code>layer</code>, keep working.</p>
+      <p>Binary: <code>glaze</code> (crate <code>glaze-cli</code>). Run <code>glaze --help</code> or <code>glaze &lt;command&gt; --help</code>. <code>glaze --version</code> prints <code>glaze 0.7.0</code>. All commands exit 0 on success and non-zero on failure. No command modifies a file unless you point it at an output path; <code>new</code> refuses to overwrite unless <code>--force</code> is given, and <code>glaze library scan</code> and <code>glaze library thumbnails</code> write only under the library folder. New in v0.7.0: <code>glaze library scan &lt;dir&gt;|list|thumbnails|export &lt;id&gt; --out &lt;dir&gt;</code> and <code>glaze batch validate &lt;jobs.json&gt;</code> / <code>glaze batch run &lt;jobs.json&gt; [--jobs N]</code>. From v0.6.0: <code>glaze groups list|create|expand</code> and <code>glaze plugins list|validate|install|remove|example</code>; <code>glaze nodes</code> lists installed plugin nodes in their category marked plugin-supplied. All earlier commands, including <code>export</code>, <code>import</code>, <code>render</code> and <code>layer</code>, keep working.</p>
     </div>
       <div class="oe2-panel">
         <span class="label">Command list</span>
-        <h3>Nineteen subcommands, one engine.</h3>
+        <h3>Nineteen top-level subcommands, one engine.</h3>
           <div class="oe2-codeblock">
             <div class="oe2-codeblock-bar"><span>All 19 top-level subcommands</span><button type="button" data-copy="glaze new         Create a .glaze project (starter graph or built-in preset)
 glaze info        Show project metadata, graph size, layers, output and validation status
@@ -1419,7 +1826,8 @@ glaze export      Export engine-ready maps and an optional material (Unity, Unre
 glaze import      Create a starter project from a Glaze-written glTF or USD material file
 glaze preview     Render a preview PNG: lit PBR preview (wgpu) or 2x2 tiled map
 glaze tile-check  Check that all PBR maps tile seamlessly across their edges
-glaze batch       Run a batch of jobs from a JSON job file
+glaze library     Scan, list, search, render thumbnails and export material library entries
+glaze batch       Run a batch of jobs: `batch run &lt;jobs.json&gt; [--jobs N]`, `batch validate &lt;jobs.json&gt;`, or legacy `&lt;jobs.json&gt;`
 glaze layer       List, add, remove, reorder or set material layers
 glaze mcp         Run the MCP server on stdio
 glaze mcp-docs    Print the MCP tool reference (docs/MCP.md)
@@ -1437,7 +1845,8 @@ glaze export      Export engine-ready maps and an optional material (Unity, Unre
 glaze import      Create a starter project from a Glaze-written glTF or USD material file
 glaze preview     Render a preview PNG: lit PBR preview (wgpu) or 2x2 tiled map
 glaze tile-check  Check that all PBR maps tile seamlessly across their edges
-glaze batch       Run a batch of jobs from a JSON job file
+glaze library     Scan, list, search, render thumbnails and export material library entries
+glaze batch       Run a batch of jobs: `batch run <jobs.json> [--jobs N]`, `batch validate <jobs.json>`, or legacy `<jobs.json>`
 glaze layer       List, add, remove, reorder or set material layers
 glaze mcp         Run the MCP server on stdio
 glaze mcp-docs    Print the MCP tool reference (docs/MCP.md)
@@ -1446,62 +1855,64 @@ glaze groups      List, create and expand saved node groups
 glaze presets     List built-in material presets or write them to a folder
 glaze bench       Benchmark evaluation and lit preview for the built-in presets</code></pre>
           </div>
-        <p style="margin-top:10px"><code>glaze batch</code> runs a JSON file of <code>render</code>/<code>export</code>, <code>preview</code>, <code>tile-check</code> and <code>graph</code> jobs sequentially on one machine. Relative paths resolve against the job file's directory. All jobs run even if one fails; the exit code is non-zero if any job failed. There is no farm or queue yet, no batch op for interchange targets, and no batch job type for groups or plugins.</p>
+        <p style="margin-top:10px"><code>glaze library</code> has four subcommands: <code>scan</code> (recursive index of presets, projects and saved groups), <code>list</code> (search and filters: <code>--query</code>, <code>--tag</code>, <code>--category</code>, <code>--preset</code>, <code>--group-source</code>, <code>--json</code>), <code>thumbnails</code> (real base-colour PNG cache, <code>--size</code> minimum 64) and <code>export</code> (valid <code>.glaze</code> project plus cached thumbnail). <code>glaze batch run</code> and <code>glaze batch validate</code> are new in v0.7.0; the legacy op-based <code>glaze batch &lt;jobs.json&gt;</code> runner still works for <code>render</code>, <code>export</code>, <code>preview</code>, <code>tile-check</code> and <code>graph</code> jobs sequentially. There is still no job dependency graph, resumable batches, watch folders or remote render workers; those are v1.0.0 items.</p>
       </div>
   </section>
   <section class="sec" id="mcp" aria-labelledby="mcp-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">13 - MCP server</span>
-        <h2 id="mcp-title">30 tools over stdio JSON-RPC 2.0. Stateless and file-path based.</h2>
+        <span class="label">15 - MCP server</span>
+        <h2 id="mcp-title">34 tools over stdio JSON-RPC 2.0. Stateless and file-path based.</h2>
       </div>
-      <p>The <code>glaze-mcp</code> binary (or <code>glaze mcp</code>) is a Model Context Protocol server over newline-delimited JSON-RPC 2.0 on stdin/stdout, protocol revision <code>2024-11-05</code>. Stdout carries protocol messages only; diagnostics go to stderr. Supported methods: <code>initialize</code>, <code>notifications/initialized</code>, <code>ping</code>, <code>tools/list</code>, <code>tools/call</code>, <code>resources/list</code>, <code>prompts/list</code>. Tool failures return a normal result with <code>isError: true</code> and a message starting with a stable code such as <code>E_VALIDATION</code>. v0.6.0 adds tools to list installed plugins, validate a plugin spec, create a group from a node set and expand a group for 30 tools total (regenerated <code>docs/MCP.md</code>, stdio coverage); the v0.5.0 interchange tools (<code>glaze_list_export_targets</code>, <code>glaze_export_interchange</code>, <code>glaze_read_material</code>, <code>glaze_import_material</code>) and layer tools are kept.</p>
+      <p>The <code>glaze-mcp</code> binary (or <code>glaze mcp</code>) is a Model Context Protocol server over newline-delimited JSON-RPC 2.0 on stdin/stdout, protocol revision <code>2024-11-05</code>. Stdout carries protocol messages only; diagnostics go to stderr. Supported methods: <code>initialize</code>, <code>notifications/initialized</code>, <code>ping</code>, <code>tools/list</code>, <code>tools/call</code>, <code>resources/list</code>, <code>prompts/list</code>. Tool failures return a normal result with <code>isError: true</code> and a message starting with a stable code such as <code>E_VALIDATION</code>. v0.7.0 adds four library tools for 34 tools total: <code>glaze_scan_library</code>, <code>glaze_list_library</code>, <code>glaze_get_library_entry</code> and <code>glaze_create_project_from_library</code> (regenerated <code>docs/MCP.md</code>, stdio coverage). The v0.6.0 plugin and group tools, the v0.5.0 interchange tools, the layer tools and the original tools are kept.</p>
     </div>
       <div class="gl-status-grid">
         <div class="oe2-panel">
           <span class="label">MCP tools</span>
-          <h3>Author, validate, layer, group, extend, render, export and check tiling from a client.</h3>
+          <h3>Author, validate, layer, group, extend, search the library, render, export and check tiling from a client.</h3>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>The 30 MCP tools (from docs/MCP.md)</span><button type="button" data-copy="glaze_list_nodes         glaze_get_node          glaze_list_presets
+            <div class="oe2-codeblock-bar"><span>The 34 MCP tools (from docs/MCP.md)</span><button type="button" data-copy="glaze_list_nodes         glaze_get_node          glaze_list_presets
 glaze_create_project     glaze_read_project      glaze_project_info
 glaze_validate_project   glaze_add_node          glaze_remove_node
 glaze_set_param          glaze_connect           glaze_disconnect
-glaze_update_project     glaze_render            glaze_preview
-glaze_tile_check         glaze_export            glaze_list_layers
-glaze_add_layer          glaze_remove_layer      glaze_reorder_layer
-glaze_set_layer          glaze_list_export_targets
-glaze_export_interchange glaze_read_material    glaze_import_material
+glaze_update_project     glaze_list_layers       glaze_add_layer
+glaze_remove_layer       glaze_reorder_layer     glaze_set_layer
+glaze_render             glaze_preview           glaze_tile_check
+glaze_export             glaze_list_export_targets
+glaze_export_interchange glaze_read_material     glaze_import_material
 glaze_list_plugins       glaze_validate_plugin   glaze_create_group
-glaze_expand_group">Copy</button></div>
+glaze_expand_group       glaze_scan_library      glaze_list_library
+glaze_get_library_entry  glaze_create_project_from_library">Copy</button></div>
             <pre><code>glaze_list_nodes         glaze_get_node          glaze_list_presets
 glaze_create_project     glaze_read_project      glaze_project_info
 glaze_validate_project   glaze_add_node          glaze_remove_node
 glaze_set_param          glaze_connect           glaze_disconnect
-glaze_update_project     glaze_render            glaze_preview
-glaze_tile_check         glaze_export            glaze_list_layers
-glaze_add_layer          glaze_remove_layer      glaze_reorder_layer
-glaze_set_layer          glaze_list_export_targets
-glaze_export_interchange glaze_read_material    glaze_import_material
+glaze_update_project     glaze_list_layers       glaze_add_layer
+glaze_remove_layer       glaze_reorder_layer     glaze_set_layer
+glaze_render             glaze_preview           glaze_tile_check
+glaze_export             glaze_list_export_targets
+glaze_export_interchange glaze_read_material     glaze_import_material
 glaze_list_plugins       glaze_validate_plugin   glaze_create_group
-glaze_expand_group</code></pre>
+glaze_expand_group       glaze_scan_library      glaze_list_library
+glaze_get_library_entry  glaze_create_project_from_library</code></pre>
           </div>
         </div>
         <div class="oe2-panel">
           <span class="label">Editing behaviour and limits</span>
           <h3>Edits validate before saving.</h3>
-          <p><code>glaze_add_node</code>, <code>glaze_connect</code> and <code>glaze_remove_node</code> save the project and return <code>{valid, errors}</code>. Adds and connects that would make the graph structurally invalid are rejected with <code>isError: true</code> and the file is not changed. <code>glaze_disconnect</code> always saves and returns <code>valid: false</code> until the input is reconnected. <code>glaze_set_param</code> rejects out-of-range values and leaves the file unchanged. The layer tools list, add, remove, reorder and set layers with the same validation. The interchange tools list targets, export a project to a target folder and read or import a Glaze-written material description. The plugin and group tools list installed plugins, validate a plugin spec, create a group from a node set and expand a group.</p>
+          <p><code>glaze_add_node</code>, <code>glaze_connect</code> and <code>glaze_remove_node</code> save the project and return <code>{valid, errors}</code>. Adds and connects that would make the graph structurally invalid are rejected with <code>isError: true</code> and the file is not changed. <code>glaze_disconnect</code> always saves and returns <code>valid: false</code> until the input is reconnected. <code>glaze_set_param</code> rejects out-of-range values and leaves the file unchanged. The library tools scan, list and search entries, get one entry with its cached thumbnail path, and create a project from a library entry without modifying source files. The plugin and group tools list installed plugins, validate a plugin spec, create a group from a node set and expand a group. There are no MCP batch farm tools in v0.7.0; use <code>glaze batch</code> on the CLI or the editor Batch panel.</p>
           <p><b>Limits:</b> paths only (no tool returns an image inline; render tools write PNG files and return paths); no undo history is kept by the server; one request at a time in arrival order; on a machine without a Vulkan, Metal or DX12 adapter, map export and interchange export still work, but <code>glaze_preview</code> and export with previews report <code>E_RENDER</code>.</p>
         </div>
       </div>
-      <div class="mu-note"><b>Reference:</b> <a href="https://github.com/opencodepers/glaze/blob/v0.6.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">docs/MCP.md at v0.6.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> (generated by <code>glaze mcp-docs</code>) - 30 tools, protocol details and client config. The v0.6.0 suite adds stdio coverage for the plugin and group tools.</div>
+      <div class="mu-note"><b>Reference:</b> <a href="https://github.com/opencodepers/glaze/blob/v0.7.0/docs/MCP.md" target="_blank" rel="noopener noreferrer">docs/MCP.md at v0.7.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> (generated by <code>glaze mcp-docs</code>) - 34 tools, protocol details and client config. The v0.7.0 suite adds library stdio coverage.</div>
   </section>
   <section class="sec" id="presets" aria-labelledby="presets-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">14 - Presets</span>
+        <span class="label">16 - Presets</span>
         <h2 id="presets-title">Fourteen built-in materials. Procedural approximations, not scans.</h2>
       </div>
-      <p>The fourteen presets live in <code>examples/materials/*.glaze</code> and ship inside every release archive. <code>glaze presets</code> lists them, <code>glaze presets --write DIR</code> writes the files into a folder and <code>glaze presets --json</code> returns counts. The editor can start a new project from any preset. Each image below is the real lit preview from <code>examples/renders</code>, rendered on Mesa llvmpipe (software Vulkan, CPU). The v0.4.0 presets use material layers and post nodes: painted_metal (paint coat and cavity grime layers, post chain and map splitter), layered_stone_wall (height-blended lapped stone layer through a band mask) and laminated_floor (box-blurred lacquer layer and sheen overlay band). From v0.5.0 is <code>engine_trim</code>: a game-engine trim (41 nodes, 52 connections, 2 layers) with a brushed alloy base, a chipped burnt-orange paint layer masked by edge wear, multiply cavity grime and a post chain, built to exercise every export target. New in v0.6.0 is <code>terrain_material</code> (9 nodes, 17 connections, 1 saved group with 2 instances): the <code>stone_base</code> group is reused twice as <code>lower_stone</code> (rows 8, gap 0.07, variation 0.45) and <code>upper_stone</code> (rows 5, gap 0.1, variation 0.25), each with its own colour ramp <code>tone</code>, blended by a gradient mask.</p>
+      <p>The fourteen presets live in <code>examples/materials/*.glaze</code> and ship inside every release archive. <code>glaze presets</code> lists them, <code>glaze presets --write DIR</code> writes the files into a folder and <code>glaze presets --json</code> returns counts. The editor can start a new project from any preset. Each image below is the real lit preview from <code>examples/renders</code>, rendered on Mesa llvmpipe (software Vulkan, CPU). The v0.4.0 presets use material layers and post nodes: painted_metal (paint coat and cavity grime layers, post chain and map splitter), layered_stone_wall (height-blended lapped stone layer through a band mask) and laminated_floor (box-blurred lacquer layer and sheen overlay band). From v0.5.0 is <code>engine_trim</code>: a game-engine trim (41 nodes, 52 connections, 2 layers) with a brushed alloy base, a chipped burnt-orange paint layer masked by edge wear, multiply cavity grime and a post chain, built to exercise every export target. From v0.6.0 is <code>terrain_material</code> (9 nodes, 17 connections, 1 saved group with 2 instances): the <code>stone_base</code> group is reused twice as <code>lower_stone</code> (rows 8, gap 0.07, variation 0.45) and <code>upper_stone</code> (rows 5, gap 0.1, variation 0.25), each with its own colour ramp <code>tone</code>, blended by a gradient mask.</p>
     </div>
       <div class="gl-stage-grid">
         <figure>
@@ -1607,42 +2018,56 @@ glaze_expand_group</code></pre>
   <section class="sec" id="tests" aria-labelledby="tests-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">15 - Tests, workflows and builds</span>
-        <h2 id="tests-title">119 workspace tests plus 7 editor UI smoke tests. CI, Showcase and Release are green on 000005c.</h2>
+        <span class="label">17 - Tests, workflows and builds</span>
+        <h2 id="tests-title">135 workspace tests plus 7 editor UI smoke tests. CI, Showcase and Release are green on 649b5da.</h2>
       </div>
-      <p>The automated workspace tests need no GPU. The suite covers noise periodicity and math, image wrapping, blend math, graph validation and version handling, a golden fingerprint, all 74 node types (evaluation, determinism and seamless tiling of every output), layer evaluation and ordering, post nodes, all fourteen presets, PNG bit depth and normal-convention layout, CLI commands against the real binary, MCP stdio protocol, the editor document model, canvas transforms/layout/hit tests, interchange export and the export runner. New in v0.6.0 (119 tests, up from 102 in v0.5.0): group round trip, nested groups, ungrouping, exposed port and parameter editing, the lossless v2 to v3 migration and v2 preset compatibility, plugin spec validation and malformed-spec rejection (unknown fields, built-in shadowing, bad expressions, out-of-range defaults, bad plugin folder skipping), deterministic plugin output (the same map rendered twice byte-identically, changing when a plugin parameter changes), grouped <code>terrain_material</code> evaluation and expansion, and unchanged v0.5.0 outputs (<code>brick_wall</code>/<code>painted_metal</code> render PNGs, <code>engine_trim</code> glTF png16 map PNGs, glTF/manifest text identical after normalising the generator version string). The 7 UI smoke tests open the real window under Xvfb with Mesa llvmpipe and add coverage for the new Groups and Plugins panels.</p>
+      <p>The automated workspace tests need no GPU. The suite covers noise periodicity and math, image wrapping, blend math, graph validation and version handling, a golden fingerprint, all 74 node types (evaluation, determinism and seamless tiling of every output), layer evaluation and ordering, post nodes, all fourteen presets, PNG bit depth and normal-convention layout, CLI commands against the real binary, MCP stdio protocol, the editor document model, canvas transforms/layout/hit tests, interchange export and the export runner. New in v0.7.0 (135 tests, up from 119 in v0.6.0): library scan metadata and skip reasons, recursive scan, deterministic ordering, search and filter checks, source-file hash immutability under scan and thumbnail refresh, thumbnail cache reuse and invalidation after a source edit, library export for preset, project and group entries; batch validation errors and unknown fields, a run with one deliberately failing job (other jobs run, report marks failure, exit non-zero), identical per-job output hashes for <code>--jobs 1</code> and <code>--jobs 2</code>, cancellation partial reports, CLI library/batch tests and MCP library stdio tests. The UI smoke adds a Library/Batch window test. The v0.6.0 <code>brick_wall</code>/<code>painted_metal</code> render hashes and <code>engine_trim</code> glTF png16 map hashes remain byte-identical (the glTF/manifest generator string is normalised to the v0.6.0 baseline). The 7 UI smoke tests open the real window under Xvfb with Mesa llvmpipe and capture the screenshots including <code>editor-library.png</code> and <code>editor-batch.png</code>.</p>
     </div>
       <div class="mu-points">
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span>
-          <span class="label">119 workspace tests, 7 UI smoke tests</span>
-          <h3>Every node type, every preset, groups, plugins, layers, interchange formats and targets, CLI, MCP, editor model, canvas and export runner</h3>
-          <p>119 workspace tests pass across the crates without a GPU. <code>cargo fmt --all</code> and <code>cargo clippy</code> with <code>-D warnings</code> are clean. The 7 window/UI smoke tests (<code>crates/glaze-app/tests/ui_smoke.rs</code>) open the real window under Xvfb with llvmpipe on Linux and capture the screenshots including <code>editor-groups.png</code> and <code>editor-plugins.png</code>.</p>
+          <span class="label">135 workspace tests, 7 UI smoke tests</span>
+          <h3>Every node type, every preset, library and batch farm, groups, plugins, layers, interchange formats and targets, CLI, MCP, editor model, canvas and export runner</h3>
+          <p>135 workspace tests pass across the crates without a GPU. <code>cargo fmt --all</code> and <code>cargo clippy</code> with <code>-D warnings</code> are clean. The 7 window/UI smoke tests (<code>crates/glaze-app/tests/ui_smoke.rs</code>) open the real window under Xvfb with llvmpipe on Linux and capture the screenshots including <code>editor-library.png</code> and <code>editor-batch.png</code>.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-workflow"></use></svg></span>
-          <span class="label">Green runs on 000005c</span>
-          <h3>CI 50493432191, Showcase 50493432127, Release 50493444190</h3>
-          <p>CI run <code>50493432191</code> (success, 13:31:34Z to 13:33:14Z) ran on <code>000005c</code> on Linux, macOS and Windows, with the docs checks and the Linux editor window smoke job under Xvfb. Showcase run <code>50493432127</code> (success, 13:31:34Z to 13:34:01Z) checked the 80-top-level render inventory on <code>000005c</code> without committing renders back (plus dispatched run <code>50493441704</code>, success). Release run <code>50493444190</code> (success, 13:31:41Z to 13:35:51Z) ran on tag <code>v0.6.0</code> at <code>000005c</code>.</p>
+          <span class="label">Green runs on 649b5da</span>
+          <h3>CI 50501141697, Showcase 50501168751, Release 50501683456</h3>
+          <p>CI run <code>50501141697</code> (success, 14:50:24Z to 14:52:28Z) ran on <code>649b5da</code> on Linux, macOS and Windows, with the docs checks and the Linux editor window smoke job under Xvfb. Showcase run <code>50501168751</code> (success, 14:50:40Z to 14:53:17Z) checked the render inventory on <code>649b5da</code> without committing renders back. Release run <code>50501683456</code> (success, 14:56:00Z to 15:02:23Z) ran on tag <code>v0.7.0</code> at <code>649b5da</code>.</p>
         </div>
         <div class="mu-point">
           <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-server"></use></svg></span>
           <span class="label">9 release assets</span>
-          <h3>Four archives, four .sha256 files and SHA256SUMS.txt; glaze-app in every binary archive</h3>
-          <p>Linux x86_64, macOS arm64, Windows x86_64 and source archives, each with its own <code>.sha256</code>, plus <code>SHA256SUMS.txt</code> (388 bytes, SHA-256 <code>{SUMS_SHA}</code>). The Linux and source assets were checked with <code>sha256sum -c</code> (OK) and match the SHA-256 values listed by GitHub. The Linux archive unpacks to <code>glaze</code> (prints <code>glaze 0.6.0</code>, 74 built-in node types, 14 presets), <code>glaze-mcp</code> (30 tools) and <code>glaze-app</code> (prints <code>glaze-app 0.6.0</code>). <code>glaze</code> and <code>glaze-mcp</code> need glibc 2.35 or newer; <code>glaze-app</code> as published needs glibc 2.39. macOS and Windows binaries were built by the release workflow and not launched; unsigned. The source archive holds 80 top-level PNG renders, fourteen map sets and the example plugin <code>plugins/plugin_checker_tile.json</code>; the archives have no top-level <code>plugins/</code> directory.</p>
+          <h3>Four archives, four .sha256 files and SHA256SUMS.txt; glaze-app, docs, examples/library, examples/batch and the example plugin in every binary archive</h3>
+          <p>Linux x86_64, macOS arm64, Windows x86_64 and source archives, each with its own <code>.sha256</code>, plus <code>SHA256SUMS.txt</code> (388 bytes, SHA-256 <code>{SUMS_SHA}</code>). All four assets were downloaded and checked against <code>SHA256SUMS.txt</code> and the GitHub asset list (OK); the Linux archive matches <code>fc4abe99...</code>. The Linux archive unpacks to <code>glaze</code> (prints <code>glaze 0.7.0</code>, 74 built-in node types, 14 presets), <code>glaze-mcp</code> (34 tools) and <code>glaze-app</code> (prints <code>glaze-app 0.7.0</code>). <code>glaze</code> and <code>glaze-mcp</code> need glibc 2.35 or newer; <code>glaze-app</code> as published needs glibc 2.39. macOS and Windows binaries were built by the release workflow and not launched; unsigned. The source archive holds 82 top-level PNG renders, fourteen map sets, four library sample renders under <code>examples/renders/library</code>, the four library sample projects, <code>examples/batch/jobs.json</code> and <code>plugins/plugin_checker_tile.json</code>.</p>
         </div>
       </div>
-      <div class="mu-note"><b>Honest limits of the build:</b> no hardware GPU (rendering and editor checks used Mesa llvmpipe software paths); the editor was exercised only under Xvfb, not a real desktop driver; macOS and Windows binaries were built by the release workflow and not launched, only Linux was launched; binaries are unsigned; evaluation, group expansion and plugin expansion are single-threaded and no performance claim is made; plugins are declarative JSON only, no native dynamic-library plugins; the editor nested-group view opens top-level groups read-only and navigating groups nested inside groups is not implemented; published archives have no top-level <code>plugins/</code> directory; output never opened in real Unity, Unreal Engine or USD tools; no ICC profiles; no FBX/OBJ and no texture decoding on import; determinism within one build only; no third-party comparison measured.</div>
+      <div class="mu-note"><b>Honest limits of the build:</b> no hardware GPU (rendering and editor checks used Mesa llvmpipe software paths); the editor was exercised only under Xvfb, not a real desktop driver; macOS and Windows binaries were built by the release workflow and not launched, only Linux was launched; binaries are unsigned; library thumbnails are small base-colour renders; plugins are declarative JSON only, no native dynamic-library plugins; each batch job evaluates single-threaded and only independent jobs run in parallel, and no comparison with another tool is claimed; the editor nested-group view opens top-level groups read-only; output never opened in real Unity, Unreal Engine or USD tools; no ICC profiles; no FBX/OBJ and no texture decoding on import; determinism within one build only.</div>
   </section>
   <section class="sec" id="speed" aria-labelledby="speed-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">16 - Performance</span>
-        <h2 id="speed-title">Software Vulkan (CPU) numbers only. No hardware GPU timing exists.</h2>
+        <span class="label">18 - Performance</span>
+        <h2 id="speed-title">Software Vulkan (CPU) and batch farm timing numbers only. No hardware GPU timing exists.</h2>
       </div>
-      <p>From <code>docs/PERFORMANCE.md</code>, measured on the Freebuff cloud VM that built Glaze v0.1.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0 and v0.6.0. v0.6.0 adds no new timing table: group expansion, plugin expansion and evaluation are single-threaded and no speed claim is made. <b>Machine:</b> Ubuntu 24.04.5, Linux 7.0.0-38-generic, 2 vCPU Intel Xeon E-2386G @ 3.50 GHz, 3.8 GiB RAM, Mesa llvmpipe LLVM 17.0.6, software Vulkan (CPU adapter), rustc 1.100.1. The editor was run under Xvfb (1280 x 800 x 24) with llvmpipe on the same machine. Every timing is <b>software Vulkan (CPU)</b>, not a hardware GPU number. Each cell is a single warmed-up run, not a statistical distribution.</p>
+      <p>The v0.1.0 to v0.6.0 tables come from <code>docs/PERFORMANCE.md</code>, measured on the Freebuff cloud VM that built those releases; the v0.7.0 batch table comes from <code>docs/BATCH.md</code> on benchmark VM <code>358t8yl4um</code>. Group expansion, plugin expansion and per-job evaluation are single-threaded; only independent batch jobs run in parallel and there is no comparison with another tool. <b>Machine:</b> Ubuntu 24.04.5, Linux 7.0.0-38-generic, 2 vCPU Intel Xeon E-2386G @ 3.50 GHz, 3.8 GiB RAM, Mesa llvmpipe LLVM 17.0.6, software Vulkan (CPU adapter), rustc 1.100.1. The editor was run under Xvfb (1280 x 800 x 24) with llvmpipe on the same machine. Every timing is <b>software Vulkan (CPU)</b>, not a hardware GPU number. Each cell is a single warmed-up run, not a statistical distribution.</p>
     </div>
-      <h3 style="margin:0 0 8px;font-size:16px">v0.5.0 interchange export on engine_trim, 512 px, single warmed-up run of the release binary (kept in v0.6.0)</h3>
+      <h3 style="margin:0 0 8px;font-size:16px">v0.7.0 batch farm on benchmark VM 358t8yl4um: 4 independent jobs, median of 3 runs</h3>
+      <p style="margin:0 0 10px;font-size:13px;color:var(--text-2, #a1a1aa)">From <code>docs/BATCH.md</code> and <code>docs/CHANGELOG.md</code> at tag v0.7.0. <b>VM:</b> benchmark VM <code>358t8yl4um</code>: Ubuntu 24.04.5 LTS, Linux 7.0.0 x86_64, 4 vCPU Intel Xeon E-2386G @ 3.50 GHz, 7.8 GiB RAM, no GPU. <b>Workload:</b> 4 independent jobs (<code>brick_wall</code>, <code>painted_metal</code>, <code>engine_trim</code>, <code>terrain_material</code>), glTF target, png16, 512 px, all 7 maps with material, release build of <code>glaze</code> 0.7.0, each worker count run 3 times; metric is <code>total_wall_ms</code> from <code>batch-report.json</code> (median of 3, individual runs in brackets). <b>Each job evaluates single-threaded; only independent jobs run in parallel. No comparison with another tool is claimed.</b></p>
+      <div class="oe2-table-wrap" style="overflow-x:auto;border:1px solid var(--line-strong);border-radius:6px">
+        <table class="oe-perf" style="width:100%;border-collapse:collapse;font-size:12.5px">
+          <thead><tr><th style="text-align:left;padding:10px 12px">Workers (--jobs)</th><th style="text-align:left;padding:10px 12px">Median wall</th><th style="text-align:left;padding:10px 12px">Runs (ms)</th><th style="text-align:left;padding:10px 12px">Per-job output hashes</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>1,374 ms</td><td>1,622 / 1,374 / 1,364</td><td>identical</td></tr>
+            <tr><td>2</td><td>782 ms</td><td>762 / 782 / 879</td><td>identical to 1 worker</td></tr>
+            <tr><td>4</td><td>550 ms</td><td>584 / 550 / 514</td><td>identical to 1 worker</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mu-note" style="margin-top:12px">The small example file <code>examples/batch/jobs.json</code> (3 jobs at 64 px) measured 25 ms (1 worker), 16 ms (2 workers) and 10 ms (4 workers) in single release-build runs on the same VM in the published notes; the run recorded on this page took 48 ms with 2 workers and wrote the same 155,728 bytes over 23 files. The same 3 jobs with <code>--jobs 1</code>, <code>--jobs 2</code> and <code>--jobs 4</code> wrote 23 byte-identical output files. No comparison with another tool.</div>
+
+      <h3 style="margin:24px 0 8px;font-size:16px">v0.5.0 interchange export on engine_trim, 512 px, single warmed-up run of the release binary (kept in v0.7.0)</h3>
       <p style="margin:0 0 10px;font-size:13px;color:var(--text-2, #a1a1aa)">Ten target and format combinations on the same 2 vCPU software-Vulkan VM as before. Eval and export are the process's own reported ms; wall time includes startup and argument parsing. Files excludes manifest.json; KiB is the total output including manifest.json. <b>CPU only; no hardware GPU or engine-import timing was measured.</b></p>
       <div class="oe2-table-wrap" style="overflow-x:auto;border:1px solid var(--line-strong);border-radius:6px">
         <table class="oe-perf" style="width:100%;border-collapse:collapse;font-size:12.5px">
@@ -1661,7 +2086,7 @@ glaze_expand_group</code></pre>
           </tbody>
         </table>
       </div>
-      <div class="mu-note" style="margin-top:12px"><b>What is not measured (kept in v0.6.0; no new v0.6.0 timings were added):</b> no timing inside Unity, Unreal Engine or a USD host. Only <code>engine_trim</code> at 512 px was timed; other presets, 1024/2048/4096 px, <code>--maps</code> subsets, the editor Export interchange panel and <code>glaze import</code> were not benchmarked. Group and plugin expansion and evaluation are single-threaded in v0.6.0. The legacy <code>glaze render</code> timings below were not re-run on v0.5.0 or later. Each row is one warmed-up run, not a distribution. <a href="https://github.com/opencodepers/glaze/blob/v0.6.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note" style="margin-top:12px"><b>What is not measured (kept in v0.6.0; no new v0.6.0 timings were added):</b> no timing inside Unity, Unreal Engine or a USD host. Only <code>engine_trim</code> at 512 px was timed; other presets, 1024/2048/4096 px, <code>--maps</code> subsets, the editor Export interchange panel and <code>glaze import</code> were not benchmarked. Group and plugin expansion and evaluation are single-threaded in v0.6.0. The legacy <code>glaze render</code> timings below were not re-run on v0.5.0 or later. Each row is one warmed-up run, not a distribution. <a href="https://github.com/opencodepers/glaze/blob/v0.7.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
 
       <h3 style="margin:24px 0 8px;font-size:16px">v0.4.0 new layered presets: evaluation and lit preview (<code>glaze bench --preview-size 320</code>)</h3>
       <div class="oe2-table-wrap" style="overflow-x:auto;border:1px solid var(--line-strong);border-radius:6px">
@@ -1680,7 +2105,7 @@ glaze_expand_group</code></pre>
           </tbody>
         </table>
       </div>
-      <div class="mu-note" style="margin-top:12px"><b>v0.4.0 export wall time and editor frames:</b> export wall time is the whole process including startup, evaluation, layer blending, PNG encoding and disk writes. Editor average update comes from the release <code>glaze-app</code> automation run (<code>--size 1280x800 --frames 10</code>, no screenshot) and includes the first-frame preview evaluation and 320 x 320 llvmpipe lit preview. <code>painted_metal</code> (41 nodes, 2 layers, post nodes) is the heaviest of the three; the 256 px stone row (58 ms) ran slower than its 512 px row (42 ms), which shows the single-run noise. All evaluation and layer blending is single-threaded. <a href="https://github.com/opencodepers/glaze/blob/v0.6.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note" style="margin-top:12px"><b>v0.4.0 export wall time and editor frames:</b> export wall time is the whole process including startup, evaluation, layer blending, PNG encoding and disk writes. Editor average update comes from the release <code>glaze-app</code> automation run (<code>--size 1280x800 --frames 10</code>, no screenshot) and includes the first-frame preview evaluation and 320 x 320 llvmpipe lit preview. <code>painted_metal</code> (41 nodes, 2 layers, post nodes) is the heaviest of the three; the 256 px stone row (58 ms) ran slower than its 512 px row (42 ms), which shows the single-run noise. All evaluation and layer blending is single-threaded. <a href="https://github.com/opencodepers/glaze/blob/v0.7.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
       <div class="oe2-table-wrap" style="margin-top:12px;overflow-x:auto;border:1px solid var(--line-strong);border-radius:6px">
         <table class="oe-perf" style="width:100%;border-collapse:collapse;font-size:12.5px">
           <thead><tr><th style="text-align:left;padding:10px 12px">v0.4.0 measurement (software Vulkan (CPU), VM above)</th><th style="text-align:left;padding:10px 12px">Result</th></tr></thead>
@@ -1766,41 +2191,40 @@ glaze_expand_group</code></pre>
           </tbody>
         </table>
       </div>
-      <div class="mu-note"><b>Software Vulkan (CPU) only.</b> A 512 px map set evaluates in 0.13 to 0.47 s and a 1024 px set in 0.51 to 1.72 s on this VM for the six v0.1.0 presets; evaluation scales a little worse than linearly with pixel count and is single-threaded. The lit preview at 768 x 768 takes 53 to 140 ms on the llvmpipe software rasteriser. A single-run check of <code>brick_wall</code> at 2048 px took <b>5,488 ms</b> to evaluate (lit preview 64 x 64: 436 ms). Not measured: hardware GPU performance (Vulkan, Metal or DX12 on real GPUs), macOS or Windows timings, PNG encoding and file I/O in the table, statistical distributions, and 4096 px. Performance work (multi-threaded evaluation, optional GPU compute paths) is a v1.0.0 roadmap item, not part of v0.4.0. <a href="https://github.com/opencodepers/glaze/blob/v0.6.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+      <div class="mu-note"><b>Software Vulkan (CPU) only.</b> A 512 px map set evaluates in 0.13 to 0.47 s and a 1024 px set in 0.51 to 1.72 s on this VM for the six v0.1.0 presets; evaluation scales a little worse than linearly with pixel count and is single-threaded. The lit preview at 768 x 768 takes 53 to 140 ms on the llvmpipe software rasteriser. A single-run check of <code>brick_wall</code> at 2048 px took <b>5,488 ms</b> to evaluate (lit preview 64 x 64: 436 ms). Not measured: hardware GPU performance (Vulkan, Metal or DX12 on real GPUs), macOS or Windows timings, PNG encoding and file I/O in the table, statistical distributions, and 4096 px. Performance work (multi-threaded evaluation, optional GPU compute paths) is a v1.0.0 roadmap item, not part of v0.4.0. <a href="https://github.com/opencodepers/glaze/blob/v0.7.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
   </section>
   <section class="sec" id="notyet" aria-labelledby="notyet-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">17 - Not in v0.6.0</span>
-        <h2 id="notyet-title">What v0.6.0 does not do. The gaps list.</h2>
+        <span class="label">19 - Not in v0.7.0</span>
+        <h2 id="notyet-title">What v0.7.0 does not do. The gaps list.</h2>
       </div>
-      <p>Read from the README Limits section, the CHANGELOG Known limits, docs/GROUPS.md, docs/PLUGINS.md, docs/EXPORT.md, docs/ROADMAP.md and docs/PERFORMANCE.md at tag v0.6.0. No third-party comparison has been measured for Glaze; the <a href="./roadmap.html">roadmap and gaps page</a> lists milestones and gaps from the repository's own docs only.</p>
+      <p>Read from the README Limits section, the CHANGELOG Known limits, docs/LIBRARY.md, docs/BATCH.md, docs/GROUPS.md, docs/PLUGINS.md, docs/EXPORT.md, docs/ROADMAP.md and docs/PERFORMANCE.md at tag v0.7.0. No third-party comparison has been measured for Glaze; the <a href="./roadmap.html">roadmap and gaps page</a> lists milestones and gaps from the repository's own docs only.</p>
     </div>
       <ul class="mu-list">
-        <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg><span><b>No hardware GPU; editor only under Xvfb with Mesa llvmpipe (software Vulkan, CPU).</b> Rendering and editor checks used software paths, not a real desktop driver. macOS and Windows binaries are built by the release workflow but not launched; only Linux was launched. Release binaries are unsigned.</span></li>
-        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Evaluation stays single-threaded; no performance claim is made.</b> Group expansion, plugin expansion, evaluation, layer blending and PNG encoding run on one CPU thread. v0.6.0 adds no new timing table; the export timings are the v0.5.0 software-Vulkan (CPU) runs on a 2 vCPU VM.</span></li>
-        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Plugins are declarative JSON only, no native dynamic-library plugins.</b> Glaze does not load <code>.so</code>/<code>.dylib</code>/<code>.dll</code> files or run arbitrary code. Specs compose built-in nodes with a small numeric parameter expression form; there are no loops, conditionals, strings, colours or per-pixel shaders in expressions. Validation is a schema/declarative boundary; there are no per-plugin resource quotas. Plugins are folder-local: no registry, remote install, project-embedded definitions or automatic sync.</span></li>
+        <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg><span><b>No hardware GPU; editor only under Xvfb with Mesa llvmpipe (software Vulkan, CPU).</b> Rendering, library thumbnails and editor checks used software paths, not a real desktop driver. macOS and Windows binaries are built by the release workflow but not launched; only Linux was launched. Release binaries are unsigned.</span></li>
+        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Each batch job evaluates single-threaded; only independent jobs run in parallel.</b> <code>--jobs N</code> runs up to N independent jobs at once, each on one CPU thread. On benchmark VM <code>358t8yl4um</code> (4 vCPU Xeon E-2386G, 7.8 GiB RAM, no GPU, release build, 4 independent glTF png16 512 px jobs, median of 3) the measured wall time is 1,374 ms with 1 worker, 782 ms with 2 and 550 ms with 4, with identical per-job output hashes. There is no comparison with another tool.</span></li>
+        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Library thumbnails are small base-colour renders.</b> Real base-colour PNGs at a small size (default 128 px, minimum 64; 20 real 64 x 64 PNGs in the run here), cached locally under the library folder, reused by source content hash and regenerated when the source changes. No normal or ORM thumbnails; thumbnails are not embedded in <code>.glaze</code> files. Scanning is explicit (no folder watching). Source projects are never modified.</span></li>
+        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Batch farm scope.</b> Interchange export jobs only; the legacy op-based <code>glaze batch</code> runner stays for legacy ops and runs sequentially. Strict job files reject unknown fields. Failed jobs are recorded and other jobs still run; the command exits non-zero if any job failed. Cancellation marks unstarted jobs <code>cancelled</code> and writes a valid partial report after the running job finishes. No job dependency graph, retry policy, priority queue, remote worker, watch folder, distributed queue or resumable resume-by-id. <code>batch-report.json</code> is overwritten on each run.</span></li>
+        <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg><span><b>Not shipped from the original v0.7.0 sketch (moved to v1.0.0):</b> favourites and star ratings, collections, import/export of library packs and cross-project plugin packs, resumable batches by job id, per-job log files, watch folders, per-job progress bars and remote or headless render workers. Parity work is v1.0.0.</span></li>
+        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Plugins are declarative JSON only, no native dynamic-library plugins.</b> Glaze does not load <code>.so</code>/<code>.dylib</code>/<code>.dll</code> files or run arbitrary code. Specs compose built-in nodes with a small numeric parameter expression form; there are no loops, conditionals, strings, colours or per-pixel shaders in expressions.</span></li>
         <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>The editor nested-group view opens top-level groups read-only.</b> Navigating groups nested inside groups is not implemented; create, exposed-port editing and ungroup live in the Groups panel at top level.</span></li>
-        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Published archives have no top-level <code>plugins/</code> directory.</b> The archives include docs and examples; the example plugin is at <code>plugins/plugin_checker_tile.json</code> in the source tree. Use <code>glaze plugins example --out DIR</code> or copy it from the repository <code>plugins/</code> folder.</span></li>
         <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Not verified in real Unity, Unreal Engine or USD tools.</b> Output was verified with Glaze's own tests, image readers, JSON parsing and Glaze's material parser, never opened in real Unity, Unreal Engine or USD tools. No GLB preview, channel-packing editor, decals, baked lighting, shader graph generation, Unreal material instance or <code>.uasset</code>, or FBX/OBJ; no texture decoding on import and no ICC profiles in PNG/TIFF/EXR.</span></li>
-        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Group scope.</b> Groups cannot contain terminal material/output nodes or layer materials; exposed parameters target direct internal built-in/plugin nodes, not nested groups; groups cannot cross project files or contain cycles; there are no group-local transforms, comments or frames.</span></li>
-        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Not shipped from the original v0.6.0 sketch:</b> a native Rust node API for external crates registered at runtime, a shader-style per-pixel expression language compiled to the CPU evaluator, and per-plugin resource quotas. Native dynamic-library plugins remain out of scope by design.</span></li>
-        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Node library and format scope.</b> 74 built-in node types in eight categories plus plugin-supplied nodes; no parallax/height-blend nodes. The shipped example plugin adds <code>plugin_checker_tile</code> when installed. <code>.glaze</code> is now format v3 with groups; v1 and v2 files load losslessly and save as v3. <code>glaze render</code> map PNGs for <code>brick_wall</code> and <code>painted_metal</code> stay byte-identical to v0.5.0, and <code>engine_trim</code> glTF png16 maps are byte-identical too, with only the generator string changed to <code>glaze 0.6.0</code>.</span></li>
-        <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg><span><b>Library browser, thumbnail cache and batch farm are v0.7.0.</b> <code>glaze batch</code> runs jobs one after another on one machine and has no batch op for interchange exports or groups/plugins. Parity work is v1.0.0.</span></li>
-        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Layer and editor scope.</b> A layer references a <code>material</code> node; no merge/flatten, no embedded per-layer subgraph, no drag-and-drop reorder, no separate normal-based blend mode. Editor previews evaluate at up to 256 px (lit 320 px) synchronously on the UI thread; no preview environment presets, no thumbnail sprite export.</span></li>
+        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Node library and format scope.</b> 74 built-in node types in eight categories plus plugin-supplied nodes; no parallax/height-blend nodes. The shipped example plugin adds <code>plugin_checker_tile</code> when installed. <code>.glaze</code> stays format v3 with groups; v1 and v2 files load losslessly and save as v3. <code>glaze render</code> map PNGs for <code>brick_wall</code> and <code>painted_metal</code> stay byte-identical to v0.5.0, and <code>engine_trim</code> glTF png16 maps are byte-identical too, with only the generator string changed to <code>glaze 0.7.0</code>.</span></li>
+        <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Layer and editor scope.</b> A layer references a <code>material</code> node; no merge/flatten, no embedded per-layer subgraph, no drag-and-drop reorder, no separate normal-based blend mode. Editor previews evaluate at up to 256 px (lit 320 px) synchronously on the UI thread; library scanning/thumbnails and batch jobs run on background workers.</span></li>
         <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg><span><b>Preview shader, not a DCC renderer.</b> A compact GGX studio shader for judging materials, not a path tracer; it does not match Substance Designer, Unreal, Unity or Blender lighting.</span></li>
-        <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg><span><b>Presets are procedural approximations, not scans.</b> Fourteen stylised materials that tile. <code>terrain_material</code> and the showcase renders are demonstration output, not golden fixtures; llvmpipe lit previews may differ in the last bit between runs.</span></li>
+        <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg><span><b>Presets are procedural approximations, not scans.</b> Fourteen stylised materials that tile. <code>terrain_material</code>, the library sample renders and the showcase renders are demonstration output, not golden fixtures; llvmpipe lit previews may differ in the last bit between runs.</span></li>
         <li class="mu-part"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-triangle-alert"></use></svg><span><b>Determinism is within one build.</b> Same binary and inputs give bit-identical results and exported bytes are pinned by tests; different CPUs, compilers or future Glaze versions may differ in the last bit of a float.</span></li>
-        <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg><span><b>No third-party comparison has been measured.</b> No benchmark or competitor matrix against other material tools was measured; all performance values are single runs on the software Vulkan VM.</span></li>
+        <li class="mu-gap"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle-x"></use></svg><span><b>No third-party comparison has been measured.</b> No benchmark or competitor matrix against other material tools was measured; all performance values are software Vulkan (CPU) or batch runs on the named VMs and no comparison with another tool is claimed.</span></li>
       </ul>
   </section>
   <section class="sec" id="roadmap" aria-labelledby="roadmap-title">
     <div class="oe2-section-head">
       <div>
-        <span class="label">18 - Roadmap</span>
-        <h2 id="roadmap-title">v0.1.0 to v0.6.0 shipped. Nothing after v0.6.0 is shipped.</h2>
+        <span class="label">20 - Roadmap</span>
+        <h2 id="roadmap-title">v0.1.0 to v0.7.0 shipped. Nothing after v0.7.0 is shipped.</h2>
       </div>
-      <p>Read from <code>docs/ROADMAP.md</code> at tag v0.6.0. Eight milestones: v0.1.0 to v1.0.0. v0.1.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0 and v0.6.0 are ticked. The next milestone is v0.7.0 Library browser and batch farm, then v1.0.0 Parity with the big tools. The gaps list is on the <a href="./roadmap.html">roadmap and gaps page</a>.</p>
+      <p>Read from <code>docs/ROADMAP.md</code> at tag v0.7.0. Eight milestones: v0.1.0 to v1.0.0. v0.1.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0, v0.6.0 and v0.7.0 are ticked. The last milestone, v1.0.0 Parity with the big tools, is the only planned milestone. The gaps list is on the <a href="./roadmap.html">roadmap and gaps page</a>.</p>
     </div>
       <div class="gl-road">
         <div class="gl-road-row gl-done">
@@ -1845,18 +2269,18 @@ glaze_expand_group</code></pre>
             <p>Shipped 2026-12-19. Tag <code>v0.6.0</code> and <code>main</code> are the same commit <code>000005c</code>; release id <code>489111771</code>, title Glaze v0.6.0 "Extensible nodes and plugins" (the release body is the <code>[0.6.0]</code> section of <code>docs/CHANGELOG.md</code>). Adds node groups in core and <code>.glaze</code> format v3 with a lossless v1/v2 to v3 migration, declarative JSON plugins with strict validation and no native code, the editor Groups and Plugins panels, the CLI <code>groups</code> and <code>plugins</code> commands (19 subcommands) and new MCP tools (30 total). 74 built-in node types in eight categories plus plugin-supplied nodes, 14 presets (new <code>terrain_material</code> built from the <code>stone_base</code> group used twice), 119 workspace tests, 7 editor UI smoke tests under Xvfb on llvmpipe, 80 top-level showcase PNGs (42 preset renders, 27 node demos, eleven editor screenshots) plus 14 map sets. Output stability stays pinned: <code>brick_wall</code> and <code>painted_metal</code> render hashes are unchanged from v0.5.0, and <code>engine_trim</code> glTF png16 maps are byte-identical to v0.5.0 (only the generator string changed from <code>glaze 0.5.0</code> to <code>glaze 0.6.0</code>).</p>
           </div>
         </div>
-        <div class="gl-road-row gl-planned">
+        <div class="gl-road-row gl-done">
           <span class="gl-rel">v0.7.0</span>
           <div>
-            <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg>Library browser and batch farm <span class="gl-pill">Planned</span></h3>
-            <p>Next. Planned in docs/ROADMAP.md at tag v0.6.0: a material library browser with reusable group/plugin packs, a thumbnail cache and preview grid, and a batch farm with parallel workers and resumable batches. None of it is shipped.</p>
+            <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg>Library browser and batch farm <span class="gl-pill">Shipped</span></h3>
+            <p>Shipped 2026-12-19. Tag <code>v0.7.0</code> and <code>main</code> are the same commit <code>649b5da</code>; release id <code>489180851</code>, title Glaze v0.7.0 \"Library browser and batch farm\" (the release body is the <code>[0.7.0]</code> section of <code>docs/CHANGELOG.md</code>). Adds a material library in core and the editor Library panel, and a batch farm in core and the editor Batch panel. 74 built-in node types in eight categories plus plugin-supplied nodes, 14 presets, 19 top-level CLI commands (<code>glaze library scan|list|thumbnails|export</code>, <code>glaze batch validate|run</code>), 34 MCP tools, 135 workspace tests, 7 editor UI smoke tests, 82 top-level showcase PNGs (42 preset renders, 27 node demos, 13 editor screenshots) plus 14 map sets and 4 library sample renders. Output stability: v0.6.0 <code>brick_wall</code>/<code>painted_metal</code> render hashes, v0.6.0 <code>engine_trim</code> glTF png16 map hashes and the older outputs stay pinned (only the generator string changes to <code>glaze 0.7.0</code>).</p>
           </div>
         </div>
         <div class="gl-road-row gl-planned">
           <span class="gl-rel">v1.0.0</span>
           <div>
             <h3><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-circle"></use></svg>Parity with the big tools <span class="gl-pill">Planned</span></h3>
-            <p>Planned. The last milestone in docs/ROADMAP.md at tag v0.6.0: stable format v3 with published migrations from v1 and v2, a curated library, performance work (multi-threaded evaluation, optional GPU compute paths), a public benchmark suite with reproducible hardware results and a documented feature matrix against established material authoring tools. None of it is shipped.</p>
+            <p>Planned. The last milestone in docs/ROADMAP.md at tag v0.7.0: stable format v3 with published migrations from v1 and v2, a curated library, performance work (multi-threaded evaluation, optional GPU compute paths), a public benchmark suite with reproducible hardware results and a documented feature matrix against established material authoring tools. Also moved forward from the original v0.7.0 sketch: favourites and star ratings, import/export of library packs and cross-project plugin packs, resumable batches by job id, per-job log files, watch folders, per-job progress bars and remote/headless render workers. None of it is shipped.</p>
           </div>
         </div>
       </div>
