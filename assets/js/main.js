@@ -95,6 +95,7 @@
       ['Muslin — 3D Clothing Design & Cloth Simulation', 'https://opencodepers.github.io/muslin/', 'live · v1.0.0'],
       ['Gouge — 3D Sculpting Engine for Tens of Millions of Polygons', 'https://opencodepers.github.io/gouge/', 'live · v1.0.0'],
       ['Terrane — Free MIT Terrain Studio with Stable Format v2, Full Editor, Packaging & GPU Suite', 'https://opencodepers.github.io/terrane/', 'live · v1.0.0'],
+      ['Glaze — Procedural PBR Material Studio with 47 Nodes, PBR Maps, CLI & MCP', 'https://opencodepers.github.io/glaze/', 'live · v0.1.0'],
       ['About — cudic · Story, skills & timeline', basePath + 'about.html', 'page'],
       ['Connect — GitHub, Discord & Reddit', basePath + 'connect.html', 'page'],
       ['GitHub — github.com/opencodepers', 'https://github.com/opencodepers', 'external'],
@@ -863,6 +864,56 @@
           },
         ],
       },
+      glaze: {
+        repo: 'opencodepers/glaze',
+        label: 'Glaze',
+        pageUrl: 'https://opencodepers.github.io/glaze/',
+        badgeClass: 'glaze',
+        statusText: 'Live · v0.1.0',
+        accentVar: 'var(--accent-glaze)',
+        fallbackMeta: { language: 'Rust', stargazers_count: 0, pushed_at: '2026-12-19T06:30:10Z', license: { spdx_id: 'MIT' } },
+        fallbackCommits: [
+          {
+            sha: 'a41235f',
+            date: '2026-12-19T06:30:10Z',
+            message: 'Build Linux release on ubuntu-24.04 for glibc compatibility; keep MCP smoke file out of release assets',
+            stats: { additions: 3, deletions: 3 },
+            files: [
+              { filename: '.github/workflows/release.yml', status: 'modified', additions: 3, deletions: 3 },
+            ],
+          },
+          {
+            sha: 'b6ddfb0',
+            date: '2026-12-19T06:24:06Z',
+            message: 'Use 7z listing in Windows archive smoke check',
+            stats: { additions: 1, deletions: 1 },
+            files: [
+              { filename: '.github/workflows/release.yml', status: 'modified', additions: 1, deletions: 1 },
+            ],
+          },
+          {
+            sha: '20b1195',
+            date: '2026-12-19T06:18:50Z',
+            message: 'Fix release archive smoke test (pipefail/SIGPIPE) and use macos-latest runners',
+            stats: { additions: 13, deletions: 11 },
+            files: [
+              { filename: '.github/workflows/release.yml', status: 'modified', additions: 12, deletions: 10 },
+              { filename: '.github/workflows/ci.yml', status: 'modified', additions: 1, deletions: 1 },
+            ],
+          },
+          {
+            sha: '3cc16ee',
+            date: '2026-12-19T06:13:46Z',
+            message: 'Build showcase renders for v0.1.0',
+            stats: { additions: 504, deletions: 0 },
+            files: [
+              { filename: 'examples/renders/brick_wall/manifest.json', status: 'added', additions: 84, deletions: 0 },
+              { filename: 'examples/renders/brick_wall/basecolor.png', status: 'added', additions: 0, deletions: 0 },
+              { filename: 'examples/renders/brick_wall/preview_lit.png', status: 'added', additions: 0, deletions: 0 },
+            ],
+          },
+        ],
+      },
     };
 
   function escapeHtml(s) {
@@ -1319,7 +1370,7 @@
     // 2. Render Animated Commit Explainers + Tactile Inspector Hook
     commitFeeds.forEach((feed) => {
       const scope = feed.getAttribute('data-commit-feed');
-      const keys = scope === 'all' ? ['openember', 'muslin', 'gouge', 'terrane', 'Stream', 'grove'] : [scope];
+      const keys = scope === 'all' ? ['openember', 'muslin', 'gouge', 'terrane', 'glaze', 'Stream', 'grove'] : [scope];
       const combined = [];
 
       keys.forEach((k) => {
@@ -1570,6 +1621,7 @@
         neededKeys.add('muslin');
         neededKeys.add('gouge');
         neededKeys.add('terrane');
+        neededKeys.add('glaze');
       } else if (scope) {
         neededKeys.add(scope);
       }
