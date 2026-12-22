@@ -13,12 +13,14 @@
 <meta property="og:image" content="https://opencodepers.github.io/glaze/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Real Glaze wgpu lit preview of the enamel_paint preset, rendered offscreen with Mesa llvmpipe (software Vulkan, CPU). Kept as the hero showcase render.">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Real Glaze wgpu lit preview of the enamel_paint preset, rendered offscreen with Mesa llvmpipe (software Vulkan, CPU), on a Glaze v2.2.0 share card.">
 <meta property="og:site_name" content="Glaze">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Glaze - Free, MIT procedural PBR material studio at v2.2.0: format v4, 116 nodes, pixel scripting, volumes and queue security">
 <meta name="twitter:description" content="Glaze v2.2.0: format v4, 116 nodes, 64 MCP tools, pixel scripting, mesh AO, volumes, graph iteration and queue security. Measured on VM p025s2ywg0 (llvmpipe software Vulkan, no hardware GPU); limits stated on page.">
 <meta name="twitter:image" content="https://opencodepers.github.io/glaze/assets/img/og-image.jpg">
+<meta name="twitter:image:alt" content="Real Glaze wgpu lit preview of the enamel_paint preset, rendered offscreen with Mesa llvmpipe (software Vulkan, CPU), on a Glaze v2.2.0 share card.">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
 <link rel="stylesheet" href="../assets/css/meridian.css">
@@ -134,6 +136,24 @@
       </div>
     </div>
   </section>
+
+  <!-- WHAT'S NEW -->
+  <section class="oe2-section" id="whats-new" aria-labelledby="whats-new-title" style="padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(36px,4vw,56px)">
+    <div class="oe2-wrap">
+      <div class="oe2-panel" style="border-left:3px solid var(--accent-ember);padding:20px 22px">
+        <span class="label">What's new in v2.2.0 - 22 Dec 2026</span>
+        <h2 id="whats-new-title" style="font-size:clamp(22px,2.6vw,32px);line-height:1.14;letter-spacing:-.03em;margin:8px 0 10px;max-width:30ch">Graph iteration, a complete shape library, pixel scripting, mesh AO, volumes and queue security.</h2>
+        <ul style="margin:0;padding-left:18px;line-height:1.62;color:var(--muted);max-width:95ch">
+            <li><b>Graph iteration.</b> <code>graph_iterate</code> and <code>graph_input</code> embed a subgraph up to 32 times; <code>scatter_shape</code> scatters deterministic shapes over a mask.</li>
+            <li><b>Complete shape library.</b> 116 built-in nodes, with twelve new tileable shape primitives in the same tab.</li>
+            <li><b>Pixel scripting, mesh AO and volumes.</b> A bounded script runs once per pixel with linked errors, a Post node reads the tile-wrapped height field for mesh AO, and volumetric nodes preview in 3D. Queue security adds a shared secret and optional TLS.</li>
+            <li><b>Current state.</b> Twenty releases shipped through v2.2.0; <code>.glaze</code> format v4 with migration; 64 MCP tools. No hardware GPU was available.</li>
+        </ul>
+        <p style="margin-top:10px"><a href="https://github.com/opencodepers/glaze/releases/tag/v2.2.0" target="_blank" rel="noopener noreferrer">v2.2.0 release notes</a> - <a href="#latest">More detail on this page</a></p>
+      </div>
+    </div>
+  </section>
+
   <!-- LATEST RELEASE -->
   <section class="oe2-section" id="latest" aria-labelledby="latest-title">
     <div class="oe2-wrap">

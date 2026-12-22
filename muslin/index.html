@@ -13,12 +13,14 @@
 <meta property="og:image" content="https://opencodepers.github.io/muslin/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Real Muslin v1.8.0 editor window under Xvfb: the imported muslin_sample_tee DXF pattern shows FRONT and BACK pieces, the Layer stack panel shows L0 Cotton poplin at 1.00x and Body motion Still, and the status bar reads Simulation complete: 277 particles, stitch gap 1.59 mm, mean stretch 7.34%.">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Real Muslin v1.8.0 editor window under Xvfb: the imported muslin_sample_tee DXF pattern shows FRONT and BACK pieces, the Layer stack panel shows L0 Cotton poplin at 1.00x and Body motion Still, with the 3D viewport beside them, on a Muslin v1.8.0 share card.">
 <meta property="og:site_name" content="Muslin">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Muslin - Free, open-source 3D clothing design and cloth simulation">
 <meta name="twitter:description" content="Muslin v1.8.0: SVG and DXF pattern import, per-layer fabric and pressure, walk and turn body motion, compact self-collision broad phase, 50 MCP tools; docs/MATRIX.md 57 yes. MIT licensed, Rust + wgpu.">
 <meta name="twitter:image" content="https://opencodepers.github.io/muslin/assets/img/og-image.jpg">
+<meta name="twitter:image:alt" content="Real Muslin v1.8.0 editor window under Xvfb: the imported muslin_sample_tee DXF pattern shows FRONT and BACK pieces, the Layer stack panel shows L0 Cotton poplin at 1.00x and Body motion Still, with the 3D viewport beside them, on a Muslin v1.8.0 share card.">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
 <link rel="stylesheet" href="../assets/css/meridian.css">
@@ -140,6 +142,23 @@
     <div class="oe2-hero-bottom">
       <span>Scroll to inspect</span>
       <span>Showcase frames from <a href="https://github.com/opencodepers/muslin/tree/v1.8.0/assets/showcase" target="_blank" rel="noopener noreferrer">assets/showcase at v1.8.0</a></span>
+    </div>
+  </section>
+
+  <!-- WHAT'S NEW -->
+  <section class="oe2-section" id="whats-new" aria-labelledby="whats-new-title" style="padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(36px,4vw,56px)">
+    <div class="oe2-wrap">
+      <div class="oe2-panel" style="border-left:3px solid var(--accent-ember);padding:20px 22px">
+        <span class="label">What's new in v1.8.0 - 22 Dec 2026</span>
+        <h2 id="whats-new-title" style="font-size:clamp(22px,2.6vw,32px);line-height:1.14;letter-spacing:-.03em;margin:8px 0 10px;max-width:30ch">SVG and DXF pattern import, per-layer fabric and pressure, body motion and faster self-collision.</h2>
+        <ul style="margin:0;padding-left:18px;line-height:1.62;color:var(--muted);max-width:95ch">
+            <li><b>SVG and DXF pattern import.</b> Outlines, closed holes, grain lines and matching-edge seam lines within 0.5 mm. New <code>muslin import-pattern</code> and MCP <code>import_pattern</code>; schema stays 1.</li>
+            <li><b>Layered garments.</b> Per-layer fabric and pressure from 0 to 2x, with cross-layer collision through a full drape.</li>
+            <li><b>Walk and turn body motion.</b> In the CLI, MCP and editor. Fixed 45-step medians: 52.4 ms still, 52.4 ms walk, 52.9 ms turn on host <code>k11fifbu5e</code>.</li>
+            <li><b>Compact spatial-hash self-collision.</b> <code>pressure_layers_3</code> went from 223.5 ms to 218.0 ms on the same host (3 legacy runs vs 5 new runs). 50 MCP tools; <code>docs/MATRIX.md</code> at 57 yes, 0 partial, 0 no.</li>
+        </ul>
+        <p style="margin-top:10px"><a href="https://github.com/opencodepers/muslin/releases/tag/v1.8.0" target="_blank" rel="noopener noreferrer">v1.8.0 release notes</a> - <a href="#latest">More detail on this page</a></p>
+      </div>
     </div>
   </section>
 

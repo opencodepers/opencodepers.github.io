@@ -13,12 +13,14 @@
 <meta property="og:image" content="https://opencodepers.github.io/gouge/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Real headless capture of the Gouge v1.6.0 editor in the dark theme: the Sculpt tab Cut row with Clip mode Plane and Stroke, the Dynamic topology card and a clipped sphere in the viewport.">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Real Gouge v1.6.0 editor capture on a share card: the Sculpt tab with the clip-curve brush, the Cut row set to Stroke and the Dynamic topology card, beside a clipped sphere in the viewport.">
 <meta property="og:site_name" content="Gouge">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gouge - Free, open-source sculpting engine for tens of millions of polygons">
 <meta name="twitter:description" content="Gouge v1.6.0: clip-curve dabs, bake keeping higher multires levels, shell copies, multi-ray thickness check, 17 brushes, UV unwrap and UV bake, curves, dynamic topology, deformers, .gouge format v9, 79 MCP tools, 230 tests. MIT, Rust and wgpu.">
 <meta name="twitter:image" content="https://opencodepers.github.io/gouge/assets/img/og-image.jpg">
+<meta name="twitter:image:alt" content="Real Gouge v1.6.0 editor capture on a share card: the Sculpt tab with the clip-curve brush, the Cut row set to Stroke and the Dynamic topology card, beside a clipped sphere in the viewport.">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
 <link rel="stylesheet" href="../assets/css/meridian.css">
@@ -173,6 +175,23 @@
     <div class="oe2-hero-bottom">
       <span>Scroll to inspect</span>
       <span>Showcase frames from <a href="https://github.com/opencodepers/gouge/tree/v1.6.0/examples/renders" target="_blank" rel="noopener noreferrer">examples/renders</a> and <a href="https://github.com/opencodepers/gouge/tree/v1.6.0/assets/showcase" target="_blank" rel="noopener noreferrer">assets/showcase at v1.6.0</a></span>
+    </div>
+  </section>
+
+  <!-- WHAT'S NEW -->
+  <section class="oe2-section" id="whats-new" aria-labelledby="whats-new-title" style="padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(36px,4vw,56px)">
+    <div class="oe2-wrap">
+      <div class="oe2-panel" style="border-left:3px solid var(--accent-ember);padding:20px 22px">
+        <span class="label">What's new in v1.6.0 - 22 Dec 2026</span>
+        <h2 id="whats-new-title" style="font-size:clamp(22px,2.6vw,32px);line-height:1.14;letter-spacing:-.03em;margin:8px 0 10px;max-width:30ch">Cut with a curve, keep every level.</h2>
+        <ul style="margin:0;padding-left:18px;line-height:1.62;color:var(--muted);max-width:95ch">
+            <li><b>Clip-curve dabs.</b> Plane or Stroke fits one Newell plane to the path; each dab cuts inside the dab radius and dynamic topology refines in place. Sphere res 64 plane: 39,672 to 23,106 triangles in 9.84 ms.</li>
+            <li><b>Deformer bake and shell copies.</b> Every higher multires level survives a deformer bake; shell copies move masks, colour, polygroups and active-level layers to the new shell.</li>
+            <li><b>Multi-ray thickness check.</b> 1 to 9 rays in a cone, with void cells where a ray re-enters solid.</li>
+            <li><b>Current state.</b> 17 brushes, 64 CLI commands, 79 MCP tools, 230 tests. <code>.gouge</code> format v9; v1 to v8 files still open and rewrite as v9.</li>
+        </ul>
+        <p style="margin-top:10px"><a href="https://github.com/opencodepers/gouge/releases/tag/v1.6.0" target="_blank" rel="noopener noreferrer">v1.6.0 release notes</a> - <a href="#latest">More detail on this page</a></p>
+      </div>
     </div>
   </section>
 
