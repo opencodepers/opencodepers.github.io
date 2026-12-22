@@ -47,7 +47,7 @@
   <a href="./projects.html">Projects <span>02</span></a>
   <a href="./about.html">About <span>03</span></a>
   <a href="./connect.html">Connect <span>04</span></a>
-  <a href="https://github.com/opencodepers" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+  <a href="https://github.com/opencodepers" target="_blank" rel="noopener noreferrer">GitHub</a>
 </nav>
 
 <main id="main">
@@ -96,8 +96,8 @@
       <div class="meta">
         <p>Independent developer building native Rust graphics engines, procedural 3D tooling, and expressive web motion—shipping everything publicly on GitHub.</p>
         <div><span class="label">Creator</span><div class="v">cudic · England</div></div>
-        <div><span class="label">GitHub</span><div class="v"><a href="https://github.com/opencodepers" target="_blank" rel="noopener noreferrer">github.com/opencodepers ↗</a></div></div>
-        <div><span class="label">Website</span><div class="v"><a href="https://cudic.vercel.app" target="_blank" rel="noopener noreferrer">cudic.vercel.app ↗</a></div></div>
+        <div><span class="label">GitHub</span><div class="v"><a href="https://github.com/opencodepers" target="_blank" rel="noopener noreferrer">github.com/opencodepers</a></div></div>
+        <div><span class="label">Website</span><div class="v"><a href="https://cudic.vercel.app" target="_blank" rel="noopener noreferrer">cudic.vercel.app</a></div></div>
       </div>
     </div>
   </section>
@@ -115,11 +115,11 @@
         <div class="rows rv">
           <div><span class="n" style="color:var(--accent-stream)">01</span><b>Procedural 3D</b><p>Stream pairs a fast native Rust SOP workspace with a smooth 3D-motion marketing showcase.</p></div>
           <div><span class="n" style="color:var(--accent-grove)">02</span><b>Botanical Systems</b><p>Grove generates procedural trees and plants in Rust + egui with interactive node graphs and LOD controls.</p></div>
-          <div><span class="n" style="color:var(--accent-ember)">03</span><b>GPU Simulation</b><p>OpenEmber is a free, open-source real-time smoke and fire simulator powered by Rust and wgpu compute slabs—live now at v0.21.0.</p></div>
-          <div><span class="n" style="color:var(--accent-muslin)">04</span><b>Cloth Simulation</b><p>Muslin is a free, MIT-licensed 3D clothing design studio for the core garment loop—live now at v1.0.0. The core-loop release ships a written 33-task matrix against Marvelous Designer (29 yes, 3 partial, 1 no) with a gap list, validation with piece and segment IDs and an editor highlight, an unsaved-changes prompt, millimetre rulers with 5 mm snap, a pattern library with Save As, piece delete and rename, a Line/Cubic toggle, cubic handle drag, internal line and sewing removal, a fit readout, and a full draft-to-export loop through the app, CLI, batch and 25 MCP tools without hand-edited JSON. Plus layered cloth physics, seam-aware UVs, QEM decimation, ASCII FBX, OBJ and glTF/GLB export, a 3D studio with procedural fabric previews and turntables, custom measurements and pose blend, an offline rule-based design assistant and a deterministic 8-scene regression pack.</p></div>
-          <div><span class="n" style="color:var(--accent-gouge)">05</span><b>Sculpting &amp; SDF Meshing</b><p>Gouge is a free, MIT-licensed sculpting engine for tens of millions of polygons in Rust and wgpu—live now at v1.0.0 "Parity". This release adds non-destructive morph layers on the active multires level of the active subtool (add, select, strength, mute, remove, bake; CLI, 7 MCP tools and editor Morph layers rows at the bottom of the Subtools tab) stored in `.gouge` format version 5, with v1 to v4 files still opening and rewriting as v5. Split by polygroup is rebuilt on the voxel grids of every level: it keeps all levels, masks, polygroups and polypaint and takes 2.08 s at res 192 instead of 58.0 s. Join remesh keeps masks, polygroups, colour and higher levels, and low-level multires propagation takes 0.24 to 0.28 s instead of about 10 s. Retopology pairs triangles along a tangent direction field and reports loop count, mean loop length, loop quad share, the plain pairing baseline and surface distance before and after (83.62% quads against 87.44% plain at target 2000 on the stone head). Adaptive remesh density is not shipped: the block grid, resampler, extraction, multires, split, retopo and file format all assume one resolution per level, so it was left out rather than half-built. CLI and MCP parity covers 47 commands and 55 tools, and 106 tests pass across six crates. Remaining limits: the hosted provider is mock-tested only; the prompt grammar is curated; image blockout is single-view; split cut walls are still stepped at voxel size; layers are level-local and linear; loop-guided retopo is still triangle pairing on a decimated mesh; and live windowed interaction and GPU speed are unverified.</p></div>
-          <div><span class="n" style="color:var(--accent-terrane)">06</span><b>Terrain Studio &amp; Node Graph</b><p>Terrane is a free, MIT-licensed terrain studio in Rust and wgpu—live now at v1.0.0 "Parity with the big tools", the final milestone. Adds the stable <code>.terrane</code> project format v2 (envelope 6, documented in docs/FORMAT.md, strict validation, automatic one-way migration from v1-v5 and a <code>terrane migrate</code> command), the full desktop editor inside the Linux, macOS and Windows archives (orbit/pan/zoom, live preview, every operator as a node including Tile, Process and Plugin, parameter panel, brushes, masks, splats, colour/texture layers, rivers, roads, objects, undo/redo, open/save and Render PNG / Export OBJ), Homebrew and Scoop packaging with GitHub OIDC build provenance, and a public GPU benchmark script. Writes project schema v2 and still reads envelopes 1 to 6; 27 CLI commands, 47 MCP tools, 351 tests and 55 showcase renders (5 new). No hardware GPU was available, so the GPU suite run is CPU/llvmpipe only, not a GPU timing; editor windowing is verified by the CI Xvfb smoke test only; Homebrew and Scoop were not installed on real machines; the packaging hash pin is on main after the tag. GPU compute for terrain is the only open compare gap.</p></div>
-          <div><span class="n" style="color:var(--accent-glaze)">07</span><b>Procedural PBR Materials</b><p>Glaze is a free, MIT-licensed procedural PBR material studio in Rust and wgpu—live now at v1.0.0 "Parity with the big tools", the final Glaze milestone, after OpenEmber, Gouge and Terrane. v1.0.0 makes <b><code>.glaze</code> format v3</b> the published stable format with a 1.x compatibility guarantee and adds <b>lossless v1/v2 migration</b> (<code>glaze migrate</code>; the shipped brick_wall v1 fixture produces a file byte-identical to the published v3 fixture, and all seven maps from the v2 fixture are byte-identical). The library grows to <b>26 presets in seven families</b> (12 new) and adds <b>star ratings, favourites and portable packs</b> (<code>glaze library rate|pack-export|pack-import</code>; <code>examples/library</code> scans to 32 entries and 32 real 64 px thumbnails). The batch farm gains <b><code>--resume</code>, per-job logs and <code>--progress</code></b>. A public benchmark suite (<code>scripts/benchmark.sh</code>) has a committed baseline and a CI gate that fails only above 2.5x; on benchmark VM <code>358t8yl4um</code> (no GPU, software Vulkan, single-threaded CPU evaluation, single runs) <code>enamel_paint</code> rendered seven 4096x4096 maps in 16.40 s CPU evaluation / 20,171 ms wall (~85 MB), while <code>brick_wall</code> at 4096 was killed by memory pressure (exit 137) and is not a completed run. <b>143 tests</b>, 34 MCP tools, 20 top-level CLI commands, 74 built-in node types plus one example plugin node, 118 top-level showcase PNGs, 26 map sets, new docs (USER_GUIDE, FORMAT, MIGRATION, BENCHMARKS, TUTORIALS, PARITY from published docs only), a Debian package inspected but not installed, and a parity matrix with no speed comparison against other tools. Limits kept visible: no hardware GPU (Mesa llvmpipe software paths), editor verified only under Xvfb, macOS/Windows archives built but not launched, unsigned, no multi-threaded evaluation inside one job or GPU compute path, single runs and 4K only on the six-node preset, plugins declarative JSON only, outputs not opened in real Unity, Unreal Engine or USD tools. All eight milestones (v0.1.0 to v1.0.0) are shipped; the project moves to maintenance on the 1.x line.</p></div>
+          <div><span class="n" style="color:var(--accent-ember)">03</span><b>GPU Simulation</b><p>OpenEmber is a free, open-source real-time smoke and fire simulator in Rust and wgpu—live now at v0.28.0. Linked Shape puffs, Force Mode with full particle force math and live Density, Temperature and Velocity preview tiles; 997 tests pass. Software Vulkan or CPU only; no hardware GPU timing is claimed.</p></div>
+          <div><span class="n" style="color:var(--accent-muslin)">04</span><b>Cloth Simulation</b><p>Muslin is a free, MIT-licensed 3D clothing design and cloth simulation studio in Rust—live now at v1.8.0. Since v1.0.0: trim simulation and hardware, sewn blocks, rigging export, rigid trim bodies, per-tooth zippers, SVG and DXF pattern import, layered garments with per-layer fabric and pressure, and walk and turn body motion. 50 MCP tools; no speed claim against other tools.</p></div>
+          <div><span class="n" style="color:var(--accent-gouge)">05</span><b>Sculpting &amp; SDF Meshing</b><p>Gouge is a free, MIT-licensed sculpting engine for tens of millions of polygons in Rust and wgpu—live now at v1.6.0. Six 1.x releases since v1.0.0 add curve sculpting and dynamic topology, hard-surface brushes, deformers, UVs, fills and shells, clip-curve dabs, a bake that keeps higher multilevels, a multi-ray thickness check, 17 brushes, .gouge format v9, 79 MCP tools and 230 tests.</p></div>
+          <div><span class="n" style="color:var(--accent-terrane)">06</span><b>Terrain Studio &amp; Node Graph</b><p>Terrane is a free, MIT-licensed terrain studio in Rust and wgpu—live now at v1.3.0. Material layers, a derived sediment map and 16-bit maps, flat pads and default protection, river profiles, glTF/GLB import and scene export; v1.1.0 and v1.2.0 added erosion protection, normal maps, STL import, mesh CSG and native file dialogs. 425 tests, 29 CLI commands, 61 MCP tools, project format v2 unchanged. No hardware GPU timing exists; v1.4.0 is not released.</p></div>
+          <div><span class="n" style="color:var(--accent-glaze)">07</span><b>Procedural PBR Materials</b><p>Glaze is a free, MIT-licensed procedural PBR material studio in Rust and wgpu—live now at v2.2.0. 116 built-in nodes, .glaze format v4 with migration, graph iteration, pixel scripting, mesh AO, volumes and render-queue security; twenty releases shipped through v2.2.0. No hardware GPU was available; numbers name their VM and no speed comparison with another tool is made.</p></div>
         </div>
       </div>
     </div>
@@ -179,7 +179,7 @@
                 </div>
                 <div class="h-project-foot">
                   <a class="btn btn-stream btn-sm" href="./projects/stream.html">View project</a>
-                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/Stream" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/Stream" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
               </div>
             </article>
@@ -220,7 +220,7 @@
                 </div>
                 <div class="h-project-foot">
                   <a class="btn btn-grove btn-sm" href="./projects/grove.html">View project</a>
-                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/grove" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/grove" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
               </div>
             </article>
@@ -231,7 +231,7 @@
                 <div class="ember-plate" aria-hidden="true">
                   <div style="display:flex;justify-content:space-between;align-items:center">
                     <span class="label" style="color:var(--accent-ember)">OpenEmber · wgpu</span>
-                    <span class="label">v0.21.0 · Live</span>
+                    <span class="label">v0.28.0 · Live</span>
                   </div>
                   <div class="ember-slabs">
                     <div class="ember-slab">z0</div>
@@ -247,10 +247,10 @@
                 <div>
                   <div class="h-project-meta">
                     <span class="label">03 · GPU Simulation</span>
-                    <span class="status-tag e"><span class="sq"></span>Live · v0.21.0</span>
+                    <span class="status-tag e"><span class="sq"></span>Live · v0.28.0</span>
                   </div>
                   <h3 class="h-project-title"><span class="sq-mark sq-ember"></span>OpenEmber</h3>
-                  <p class="h-project-desc">A free, open-source real-time smoke and fire simulator in Rust and wgpu—with a node graph, live viewport, GPU solver, raymarched renders, and VDB and PNG flipbook exports.</p>
+                  <p class="h-project-desc">Free, open-source real-time smoke and fire simulator in Rust and wgpu. v0.28.0 adds linked Shape puffs, Force Mode with full particle force math and live Density, Temperature and Velocity preview tiles; 997 tests pass. 66 graph presets and eight sample scenes. Every check used software Vulkan or the CPU; no hardware GPU timing is claimed.</p>
                   <div class="h-project-status">
                     <div class="st-row"><span class="st-key">Language · Stars</span><span class="st-val"><span data-st-lang>Rust</span> · <span data-st-stars>0 ★</span></span></div>
                     <div class="st-row"><span class="st-key">Last push</span><span class="st-val" data-st-pushed>recent</span></div>
@@ -259,9 +259,9 @@
                 </div>
                 <div class="h-project-foot">
                   <a class="btn btn-ember btn-sm" href="https://opencodepers.github.io/openember/">View project</a>
-                  <a class="btn btn-secondary btn-sm" href="https://opencodepers.github.io/openember/" target="_blank" rel="noopener noreferrer">Live site ↗</a>
-                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/openember/releases" target="_blank" rel="noopener noreferrer">Downloads ↗</a>
-                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                  <a class="btn btn-secondary btn-sm" href="https://opencodepers.github.io/openember/" target="_blank" rel="noopener noreferrer">Live site</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/openember/releases/tag/v0.28.0" target="_blank" rel="noopener noreferrer">Downloads</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
               </div>
             </article>
@@ -269,17 +269,17 @@
             <!-- Project 4: Muslin -->
             <article class="h-project-card" data-repo-status="muslin">
               <div class="h-project-media is-shot">
-                <img class="h-project-shot" src="./muslin/assets/showcase/v10-core-loop-2d.webp" width="1600" height="1000" alt="Real headless editor capture of the Core loop tee in the Muslin v1.0.0 2D editor: four pattern pieces, millimetre rulers, a cubic bottom curve, live seam-length labels and the piece, sewing and status panels." decoding="async">
-                <span class="h-project-shot-tag"><span class="sq-mark sq-muslin"></span>Release showcase · muslin v1.0.0</span>
+                <img class="h-project-shot" src="./muslin/assets/showcase/v18-live-pattern.webp" width="1440" height="900" alt="Real Muslin v1.8.0 editor window under Xvfb: the imported muslin_sample_tee DXF pattern shows FRONT and BACK pieces, the Layer stack panel shows L0 Cotton poplin at 1.00x and Body motion Still, and the status bar reads Simulation complete: 277 particles, stitch gap 1.59 mm, mean stretch 7.34%." decoding="async">
+                <span class="h-project-shot-tag"><span class="sq-mark sq-muslin"></span>Release showcase · muslin v1.8.0</span>
               </div>
               <div class="h-project-body">
                 <div>
                   <div class="h-project-meta">
                     <span class="label">04 · Clothing &amp; Cloth Simulation</span>
-                    <span class="status-tag m"><span class="sq"></span>Live · v1.0.0</span>
+                    <span class="status-tag m"><span class="sq"></span>Live · v1.8.0</span>
                   </div>
                   <h3 class="h-project-title"><span class="sq-mark sq-muslin"></span>Muslin</h3>
-                  <p class="h-project-desc">Free, MIT-licensed 3D clothing design: the core-loop release. A 33-task matrix against Marvelous Designer (29 yes, 3 partial, 1 no), validation with piece and segment IDs, dirty-state prompt, mm rulers with 5 mm snap, pattern library and Save As, editor controls, and a full draft-to-export loop without hand-edited JSON through the app, CLI, batch and MCP (25 tools). Plus the export pipeline, 3D studio with procedural fabric previews and turntables, solver, deterministic regression pack and offline rule-based design assistant.</p>
+                  <p class="h-project-desc">Free, MIT-licensed 3D clothing design and cloth simulation studio in Rust. v1.8.0 adds SVG and DXF pattern import, layered garments with per-layer fabric and pressure (0 to 2x inflation), walk and turn body motion and a spatial-hash self-collision broad phase. Since v1.6.0: trim simulation and closures, sewn blocks and rigging export, rigid trim bodies and per-tooth zippers. MCP has 50 tools and pattern schema stays 1. Benchmarks name their VM and claim no speed against other tools.</p>
                   <div class="h-project-status">
                     <div class="st-row"><span class="st-key">Language · Stars</span><span class="st-val"><span data-st-lang>Rust</span> · <span data-st-stars>0 ★</span></span></div>
                     <div class="st-row"><span class="st-key">Last push</span><span class="st-val" data-st-pushed>recent</span></div>
@@ -288,8 +288,8 @@
                 </div>
                 <div class="h-project-foot">
                   <a class="btn btn-muslin btn-sm" href="https://opencodepers.github.io/muslin/">See details</a>
-                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/muslin/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Downloads ↗</a>
-                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/muslin" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/muslin/releases/tag/v1.8.0" target="_blank" rel="noopener noreferrer">Downloads</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/muslin" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
               </div>
             </article>
@@ -297,17 +297,17 @@
             <!-- Project 5: Gouge -->
             <article class="h-project-card" data-repo-status="gouge">
               <div class="h-project-media is-shot">
-                <img class="h-project-shot" src="./gouge/assets/showcase/layers-applied.webp" width="1200" height="1200" alt="Real Gouge v1.0.0 render: a pale clay head with a raised brow-ridge morph layer applied, on a dark studio floor with a faint grid." decoding="async">
-                <span class="h-project-shot-tag"><span class="sq-mark sq-gouge"></span>Release showcase · gouge v1.0.0</span>
+                <img class="h-project-shot" src="./gouge/assets/showcase/clip-stroke.webp" width="1024" height="1024" alt="Real Gouge v1.6.0 render: clip-curve stroke on the sphere, one fitted plane, 15 dabs, one undo step." decoding="async">
+                <span class="h-project-shot-tag"><span class="sq-mark sq-gouge"></span>Release showcase · gouge v1.6.0</span>
               </div>
               <div class="h-project-body">
                 <div>
                   <div class="h-project-meta">
                     <span class="label">05 · Sculpting &amp; SDF Meshing</span>
-                    <span class="status-tag gouge"><span class="sq"></span>Live · v1.0.0</span>
+                    <span class="status-tag gouge"><span class="sq"></span>Live · v1.6.0</span>
                   </div>
                   <h3 class="h-project-title"><span class="sq-mark sq-gouge"></span>Gouge</h3>
-                  <p class="h-project-desc">Free, MIT-licensed sculpting engine for tens of millions of polygons in Rust and wgpu—v1.0.0 "Parity". Non-destructive morph layers on the active multires level (add, select, strength, mute, remove, bake) stored in .gouge format version 5, with v1 to v4 files still opening; grid-based split by polygroup that keeps the whole level stack, masks, polygroups and polypaint (2,079.9 ms at res 192 against 57,993.0 ms in v0.5.0); join remesh that keeps masks, polygroups, colour and higher levels; fast low-level propagation (241 to 277 ms against about 9 to 10 s); loop-guided retopology (83.62% quads against an 87.44% plain baseline, 433 loops, 99.11% of quads on loops of 4+, 0 boundary edges) with surface distance before and after. CLI and MCP parity: 47 commands, 55 tools, editor Morph layers section at the bottom of the Subtools tab that fits at 900 px. Still a sparse voxel/SDF engine, eight brushes, X symmetry, polypaint, clay / painted / mask / polygroup views, cavity mask, insert mesh, multires levels, remesh polish, QEM decimation, partial quad-dominant OBJ/PLY export, vertex colour export, dual-contouring mesh, OBJ/PLY/STL export, OBJ import, wgpu viewport and desktop editor across six crates, 106 tests. Limits: adaptive remesh density is not shipped (one resolution per level assumed everywhere); split cut walls are still stepped at voxel size; layers are level-local and linear; loop-guided retopo is still triangle pairing on a decimated mesh; the hosted provider is mock-tested only; the prompt grammar is curated; image blockout is single-view; and live windowed interaction and GPU speed are unverified.</p>
+                  <p class="h-project-desc">Free, MIT-licensed sculpting engine for tens of millions of polygons in Rust and wgpu. v1.6.0 adds clip-curve Plane and Stroke dabs, a deformer bake that keeps higher multires levels, shell copies of masks, colour, polygroups and layers, and a multi-ray thickness check. Since v1.4.0: curves, dynamic topology, hard-surface brushes, deformers, UVs and fills. 17 brushes, .gouge format v9 (v1 to v8 still open), 79 MCP tools and 230 tests.</p>
                   <div class="h-project-status">
                     <div class="st-row"><span class="st-key">Language · Stars</span><span class="st-val"><span data-st-lang>Rust</span> · <span data-st-stars>0 ★</span></span></div>
                     <div class="st-row"><span class="st-key">Last push</span><span class="st-val" data-st-pushed>recent</span></div>
@@ -316,8 +316,8 @@
                 </div>
                 <div class="h-project-foot">
                   <a class="btn btn-gouge btn-sm" href="https://opencodepers.github.io/gouge/">See details</a>
-                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/gouge/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Downloads ↗</a>
-                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/gouge" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/gouge/releases/tag/v1.6.0" target="_blank" rel="noopener noreferrer">Downloads</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/gouge" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
               </div>
             </article>
@@ -325,17 +325,17 @@
             <!-- Project 6: Terrane -->
             <article class="h-project-card" data-repo-status="terrane">
               <div class="h-project-media is-shot">
-                <img class="h-project-shot" src="./terrane/assets/showcase/editor-rendered-export.webp" width="1280" height="800" alt="Real Terrane v1.0.0 render: terraced terrain with green basins, pale plateaus and cliff steps on a blue sky, from the editor Render PNG path." decoding="async">
-                <span class="h-project-shot-tag"><span class="sq-mark sq-terrane"></span>Release showcase · terrane v1.0.0</span>
+                <img class="h-project-shot" src="./terrane/assets/showcase/editor-materials-dark.webp" width="1440" height="900" alt="Real Terrane v1.3.0 editor render: the Material layers panel with five layers and weight thumbnails beside a snow-capped mountain terrain." decoding="async">
+                <span class="h-project-shot-tag"><span class="sq-mark sq-terrane"></span>Release showcase · terrane v1.3.0</span>
               </div>
               <div class="h-project-body">
                 <div>
                   <div class="h-project-meta">
                     <span class="label">06 · Terrain Studio &amp; Node Graph</span>
-                    <span class="status-tag terrane"><span class="sq"></span>Live · v1.0.0</span>
+                    <span class="status-tag terrane"><span class="sq"></span>Live · v1.3.0</span>
                   </div>
                   <h3 class="h-project-title"><span class="sq-mark sq-terrane"></span>Terrane</h3>
-                  <p class="h-project-desc">Free, MIT-licensed terrain studio in Rust and wgpu—v1.0.0 "Parity with the big tools", the final Terrane milestone. Stable <code>.terrane</code> project format v2 (envelope 6, <code>schema_version: 2</code>): documented JSON schema in docs/FORMAT.md, strict validation, forward-compatible additive top-level header fields, and one-way automatic migration from v1-v5 files plus <code>terrane migrate</code> and the <code>terrane_migrate</code> MCP tool. The full desktop editor is now inside the Linux, macOS and Windows archives (<code>terrane-app</code>): orbit/pan/zoom viewport, live preview, node graph with every operator as a node including a new Tile node, editable Process/Plugin/Tile parameter rows, brushes, mask and splat editing, colour/texture layers, rivers, roads, objects, undo/redo with a 256 MiB snapshot budget, open/save and Render PNG / Export OBJ actions. Packaging under <code>packaging/</code>: Homebrew formula, Scoop manifest and <code>scripts/update-packaging.sh</code>; release archives carry GitHub OIDC build provenance (<code>actions/attest-build-provenance</code>), per-archive <code>.sha256</code> files and SHA256SUMS.txt. Public GPU benchmark suite <code>scripts/bench-gpu.sh</code> with the VM run recorded in docs/PERFORMANCE.md and examples/renders/gpu-bench-vm.txt. Keeps every 0.8.0 feature: six extended processes, sandboxed WASM plugins, EXR/TIFF/GeoTIFF interchange, tiled builds, render farm, prompt to heightmap, carving, mesh objects, masks, splats, textures, albedo and bake, hydraulic and thermal erosion and offscreen renders. 27 CLI commands, 47 MCP tools, 351 tests, 55 showcase renders (5 new). Limits: no hardware GPU was available, so the GPU suite numbers are CPU/llvmpipe only and no hardware GPU timing exists; macOS and Windows archives were built by CI and checksum-verified but never run; the editor window was tested only by the CI Xvfb smoke test, not viewed on a real display; Homebrew and Scoop manifests were not installed on real Homebrew/Scoop machines; the packaging hash pin landed on main after the release tag, so the tag tree still has placeholders while main has the real hashes; provenance is build attestation only, with no GPG or codesign signatures and no Apple notarisation or Windows Authenticode signing. GPU compute for terrain is the only open compare gap. Not in 1.0.0: GPU compute for terrain, CSG union/subtract, erosion masks that protect roads and rivers, a normal-map generator, STL import and native OS file pickers. The plugin sandbox is wasmi plus caps, not a formally verified security boundary; erosion operators are deterministic approximations; the prompt local model was tested against mock loopback only.</p>
+                  <p class="h-project-desc">Free, MIT-licensed terrain studio in Rust and wgpu. v1.3.0 adds material layers with automatic and painted weights and exports, a derived sediment map and 16-bit map output, flat pads and default carving protection, river profiles, and glTF/GLB import and whole-scene export. After v1.0.0: erosion protection, normal maps, STL import, mesh CSG, native file dialogs and the Primer editor UI. 425 tests, 29 CLI commands, 61 MCP tools, project format v2 unchanged; no hardware GPU timing exists and v1.4.0 is not released.</p>
                   <div class="h-project-status">
                     <div class="st-row"><span class="st-key">Language · Stars</span><span class="st-val"><span data-st-lang>Rust</span> · <span data-st-stars>0 ★</span></span></div>
                     <div class="st-row"><span class="st-key">Last push</span><span class="st-val" data-st-pushed>recent</span></div>
@@ -344,25 +344,25 @@
                 </div>
                 <div class="h-project-foot">
                   <a class="btn btn-terrane btn-sm" href="https://opencodepers.github.io/terrane/">See details</a>
-                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/terrane/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Downloads ↗</a>
-                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/terrane" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/terrane/releases/tag/v1.3.0" target="_blank" rel="noopener noreferrer">Downloads</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/terrane" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
               </div>
             </article>
             <!-- Project 7: Glaze -->
             <article class="h-project-card" data-repo-status="glaze">
               <div class="h-project-media is-shot">
-                <img class="h-project-shot" src="./glaze/assets/showcase/enamel_paint_lit.webp" width="768" height="768" alt="Real Glaze v1.0.0 lit wgpu preview of the enamel_paint preset, rendered offscreen with Mesa llvmpipe (software Vulkan, CPU) on the benchmark VM; enamel_paint is the six-node preset used for the measured 4K run.">
-                <span class="h-project-shot-tag"><span class="sq-mark sq-glaze"></span>Release showcase · glaze v1.0.0</span>
+                <img class="h-project-shot" src="./glaze/assets/showcase/enamel_paint_lit.webp" width="768" height="768" alt="Real Glaze lit wgpu preview of the enamel_paint preset, rendered offscreen with Mesa llvmpipe (software Vulkan, CPU) on the benchmark VM." decoding="async">
+                <span class="h-project-shot-tag"><span class="sq-mark sq-glaze"></span>Release showcase · glaze v2.2.0</span>
               </div>
               <div class="h-project-body">
                 <div>
                   <div class="h-project-meta">
                     <span class="label">07 · Procedural PBR Materials</span>
-                    <span class="status-tag glaze"><span class="sq"></span>Live · v1.0.0</span>
+                    <span class="status-tag glaze"><span class="sq"></span>Live · v2.2.0</span>
                   </div>
                   <h3 class="h-project-title"><span class="sq-mark sq-glaze"></span>Glaze</h3>
-                  <p class="h-project-desc">Free, MIT-licensed procedural PBR material studio in Rust and wgpu—v1.0.0 "Parity with the big tools" completes the roadmap: stable <code>.glaze</code> format v3 with a published 1.x compatibility guarantee and lossless v1/v2 migration (<code>glaze migrate</code>; the v1 brick_wall fixture migrates to a file byte-identical to the published v3 fixture, v2 maps are byte-identical), 26 presets in 7 families (12 new), library star ratings, favourites and portable packs (<code>glaze library rate|pack-export|pack-import</code>; <code>examples/library</code>: 32 entries, 32 real 64 px thumbnails), batch <code>--resume</code>, per-job logs and <code>--progress</code>, a benchmark suite with a committed baseline and CI gate (fails only above 2.5x) and a measured 4K run of <code>enamel_paint</code> on benchmark VM <code>358t8yl4um</code> (no GPU, software Vulkan, single-threaded CPU evaluation, single runs): 16.40 s CPU evaluation / 20,171 ms wall for seven 4096x4096 maps (~85 MB), while <code>brick_wall</code> at 4096 was killed by memory pressure (exit 137) and is not a completed run. 143 tests, 34 MCP tools, 20 top-level CLI commands, 74 built-in node types plus one example plugin node, 118 top-level showcase PNGs, 26 map sets, new docs (USER_GUIDE, FORMAT, MIGRATION, BENCHMARKS, TUTORIALS, PARITY from published docs only) and a Debian package inspected with <code>dpkg-deb</code> but not installed. v0.7.0 library/batch, v0.6.0 groups/plugins and v0.5.0 export interchange kept; limit: no hardware GPU (Mesa llvmpipe software paths), editor verified only under Xvfb, macOS/Windows archives built but not launched, unsigned, .deb not installed, no multi-threaded evaluation inside one job and no GPU compute path (one job uses one CPU thread; <code>--jobs N</code> parallelises independent jobs), 4K measured on a six-node preset only, library thumbnails are small base-colour renders, plugins stay declarative JSON only, no speed comparison with another tool, outputs not opened in real Unity, Unreal Engine or USD tools, no ICC profiles, no FBX/OBJ and no texture decoding on import. All eight milestones are shipped; maintenance on the 1.x line.</p>
+                  <p class="h-project-desc">Free, MIT-licensed procedural PBR material studio in Rust and wgpu. v2.2.0 adds graph iteration, a complete basic shape library (116 built-in nodes), pixel scripting, mesh ambient occlusion, volumetric nodes in 3D and queue security with a shared secret and optional TLS; .glaze format v4 with migration; twenty releases shipped through v2.2.0. No hardware GPU was available; benchmark numbers name their VM and no speed comparison with another tool is made.</p>
                   <div class="h-project-status">
                     <div class="st-row"><span class="st-key">Language · Stars</span><span class="st-val"><span data-st-lang>Rust</span> · <span data-st-stars>0 ★</span></span></div>
                     <div class="st-row"><span class="st-key">Last push</span><span class="st-val" data-st-pushed>recent</span></div>
@@ -371,8 +371,8 @@
                 </div>
                 <div class="h-project-foot">
                   <a class="btn btn-glaze btn-sm" href="https://opencodepers.github.io/glaze/">See details</a>
-                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/glaze/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Downloads ↗</a>
-                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/glaze" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/glaze/releases/tag/v2.2.0" target="_blank" rel="noopener noreferrer">Downloads</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/opencodepers/glaze" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
               </div>
             </article>
@@ -460,7 +460,7 @@
         <div class="rv" style="display:flex;flex-wrap:wrap;gap:12px">
           <a class="btn btn-primary btn-lg" href="./connect.html">Start a conversation</a>
           <a class="btn btn-secondary btn-lg" href="./about.html">Read story &amp; timeline</a>
-          <a class="btn btn-ghost btn-lg" href="https://github.com/opencodepers" target="_blank" rel="noopener noreferrer">github.com/opencodepers ↗</a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/opencodepers" target="_blank" rel="noopener noreferrer">github.com/opencodepers</a>
         </div>
       </div>
     </div>

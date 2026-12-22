@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenEmber — Real fire, real frames, open source</title>
-<meta name="description" content="Free, open-source real-time smoke and fire for VFX, built in Rust and wgpu. Version 0.23.0 look polish: real 1920 × 1080 engine frames, release hashes, honest limits, Windows, macOS and Linux builds.">
+<meta name="description" content="Free, open-source real-time smoke and fire for VFX, built in Rust and wgpu. Version 0.28.0: linked Shape puffs, Force Mode with full particle force math, live channel preview, OpenVDB, cinematic presets, release hashes and honest limits, Windows, macOS and Linux builds.">
 <link rel="canonical" href="https://opencodepers.github.io/openember/">
 <meta property="og:title" content="OpenEmber — Real fire, real frames, open source">
-<meta property="og:description" content="Free, open-source real-time smoke and fire. Version 0.23.0, the look polish release: real 1920 × 1080 engine frames, Windows, macOS and Linux builds, MIT licensed.">
+<meta property="og:description" content="Free, open-source real-time smoke and fire. Version 0.28.0: linked Shape puffs, Force Mode and live channel preview, Windows, macOS and Linux builds, MIT licensed.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opencodepers.github.io/openember/">
 <meta property="og:image" content="https://opencodepers.github.io/openember/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A real OpenEmber v0.23.0 explosion frame: a golden-orange fireball with a soft blue rim in a dark studio.">
+<meta property="og:image:alt" content="A real OpenEmber explosion render: a golden-orange fireball with a soft blue rim in a dark studio.">
 <meta property="og:site_name" content="OpenEmber">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OpenEmber — Real fire, real frames, open source">
-<meta name="twitter:description" content="Free, open-source real-time smoke and fire. Version 0.23.0, the look polish release: real 1920 × 1080 engine frames, Windows, macOS and Linux builds.">
+<meta name="twitter:description" content="Free, open-source real-time smoke and fire. Version 0.28.0: linked Shape puffs, Force Mode and live channel preview, Windows, macOS and Linux builds.">
 <meta name="twitter:image" content="https://opencodepers.github.io/openember/assets/img/og-image.jpg">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
@@ -82,41 +82,81 @@
     <div class="oe2-hero-inner">
       <div class="oe2-hero-copy">
         <div class="oe2-kicker">
-          <a class="label" href="https://github.com/opencodepers/openember/releases/tag/v0.23.0" target="_blank" rel="noopener noreferrer">OpenEmber · v0.23.0</a>
+          <a class="label" href="https://github.com/opencodepers/openember/releases/tag/v0.28.0" target="_blank" rel="noopener noreferrer">OpenEmber · v0.28.0</a>
           <span class="oe2-chip"><i></i>MIT · Rust + wgpu</span>
         </div>
         <h1 id="hero-title">Fire you can <i>inspect.</i></h1>
-        <p class="oe2-hero-line">Free, open-source real-time smoke and fire. For everyone who could not afford EmberGen. Version 0.23.0 is the look polish release.</p>
+        <p class="oe2-hero-line">Free, open-source real-time smoke and fire. For everyone who could not afford EmberGen. Version 0.28.0 adds linked Shape puffs, Force Mode with full particle force math and live channel preview tiles.</p>
         <div class="oe2-hero-actions">
-          <a class="btn btn-ember btn-lg" href="#download">Download v0.23.0</a>
+          <a class="btn btn-ember btn-lg" href="#download">Download v0.28.0</a>
           <button class="btn btn-secondary btn-lg" id="open-flipbook" type="button">Watch the 12-frame export <span class="oe2-btn-note">real frames</span></button>
         </div>
         <div class="oe2-hero-meta">
-          <span><i></i>Hero: explosion_box · frame 40</span>
-          <span><i></i>256³ · 8 samples · 1920 × 1080</span>
+          <span><i></i>Hero: explosion-breakdown · frame 40</span>
+          <span><i></i>640 × 360 · 1 sample · software Vulkan</span>
           <span><i></i>Windows, macOS and Linux builds</span>
         </div>
       </div>
 
       <div class="oe2-hero-side">
         <div class="oe2-hero-viewport" data-hero-viewport>
-          <img data-hero-img src="./assets/showcase/explosion-after.webp" width="1920" height="1080" alt="OpenEmber v0.23.0 explosion_box frame 40, tuned default look: a golden-orange fireball with a soft blue rim in a dark studio." fetchpriority="high" decoding="async">
-          <div class="oe2-hero-viewport-bar"><span>explosion_box · frame 40 · tuned look</span><span>1920 × 1080 · 256³ · 8 samples</span></div>
+          <img data-hero-img src="./assets/showcase/v0280-explosion-breakdown.webp" width="640" height="360" alt="Real OpenEmber v0.28.0 render of the Explosion Breakdown sample at frame 40: an orange-gold fireball with a cool blue rim on a dark stage." fetchpriority="high" decoding="async">
+          <div class="oe2-hero-viewport-bar"><span>explosion-breakdown · frame 40 · v0.28.0 render</span><span>640 × 360 · software Vulkan · 1 sample</span></div>
         </div>
         <aside class="oe2-hud" aria-label="Hero frame details">
-          <div class="oe2-hud-top"><span class="label">v0.23.0 look</span><span class="oe2-live"><i></i>Real frame</span></div>
-          <div class="oe2-hud-frame"><b>F 040</b><span>explosion_box</span></div>
+          <div class="oe2-hud-top"><span class="label">v0.28.0 render</span><span class="oe2-live"><i></i>Real frame</span></div>
+          <div class="oe2-hud-frame"><b>F 040</b><span>explosion-breakdown</span></div>
           <div class="oe2-hud-extra">
-            <span>Software Vulkan · lavapipe</span>
-            <span>Intel Xeon E-2386G · 4 vCPU</span>
+            <span>Software Vulkan · lavapipe 25.2.8</span>
+            <span>4 vCPU cloud VM · zyurhpzrsc</span>
           </div>
-          <div class="oe2-hud-meta">Headless run: 257 s v0.23.0 after, 207 s legacy before<br><a href="https://github.com/opencodepers/openember/blob/v0.23.0/assets/showcase/explosion-after.png" target="_blank" rel="noopener noreferrer">explosion-after.png <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> · <a href="#gallery">all eight frames</a></div>
+          <div class="oe2-hud-meta">Headless run: 101 s on Mesa lavapipe 25.2.8 software Vulkan, 1 sample<br><a href="https://github.com/opencodepers/openember/blob/v0.28.0/assets/showcase/v0.28.0/explosion-breakdown/explosion-breakdown_0040.png" target="_blank" rel="noopener noreferrer">explosion-breakdown_0040.png <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> · <a href="#release">v0.28.0 captures</a></div>
         </aside>
       </div>
     </div>
     <div class="oe2-hero-bottom">
       <span>Scroll to inspect</span>
-      <span>Flipbook frames from <a href="https://github.com/opencodepers/openember/blob/v0.23.0/assets/exports/gif_plume/plume/plume.gif" target="_blank" rel="noopener noreferrer">assets/exports/gif_plume</a></span>
+      <span>Flipbook frames from <a href="https://github.com/opencodepers/openember/blob/v0.28.0/assets/exports/gif_plume/plume/plume.gif" target="_blank" rel="noopener noreferrer">assets/exports/gif_plume</a></span>
+    </div>
+  </section>
+
+  <!-- LATEST RELEASE -->
+  <section class="oe2-section" id="release" aria-labelledby="release-title">
+    <div class="oe2-wrap">
+      <div class="oe2-section-head">
+        <div>
+          <span class="label">Latest release · v0.28.0 · 22 Dec 2026</span>
+          <h2 id="release-title">Linked Shape puffs, Force Mode and a live channel preview.</h2>
+        </div>
+        <p>OpenEmber 0.28.0 closes the three biggest gaps v0.27.0 left against EmberGen's node set and workflow. The golden look hash (<code>0x48a7b2e9b41e16c4</code>, 372 floats) and the 32³ solver sums are unchanged. No speed number is claimed: no performance change was measured for this release. <a href="https://github.com/opencodepers/openember/releases/tag/v0.28.0" target="_blank" rel="noopener noreferrer">Release page <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+      </div>
+
+      <div class="oe2-shot">
+        <img src="./assets/showcase/ui_primer_preview_dark.webp" width="1600" height="1200" alt="Real OpenEmber v0.28.0 headless window capture in the Primer dark theme: Explosion Breakdown at frame 40 with the Preview tab open, showing Density, Temperature and Velocity channel tiles beside the export size card." loading="lazy" decoding="async">
+        <div class="oe2-shot-bar"><b>Preview tab · Explosion Breakdown frame 40 · v0.28.0</b><span>1600 × 1200 · headless capture · software Vulkan</span></div>
+      </div>
+      <div class="oe2-shot-note"><span>Density (greyscale), Temperature (700 K to 5000 K blackbody ramp) and Velocity (direction as RGB, speed as brightness) tiles sit beside the export card with their measured maxima. Captured with <code>--view preview --frame 40</code> on Mesa lavapipe 25.2.8 software Vulkan on the 4 vCPU cloud VM <code>zyurhpzrsc</code>, release build.</span><span class="mono">Real v0.28.0 capture</span></div>
+
+      <div class="oe2-look-grid" style="margin-top:16px">
+        <article class="oe2-look"><span class="label">Particle Emitter · Shape pin</span><h3>Spawns from the linked Shape node</h3><p>When a Shape node (or Shape Transform, Blend, Modifier, Noise, Import mesh or Mesh Import) is wired into the emitter's Shape pin, puffs are born from that shape: Box, Sphere, Cylinder, Cone, Torus, Plane, Capsule or the resolved mesh samples, with its position, rotation and scale. <code>Spawn on surface</code> picks surface or volume. The Shape tab shows <code>Linked Shape: &lt;node name&gt;</code> and hides the unused fallback rows. The old Spawn shape fallback stays for emitters with no linked Shape.</p></article>
+        <article class="oe2-look"><span class="label">Force nodes · Mode</span><h3>Volume, Particles or Both</h3><p>Every Force node has the EmberGen <b>Mode</b> dropdown beside <b>Type</b>, including Line and Vorticles. Old files read as <code>Both</code>. A Particles-only force is skipped by the solver; a Volume-only force is skipped by the particle flight.</p></article>
+        <article class="oe2-look"><span class="label">Particle force math</span><h3>Line, Toroidal, Vector Field and Vorticles</h3><p>The particle flight now runs the solver's force math: Line pushes along the axis only inside the segment half-length, Toroidal swirls around the ring with a radial pull, Vector Field uses the solver's fixed seeded trilinear value-noise direction, and Vorticles spin puffs around up to 32 seeded hashed vortices scaled by <code>1 / sqrt(count)</code>. All use the same linear, smooth and inverse-square falloff curves.</p></article>
+        <article class="oe2-look"><span class="label">Preview tab</span><h3>Live Density, Temperature and Velocity tiles</h3><p>The Preview tab used to show only the export size card. It now shows one front-facing maximum-intensity projection along z per channel, rebuilt when the frame or grid changes, with channel toggles and the largest density, temperature and speed. Six unit tests cover the tiles.</p></article>
+        <article class="oe2-look"><span class="label">Checks</span><h3>997 tests pass, 3 ignored, 0 failed</h3><p>Full non-GPU test run: 152 test binaries reported <code>test result: ok</code>, 997 passed, 3 ignored, 0 failed. The golden look hash <code>0x48a7b2e9b41e16c4</code>, the 32³ sums (<code>2392.1367 / -44307.55</code>) and the existing particle tests pass unchanged.</p></article>
+        <article class="oe2-look"><span class="label">Limits kept visible</span><h3>What 0.28.0 does not do</h3><p>Particle sprite Lighting and Cast Shadows toggles are still stored but not wired to shading or shadows. Static mesh collider triangle collision for puffs is still skipped (analytic box, sphere, plane and cylinder colliders and bounds act on them). Particle Freeze unfreeze threshold rows are still open. No hardware GPU timing is claimed, and a real <code>ffmpeg</code> MP4 encode, a Windows or macOS binary run on its platform, and VDB files opened in Blender or Houdini are still not verified.</p></article>
+      </div>
+
+      <div class="oe2-shot" style="margin-top:16px">
+        <img src="./assets/showcase/v0280-explosion-breakdown.webp" width="640" height="360" alt="Real OpenEmber v0.28.0 render of the Explosion Breakdown sample at frame 40: an orange-gold fireball with a cool blue rim on a dark stage." loading="lazy" decoding="async">
+        <div class="oe2-shot-bar"><b>explosion-breakdown · frame 40 · v0.28.0 showcase render</b><span>640 × 360 · Mesa lavapipe 25.2.8 · 1 sample · 101 s</span></div>
+      </div>
+      <div class="oe2-shot-note"><span>One of eight fresh sample-scene renders from the v0.28.0 release build on <code>zyurhpzrsc</code> (4 vCPU cloud VM, no hardware GPU). This one used the GPU look path on Mesa lavapipe 25.2.8 software Vulkan; the other seven are 32³ CPU fallback proof frames. Timings are software Vulkan wall times, not hardware GPU frame rates.</span><span class="mono">Real v0.28.0 render</span></div>
+
+      <div class="oe2-shot" style="margin-top:16px">
+        <img src="./assets/showcase/ui_primer_preview_light.webp" width="1600" height="1200" alt="Real OpenEmber v0.28.0 headless window capture in the Primer light theme: Preview tab of the Explosion Breakdown sample at frame 40 with Density, Temperature and Velocity channel tiles." loading="lazy" decoding="async">
+        <div class="oe2-shot-bar"><b>Preview tab · Explosion Breakdown frame 40 · Primer light theme</b><span>1600 × 1200 · headless capture · software Vulkan</span></div>
+      </div>
+      <div class="oe2-source" style="margin-top:10px">Sources: <a href="https://github.com/opencodepers/openember/releases/tag/v0.28.0" target="_blank" rel="noopener noreferrer">release v0.28.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> · <a href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/releases/v0.28.0.md" target="_blank" rel="noopener noreferrer">docs/releases/v0.28.0.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> · captures and renders under <a href="https://github.com/opencodepers/openember/tree/v0.28.0/assets" target="_blank" rel="noopener noreferrer">assets at v0.28.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>. Earlier releases since v0.23.0 are in <a href="#releases">Releases since v0.23.0</a>.</div>
     </div>
   </section>
 
@@ -126,23 +166,23 @@
       <div class="oe2-proof-grid">
         <div class="oe2-proof-item">
           <span class="label">Release</span>
-          <b><a href="https://github.com/opencodepers/openember/releases/tag/v0.23.0" target="_blank" rel="noopener noreferrer">v0.23.0</a></b>
-          <span>Published 17 Dec 2026 · 13:44 UTC</span>
+          <b><a href="https://github.com/opencodepers/openember/releases/tag/v0.28.0" target="_blank" rel="noopener noreferrer">v0.28.0</a></b>
+          <span>Published 22 Dec 2026 · 05:47 UTC</span>
         </div>
         <div class="oe2-proof-item">
           <span class="label">Linux archive</span>
-          <b><a href="https://github.com/opencodepers/openember/releases/download/v0.23.0/openember-v0.23.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">10.53 MB</a></b>
-          <span>10,531,707 bytes</span>
+          <b><a href="https://github.com/opencodepers/openember/releases/download/v0.28.0/openember-v0.28.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">11.28 MB</a></b>
+          <span>11,275,215 bytes</span>
         </div>
         <div class="oe2-proof-item">
           <span class="label">SHA-256</span>
-          <b><a href="#download">ed212a…e10fa54</a></b>
+          <b><a href="#download">d64a1b7…5244a09</a></b>
           <span>Full hash in Download</span>
         </div>
         <div class="oe2-proof-item">
           <span class="label">Roadmap</span>
-          <b><a href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">50 / 50</a></b>
-          <span>100% · counted 17 Dec 2026</span>
+          <b><a href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">50 / 50</a></b>
+          <span>100% · counted 22 Dec 2026</span>
         </div>
       </div>
     </div>
@@ -156,59 +196,59 @@
           <span class="label">01 · Download</span>
           <h2 id="download-title">Take the build. Check the bytes.</h2>
         </div>
-        <p>v0.23.0 has three app builds (Windows x86_64, macOS arm64 and Linux x86_64) plus the source tree. Each archive has a <code>.sha256</code> file on the release. The sizes and SHA-256 values below come from the release assets. <a href="https://github.com/opencodepers/openember/releases/tag/v0.23.0" target="_blank" rel="noopener noreferrer">Release page <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        <p>v0.28.0 has three app builds (Windows x86_64, macOS arm64 and Linux x86_64) plus the source tree. Each archive has a <code>.sha256</code> file and a <code>SHA256SUMS</code> file covers every archive on the release. The sizes and SHA-256 values below come from the release assets. <a href="https://github.com/opencodepers/openember/releases/tag/v0.23.0" target="_blank" rel="noopener noreferrer">Release page <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
       </div>
 
       <div class="oe2-assets">
         <article class="oe2-asset">
           <div class="oe2-asset-top"><span class="label">01 · Linux</span><span class="arch">x86_64</span></div>
           <h3>Linux</h3>
-          <div class="file">openember-v0.23.0-linux-x86_64.tar.gz</div>
-          <div class="size">10,531,707 bytes · 10.53 MB</div>
-          <div class="oe2-hash"><b>SHA-256</b><br>ed212aaea24ceccd9a784b907c6b237fc737954a1480a9aaedb7bce63e10fa54</div>
+          <div class="file">openember-v0.28.0-linux-x86_64.tar.gz</div>
+          <div class="size">11,275,215 bytes · 11.28 MB</div>
+          <div class="oe2-hash"><b>SHA-256</b><br>d64a1b73a9bbe0fa23f7308f26874a55bce92f4d253a42c592e39d9d75244a09</div>
           <div class="oe2-asset-actions">
-            <a class="btn btn-primary" href="https://github.com/opencodepers/openember/releases/download/v0.23.0/openember-v0.23.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a class="btn btn-secondary" href="https://github.com/opencodepers/openember/releases/download/v0.23.0/openember-v0.23.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <button class="oe2-check" type="button" data-hash-platform data-hash="ed212aaea24ceccd9a784b907c6b237fc737954a1480a9aaedb7bce63e10fa54" data-name="openember-v0.23.0-linux-x86_64.tar.gz" data-size="10531707" data-url="https://github.com/opencodepers/openember/releases/download/v0.23.0/openember-v0.23.0-linux-x86_64.tar.gz.sha256">Use this hash</button>
+            <a class="btn btn-primary" href="https://github.com/opencodepers/openember/releases/download/v0.28.0/openember-v0.28.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a class="btn btn-secondary" href="https://github.com/opencodepers/openember/releases/download/v0.28.0/openember-v0.28.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <button class="oe2-check" type="button" data-hash-platform data-hash="d64a1b73a9bbe0fa23f7308f26874a55bce92f4d253a42c592e39d9d75244a09" data-name="openember-v0.28.0-linux-x86_64.tar.gz" data-size="11275215" data-url="https://github.com/opencodepers/openember/releases/download/v0.28.0/openember-v0.28.0-linux-x86_64.tar.gz.sha256">Use this hash</button>
           </div>
         </article>
 
         <article class="oe2-asset">
           <div class="oe2-asset-top"><span class="label">02 · Windows</span><span class="arch">x86_64</span></div>
           <h3>Windows</h3>
-          <div class="file">openember-v0.23.0-windows-x86_64.zip</div>
-          <div class="size">8,630,237 bytes · 8.63 MB</div>
-          <div class="oe2-hash"><b>SHA-256</b><br>2c72a7a9324c62db30819acb7128c57796cd8e708b126879d3100685bc2c1178</div>
+          <div class="file">openember-v0.28.0-windows-x86_64.zip</div>
+          <div class="size">9,242,259 bytes · 9.24 MB</div>
+          <div class="oe2-hash"><b>SHA-256</b><br>ca11bacc38412e561906a2603177819ebf378ab40daebbfb5a3faa1aa6865a28</div>
           <div class="oe2-asset-actions">
-            <a class="btn btn-primary" href="https://github.com/opencodepers/openember/releases/download/v0.23.0/openember-v0.23.0-windows-x86_64.zip" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a class="btn btn-secondary" href="https://github.com/opencodepers/openember/releases/download/v0.23.0/openember-v0.23.0-windows-x86_64.zip.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <button class="oe2-check" type="button" data-hash-platform data-hash="2c72a7a9324c62db30819acb7128c57796cd8e708b126879d3100685bc2c1178" data-name="openember-v0.23.0-windows-x86_64.zip" data-size="8630237" data-url="https://github.com/opencodepers/openember/releases/download/v0.23.0/openember-v0.23.0-windows-x86_64.zip.sha256">Use this hash</button>
+            <a class="btn btn-primary" href="https://github.com/opencodepers/openember/releases/download/v0.28.0/openember-v0.28.0-windows-x86_64.zip" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a class="btn btn-secondary" href="https://github.com/opencodepers/openember/releases/download/v0.28.0/openember-v0.28.0-windows-x86_64.zip.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <button class="oe2-check" type="button" data-hash-platform data-hash="ca11bacc38412e561906a2603177819ebf378ab40daebbfb5a3faa1aa6865a28" data-name="openember-v0.28.0-windows-x86_64.zip" data-size="9242259" data-url="https://github.com/opencodepers/openember/releases/download/v0.28.0/openember-v0.28.0-windows-x86_64.zip.sha256">Use this hash</button>
           </div>
         </article>
 
         <article class="oe2-asset">
           <div class="oe2-asset-top"><span class="label">03 · macOS</span><span class="arch">arm64</span></div>
           <h3>macOS</h3>
-          <div class="file">openember-v0.23.0-macos-arm64.zip</div>
-          <div class="size">7,918,288 bytes · 7.92 MB</div>
-          <div class="oe2-hash"><b>SHA-256</b><br>030511541dbdc17d45d2968d89851940e4b40cc69a35acee21fd22153a82e4fd</div>
+          <div class="file">openember-v0.28.0-macos-arm64.zip</div>
+          <div class="size">8,554,644 bytes · 8.55 MB</div>
+          <div class="oe2-hash"><b>SHA-256</b><br>d764efffacf63639f4df7c2eb5594a7b3eece7a6182c95a09df2f012761e8d11</div>
           <div class="oe2-asset-actions">
-            <a class="btn btn-primary" href="https://github.com/opencodepers/openember/releases/download/v0.23.0/openember-v0.23.0-macos-arm64.zip" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a class="btn btn-secondary" href="https://github.com/opencodepers/openember/releases/download/v0.23.0/openember-v0.23.0-macos-arm64.zip.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <button class="oe2-check" type="button" data-hash-platform data-hash="030511541dbdc17d45d2968d89851940e4b40cc69a35acee21fd22153a82e4fd" data-name="openember-v0.23.0-macos-arm64.zip" data-size="7918288" data-url="https://github.com/opencodepers/openember/releases/download/v0.23.0/openember-v0.23.0-macos-arm64.zip.sha256">Use this hash</button>
+            <a class="btn btn-primary" href="https://github.com/opencodepers/openember/releases/download/v0.28.0/openember-v0.28.0-macos-arm64.zip" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a class="btn btn-secondary" href="https://github.com/opencodepers/openember/releases/download/v0.28.0/openember-v0.28.0-macos-arm64.zip.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <button class="oe2-check" type="button" data-hash-platform data-hash="d764efffacf63639f4df7c2eb5594a7b3eece7a6182c95a09df2f012761e8d11" data-name="openember-v0.28.0-macos-arm64.zip" data-size="8554644" data-url="https://github.com/opencodepers/openember/releases/download/v0.28.0/openember-v0.28.0-macos-arm64.zip.sha256">Use this hash</button>
           </div>
         </article>
 
         <article class="oe2-asset">
           <div class="oe2-asset-top"><span class="label">04 · Source</span><span class="arch">any platform · Rust 1.95+</span></div>
           <h3>Source</h3>
-          <div class="file">openember-0.23.0-source.tar.gz</div>
-          <div class="size">75,657,654 bytes · 75.66 MB</div>
-          <div class="oe2-hash"><b>SHA-256</b><br>09a2c8ac5b777321556d7ab140d2ed2b1aa22b39997852c96bd52d4ef3309bbb</div>
+          <div class="file">openember-0.28.0-source.tar.gz</div>
+          <div class="size">85,001,437 bytes · 85.00 MB</div>
+          <div class="oe2-hash"><b>SHA-256</b><br>98230da8ccf994cec140419c676add040b661825e165049bbc718199dc6325a7</div>
           <div class="oe2-asset-actions">
-            <a class="btn btn-primary" href="https://github.com/opencodepers/openember/releases/download/v0.23.0/openember-0.23.0-source.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a class="btn btn-secondary" href="https://github.com/opencodepers/openember/releases/download/v0.23.0/openember-0.23.0-source.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <button class="oe2-check" type="button" data-hash-platform data-hash="09a2c8ac5b777321556d7ab140d2ed2b1aa22b39997852c96bd52d4ef3309bbb" data-name="openember-0.23.0-source.tar.gz" data-size="75657654" data-url="https://github.com/opencodepers/openember/releases/download/v0.23.0/openember-0.23.0-source.tar.gz.sha256">Use this hash</button>
+            <a class="btn btn-primary" href="https://github.com/opencodepers/openember/releases/download/v0.28.0/openember-0.28.0-source.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a class="btn btn-secondary" href="https://github.com/opencodepers/openember/releases/download/v0.28.0/openember-0.28.0-source.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <button class="oe2-check" type="button" data-hash-platform data-hash="98230da8ccf994cec140419c676add040b661825e165049bbc718199dc6325a7" data-name="openember-0.28.0-source.tar.gz" data-size="85001437" data-url="https://github.com/opencodepers/openember/releases/download/v0.28.0/openember-0.28.0-source.tar.gz.sha256">Use this hash</button>
           </div>
         </article>
       </div>
@@ -217,22 +257,22 @@
         <div class="oe2-panel">
           <span class="label">Verify it yourself</span>
           <h3>Run the published command.</h3>
-          <p>Linux and macOS: <code>sha256sum</code> or <code>shasum -a 256</code>. Windows PowerShell: <code>Get-FileHash</code>. Compare the output with the hash on this page or the <code>.sha256</code> file. Each of the three app builds and the source archive has its own <code>.sha256</code> file.</p>
+          <p>Linux and macOS: <code>sha256sum</code> or <code>shasum -a 256</code>. Windows PowerShell: <code>Get-FileHash</code>. Compare the output with the hash on this page or the <code>.sha256</code> file. Each of the three app builds and the source archive has its own <code>.sha256</code> file, and <code>SHA256SUMS</code> lists them all.</p>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>Linux archive</span><button type="button" data-copy="sha256sum openember-v0.23.0-linux-x86_64.tar.gz">Copy</button></div>
-            <pre><code>sha256sum openember-v0.23.0-linux-x86_64.tar.gz</code></pre>
+            <div class="oe2-codeblock-bar"><span>Linux archive</span><button type="button" data-copy="sha256sum openember-v0.28.0-linux-x86_64.tar.gz">Copy</button></div>
+            <pre><code>sha256sum openember-v0.28.0-linux-x86_64.tar.gz</code></pre>
           </div>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>Windows archive</span><button type="button" data-copy="Get-FileHash openember-v0.23.0-windows-x86_64.zip -Algorithm SHA256">Copy</button></div>
-            <pre><code>Get-FileHash openember-v0.23.0-windows-x86_64.zip -Algorithm SHA256</code></pre>
+            <div class="oe2-codeblock-bar"><span>Windows archive</span><button type="button" data-copy="Get-FileHash openember-v0.28.0-windows-x86_64.zip -Algorithm SHA256">Copy</button></div>
+            <pre><code>Get-FileHash openember-v0.28.0-windows-x86_64.zip -Algorithm SHA256</code></pre>
           </div>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>macOS archive</span><button type="button" data-copy="shasum -a 256 openember-v0.23.0-macos-arm64.zip">Copy</button></div>
-            <pre><code>shasum -a 256 openember-v0.23.0-macos-arm64.zip</code></pre>
+            <div class="oe2-codeblock-bar"><span>macOS archive</span><button type="button" data-copy="shasum -a 256 openember-v0.28.0-macos-arm64.zip">Copy</button></div>
+            <pre><code>shasum -a 256 openember-v0.28.0-macos-arm64.zip</code></pre>
           </div>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>Source archive</span><button type="button" data-copy="sha256sum openember-0.23.0-source.tar.gz">Copy</button></div>
-            <pre><code>sha256sum openember-0.23.0-source.tar.gz</code></pre>
+            <div class="oe2-codeblock-bar"><span>Source archive</span><button type="button" data-copy="sha256sum openember-0.28.0-source.tar.gz">Copy</button></div>
+            <pre><code>sha256sum openember-0.28.0-source.tar.gz</code></pre>
           </div>
         </div>
 
@@ -241,10 +281,10 @@
           <h3>Drop the archive here.</h3>
           <p>This page reads the file with the Web Crypto API. It does not upload the file. Pick the archive, then drop it or choose it.</p>
           <div class="oe2-hash-target" aria-label="Choose the published archive">
-            <button type="button" data-hash-platform data-hash="ed212aaea24ceccd9a784b907c6b237fc737954a1480a9aaedb7bce63e10fa54" data-name="openember-v0.23.0-linux-x86_64.tar.gz" data-size="10531707" data-url="https://github.com/opencodepers/openember/releases/download/v0.23.0/openember-v0.23.0-linux-x86_64.tar.gz.sha256">Linux archive</button>
-            <button type="button" data-hash-platform data-hash="2c72a7a9324c62db30819acb7128c57796cd8e708b126879d3100685bc2c1178" data-name="openember-v0.23.0-windows-x86_64.zip" data-size="8630237" data-url="https://github.com/opencodepers/openember/releases/download/v0.23.0/openember-v0.23.0-windows-x86_64.zip.sha256">Windows archive</button>
-            <button type="button" data-hash-platform data-hash="030511541dbdc17d45d2968d89851940e4b40cc69a35acee21fd22153a82e4fd" data-name="openember-v0.23.0-macos-arm64.zip" data-size="7918288" data-url="https://github.com/opencodepers/openember/releases/download/v0.23.0/openember-v0.23.0-macos-arm64.zip.sha256">macOS archive</button>
-            <button type="button" data-hash-platform data-hash="09a2c8ac5b777321556d7ab140d2ed2b1aa22b39997852c96bd52d4ef3309bbb" data-name="openember-0.23.0-source.tar.gz" data-size="75657654" data-url="https://github.com/opencodepers/openember/releases/download/v0.23.0/openember-0.23.0-source.tar.gz.sha256">Source archive</button>
+            <button type="button" data-hash-platform data-hash="d64a1b73a9bbe0fa23f7308f26874a55bce92f4d253a42c592e39d9d75244a09" data-name="openember-v0.28.0-linux-x86_64.tar.gz" data-size="11275215" data-url="https://github.com/opencodepers/openember/releases/download/v0.28.0/openember-v0.28.0-linux-x86_64.tar.gz.sha256">Linux archive</button>
+            <button type="button" data-hash-platform data-hash="ca11bacc38412e561906a2603177819ebf378ab40daebbfb5a3faa1aa6865a28" data-name="openember-v0.28.0-windows-x86_64.zip" data-size="9242259" data-url="https://github.com/opencodepers/openember/releases/download/v0.28.0/openember-v0.28.0-windows-x86_64.zip.sha256">Windows archive</button>
+            <button type="button" data-hash-platform data-hash="d764efffacf63639f4df7c2eb5594a7b3eece7a6182c95a09df2f012761e8d11" data-name="openember-v0.28.0-macos-arm64.zip" data-size="8554644" data-url="https://github.com/opencodepers/openember/releases/download/v0.28.0/openember-v0.28.0-macos-arm64.zip.sha256">macOS archive</button>
+            <button type="button" data-hash-platform data-hash="98230da8ccf994cec140419c676add040b661825e165049bbc718199dc6325a7" data-name="openember-0.28.0-source.tar.gz" data-size="85001437" data-url="https://github.com/opencodepers/openember/releases/download/v0.28.0/openember-0.28.0-source.tar.gz.sha256">Source archive</button>
           </div>
           <div class="oe2-drop" data-hash-drop>
             <b>Drop the archive, or click to choose</b>
@@ -252,7 +292,7 @@
             <input type="file" data-hash-file aria-label="Choose the downloaded archive">
           </div>
           <div class="oe2-hash-result" data-hash-result aria-live="polite">Choose the archive, then drop it here.</div>
-          <p class="oe2-source" style="margin-top:8px">Expected: <code data-hash-expected>ed212a…</code> · <span data-hash-name>Linux archive</span> · <span data-hash-size>10.53 MB</span> · <a data-hash-link href="https://github.com/opencodepers/openember/releases/download/v0.23.0/openember-v0.23.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <p class="oe2-source" style="margin-top:8px">Expected: <code data-hash-expected>d64a1b7…</code> · <span data-hash-name>Linux archive</span> · <span data-hash-size>11.28 MB</span> · <a data-hash-link href="https://github.com/opencodepers/openember/releases/download/v0.28.0/openember-v0.28.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </div>
       </div>
     </div>
@@ -266,7 +306,7 @@
           <span class="label">02 · Build record</span>
           <h2 id="build-title">How this was built.</h2>
         </div>
-        <p>Every entry links to the commit or release on GitHub. Times are UTC, read from the GitHub API on 17 December 2026.</p>
+        <p>Every entry links to the commit or release on GitHub. Times are UTC, read from the GitHub API on 22 December 2026.</p>
       </div>
       <ol class="oe2-timeline-list">
         <li class="oe2-timeline-item">
@@ -281,13 +321,43 @@
         </li>
         <li class="oe2-timeline-item">
           <div class="oe2-time"><b>17 Dec 2026</b>13:44 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
-          <div class="oe2-timeline-body"><h3>Release v0.23.0</h3><p>Windows x86_64 (8,630,237 bytes), macOS arm64 (7,918,288 bytes), Linux x86_64 (10,531,707 bytes) and source (75,657,654 bytes) archives published, each with a <code>.sha256</code> file. The four after frames took 262 s, 276 s, 257 s and 430 s on software Vulkan.</p></div>
+          <div class="oe2-timeline-body"><h3>Release v0.23.0</h3><p>Windows x86_64 (9,242,259 bytes), macOS arm64 (8,554,644 bytes), Linux x86_64 (11,275,215 bytes) and source (85,001,437 bytes) archives published, each with a <code>.sha256</code> file. The four after frames took 262 s, 276 s, 257 s and 430 s on software Vulkan.</p></div>
           <a class="oe2-timeline-link" href="https://github.com/opencodepers/openember/releases/tag/v0.23.0" target="_blank" rel="noopener noreferrer">release <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </li>
         <li class="oe2-timeline-item">
           <div class="oe2-time"><b>17 Dec 2026</b>counted</div><span class="oe2-dot" aria-hidden="true"></span>
           <div class="oe2-timeline-body"><h3>Roadmap: 50 of 50 boxes</h3><p>A 11/11 · B 9/9 · C 21/21 · D 9/9, 100%. Three performance boxes are marked software Vulkan verified; hardware GPU pending.</p></div>
-          <a class="oe2-timeline-link" href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">roadmap <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <a class="oe2-timeline-link" href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">roadmap <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        </li>
+        <li class="oe2-timeline-item">
+          <div class="oe2-time"><b>20 Dec 2026</b>18:28 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
+          <div class="oe2-timeline-body"><h3>Release v0.24.0</h3><p>Primer interface with 76 Octicons and a light/dark toggle, undo history in the <code>.ember</code> file (format version 5), the Blender bridge, nine turbulence profiles and five sample scenes. 933 non-GPU tests pass, 2 ignored.</p></div>
+          <a class="oe2-timeline-link" href="https://github.com/opencodepers/openember/releases/tag/v0.24.0" target="_blank" rel="noopener noreferrer">release <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        </li>
+        <li class="oe2-timeline-item">
+          <div class="oe2-time"><b>20 Dec 2026</b>21:42 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
+          <div class="oe2-timeline-body"><h3>Release v0.25.0</h3><p>Per-emitter Blend weights. On software Vulkan VM <code>nzbbxdksu8</code> the 256³ solver median fell from 5,900.3 to 5,251.4 ms a step (11.0% faster). First real Primer dark and light window captures, 1600 × 1200.</p></div>
+          <a class="oe2-timeline-link" href="https://github.com/opencodepers/openember/releases/tag/v0.25.0" target="_blank" rel="noopener noreferrer">release <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        </li>
+        <li class="oe2-timeline-item">
+          <div class="oe2-time"><b>21 Dec 2026</b>00:52 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
+          <div class="oe2-timeline-body"><h3>Release v0.26.0</h3><p>Interactive play, step and 12 ms incremental scrub; <code>benchmark --device --json</code>; real OpenVDB read and write for density and temperature; 256³ solver median 9,434.0 to 9,096.9 ms a step on <code>nzbbxdksu8</code>.</p></div>
+          <a class="oe2-timeline-link" href="https://github.com/opencodepers/openember/releases/tag/v0.26.0" target="_blank" rel="noopener noreferrer">release <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        </li>
+        <li class="oe2-timeline-item">
+          <div class="oe2-time"><b>21 Dec 2026</b>19:11 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
+          <div class="oe2-timeline-body"><h3>Release v0.27.0</h3><p>OpenVDB velocity grid, level-set read and Zip/Blosc write up to 256³; coarse-first pressure solve (median 6,521.3 to 5,736.1 ms a step, 12.0% faster); cinematic presets Rolling Smoke, Fireball and Candle Flame; PNG sequence progress and MP4 export through system <code>ffmpeg</code>.</p></div>
+          <a class="oe2-timeline-link" href="https://github.com/opencodepers/openember/releases/tag/v0.27.0" target="_blank" rel="noopener noreferrer">release <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        </li>
+        <li class="oe2-timeline-item">
+          <div class="oe2-time"><b>22 Dec 2026</b>05:47 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
+          <div class="oe2-timeline-body"><h3>Release v0.28.0</h3><p>Linked Shape puffs, Force Mode with full particle force math and live channel preview tiles. Windows x86_64 (9,242,259 bytes), macOS arm64 (8,554,644 bytes), Linux x86_64 (11,275,215 bytes) and source (85,001,437 bytes) archives published with <code>SHA256SUMS</code>. 997 non-GPU tests pass, 3 ignored.</p></div>
+          <a class="oe2-timeline-link" href="https://github.com/opencodepers/openember/releases/tag/v0.28.0" target="_blank" rel="noopener noreferrer">release <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        </li>
+        <li class="oe2-timeline-item">
+          <div class="oe2-time"><b>22 Dec 2026</b>counted</div><span class="oe2-dot" aria-hidden="true"></span>
+          <div class="oe2-timeline-body"><h3>Roadmap: 50 of 50 boxes</h3><p>A 11/11 · B 9/9 · C 21/21 · D 9/9, 100% at v0.28.0. Three performance boxes are marked software Vulkan verified; hardware GPU pending.</p></div>
+          <a class="oe2-timeline-link" href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">roadmap <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </li>
       </ol>
     </div>
@@ -301,7 +371,7 @@
           <span class="label">03 · Real scenes</span>
           <h2 id="gallery-title">Four scenes. Before and after.</h2>
         </div>
-        <p>Eight real 1920 × 1080 stills from <code>assets/showcase</code>: plume, campfire, explosion and smoke, each with a legacy-grade before frame and the v0.23.0 tuned after frame. The four after frames were re-rendered for v0.23.0. Rendered headlessly at 256³ with 8 samples on software Vulkan. Click the large frame to enlarge it; use the thumbnails or arrow keys to move.</p>
+        <p>Eight real 1920 × 1080 stills from <code>assets/showcase</code>: plume, campfire, explosion and smoke, each with a legacy-grade before frame and the v0.23.0 tuned after frame. The four after frames were re-rendered for v0.23.0 and are kept here; the fresh v0.28.0 renders and window captures are in <a href="#release">Latest release</a>. Rendered headlessly at 256³ with 8 samples on software Vulkan. Click the large frame to enlarge it; use the thumbnails or arrow keys to move.</p>
       </div>
 
       <div data-gallery>
@@ -324,7 +394,7 @@
           <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/smoke-before.webp" data-title="Smoke — before, legacy grade" data-meta="dusk_plume · frame 70 · legacy grade · assets/showcase/smoke-before.png" data-alt="OpenEmber dusk_plume frame 70, legacy grade: a grey smoke puff with a hard ground shadow under a blue-grey sky." aria-label="Smoke, legacy before"><img src="./assets/showcase/smoke-before-sm.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><span>Smoke before</span></button>
           <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/smoke-after.webp" data-title="Smoke — after, v0.23.0 tuned look" data-meta="dusk_plume · frame 70 · 256³ · 8 samples · assets/showcase/smoke-after.png" data-alt="OpenEmber dusk_plume frame 70, tuned v0.23.0 default look: a soft backlit grey-white smoke cloud with a blue rim in a dark studio." aria-label="Smoke, tuned after"><img src="./assets/showcase/smoke-after-sm.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><span>Smoke after</span></button>
         </div>
-        <p class="oe2-source" style="margin-top:10px">Source: <a href="https://github.com/opencodepers/openember/tree/v0.23.0/assets/showcase" target="_blank" rel="noopener noreferrer">assets/showcase at v0.23.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> · 1920 × 1080 PNG originals, converted to WebP here · before sets <code>grade: "legacy"</code> in the same project and is kept from v0.21; after uses the v0.23.0 tuned defaults · 256³, 1920 × 1080, 8 samples, one headless run each on software Vulkan (lavapipe, 0zquxpm8yr, Intel Xeon E-2386G, 4 vCPU).</p>
+        <p class="oe2-source" style="margin-top:10px">Source: <a href="https://github.com/opencodepers/openember/tree/v0.28.0/assets/showcase" target="_blank" rel="noopener noreferrer">assets/showcase at v0.28.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> · 1920 × 1080 PNG originals, converted to WebP here · before sets <code>grade: "legacy"</code> in the same project and is kept from v0.21; after uses the v0.23.0 tuned defaults (unchanged look hash in v0.28.0) · 256³, 1920 × 1080, 8 samples, one headless run each on software Vulkan (lavapipe, 0zquxpm8yr, Intel Xeon E-2386G, 4 vCPU).</p>
       </div>
     </div>
   </section>
@@ -337,7 +407,7 @@
           <span class="label">04 · Performance</span>
           <h2 id="perf-title">Measured on what we have.</h2>
         </div>
-        <p>These are the numbers in the repository, not a hardware target. Every timing is measured on software Vulkan (lavapipe) on <code>0zquxpm8yr</code>, an Intel Xeon E-2386G at 3.50 GHz with 4 vCPU. <a href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">Method <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        <p>These are the numbers in the repository, not a hardware target. The matrix and v0.23.0 frame timings below are from <code>0zquxpm8yr</code>; the v0.25.0 to v0.27.0 solver comparisons are from <code>nzbbxdksu8</code> (4 vCPU Intel Xeon E-2386G at 3.50 GHz, 7 GB RAM, no hardware GPU). All timings are software Vulkan (Mesa lavapipe). v0.28.0 has no measured performance change. <a href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">Method <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
       </div>
 
       <div class="alert oe-alert rv">
@@ -366,6 +436,22 @@
         </div>
       </div>
 
+      <div class="oe2-perf-sub">
+        <div class="oe2-subhead"><h3>Solver step since v0.24.0</h3><span class="label">256³ · software Vulkan · one fixed substep · interleaved A/B runs</span></div>
+        <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Measured 256³ solver step before and after for v0.25.0, v0.26.0 and v0.27.0, milliseconds per step on software Vulkan. Scrolls sideways on small screens.">
+          <table class="tbl oe-perf" aria-label="Measured 256³ solver step before and after">
+            <thead><tr><th scope="col">Release</th><th scope="col">Before, median</th><th scope="col" class="hl">After, median</th><th scope="col">Median change</th><th scope="col">Process CPU time</th></tr></thead>
+            <tbody>
+              <tr><td class="res">v0.25.0</td><td class="num">5,900.3 ms</td><td class="num hl">5,251.4 ms</td><td class="num">11.0% faster</td><td class="num">45.02 s to 40.36 s (10.3% less)</td></tr>
+              <tr><td class="res">v0.26.0</td><td class="num">9,434.0 ms</td><td class="num hl">9,096.9 ms</td><td class="num">3.8% faster</td><td class="num">75.28 s to 70.26 s (6.7% less)</td></tr>
+              <tr><td class="res">v0.27.0</td><td class="num">6,521.3 ms</td><td class="num hl">5,736.1 ms</td><td class="num">12.0% faster</td><td class="num">52.22 s to 46.20 s (11.5% less)</td></tr>
+              <tr><td class="res">v0.28.0</td><td class="num">not measured</td><td class="num">not measured</td><td class="num">no speed claim</td><td class="num">not measured</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cap">Machine: cloud VM <code>nzbbxdksu8</code>, 4 vCPU Intel Xeon E-2386G at 3.50 GHz, 7 GB RAM, no hardware GPU; Vulkan adapter <code>llvmpipe (LLVM 17.0.6, 256 bits) | Vulkan | Cpu</code> (Mesa lavapipe 24.0.5), Linux x86_64. Workload: the <code>openember benchmark</code> scene (seeded explosion, buoyancy 2.0, vorticity 0.8, turbulence 1.2) at 256³, one fixed substep per step, device-only, warmup excluded; six runs each in interleaved ABBA order. Minimums: v0.25.0 4,016.5 to 3,807.7 ms, v0.27.0 3,605.3 to 3,156.4 ms. Wall-clock times varied widely on this shared host (up to 1.6 times between runs), so read the interleaved median and the CPU time. v0.27.0 compares against a locally built v0.26.0 tag binary because the official v0.26.0 binary needs GLIBC 2.43 on that VM. No hardware GPU number is claimed.</p>
+      </div>
+
       <div class="rv" style="margin-top:16px">
         <div class="oe-machine">
           <b>Device:</b> llvmpipe (LLVM 20.1.2, 256 bits), Vulkan, device type <code>Cpu</code>, through lavapipe 25.2.8 on <code>0zquxpm8yr</code>, an Intel Xeon E-2386G at 3.50 GHz with 4 vCPU. Release build.<br>
@@ -391,7 +477,7 @@
         <div class="oe-perf-foot">
           <p class="cap">Command: <code>openember-cli benchmark --matrix</code>; CPU rows with <code>OPENEMBER_CPU=1</code>. No multiplier claims: the lowest 128³ figure in the table is 793.1 ms at 4 substeps, and it is a software result.</p>
           <div class="oe-perf-links">
-            <a href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">Method <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">Method <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
             <a href="./compare.html#rows">Compare with EmberGen</a>
           </div>
         </div>
@@ -414,6 +500,52 @@
     </div>
   </section>
 
+  <!-- RELEASES SINCE 0.23.0 -->
+  <section class="oe2-section" id="releases" aria-labelledby="releases-title">
+    <div class="oe2-wrap">
+      <div class="oe2-section-head">
+        <div>
+          <span class="label">Release history · after v0.23.0</span>
+          <h2 id="releases-title">Releases since 0.23.0.</h2>
+        </div>
+        <p>Every shipped release between the look polish release and v0.28.0, with the headline work from its release notes. Each links to its GitHub release and <code>docs/releases/</code> note in the repository.</p>
+      </div>
+      <div class="oe2-look-grid">
+        <article class="oe2-look">
+          <span class="label">v0.24.0 · 20 Dec 2026</span>
+          <h3>Primer interface, undo history, Blender bridge, noise library and samples</h3>
+          <ul style="margin:8px 0 0;padding-left:18px;display:grid;gap:5px;font-size:13px;line-height:1.55;color:var(--muted)"><li>The desktop window uses GitHub Primer colour roles, spacing and type, with 76 real Octicons in place of typed glyphs and a light/dark toggle.</li><li>The <code>.ember</code> project file keeps its undo and redo stacks (format version 5; version 4 files still load).</li><li><code>openember blender &lt;project&gt; --out &lt;folder&gt;</code> writes a VDB sequence, a Blender 4.x import script and a manifest.</li><li>Nine turbulence profiles (Calm to Ember Storm) drive the Simulation and Turbulence Force fields; five sample scenes ship in <code>assets/samples/</code>.</li><li>933 non-GPU tests pass, 2 ignored. No hardware GPU timing; the Blender script was not run inside Blender on the build VM.</li></ul>
+          <p style="margin-top:10px"><a class="oe-inline-link" href="https://github.com/opencodepers/openember/releases/tag/v0.24.0" target="_blank" rel="noopener noreferrer">Release v0.24.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        </article>
+        <article class="oe2-look">
+          <span class="label">v0.25.0 · 20 Dec 2026</span>
+          <h3>Multi-emitter blend weights, a faster solver and real Primer screenshots</h3>
+          <ul style="margin:8px 0 0;padding-left:18px;display:grid;gap:5px;font-size:13px;line-height:1.55;color:var(--muted)"><li>Every Emitter and Particle Emitter has a keyable Blend weight from 0 to 1; emitters feeding one Simulation mix in proportion, and weight 0 removes that emitter.</li><li>256³ solver: median 5,900.3 to 5,251.4 ms a step (11.0% faster, 6 interleaved runs) and process CPU time 45.02 to 40.36 s on software Vulkan VM <code>nzbbxdksu8</code>; min 4,016.5 to 3,807.7 ms.</li><li>First real window captures of the Primer dark and light themes at 1600 × 1200 under Xvfb and Mesa lavapipe.</li></ul>
+          <p style="margin-top:10px"><a class="oe-inline-link" href="https://github.com/opencodepers/openember/releases/tag/v0.25.0" target="_blank" rel="noopener noreferrer">Release v0.25.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        </article>
+        <article class="oe2-look">
+          <span class="label">v0.26.0 · 21 Dec 2026</span>
+          <h3>Interactive flow, device benchmark JSON, real OpenVDB and a faster 256³ solver</h3>
+          <ul style="margin:8px 0 0;padding-left:18px;display:grid;gap:5px;font-size:13px;line-height:1.55;color:var(--muted)"><li>Play/Pause and Step work while the solver steps; a timeline scrub solves up to 12 ms of steps per frame instead of blocking the window. Preferences adds Interactive performance (Off, Half, Quarter).</li><li><code>openember benchmark --device --json</code> records the real wgpu adapter, driver, backend and <code>hardware_gpu</code> flag. No hardware GPU number is claimed until such a run exists.</li><li>The shared <code>vdb</code> command reads and writes real OpenVDB density and temperature files through OpenVDB-rs; <code>examples/plume.vdb</code> is the 593,167-byte sample.</li><li>256³ solver median 9,434.0 to 9,096.9 ms a step (3.8% faster) on <code>nzbbxdksu8</code>; wall time varied widely on the shared host.</li></ul>
+          <p style="margin-top:10px"><a class="oe-inline-link" href="https://github.com/opencodepers/openember/releases/tag/v0.26.0" target="_blank" rel="noopener noreferrer">Release v0.26.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        </article>
+        <article class="oe2-look">
+          <span class="label">v0.27.0 · 21 Dec 2026</span>
+          <h3>Wider OpenVDB, coarse-first pressure solve, cinematic presets and usable export</h3>
+          <ul style="margin:8px 0 0;padding-left:18px;display:grid;gap:5px;font-size:13px;line-height:1.55;color:var(--muted)"><li>OpenVDB adds a velocity vector grid, level-set read, Zip/Blosc write with <code>--compression</code> and writes up to 256 cells an axis and 256³ total. Remaining limits stay in <code>docs/VDB.md</code>.</li><li>Coarse-first pressure projection at 256³ and above: median 6,521.3 to 5,736.1 ms a step (12.0% faster), minimum 3,605.3 to 3,156.4 ms, CPU time 52.22 to 46.20 s on <code>nzbbxdksu8</code>.</li><li>Cinematic presets Rolling Smoke, Fireball and Candle Flame, each with a saved camera, a sample project and a real 1280 × 720 preview render. The graph catalogue has 66 presets and the Library lists eight sample scenes.</li><li>Export: PNG sequence with progress bar and Cancel; one-file H.264 MP4 through system <code>ffmpeg</code> with a clear missing-<code>ffmpeg</code> message; CLI <code>--export mp4|png</code> and a 10-second 1080p60 recipe. A real MP4 was not produced on the VM because <code>ffmpeg</code> is not installed there.</li></ul>
+          <p style="margin-top:10px"><a class="oe-inline-link" href="https://github.com/opencodepers/openember/releases/tag/v0.27.0" target="_blank" rel="noopener noreferrer">Release v0.27.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        </article>
+        <article class="oe2-look">
+          <span class="label">v0.28.0 · 22 Dec 2026</span>
+          <h3>Linked Shape puffs, Force Mode with full particle force math, live channel preview</h3>
+          <ul style="margin:8px 0 0;padding-left:18px;display:grid;gap:5px;font-size:13px;line-height:1.55;color:var(--muted)"><li>Particle Emitters birth puffs from the Shape node wired into the Shape pin, with the shape placement, surface or volume sampling and mesh samples.</li><li>Every Force node has Mode (Volume, Particles or Both); Line, Toroidal, Vector Field and Vorticles match the solver math on puffs.</li><li>Preview tab: live Density, Temperature and Velocity channel tiles with measured maxima. 997 non-GPU tests pass, 3 ignored, 0 failed. No speed number is claimed.</li></ul>
+          <p style="margin-top:10px"><a class="oe-inline-link" href="https://github.com/opencodepers/openember/releases/tag/v0.28.0" target="_blank" rel="noopener noreferrer">Release v0.28.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        </article>
+      </div>
+      <div class="oe2-docs-note"><b>Sources:</b> <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/v0.28.0/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG.md at v0.28.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> and the release pages above. Measurements name the VM and software Vulkan; none is a hardware GPU number.</div>
+    </div>
+  </section>
+
   <!-- LIMITS -->
   <section class="oe2-section oe2-limits" id="limits" aria-labelledby="limits-title">
     <div class="oe2-wrap">
@@ -428,32 +560,32 @@
         <article class="oe2-limit">
           <span class="label">Performance</span>
           <h3>No hardware GPU timing.</h3>
-          <p>Every GPU number is lavapipe, a software Vulkan device on <code>0zquxpm8yr</code>, an Intel Xeon E-2386G with 4 vCPU. The 8 ms hardware gate is open; the best software 128³ result is 793 ms at 4 substeps. <a href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">Read the method <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <p>Every GPU number is software Vulkan (Mesa lavapipe): the matrix on <code>0zquxpm8yr</code> and the v0.25.0 to v0.27.0 solver runs on <code>nzbbxdksu8</code>, both 4 vCPU Intel Xeon E-2386G machines with no hardware GPU. The 8 ms hardware gate is open; the best software 128³ result is 793 ms at 4 substeps. <a href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">Read the method <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </article>
         <article class="oe2-limit">
           <span class="label">Pipeline</span>
           <h3>No DCC round trip.</h3>
-          <p>The VDB passes an independent reader. No one has opened an exported VDB in Blender, Houdini or Unreal. <a href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/guide.md#what-it-does-not-do-yet" target="_blank" rel="noopener noreferrer">Guide <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <p>OpenVDB files now round-trip through the pure-Rust OpenVDB-rs reader and writer (density, temperature, velocity, level-set read), and the v0.24.0 Blender bridge writes a VDB sequence plus a Blender 4.x script. No one has opened an exported VDB in Blender, Houdini or Unreal, and the script has not been run inside Blender. <a href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/VDB.md" target="_blank" rel="noopener noreferrer">VDB doc <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </article>
         <article class="oe2-limit">
           <span class="label">Speed</span>
           <h3>No 60 fps or 512³ run.</h3>
-          <p>The roadmap boxes are ticked only on software Vulkan (lavapipe); hardware GPU is pending. No hardware GPU timing has been measured. <a href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Roadmap <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <p>The roadmap boxes are ticked only on software Vulkan (lavapipe); hardware GPU is pending. No hardware GPU timing has been measured. <a href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Roadmap <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </article>
         <article class="oe2-limit">
           <span class="label">Look gaps</span>
           <h3>Some look limits remain.</h3>
-          <p>The release notes say <code>look_fire</code> is still a fairly straight vertical sheet, the campfire reads as eight separate flame tongues at frame 40, and the brightest smoke rim pixels read periwinkle-white rather than deep blue. These are listed, not hidden. <a href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/releases/v0.23.0.md#what-still-looks-off" target="_blank" rel="noopener noreferrer">Release notes <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <p>The v0.24.0 release notes say the v0.23.0 look gaps remain open: <code>look_fire</code> is still a fairly straight vertical sheet, the campfire reads as eight separate flame tongues at frame 40, and the brightest smoke rim pixels read periwinkle-white rather than deep blue. The golden look hash is unchanged through v0.28.0. <a href="https://github.com/opencodepers/openember/releases/tag/v0.24.0" target="_blank" rel="noopener noreferrer">v0.24.0 notes <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </article>
         <article class="oe2-limit">
           <span class="label">Look renders</span>
-          <h3>Look frames are software Vulkan only.</h3>
-          <p>All eight showcase stills are 256³, 8-sample frames rendered on lavapipe; four after frames were re-rendered for v0.23.0. The look is proven on the software device; the timings are not hardware GPU numbers. <a href="https://github.com/opencodepers/openember/blob/v0.23.0/assets/showcase/README.md" target="_blank" rel="noopener noreferrer">Showcase readme <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <h3>Renders are software Vulkan or CPU only.</h3>
+          <p>The eight 1920 × 1080 look stills on this page are kept from v0.23.0 (lavapipe). The fresh v0.28.0 sample renders are 640 × 360 on <code>zyurhpzrsc</code>: one GPU look frame on Mesa lavapipe 25.2.8 software Vulkan (101 s) and seven 32³ CPU fallback proof frames. None is a hardware GPU frame rate. <a href="https://github.com/opencodepers/openember/blob/v0.28.0/assets/showcase/v0.28.0/README.md" target="_blank" rel="noopener noreferrer">v0.28.0 showcase readme <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </article>
         <article class="oe2-limit">
           <span class="label">App captures</span>
-          <h3>UI captures show 0.21.0 and older panels.</h3>
-          <p>The look frames are v0.23.0 and current. Fresh v0.23.0 window, keybinding and preference captures do not exist yet. <a href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/releases/v0.23.0.md#launch-assets-still-missing" target="_blank" rel="noopener noreferrer">Release notes <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <h3>UI captures are headless, not a desktop.</h3>
+          <p>The v0.28.0 Preview captures and the v0.25.0 to v0.27.0 Primer dark and light captures are made with headless <code>--ui-shot</code> under Xvfb on Mesa lavapipe software Vulkan, the same draw path as the window. Keybindings and Preferences captures on the feature page are kept from 0.21.0. Windows and macOS binaries were built by CI but not run on their platforms. <a href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/SCREENSHOTS.md" target="_blank" rel="noopener noreferrer">Screenshots doc <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </article>
       </div>
     </div>
@@ -474,7 +606,7 @@
           <span class="label">Roadmap · checkboxes ticked</span>
           <h3>50 / 50 · 100%</h3>
           <div class="oe2-progress">
-            <div class="oe2-progress-line"><b>50 / 50</b><span>boxes ticked in docs/ROADMAP.md,<br>100% · counted on 17 December 2026</span></div>
+            <div class="oe2-progress-line"><b>50 / 50</b><span>boxes ticked in docs/ROADMAP.md,<br>100% · counted on 22 December 2026</span></div>
             <div class="oe2-progress-track" role="img" aria-label="50 of 50 roadmap checkboxes ticked, 100%"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
             <ul class="oe2-progress-list">
               <li><span>A · Window: panels, menus, tabs, lists</span><b>11 / 11</b></li>
@@ -485,7 +617,7 @@
           </div>
           <p class="oe2-source" style="margin-top:10px">Three performance boxes are marked software Vulkan verified; hardware GPU pending.</p>
           <div class="oe2-open-links">
-            <a href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Roadmap <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Roadmap <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
             <a href="./compare.html">Compare with EmberGen <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-chevron-right"></use></svg></a>
           </div>
         </div>
@@ -493,14 +625,14 @@
         <div class="oe2-open-card">
           <span class="label">Source facts</span>
           <h3>No network client. No telemetry.</h3>
-          <p>The workspace dependencies in <code>Cargo.toml</code> contain no HTTP client. <a href="https://github.com/opencodepers/openember/blob/v0.23.0/Cargo.toml" target="_blank" rel="noopener noreferrer">Cargo.toml <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
-          <p><a href="https://github.com/opencodepers/openember/blob/v0.23.0/CONTRIBUTING.md#L20" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md line 20</a> says: “Do not add network calls, accounts, telemetry or a server process.”</p>
-          <p>The MCP server is local stdio only. <a href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/AI.md#L126" target="_blank" rel="noopener noreferrer">docs/AI.md line 126 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
-          <p><b>Golden look hash:</b> <code>0x48a7b2e9b41e16c4</code> for the full 372-float look block (FNV-1a). Unchanged in v0.23.0: the fixes are shader constants and preset documents, and no default <code>LookSettings</code> row moved. <a href="https://github.com/opencodepers/openember/blob/v0.23.0/crates/openember-render/tests/render_settings.rs" target="_blank" rel="noopener noreferrer">Test <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <p>The workspace dependencies in <code>Cargo.toml</code> contain no HTTP client. <a href="https://github.com/opencodepers/openember/blob/v0.28.0/Cargo.toml" target="_blank" rel="noopener noreferrer">Cargo.toml <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <p><a href="https://github.com/opencodepers/openember/blob/v0.28.0/CONTRIBUTING.md#L20" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md line 20</a> says: “Do not add network calls, accounts, telemetry or a server process.”</p>
+          <p>The MCP server is local stdio only. <a href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/AI.md#L126" target="_blank" rel="noopener noreferrer">docs/AI.md line 126 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <p><b>Golden look hash:</b> <code>0x48a7b2e9b41e16c4</code> for the full 372-float look block (FNV-1a). Unchanged through v0.28.0: no default <code>LookSettings</code> row moved. <a href="https://github.com/opencodepers/openember/blob/v0.28.0/crates/openember-render/tests/render_settings.rs" target="_blank" rel="noopener noreferrer">Test <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
           <div class="oe2-open-links">
             <a href="https://github.com/opencodepers/openember" target="_blank" rel="noopener noreferrer">Repository <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a href="https://github.com/opencodepers/openember/blob/v0.23.0/LICENSE" target="_blank" rel="noopener noreferrer">MIT licence <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://github.com/opencodepers/openember/blob/v0.28.0/LICENSE" target="_blank" rel="noopener noreferrer">MIT licence <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
           </div>
         </div>
       </div>
@@ -552,7 +684,7 @@
           <button type="button" data-flip-layout="6" aria-pressed="false">6 × 2</button>
         </div>
         <div class="oe2-flip-grid" id="flip-grid"></div>
-        <div class="oe2-flip-meta"><span id="flip-frame">F 056 · 01 / 12</span><br><a href="./assets/exports/plume.gif">plume.gif</a> · <a href="./assets/exports/plume.json">plume.json</a> · <a href="https://github.com/opencodepers/openember/blob/v0.23.0/assets/exports/gif_plume/plume/plume.gif" target="_blank" rel="noopener noreferrer">source <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+        <div class="oe2-flip-meta"><span id="flip-frame">F 056 · 01 / 12</span><br><a href="./assets/exports/plume.gif">plume.gif</a> · <a href="./assets/exports/plume.json">plume.json</a> · <a href="https://github.com/opencodepers/openember/blob/v0.28.0/assets/exports/gif_plume/plume/plume.gif" target="_blank" rel="noopener noreferrer">source <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
       </div>
     </div>
   </div>

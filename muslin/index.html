@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muslin - Free, open-source 3D clothing design and cloth simulation</title>
-<meta name="description" content="Muslin v1.0.0: free, MIT-licensed 3D clothing design and cloth simulation in Rust and wgpu. Core-loop release: a 33-row task matrix (29 yes, 3 partial, 1 no), validation with piece and segment IDs, dirty-state prompt, mm rulers and 5 mm snap, pattern library and Save As, a core garment loop without hand-edited JSON, CLI validate/library/remove-sewing, 25 MCP tools, plus the kept export pipeline, 3D studio, solver and offline design assistant. Real renders, honest limits, Windows, macOS and Linux builds.">
+<meta name="description" content="Muslin v1.8.0: free, MIT-licensed 3D clothing design and cloth simulation in Rust and wgpu. Adds real SVG and DXF pattern import, layered garments with per-layer fabric and pressure, walk and turn body motion, a compact spatial-hash self-collision broad phase and 50 MCP tools; docs/MATRIX.md reads 57 yes, 0 partial, 0 no. Real renders, honest limits, Windows, macOS and Linux builds.">
 <link rel="canonical" href="https://opencodepers.github.io/muslin/">
 <meta property="og:title" content="Muslin - Free, open-source 3D clothing design and cloth simulation">
-<meta property="og:description" content="Muslin v1.0.0 is the core-loop release: a written 33-task matrix against Marvelous Designer (29 yes, 3 partial, 1 no) with a gap list, validation highlighting, unsaved-changes prompt, mm rulers and snap, pattern library, editor controls, 25 MCP tools and a full loop without hand-edited JSON. MIT licensed, Rust + wgpu.">
+<meta property="og:description" content="Muslin v1.8.0 adds SVG and DXF pattern import, per-layer fabric and pressure, walk and turn body motion and a compact self-collision broad phase. Earlier 1.x releases added trim and hardware, rigging, fabrics, avatars, darts and retopology. 50 MCP tools, MIT licensed, Rust + wgpu.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opencodepers.github.io/muslin/">
 <meta property="og:image" content="https://opencodepers.github.io/muslin/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Real headless editor capture of the Core loop tee in the Muslin 2D editor with millimetre rulers, a cubic curve, seam-length labels and the piece panel.">
+<meta property="og:image:alt" content="Real Muslin v1.8.0 editor window under Xvfb: the imported muslin_sample_tee DXF pattern shows FRONT and BACK pieces, the Layer stack panel shows L0 Cotton poplin at 1.00x and Body motion Still, and the status bar reads Simulation complete: 277 particles, stitch gap 1.59 mm, mean stretch 7.34%.">
 <meta property="og:site_name" content="Muslin">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Muslin - Free, open-source 3D clothing design and cloth simulation">
-<meta name="twitter:description" content="Muslin v1.0.0: core-loop release. 33-task matrix: 29 yes, 3 partial, 1 no. Validation, rulers, library, 25 MCP tools and a garment loop without hand-edited JSON. MIT licensed, Rust + wgpu.">
+<meta name="twitter:description" content="Muslin v1.8.0: SVG and DXF pattern import, per-layer fabric and pressure, walk and turn body motion, compact self-collision broad phase, 50 MCP tools; docs/MATRIX.md 57 yes. MIT licensed, Rust + wgpu.">
 <meta name="twitter:image" content="https://opencodepers.github.io/muslin/assets/img/og-image.jpg">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
@@ -105,41 +105,41 @@
     <div class="oe2-hero-inner">
       <div class="oe2-hero-copy">
         <div class="oe2-kicker">
-          <a class="label" href="https://github.com/opencodepers/muslin/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Muslin - v1.0.0</a>
+          <a class="label" href="https://github.com/opencodepers/muslin/releases/tag/v1.8.0" target="_blank" rel="noopener noreferrer">Muslin - v1.8.0</a>
           <span class="oe2-chip"><i></i>MIT - Rust + wgpu</span>
         </div>
         <h1 id="hero-title">Cloth you can <i>drape.</i></h1>
-        <p class="oe2-hero-line">Free, open-source 3D clothing design and cloth simulation. An MIT-licensed alternative to Marvelous Designer and CLO 3D, built in Rust with wgpu. Version 1.0.0 is the core-loop release. It ships a written task matrix of 33 core-loop tasks judged against Marvelous Designer: 29 yes, 3 partial, 1 no, with a gap list and workarounds. It closes the gaps that blocked a loop without hand-edited JSON: validation with piece and segment IDs and an editor highlight, an unsaved-changes prompt, millimetre rulers with 5 mm snap, a pattern library and Save As, piece delete, segment Line/Cubic toggle, cubic handle drag, internal line and sewing removal, a fit readout, and FBX in the export dialog. CLI adds <code>validate</code>, <code>remove-sewing</code> and <code>library</code>; MCP has 25 tools. The v0.7.0 export pipeline, v0.6.0 3D studio and older features remain. Still offline, deterministic, MIT, with no API keys and no neural model.</p>
+        <p class="oe2-hero-line">Free, open-source 3D clothing design and cloth simulation. An MIT-licensed alternative to Marvelous Designer and CLO 3D, built in Rust with wgpu. <b>Version 1.8.0</b> adds real SVG and DXF pattern import, layered garments with per-layer fabric and pressure, walk and turn body motion, and a compact spatial-hash self-collision broad phase. It builds on v1.1.0 to v1.8.0: sewing order and auto-fit, full two-leg darts, all-quad retopology, OBJ material sidecars, imported animated avatars, a 20-preset fabric library, trim and hardware, a block library, knife and box pleats, trim physics, sewn blocks, rigged glTF/GLB export, rigid trim bodies, per-tooth zippers, arbitrary seam sewing and a rig editor. <code>docs/MATRIX.md</code> reads 57 yes, 0 partial, 0 no at v1.8.0. MCP has 50 tools; pattern and result schema stay <code>1</code>. Still offline, deterministic, MIT, with no API keys and no neural model.</p>
         <div class="oe2-hero-actions">
-          <a class="btn btn-muslin btn-lg" href="#download">Download v1.0.0</a>
-          <a class="btn btn-secondary btn-lg" href="#gallery">See the real renders <span class="oe2-btn-note">34 images - no mockups</span></a>
+          <a class="btn btn-muslin btn-lg" href="#download">Download v1.8.0</a>
+          <a class="btn btn-secondary btn-lg" href="#gallery">See the real renders <span class="oe2-btn-note">42 images - no mockups</span></a>
         </div>
         <div class="oe2-hero-meta">
-          <span><i></i>Matrix: 33 core-loop tasks - 29 yes, 3 partial, 1 no - gap list: darts, fit, retopology, sewing order</span>
-          <span><i></i>The core garment loop runs end to end through the headless app, CLI, batch and MCP without hand-editing JSON</span>
-          <span><i></i>App + CLI + MCP server (25 tools) + batch - Windows, macOS and Linux archives</span>
+          <span><i></i><code>docs/MATRIX.md</code>: 57 yes, 0 partial, 0 no at v1.8.0 - 57 rows</span>
+          <span><i></i>Version 1.8.0 (22 Dec 2026): SVG and DXF pattern import, per-layer fabric and pressure, walk and turn motion, compact self-collision, 50 MCP tools</span>
+          <span><i></i>App + CLI + MCP server (50 tools) + batch - Windows, macOS and Linux archives</span>
         </div>
       </div>
 
       <div class="oe2-hero-side mu-hero-side">
         <div class="oe2-hero-viewport">
-          <img src="./assets/showcase/v10-core-loop-2d.webp" width="1600" height="1000" alt="Real headless editor capture of the Core loop tee in the Muslin 2D editor: four pattern pieces, millimetre rulers, a cubic bottom curve, live seam-length labels and the piece, sewing and status panels." fetchpriority="high" decoding="async">
-          <div class="oe2-hero-viewport-bar"><span>v10-core-loop-2d - real output</span><span>1600 x 1000 - headless muslin-editor on llvmpipe</span></div>
+          <img src="./assets/showcase/v18-live-pattern.webp" width="1440" height="900" alt="Real Muslin v1.8.0 editor window under Xvfb with llvmpipe software Vulkan: the imported muslin_sample_tee DXF pattern shows FRONT and BACK pieces, the Layer stack panel shows L0 Cotton poplin at 1.00x and Body motion Still, and the status bar reads Simulation complete: 277 particles, stitch gap 1.59 mm, mean stretch 7.34%." fetchpriority="high" decoding="async">
+          <div class="oe2-hero-viewport-bar"><span>v18-live-pattern - real window capture</span><span>1440 x 900 - Xvfb + xdotool - llvmpipe</span></div>
         </div>
         <aside class="oe2-hud" aria-label="Hero image details">
-          <div class="oe2-hud-top"><span class="label">v1.0.0 core-loop release</span><span class="oe2-live"><i></i>Real output</span></div>
-          <div class="oe2-hud-frame"><b>33 tasks: 29 yes / 3 partial / 1 no</b><span>partial: darts, fit, retopology - no: sewing order</span></div>
+          <div class="oe2-hud-top"><span class="label">v1.8.0 release</span><span class="oe2-live"><i></i>Real output</span></div>
+          <div class="oe2-hud-frame"><b>Pattern import: DXF sample, 2 pieces, 2 mapped seams</b><span>277 particles - stitch gap 1.59 mm - mean stretch 7.34% - L0 Cotton poplin 1.00x</span></div>
           <div class="oe2-hud-extra">
-            <span>Headless editor - llvmpipe</span>
-            <span>Freebuff cloud VM - w9cpnext4o</span>
+            <span>Real window under Xvfb - xdotool driven</span>
+            <span>Host k11fifbu5e - llvmpipe</span>
           </div>
-          <div class="oe2-hud-meta">The reopened Core loop tee in the real egui editor after the CLI and library steps, captured through <code>muslin-editor --screenshot</code>. Windowed interaction was not tested in this VM (no display server).<br><a href="https://github.com/opencodepers/muslin/blob/v1.0.0/assets/showcase/v10-core-loop-2d.png" target="_blank" rel="noopener noreferrer">v10-core-loop-2d.png <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - <a href="#gallery">all thirty-four showcase images</a></div>
+          <div class="oe2-hud-meta">The real Muslin v1.8.0 editor window, run under Xvfb with llvmpipe software Vulkan on host k11fifbu5e and driven with xdotool: clicked the upload icon, typed the DXF path and clicked Import, so the pattern switched to uppercase DXF FRONT/BACK. This is a scripted live window check, not a person at a desktop.<br><a href="https://github.com/opencodepers/muslin/blob/v1.8.0/assets/showcase/v18-live-pattern.png" target="_blank" rel="noopener noreferrer">v18-live-pattern.png <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - <a href="#gallery">all forty-two showcase images</a></div>
         </aside>
       </div>
     </div>
     <div class="oe2-hero-bottom">
       <span>Scroll to inspect</span>
-      <span>Showcase frames from <a href="https://github.com/opencodepers/muslin/tree/v1.0.0/assets/showcase" target="_blank" rel="noopener noreferrer">assets/showcase at v1.0.0</a></span>
+      <span>Showcase frames from <a href="https://github.com/opencodepers/muslin/tree/v1.8.0/assets/showcase" target="_blank" rel="noopener noreferrer">assets/showcase at v1.8.0</a></span>
     </div>
   </section>
 
@@ -149,13 +149,13 @@
       <div class="oe2-proof-grid">
         <div class="oe2-proof-item">
           <span class="label">Release</span>
-          <b><a href="https://github.com/opencodepers/muslin/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">v1.0.0</a></b>
-          <span>Published 18 Dec 2026 - 01:23 UTC - tag commit 98bc05a</span>
+          <b><a href="https://github.com/opencodepers/muslin/releases/tag/v1.8.0" target="_blank" rel="noopener noreferrer">v1.8.0</a></b>
+          <span>Published 22 Dec 2026 - 15:05 UTC - tag commit 07b5721</span>
         </div>
         <div class="oe2-proof-item">
           <span class="label">Linux archive</span>
-          <b><a href="https://github.com/opencodepers/muslin/releases/download/v1.0.0/muslin-v1.0.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">9.21 MB</a></b>
-          <span>9,211,485 bytes - SHA-256 verified</span>
+          <b><a href="https://github.com/opencodepers/muslin/releases/download/v1.8.0/muslin-v1.8.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">10.84 MB</a></b>
+          <span>10,839,360 bytes - SHA-256 on the release page</span>
         </div>
         <div class="oe2-proof-item">
           <span class="label">Licence</span>
@@ -163,9 +163,133 @@
           <span>Copyright 2026 Cudic (opencodepers)</span>
         </div>
         <div class="oe2-proof-item">
-          <span class="label">Core-loop simulate + exports + report</span>
-          <b>30.8 ms median</b>
-          <span>runs 30.8, 30.8, 31.3 ms - 293 particles, 452 triangles - llvmpipe - host w9cpnext4o</span>
+          <span class="label">pressure_layers_3 - v1.8.0</span>
+          <b>218.0 ms median</b>
+          <span>wall, host k11fifbu5e - 2 logical CPUs AMD Ryzen 7 3800X, linux x86_64, release build - 5 runs - 2,316 particles; self-collision broad phase 223.5 to 218.0 ms (-2.5%)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- LATEST RELEASE -->
+  <section class="oe2-section" id="latest" aria-labelledby="latest-title">
+    <div class="oe2-wrap">
+      <div class="oe2-section-head">
+        <div>
+          <span class="label">Latest release - v1.8.0 - 22 Dec 2026</span>
+          <h2 id="latest-title">SVG and DXF pattern import, per-layer fabric and pressure, body motion and faster self-collision.</h2>
+        </div>
+        <p>v1.8.0 is the current release (published 22 Dec 2026, 15:05 UTC; release id 493039507). It adds real SVG and DXF pattern import, layered garments with per-layer fabric and pressure, walk and turn body motion, a compact spatial-hash self-collision broad phase, a finished Pattern, Layer stack and playback UI, and a live Xvfb + xdotool window check. MCP has 50 tools (one new, <code>import_pattern</code>). Pattern schema and result schema stay <code>1</code>: older <code>.muslin</code> and result JSON files still load. <code>docs/MATRIX.md</code> reads 57 yes, 0 partial, 0 no. <a href="https://github.com/opencodepers/muslin/releases/tag/v1.8.0" target="_blank" rel="noopener noreferrer">Release notes on GitHub <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+      </div>
+
+      <div class="mu-points" style="margin-bottom:16px">
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
+          <span class="label">SVG and DXF pattern import</span>
+          <h3>Import real pattern files, sew matching edges, survive a drape</h3>
+          <p><code>import_pattern_file</code> / <code>import_pattern_str</code> read SVG paths, polygons, polylines, lines, circles and rects (millimetre user units from the viewBox width) and ASCII DXF lines, circles and closed lwpolylines (with <code>$INSUNITS</code> conversion). Pieces are validated blocks with outlines, grain lines and closed holes stored as <code>InternalLineKind::Hole</code> internal cut lines. Matching piece edges within 0.5 mm become seam lines and ordinary v1.7 arbitrary sewing relations, and imported pieces survive a drape. Sample files <code>examples/patterns/muslin_sample_tee.svg</code> and <code>.dxf</code> hold 2 pieces, 1 hole, 2 grain lines and 2 sewing relations. The editor top-bar upload control opens the Pattern import dialog (source path, Scale, Layer, "Find matching piece edges and sew them", Import/Cancel); CLI <code>muslin import-pattern</code>; MCP <code>import_pattern</code>.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-pen-tool"></use></svg></span>
+          <span class="label">Layered garments: per-layer fabric and pressure</span>
+          <h3>Set fabric and 0 to 2x inflation for each layer</h3>
+          <p><code>SimConfig.layer_settings</code> adds <code>layer</code>, <code>fabric</code> and <code>pressure_scale</code> in <code>0..=2</code>; per-layer fabric overrides the default (piece fabrics take precedence) and pressure applies <code>pressure_pa * pressure_scale</code>. Cross-layer collision keeps layers separated through a full drape. The editor Layer stack panel at the top of the inspector has a per-layer pill, fabric combo and pressure field; CLI <code>simulate --layer-fabric LAYER=FABRIC</code> and <code>--layer-pressure LAYER=SCALE</code> (repeatable); MCP <code>run_simulation.layer_settings</code>.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-workflow"></use></svg></span>
+          <span class="label">Walk and turn body motion</span>
+          <h3>The avatar walks and turns while the cloth stays sewn</h3>
+          <p><code>BodyMotion</code> (<code>None</code>, <code>Walk</code>, <code>Turn</code>) and <code>body_motion_cycles</code> run step-wise procedural rig transforms (walk limb swings, turn yaw sweep 0.85 rad) and require <code>avatar = true</code> and no imported avatar. The cloth follows through the full cycle and stays sewn; the summary reports motion kind, step range, cycles and peak centroid displacement. The editor Layer stack adds Body motion and Cycles controls, and the timeline adds Loop and a 0.5x/1x/2x playback speed. CLI <code>simulate --body-motion walk|turn --motion-cycles N</code>; MCP <code>run_simulation.body_motion</code> and <code>body_motion_cycles</code>.</p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-check-circle-2"></use></svg></span>
+          <span class="label">Self-collision broad phase, UI and tests</span>
+          <h3>Compact spatial hash; a live window check drove the new controls</h3>
+          <p>The self-collision broad phase uses packed <code>u64</code> cell keys in an open-addressed table mapping to contiguous particle buckets; ascending particle order preserves the original pair visitation order and output. Fixed-scene before/after on <code>pressure_layers_3</code> on the same VM <code>k11fifbu5e</code>: 223.5 ms wall median (legacy, 3 runs) to 218.0 ms (5 runs), -5.5 ms (-2.5%); reference scene hashes unchanged. New <code>--ui-demo pattern|layer-stack|motion</code> states and a real <code>muslin-editor</code> window run under Xvfb with llvmpipe Vulkan and xdotool on <code>k11fifbu5e</code> exercised pattern import, L1 fabric, L0 pressure, Walk cycle and playback. Core <code>tests/v18.rs</code> adds four tests; MCP has 50 tools.</p>
+        </div>
+      </div>
+
+      <div class="mu-pair" style="margin-bottom:16px">
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/v18-live-pattern.webp" width="1440" height="900" alt="Real Muslin v1.8.0 editor window under Xvfb: the imported muslin_sample_tee pattern shows FRONT and BACK pieces with a hole, the Layer stack shows L0 Cotton poplin at 1.00x, and the status bar reads Simulation complete: 277 particles, stitch gap 1.59 mm, mean stretch 7.34%." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>v18-live-pattern.png - live window, imported DXF pattern</b><span>1440 x 900 - muslin-editor under Xvfb, xdotool driven</span></div>
+          </div>
+          <figcaption>The live window check: the top-bar upload control opened the Pattern import dialog, the DXF path was imported, and the pattern switched to uppercase DXF FRONT/BACK with 2 mapped seams.</figcaption>
+        </figure>
+        <figure>
+          <div class="mu-shot">
+            <img src="./assets/showcase/v18-layer-stack-light.webp" width="1440" height="900" alt="Real Muslin v1.8.0 headless editor capture in light theme: the layered outfit shows L0 Cotton poplin 1.00x, L1 Wool 1.40x, L2 Denim 1.80x and L3 Knit jersey 1.20x in the Layer stack panel, with Body motion Still and 12 cues on the timeline." loading="lazy" decoding="async">
+            <div class="mu-shot-bar"><b>v18-layer-stack-light.png - four layers with per-layer fabric and pressure</b><span>1440 x 900 - headless editor on llvmpipe</span></div>
+          </div>
+          <figcaption>The Layer stack panel in the real v1.8.0 editor: per-layer fabric and pressure for L0 to L3 on the layered outfit, with the body motion and cycle controls.</figcaption>
+        </figure>
+      </div>
+
+      <div class="alert oe-alert rv">
+        <div class="ico" aria-hidden="true"></div>
+        <div>
+          <b>What v1.8.0 measured, and what it does not prove.</b>
+          <span>Release build on host <code>k11fifbu5e</code> (2 logical CPUs AMD Ryzen 7 3800X, linux x86_64). <b>Import</b>, median of 10 runs: <code>muslin_sample_tee.svg</code> 0.069 ms (range 0.062-0.088 ms), <code>muslin_sample_tee.dxf</code> 0.048 ms (range 0.045-0.081 ms); process wall median 1.70 ms SVG / 1.48 ms DXF. <b>Layer cost</b>, 5-run medians: <code>pressure_layers_1</code> 72.7 ms (772 particles), <code>pressure_layers_2</code> 146.9 ms (1544 particles, 2.02x single), <code>pressure_layers_3</code> 218.0 ms (2316 particles, 3.00x single). <b>Motion</b>, 5-run medians at 585 particles: <code>motion_still_45</code> 52.4 ms, <code>motion_walk_45</code> 52.4 ms, <code>motion_turn_45</code> 52.9 ms; CLI 45-step runs end with final max stitch gap 0.53 mm still, 0.65 mm walk, 3.80 mm turn; peak centroid displacement walk 1.48 mm, turn 6.67 mm. <b>Full v1.8.0 benchmark</b> (same VM, release, 5 runs): <code>tshirt_avatar_60</code> 177.8 ms, <code>layered_outfit_avatar_40</code> 140.7 ms, <code>ensemble_trims_avatar_60</code> 596.8 ms, <code>stack_three_layer_flat_60</code> 61.2 ms. Report: <code>docs/benchmarks/v1.8.0.json</code>. v1.7.0 numbers were measured on other VMs (<code>rqsekr2v1k</code>, <code>bmbp3lu6s4</code>) and are not compared as speedups. The live window check is scripted under Xvfb with xdotool, not a person at a desktop; macOS and Windows binaries were built in CI, not run in this Linux VM; hardware GPU performance is not measured and no FPS is claimed. <a href="https://github.com/opencodepers/muslin/blob/v1.8.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELEASES SINCE v1.0.0 -->
+  <section class="oe2-section" id="releases" aria-labelledby="releases-title">
+    <div class="oe2-wrap">
+      <div class="oe2-section-head">
+        <div>
+          <span class="label">Releases since v1.0.0</span>
+          <h2 id="releases-title">Eight 1.x releases. Each one links to its own notes.</h2>
+        </div>
+        <p>These blocks cover v1.7.0 back to v1.1.0, in order. The v1.8.0 section above and the v1.0.0 sections below stay on the page as history. Every number is copied from the release notes or <code>docs/CHANGELOG.md</code>; machine names are given where the notes name one. <a href="https://github.com/opencodepers/muslin/blob/v1.8.0/docs/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Full changelog <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+      </div>
+
+      <div class="mu-points" style="margin-bottom:16px">
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
+          <span class="label">v1.7.0 - 22 Dec 2026</span>
+          <h3>Rigid trim bodies, tooth-by-tooth zippers, arbitrary seams and a rig editor</h3>
+          <p>Buttons, zipper sliders, pulls and full-length zipper teeth integrate with gravity, a tether spring to their cloth bindings, triangle collision and friction. Zipper teeth open one at a time as the slider moves; <code>sew_seams</code> and <code>unsew_seams</code> sew any seam line to any other seam line. A rig editor adds, removes, moves, renames and parents joints, solves CCD IK handles and retargets clips; the exported rigged GLB passed Khronos glTF-Validator 2.0.0-dev.3.10 with 0 errors and 0 warnings. 49 MCP tools (six new). On host <code>rqsekr2v1k</code>: <code>ensemble_trims_avatar_60</code> 612.0 ms wall against 450.7 ms in v1.6.0 on the same VM (+161.3 ms, +35.8%). <a href="https://github.com/opencodepers/muslin/releases/tag/v1.7.0" target="_blank" rel="noopener noreferrer">v1.7.0 notes <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-layers"></use></svg></span>
+          <span class="label">v1.6.0 - 22 Dec 2026</span>
+          <h3>Trim simulation, sewn blocks, rigging export and a benchmark harness</h3>
+          <p>Trim colliders, buttonholes with fastening and opening zippers; <code>sew_block</code> / <code>unsew_block</code> sew block seams to target seams and the <code>ensemble</code> template gains a sleeve sewn into the armhole, three sleeve relations and five buttonholes. Rig export writes a generated 13-joint humanoid skeleton, two nearest-joint inverse-square vertex skin weights and baked <code>walk</code> and <code>turn</code> clips: <code>JOINTS_0</code>/<code>WEIGHTS_0</code>, a skin and animations <code>cloth_baked</code>, <code>walk</code>, <code>turn</code> in glTF/GLB (glTF-Validator 2.0.0-dev.3.10: 0 errors, 0 warnings). <code>muslin bench</code> runs four fixed scenes and records wall time, CPU time, peak RSS, host and determinism hashes. MCP 43 tools (eight new). <a href="https://github.com/opencodepers/muslin/releases/tag/v1.6.0" target="_blank" rel="noopener noreferrer">v1.6.0 notes <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-image"></use></svg></span>
+          <span class="label">v1.5.0 - 22 Dec 2026</span>
+          <h3>Trim and hardware, garment blocks, and pleats</h3>
+          <p>Buttons, zippers and piping attach to a seam line or internal line, follow the cloth as it drapes and export in OBJ, FBX, glTF and GLB. A built-in block library adds bodice, sleeve and skirt blocks in sizes XS to XL (15 blocks) that insert as editable pieces. Knife and box pleats gain a repeat count from 1 to 64. The <code>ensemble</code> template combines a block shirt, pleated skirt, zipper, buttons, piping and waist tacks. Measured on host <code>rqsekr2v1k</code>: trim geometry and binding cost about 5 ms (0.3%) on the 140-step ensemble (1444.0 ms with trims against 1439.1 ms without). MCP 35 tools (six new). <a href="https://github.com/opencodepers/muslin/releases/tag/v1.5.0" target="_blank" rel="noopener noreferrer">v1.5.0 notes <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-sparkles"></use></svg></span>
+          <span class="label">v1.4.0 - 21 Dec 2026</span>
+          <h3>Imported avatars, animated drape, multi-layer cloth, fabric library, faster solver</h3>
+          <p>OBJ, glTF and GLB avatar import replaces the mannequin and collides with cloth through a BVH triangle collider; skinned glTF/GLB clips play per step and the timeline scrubs the drape. Multi-layer cloth collision adds per-piece thickness, <code>layer_gap_mm</code> and a three-layer <code>stack</code> template. A built-in fabric library adds 20 presets in seven categories with tags, aliases and search (<code>search_fabrics</code>). Solver speedups on host <code>bmbp3lu6s4</code> (median of 5 runs): 1.07x, 1.11x, 1.05x and 1.12x across four scenes. MCP 29 tools; 166 tests. <a href="https://github.com/opencodepers/muslin/releases/tag/v1.4.0" target="_blank" rel="noopener noreferrer">v1.4.0 notes <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-pen-tool"></use></svg></span>
+          <span class="label">v1.3.0 - 21 Dec 2026</span>
+          <h3>Full darts, all-quad retopology, sewing timing, and OBJ materials</h3>
+          <p>Full two-leg darts gain an apex, two legs, intake, wedge closure, editor handles and rotate and transfer tools. Retopology writes a true all-quad mesh with <code>quad_only: true</code>, zero leftover triangles and an optional quad budget. Sewing relations, pin groups and tacks add explicit start and release step timing with green and amber timeline ticks. OBJ exports write a <code>.mtl</code> sidecar with generated 64 x 64 diffuse and roughness PNG maps. Matrix: 33 yes, 0 partial, 0 no. MCP 28 tools; 155 tests passed. On host <code>67qoucsytw</code>: default all-quad retopo 6 ms median (1,353 quads from 451 source triangles); <code>--retopo-quads 600</code> 25 ms median (600 quads). <a href="https://github.com/opencodepers/muslin/releases/tag/v1.3.0" target="_blank" rel="noopener noreferrer">v1.3.0 notes <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-box"></use></svg></span>
+          <span class="label">v1.2.0 - 20 Dec 2026</span>
+          <h3>GitHub Primer UI</h3>
+          <p>The desktop editor adopts GitHub Primer: real <code>@primer/primitives</code> 11.10.1 light and dark tokens and 38 <code>@primer/octicons</code> 19.44.0 SVGs, with every panel, menu, dialog and control restyled. A System / Light / Dark theme saves to <code>~/.muslin/ui-theme</code>, and <code>muslin-editor --theme</code> overrides it for one run. This is a UI release: solver, schema, CLI, batch and MCP behaviour are unchanged (27 tools) and the matrix stays 31 yes, 2 partial, 0 no. On host <code>67qoucsytw</code>: editor screenshot 1470 ms median in light and 1512 ms in dark; <code>scripts/core-loop.sh</code> 9653 ms median. <a href="https://github.com/opencodepers/muslin/releases/tag/v1.2.0" target="_blank" rel="noopener noreferrer">v1.2.0 notes <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        </div>
+        <div class="mu-point">
+          <span class="mu-ic"><svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-workflow"></use></svg></span>
+          <span class="label">v1.1.0 - 20 Dec 2026</span>
+          <h3>Sewing order and automatic fit resize</h3>
+          <p>Every sewing relation carries a <code>stage</code> from 0 to 999 and stages activate in sequence; the editor adds Stage controls and CLI, batch and MCP add <code>add-sewing --stage</code>, <code>set-sewing-stage</code> and <code>simulate --sewing-ramp-steps</code>. Auto-fit runs the critique and retry loop on any validated pattern (baseline plus up to 4 candidates, default 2) through the editor Auto-fit pattern button, the <code>auto-fit</code> command and the <code>auto_fit_pattern</code> MCP tool. Matrix: 31 yes, 2 partial, 0 no; MCP 27 tools. On host <code>67qoucsytw</code>: <code>validate</code> 1.2 ms median, <code>auto-fit</code> 7.9 ms, <code>simulate</code> 17.6 ms, <code>render-3d</code> 63.6 ms, editor screenshots 1493.9 ms and 689.2 ms, <code>scripts/core-loop.sh</code> 9890.0 ms. <a href="https://github.com/opencodepers/muslin/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">v1.1.0 notes <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </div>
       </div>
     </div>
@@ -176,13 +300,13 @@
     <div class="oe2-wrap">
       <div class="oe2-section-head">
         <div>
-          <span class="label">01 - Core loop and task matrix (new in v1.0.0)</span>
+          <span class="label">01 - Core loop and task matrix (shipped in v1.0.0, kept)</span>
           <h2 id="core-title">Draft to export. No hand-edited JSON.</h2>
         </div>
-        <p>v1.0.0 judges Muslin against the loop a Marvelous Designer user runs to make a garment. <a href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/MATRIX.md" target="_blank" rel="noopener noreferrer">docs/MATRIX.md</a> has 33 rows, each with status, UI path, CLI command, MCP tool, evidence and a comparison note: <b>29 yes, 3 partial, 1 no</b>. Every partial and missing task is named in the gap list with its closest workaround. "60%" is a judgement against these rows, not a measured percentage. The loop was verified end to end by a CLI test, <code>scripts/core-loop.sh</code> and headless editor captures, recorded in <a href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/CORE_LOOP.md" target="_blank" rel="noopener noreferrer">docs/CORE_LOOP.md</a>. Windowed editor interaction was not tested because the build VM has no display server.</p>
+        <p>v1.0.0 judged Muslin against the loop a Marvelous Designer user runs to make a garment; the v1.0.0 result (29 yes, 3 partial, 1 no) is kept here as history. v1.1.0 moved fit and sewing order to yes, and v1.3.0 closed darts and retopology, so the matrix reads <b>33 yes, 0 partial, 0 no</b> since v1.3.0. <a href="https://github.com/opencodepers/muslin/blob/v1.8.0/docs/MATRIX.md" target="_blank" rel="noopener noreferrer">docs/MATRIX.md</a> has 33 rows, each with status, UI path, CLI command, MCP tool, evidence and a comparison note: <b>29 yes, 3 partial, 1 no</b>. Every partial and missing task is named in the gap list with its closest workaround. "60%" is a judgement against these rows, not a measured percentage. The loop was verified end to end by a CLI test, <code>scripts/core-loop.sh</code> and headless editor captures, recorded in <a href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/CORE_LOOP.md" target="_blank" rel="noopener noreferrer">docs/CORE_LOOP.md</a>. Windowed editor interaction was not tested because the build VM has no display server.</p>
       </div>
 
-      <div class="oe2-counters rv" aria-label="Task matrix summary" style="margin-bottom:16px">
+      <div class="oe2-counters rv" aria-label="Task matrix summary at v1.0.0, kept as history" style="margin-bottom:16px">
         <div class="oe2-counter">
           <span class="label">Done end to end</span>
           <b>29 <em>yes</em></b>
@@ -201,7 +325,7 @@
       </div>
 
       <div class="oe2-perf-sub" style="margin-bottom:16px">
-        <div class="oe2-subhead"><h3>Task matrix by area</h3><span class="label">from docs/MATRIX.md at v1.0.0 - 33 rows</span></div>
+        <div class="oe2-subhead"><h3>Task matrix by area</h3><span class="label">from docs/MATRIX.md at v1.0.0 - 33 rows (history; now 33 yes, 0 partial, 0 no)</span></div>
         <div class="oe-table-wrap" tabindex="0" role="region" aria-label="Muslin v1.0.0 task matrix summary by area. Scrolls sideways on small screens.">
           <table class="tbl oe-perf" aria-label="Task matrix summary">
             <thead><tr><th scope="col">Area</th><th scope="col" class="hl">Tasks</th><th scope="col" class="hl">Yes</th><th scope="col" class="hl">Partial</th><th scope="col" class="hl">No</th><th scope="col">Gap or note</th></tr></thead>
@@ -543,63 +667,63 @@ muslin import-mesh tshirt.obj --output tshirt-roundtrip.fbx</code></pre>
           <span class="label">06 - Download</span>
           <h2 id="download-title">Take the build. Check the bytes.</h2>
         </div>
-        <p>v1.0.0 has four archives (Linux x86_64, Windows x86_64, macOS arm64 and source). Each archive has its own <code>.sha256</code> file and <code>muslin-v1.0.0-SHA256SUMS.txt</code> lists all four - nine release assets in total. The sizes and full SHA-256 values below come from the release assets; we downloaded every archive and checked it against the published hash with <code>sha256sum -c</code>. The <code>docs/releases/v1.0.0.md</code> inside the source archive was captured at tag v1.0.0 with <code>PENDING</code> asset markers; the release page and main branch carry the filled table. macOS and Windows binaries were built and version-checked in CI, but not run in this Linux VM. <a href="https://github.com/opencodepers/muslin/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Release page <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        <p>v1.8.0 has four archives (Linux x86_64, Windows x86_64, macOS arm64 and source). Each archive has its own <code>.sha256</code> file and <code>muslin-v1.8.0-SHA256SUMS.txt</code> lists all four - nine release assets in total. The sizes and full SHA-256 values below are copied from the GitHub release assets at tag v1.8.0 (asset digests reported by the GitHub API on 22 Dec 2026). The release notes do not record a separate asset checksum run for v1.8.0; check the downloaded file against these hashes with the commands below. macOS and Windows binaries were built in CI, not run in this Linux VM. <a href="https://github.com/opencodepers/muslin/releases/tag/v1.8.0" target="_blank" rel="noopener noreferrer">Release page <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
       </div>
 
       <div class="oe2-assets">
         <article class="oe2-asset">
           <div class="oe2-asset-top"><span class="label">01 - Linux</span><span class="arch">x86_64</span></div>
           <h3>Linux</h3>
-          <div class="file">muslin-v1.0.0-linux-x86_64.tar.gz</div>
-          <div class="size">9,211,485 bytes - 9.21 MB</div>
-          <div class="oe2-hash"><b>SHA-256</b><br>6fdd484116c047ae05872f5ded0c7c2da8a50c96bded26ec11b2f9eb2e29144a</div>
+          <div class="file">muslin-v1.8.0-linux-x86_64.tar.gz</div>
+          <div class="size">10,839,360 bytes - 10.84 MB</div>
+          <div class="oe2-hash"><b>SHA-256</b><br>2f5b5071122f53f8dcc64d350c0fa013e8285af3e35ba07cade435d62fa3009e</div>
           
           <div class="oe2-asset-actions">
-            <a class="btn btn-muslin" href="https://github.com/opencodepers/muslin/releases/download/v1.0.0/muslin-v1.0.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a class="btn btn-secondary" href="https://github.com/opencodepers/muslin/releases/download/v1.0.0/muslin-v1.0.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <button class="oe2-check" type="button" data-hash-platform data-hash="6fdd484116c047ae05872f5ded0c7c2da8a50c96bded26ec11b2f9eb2e29144a" data-name="muslin-v1.0.0-linux-x86_64.tar.gz" data-size="9211485" data-url="https://github.com/opencodepers/muslin/releases/download/v1.0.0/muslin-v1.0.0-linux-x86_64.tar.gz.sha256">Use this hash</button>
+            <a class="btn btn-muslin" href="https://github.com/opencodepers/muslin/releases/download/v1.8.0/muslin-v1.8.0-linux-x86_64.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a class="btn btn-secondary" href="https://github.com/opencodepers/muslin/releases/download/v1.8.0/muslin-v1.8.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <button class="oe2-check" type="button" data-hash-platform data-hash="2f5b5071122f53f8dcc64d350c0fa013e8285af3e35ba07cade435d62fa3009e" data-name="muslin-v1.8.0-linux-x86_64.tar.gz" data-size="10839360" data-url="https://github.com/opencodepers/muslin/releases/download/v1.8.0/muslin-v1.8.0-linux-x86_64.tar.gz.sha256">Use this hash</button>
           </div>
         </article>
 
         <article class="oe2-asset">
           <div class="oe2-asset-top"><span class="label">02 - Windows</span><span class="arch">x86_64</span></div>
           <h3>Windows</h3>
-          <div class="file">muslin-v1.0.0-windows-x86_64.zip</div>
-          <div class="size">9,576,233 bytes - 9.58 MB</div>
-          <div class="oe2-hash"><b>SHA-256</b><br>d2ba100ac7370491811a5521a89a50f3773d61f757aec6b370491e553920b4ed</div>
+          <div class="file">muslin-v1.8.0-windows-x86_64.zip</div>
+          <div class="size">11,360,268 bytes - 11.36 MB</div>
+          <div class="oe2-hash"><b>SHA-256</b><br>153e50dbef8f54c74311d3c15ad9a48d1a11db0dd0c92f138515911929134591</div>
           <div class="mu-note" style="margin:0 0 10px;padding:7px 10px;font-size:11.5px"><b>Built and version-checked in CI on Windows, not run in this Linux VM.</b></div>
           <div class="oe2-asset-actions">
-            <a class="btn btn-muslin" href="https://github.com/opencodepers/muslin/releases/download/v1.0.0/muslin-v1.0.0-windows-x86_64.zip" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a class="btn btn-secondary" href="https://github.com/opencodepers/muslin/releases/download/v1.0.0/muslin-v1.0.0-windows-x86_64.zip.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <button class="oe2-check" type="button" data-hash-platform data-hash="d2ba100ac7370491811a5521a89a50f3773d61f757aec6b370491e553920b4ed" data-name="muslin-v1.0.0-windows-x86_64.zip" data-size="9576233" data-url="https://github.com/opencodepers/muslin/releases/download/v1.0.0/muslin-v1.0.0-windows-x86_64.zip.sha256">Use this hash</button>
+            <a class="btn btn-muslin" href="https://github.com/opencodepers/muslin/releases/download/v1.8.0/muslin-v1.8.0-windows-x86_64.zip" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a class="btn btn-secondary" href="https://github.com/opencodepers/muslin/releases/download/v1.8.0/muslin-v1.8.0-windows-x86_64.zip.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <button class="oe2-check" type="button" data-hash-platform data-hash="153e50dbef8f54c74311d3c15ad9a48d1a11db0dd0c92f138515911929134591" data-name="muslin-v1.8.0-windows-x86_64.zip" data-size="11360268" data-url="https://github.com/opencodepers/muslin/releases/download/v1.8.0/muslin-v1.8.0-windows-x86_64.zip.sha256">Use this hash</button>
           </div>
         </article>
 
         <article class="oe2-asset">
           <div class="oe2-asset-top"><span class="label">03 - macOS</span><span class="arch">arm64</span></div>
           <h3>macOS</h3>
-          <div class="file">muslin-v1.0.0-macos-arm64.tar.gz</div>
-          <div class="size">7,667,866 bytes - 7.67 MB</div>
-          <div class="oe2-hash"><b>SHA-256</b><br>baf43be22181e1caf4587e2e9f08a704ddaa15d1bf435c6e962873d3e2adde06</div>
+          <div class="file">muslin-v1.8.0-macos-arm64.tar.gz</div>
+          <div class="size">9,126,538 bytes - 9.13 MB</div>
+          <div class="oe2-hash"><b>SHA-256</b><br>9898b2efe0699e43d56c5096621258302a77856ab89ce1a5b5e5507058f0d9ed</div>
           <div class="mu-note" style="margin:0 0 10px;padding:7px 10px;font-size:11.5px"><b>Built and version-checked in CI on macOS, not run in this Linux VM. Not signed or notarised; macOS warns on first open.</b></div>
           <div class="oe2-asset-actions">
-            <a class="btn btn-muslin" href="https://github.com/opencodepers/muslin/releases/download/v1.0.0/muslin-v1.0.0-macos-arm64.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a class="btn btn-secondary" href="https://github.com/opencodepers/muslin/releases/download/v1.0.0/muslin-v1.0.0-macos-arm64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <button class="oe2-check" type="button" data-hash-platform data-hash="baf43be22181e1caf4587e2e9f08a704ddaa15d1bf435c6e962873d3e2adde06" data-name="muslin-v1.0.0-macos-arm64.tar.gz" data-size="7667866" data-url="https://github.com/opencodepers/muslin/releases/download/v1.0.0/muslin-v1.0.0-macos-arm64.tar.gz.sha256">Use this hash</button>
+            <a class="btn btn-muslin" href="https://github.com/opencodepers/muslin/releases/download/v1.8.0/muslin-v1.8.0-macos-arm64.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a class="btn btn-secondary" href="https://github.com/opencodepers/muslin/releases/download/v1.8.0/muslin-v1.8.0-macos-arm64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <button class="oe2-check" type="button" data-hash-platform data-hash="9898b2efe0699e43d56c5096621258302a77856ab89ce1a5b5e5507058f0d9ed" data-name="muslin-v1.8.0-macos-arm64.tar.gz" data-size="9126538" data-url="https://github.com/opencodepers/muslin/releases/download/v1.8.0/muslin-v1.8.0-macos-arm64.tar.gz.sha256">Use this hash</button>
           </div>
         </article>
 
         <article class="oe2-asset">
-          <div class="oe2-asset-top"><span class="label">04 - Source</span><span class="arch">tag v1.0.0</span></div>
+          <div class="oe2-asset-top"><span class="label">04 - Source</span><span class="arch">tag v1.8.0</span></div>
           <h3>Source</h3>
-          <div class="file">muslin-v1.0.0-source.tar.gz</div>
-          <div class="size">12,258,072 bytes - 12.26 MB</div>
-          <div class="oe2-hash"><b>SHA-256</b><br>b35bb59a96c2d7a38625be856ef16d66b747decd5550a1369213420bb7c50db3</div>
-          <p class="oe2-source" style="margin-top:8px">The source tree at tag v1.0.0, attached to the release with its own <code>.sha256</code> file. Its <code>docs/releases/v1.0.0.md</code> was captured at the tag with <code>PENDING</code> asset markers; the release page and main carry the filled table. Build steps are in the README and under <a href="./docs.html#source">Build from source</a>.</p>
+          <div class="file">muslin-v1.8.0-source.tar.gz</div>
+          <div class="size">29,457,514 bytes - 29.46 MB</div>
+          <div class="oe2-hash"><b>SHA-256</b><br>05dc11ffd38545cadd77fd02311c9715f96026aa62c9221a1c1cfc4777d70832</div>
+          <p class="oe2-source" style="margin-top:8px">The source tree at tag v1.8.0, attached to the release with its own <code>.sha256</code> file. It contains <code>docs/releases/v1.8.0.md</code> and the full test suite. Build steps are in the README and under <a href="./docs.html#source">Build from source</a>.</p>
           <div class="oe2-asset-actions">
-            <a class="btn btn-muslin" href="https://github.com/opencodepers/muslin/releases/download/v1.0.0/muslin-v1.0.0-source.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <a class="btn btn-secondary" href="https://github.com/opencodepers/muslin/releases/download/v1.0.0/muslin-v1.0.0-source.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-            <button class="oe2-check" type="button" data-hash-platform data-hash="b35bb59a96c2d7a38625be856ef16d66b747decd5550a1369213420bb7c50db3" data-name="muslin-v1.0.0-source.tar.gz" data-size="12258072" data-url="https://github.com/opencodepers/muslin/releases/download/v1.0.0/muslin-v1.0.0-source.tar.gz.sha256">Use this hash</button>
+            <a class="btn btn-muslin" href="https://github.com/opencodepers/muslin/releases/download/v1.8.0/muslin-v1.8.0-source.tar.gz" target="_blank" rel="noopener noreferrer">Download <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <a class="btn btn-secondary" href="https://github.com/opencodepers/muslin/releases/download/v1.8.0/muslin-v1.8.0-source.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+            <button class="oe2-check" type="button" data-hash-platform data-hash="05dc11ffd38545cadd77fd02311c9715f96026aa62c9221a1c1cfc4777d70832" data-name="muslin-v1.8.0-source.tar.gz" data-size="29457514" data-url="https://github.com/opencodepers/muslin/releases/download/v1.8.0/muslin-v1.8.0-source.tar.gz.sha256">Use this hash</button>
           </div>
         </article>
       </div>
@@ -608,26 +732,26 @@ muslin import-mesh tshirt.obj --output tshirt-roundtrip.fbx</code></pre>
         <div class="oe2-panel">
           <span class="label">Verify it yourself</span>
           <h3>Run the published command.</h3>
-          <p>Linux and macOS: <code>sha256sum</code> or <code>shasum -a 256</code>. Windows PowerShell: <code>Get-FileHash</code>. Compare the output with the hash on this page or the <code>.sha256</code> file on the release. The release also attaches <code>muslin-v1.0.0-SHA256SUMS.txt</code> (392 bytes, SHA-256 <code>a29cad4c7b266a3cb491fca65a4dce4a3240fd90bf1a74313c8d987591b39f68</code>) for all four archives.</p>
+          <p>Linux and macOS: <code>sha256sum</code> or <code>shasum -a 256</code>. Windows PowerShell: <code>Get-FileHash</code>. Compare the output with the hash on this page or the <code>.sha256</code> file on the release. The release also attaches <code>muslin-v1.8.0-SHA256SUMS.txt</code> (392 bytes, SHA-256 <code>718843c8ad4a34c733feeda9d1085aa7f1fdd11fc7f8dd3c8fcdb27c991f301b</code>) for all four archives.</p>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>Linux archive</span><button type="button" data-copy="sha256sum muslin-v1.0.0-linux-x86_64.tar.gz">Copy</button></div>
-            <pre><code>sha256sum muslin-v1.0.0-linux-x86_64.tar.gz</code></pre>
+            <div class="oe2-codeblock-bar"><span>Linux archive</span><button type="button" data-copy="sha256sum muslin-v1.8.0-linux-x86_64.tar.gz">Copy</button></div>
+            <pre><code>sha256sum muslin-v1.8.0-linux-x86_64.tar.gz</code></pre>
           </div>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>Windows archive</span><button type="button" data-copy="Get-FileHash muslin-v1.0.0-windows-x86_64.zip -Algorithm SHA256">Copy</button></div>
-            <pre><code>Get-FileHash muslin-v1.0.0-windows-x86_64.zip -Algorithm SHA256</code></pre>
+            <div class="oe2-codeblock-bar"><span>Windows archive</span><button type="button" data-copy="Get-FileHash muslin-v1.8.0-windows-x86_64.zip -Algorithm SHA256">Copy</button></div>
+            <pre><code>Get-FileHash muslin-v1.8.0-windows-x86_64.zip -Algorithm SHA256</code></pre>
           </div>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>macOS archive</span><button type="button" data-copy="shasum -a 256 muslin-v1.0.0-macos-arm64.tar.gz">Copy</button></div>
-            <pre><code>shasum -a 256 muslin-v1.0.0-macos-arm64.tar.gz</code></pre>
+            <div class="oe2-codeblock-bar"><span>macOS archive</span><button type="button" data-copy="shasum -a 256 muslin-v1.8.0-macos-arm64.tar.gz">Copy</button></div>
+            <pre><code>shasum -a 256 muslin-v1.8.0-macos-arm64.tar.gz</code></pre>
           </div>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>Source archive</span><button type="button" data-copy="sha256sum muslin-v1.0.0-source.tar.gz">Copy</button></div>
-            <pre><code>sha256sum muslin-v1.0.0-source.tar.gz</code></pre>
+            <div class="oe2-codeblock-bar"><span>Source archive</span><button type="button" data-copy="sha256sum muslin-v1.8.0-source.tar.gz">Copy</button></div>
+            <pre><code>sha256sum muslin-v1.8.0-source.tar.gz</code></pre>
           </div>
           <div class="oe2-codeblock">
-            <div class="oe2-codeblock-bar"><span>All four at once</span><button type="button" data-copy="sha256sum -c muslin-v1.0.0-SHA256SUMS.txt">Copy</button></div>
-            <pre><code>sha256sum -c muslin-v1.0.0-SHA256SUMS.txt</code></pre>
+            <div class="oe2-codeblock-bar"><span>All four at once</span><button type="button" data-copy="sha256sum -c muslin-v1.8.0-SHA256SUMS.txt">Copy</button></div>
+            <pre><code>sha256sum -c muslin-v1.8.0-SHA256SUMS.txt</code></pre>
           </div>
         </div>
 
@@ -636,10 +760,10 @@ muslin import-mesh tshirt.obj --output tshirt-roundtrip.fbx</code></pre>
           <h3>Drop the archive here.</h3>
           <p>This page reads the file with the Web Crypto API. It does not upload the file. Pick the archive, then drop it or choose it.</p>
           <div class="oe2-hash-target" aria-label="Choose the published archive">
-            <button type="button" data-hash-platform data-hash="6fdd484116c047ae05872f5ded0c7c2da8a50c96bded26ec11b2f9eb2e29144a" data-name="muslin-v1.0.0-linux-x86_64.tar.gz" data-size="9211485" data-url="https://github.com/opencodepers/muslin/releases/download/v1.0.0/muslin-v1.0.0-linux-x86_64.tar.gz.sha256">Linux archive</button>
-            <button type="button" data-hash-platform data-hash="d2ba100ac7370491811a5521a89a50f3773d61f757aec6b370491e553920b4ed" data-name="muslin-v1.0.0-windows-x86_64.zip" data-size="9576233" data-url="https://github.com/opencodepers/muslin/releases/download/v1.0.0/muslin-v1.0.0-windows-x86_64.zip.sha256">Windows archive</button>
-            <button type="button" data-hash-platform data-hash="baf43be22181e1caf4587e2e9f08a704ddaa15d1bf435c6e962873d3e2adde06" data-name="muslin-v1.0.0-macos-arm64.tar.gz" data-size="7667866" data-url="https://github.com/opencodepers/muslin/releases/download/v1.0.0/muslin-v1.0.0-macos-arm64.tar.gz.sha256">macOS archive</button>
-            <button type="button" data-hash-platform data-hash="b35bb59a96c2d7a38625be856ef16d66b747decd5550a1369213420bb7c50db3" data-name="muslin-v1.0.0-source.tar.gz" data-size="12258072" data-url="https://github.com/opencodepers/muslin/releases/download/v1.0.0/muslin-v1.0.0-source.tar.gz.sha256">Source archive</button>
+            <button type="button" data-hash-platform data-hash="2f5b5071122f53f8dcc64d350c0fa013e8285af3e35ba07cade435d62fa3009e" data-name="muslin-v1.8.0-linux-x86_64.tar.gz" data-size="10839360" data-url="https://github.com/opencodepers/muslin/releases/download/v1.8.0/muslin-v1.8.0-linux-x86_64.tar.gz.sha256">Linux archive</button>
+            <button type="button" data-hash-platform data-hash="153e50dbef8f54c74311d3c15ad9a48d1a11db0dd0c92f138515911929134591" data-name="muslin-v1.8.0-windows-x86_64.zip" data-size="11360268" data-url="https://github.com/opencodepers/muslin/releases/download/v1.8.0/muslin-v1.8.0-windows-x86_64.zip.sha256">Windows archive</button>
+            <button type="button" data-hash-platform data-hash="9898b2efe0699e43d56c5096621258302a77856ab89ce1a5b5e5507058f0d9ed" data-name="muslin-v1.8.0-macos-arm64.tar.gz" data-size="9126538" data-url="https://github.com/opencodepers/muslin/releases/download/v1.8.0/muslin-v1.8.0-macos-arm64.tar.gz.sha256">macOS archive</button>
+            <button type="button" data-hash-platform data-hash="05dc11ffd38545cadd77fd02311c9715f96026aa62c9221a1c1cfc4777d70832" data-name="muslin-v1.8.0-source.tar.gz" data-size="29457514" data-url="https://github.com/opencodepers/muslin/releases/download/v1.8.0/muslin-v1.8.0-source.tar.gz.sha256">Source archive</button>
           </div>
           <div class="oe2-drop" data-hash-drop>
             <b>Drop the archive, or click to choose</b>
@@ -647,7 +771,7 @@ muslin import-mesh tshirt.obj --output tshirt-roundtrip.fbx</code></pre>
             <input type="file" data-hash-file aria-label="Choose the downloaded archive">
           </div>
           <div class="oe2-hash-result" data-hash-result aria-live="polite">Choose the archive, then drop it here.</div>
-          <p class="oe2-source" style="margin-top:8px">Expected: <code data-hash-expected>6fdd4841...</code> - <span data-hash-name>Linux archive</span> - <span data-hash-size>9.21 MB</span> - <a data-hash-link href="https://github.com/opencodepers/muslin/releases/download/v1.0.0/muslin-v1.0.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <p class="oe2-source" style="margin-top:8px">Expected: <code data-hash-expected>2f5b5071...</code> - <span data-hash-name>Linux archive</span> - <span data-hash-size>10.84 MB</span> - <a data-hash-link href="https://github.com/opencodepers/muslin/releases/download/v1.8.0/muslin-v1.8.0-linux-x86_64.tar.gz.sha256" target="_blank" rel="noopener noreferrer">.sha256 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </div>
       </div>
     </div>
@@ -659,11 +783,31 @@ muslin import-mesh tshirt.obj --output tshirt-roundtrip.fbx</code></pre>
       <div class="oe2-section-head">
         <div>
           <span class="label">07 - Build record</span>
-          <h2 id="build-title">How v1.0.0 was built.</h2>
+          <h2 id="build-title">How v1.8.0, v1.7.0 and v1.0.0 were built.</h2>
         </div>
-        <p>Every entry links to the release, commit, workflow or document on GitHub. Times are UTC, read from the GitHub API and the tags on 18 December 2026.</p>
+        <p>Every entry links to the release, commit, workflow or document on GitHub. Times are UTC. The first four entries cover v1.8.0 and v1.7.0 (22 December 2026); the entries below them are the v1.0.0 build record (18 December 2026), kept as history.</p>
       </div>
       <ol class="oe2-timeline-list">
+        <li class="oe2-timeline-item">
+          <div class="oe2-time"><b>22 Dec 2026</b>15:05 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
+          <div class="oe2-timeline-body"><h3>Release v1.8.0 published</h3><p>Nine release assets: Linux x86_64 (10,839,360 bytes), Windows x86_64 (11,360,268 bytes), macOS arm64 (9,126,538 bytes), source archive (29,457,514 bytes), four per-archive <code>.sha256</code> files and <code>muslin-v1.8.0-SHA256SUMS.txt</code> (392 bytes). v1.8.0 adds real SVG and DXF pattern import, layered garments with per-layer fabric and pressure, walk and turn body motion, a compact spatial-hash self-collision broad phase, the Pattern, Layer stack and playback UI, a live Xvfb and xdotool window check, and 50 MCP tools. <code>docs/MATRIX.md</code> reads 57 yes, 0 partial, 0 no.</p></div>
+          <a class="oe2-timeline-link" href="https://github.com/opencodepers/muslin/releases/tag/v1.8.0" target="_blank" rel="noopener noreferrer">release <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        </li>
+        <li class="oe2-timeline-item">
+          <div class="oe2-time"><b>22 Dec 2026</b>tag v1.8.0</div><span class="oe2-dot" aria-hidden="true"></span>
+          <div class="oe2-timeline-body"><h3>Tag v1.8.0 on commit 07b5721</h3><p>Tag <code>v1.8.0</code> points to commit <code>07b572181ce3ad7185e423dcedff76ddeaa8d8f0</code>. The v1.8.0 notes record core <code>tests/v18.rs</code> adds four tests (SVG/DXF import round trip and drape, scale/options, layered pressure separation, walk and turn stay sewn) and that CLI and MCP version and tool-count expectations were updated for MCP 50 tools.</p></div>
+          <a class="oe2-timeline-link" href="https://github.com/opencodepers/muslin/commit/07b572181ce3ad7185e423dcedff76ddeaa8d8f0" target="_blank" rel="noopener noreferrer">commit <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        </li>
+        <li class="oe2-timeline-item">
+          <div class="oe2-time"><b>22 Dec 2026</b>09:02 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
+          <div class="oe2-timeline-body"><h3>Release v1.7.0 published</h3><p>Nine release assets: Linux x86_64 (10,648,195 bytes), Windows x86_64 (11,153,923 bytes), macOS arm64 (8,963,777 bytes), source archive (26,567,575 bytes), four per-archive <code>.sha256</code> files and <code>muslin-v1.7.0-SHA256SUMS.txt</code> (392 bytes). v1.7.0 adds rigid trim bodies, per-tooth zipper animation, arbitrary seam sewing, a rig editor with CCD IK and retargeting, a live window check with Xvfb and xdotool, and 49 MCP tools. Earlier 1.x releases on 20-22 December 2026 added sewing order, auto-fit, darts, all-quad retopology, Primer UI, imported avatars, the fabric library, trim and hardware, blocks, pleats, trim physics and rigging export.</p></div>
+          <a class="oe2-timeline-link" href="https://github.com/opencodepers/muslin/releases/tag/v1.8.0" target="_blank" rel="noopener noreferrer">release <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        </li>
+        <li class="oe2-timeline-item">
+          <div class="oe2-time"><b>22 Dec 2026</b>tag v1.7.0</div><span class="oe2-dot" aria-hidden="true"></span>
+          <div class="oe2-timeline-body"><h3>Tag v1.7.0 on commit 0c025a7</h3><p>Tag <code>v1.7.0</code> points to commit <code>0c025a72e0a57fbcd3c61cc803294a321e5e18e0</code>. The v1.7.0 notes record that all nine assets were downloaded and verified, the unpacked Linux binaries report 1.7.0, and core <code>tests/v17.rs</code> adds six tests. Khronos glTF-Validator 2.0.0-dev.3.10 on an exported rigged GLB reports 0 errors and 0 warnings.</p></div>
+          <a class="oe2-timeline-link" href="https://github.com/opencodepers/muslin/commit/0c025a72e0a57fbcd3c61cc803294a321e5e18e0" target="_blank" rel="noopener noreferrer">commit <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+        </li>
         <li class="oe2-timeline-item">
           <div class="oe2-time"><b>18 Dec 2026</b>01:23 UTC</div><span class="oe2-dot" aria-hidden="true"></span>
           <div class="oe2-timeline-body"><h3>Release v1.0.0 published</h3><p>Nine release assets: Linux x86_64 (9,211,485 bytes), Windows x86_64 (9,576,233 bytes), macOS arm64 (7,667,866 bytes), source archive (12,258,072 bytes), four per-archive <code>.sha256</code> files and <code>muslin-v1.0.0-SHA256SUMS.txt</code> (392 bytes). The core-loop release: a 33-row task matrix (29 yes, 3 partial, 1 no) with gap list, validation highlighting, dirty-state prompt, mm rulers and snap, pattern library and Save As, editor controls, CLI/batch/MCP parity, 25 MCP tools and a verified end-to-end core loop.</p></div>
@@ -699,9 +843,9 @@ muslin import-mesh tshirt.obj --output tshirt-roundtrip.fbx</code></pre>
       <div class="oe2-section-head">
         <div>
           <span class="label">08 - Real renders</span>
-          <h2 id="gallery-title">Thirty-four real frames. No mockups.</h2>
+          <h2 id="gallery-title">Forty-two real frames. No mockups.</h2>
         </div>
-        <p>All thirty-four images come from <code>assets/showcase</code> at v1.0.0, copied and converted to WebP here. Three are new for v1.0.0: the reopened Core loop tee in the 2D editor, the validation highlight on the offending piece and segment, and the Pattern library modal (all 1600 x 1000, headless <code>muslin-editor --screenshot</code> on llvmpipe). Three are the v0.7.0 export captures, twelve are the v0.6.0 studio captures and wgpu renders, and sixteen are earlier editor captures and <code>render-3d</code> renders. Click the large frame to enlarge it; use the thumbnails or arrow keys to move.</p>
+        <p>All forty-two images come from <code>assets/showcase</code> at v1.7.0 and earlier, copied and converted to WebP here. The v1.8.0 captures (pattern import, layer stack, body motion and the live window) are in the latest release section above. Eight are new for v1.7.0: auto-fit result (v1.1.0), a full two-leg dart (v1.3.0), imported rigged avatar and the fabric library (v1.4.0), the ensemble render and a hardware close-up (v1.5.0), the Rig panel (v1.7.0) and a live window capture with the zipper slider at 1.00 (v1.7.0). Thirty-four are the frames the v1.0.0 site carried: three v1.0.0 editor captures, three v0.7.0 export captures and Blender checks, twelve v0.6.0 studio captures and wgpu renders, and sixteen earlier editor captures and <code>render-3d</code> renders. Click the large frame to enlarge it; use the thumbnails or arrow keys to move.</p>
       </div>
 
       <div data-gallery>
@@ -711,7 +855,7 @@ muslin import-mesh tshirt.obj --output tshirt-roundtrip.fbx</code></pre>
           </button>
           <div class="oe2-stage-bar">
             <span><b data-gallery-title>Core loop T-shirt in the 2D editor</b> - <span data-gallery-meta>1600 x 1000 - muslin-editor --screenshot --mode 2d - llvmpipe</span></span>
-            <span class="oe2-stage-count" data-gallery-count>01 / 34</span>
+            <span class="oe2-stage-count" data-gallery-count>01 / 42</span>
           </div>
         </div>
         <div class="oe2-thumbs" role="list" aria-label="Showcase thumbnails">
@@ -817,8 +961,33 @@ muslin import-mesh tshirt.obj --output tshirt-roundtrip.fbx</code></pre>
           <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/tshirt-side.webp" data-title="T-shirt side view - real render-3d output" data-meta="tshirt-side - 1200 x 1500 - yaw -65 - same simulation" data-alt="Real wgpu render of the same simulated T-shirt on the avatar mannequin, side view, 1200 x 1500." aria-label="T-shirt side view - real render-3d output">
             <img src="./assets/showcase/tshirt-side-sm.webp" width="480" height="600" alt="" loading="lazy" decoding="async"><span>T-shirt side</span>
           </button>
+
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/v11-auto-fit.webp" data-title="Auto-fit pattern result in the studio editor" data-meta="1600 x 1000 - --ui-demo auto-fit --steps 30 - fit score 74.4/100" data-alt="Muslin v1.1.0 studio editor after the real auto-fit worker kept iteration 1 at fit score 74.4/100: T-shirt pieces on the left, the T-shirt on the avatar in the 3D viewport, design assistant and sewing rows on the right, and the status bar reading Auto-fit kept iteration 1: fit score 74.4/100 (within target)." aria-label="Auto-fit pattern result in the studio editor">
+            <img src="./assets/showcase/v11-auto-fit-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Auto-fit result</span>
+          </button>
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/v13-dart-light.webp" data-title="Full two-leg dart in the 2D editor" data-meta="1600 x 1000 - --ui-demo dart - light theme" data-alt="Muslin v1.3.0 2D editor in light theme: the front T-shirt piece carries a yellow two-leg dart with an apex, intake 44 mm and leg handles, seam-length hints sit on each seam, and the Internal lines panel lists waist-dart and demo-dart with intake and rotate controls." aria-label="Full two-leg dart in the 2D editor">
+            <img src="./assets/showcase/v13-dart-light-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Two-leg dart</span>
+          </button>
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/v14-avatar-import.webp" data-title="Imported rigged avatar with animated drape" data-meta="1600 x 1000 - imported examples/avatar-rigged.glb - clip sway" data-alt="Muslin v1.4.0 editor with an imported rigged GLB avatar: the 3D viewport shows the cloth on the moving avatar at frame 3 of 3 (0.33 s, 10 cues), and the Avatar panel shows the imported file, 242 vertices and 480 triangles, and the clip name." aria-label="Imported rigged avatar with animated drape">
+            <img src="./assets/showcase/v14-avatar-import-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Imported avatar</span>
+          </button>
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/v14-fabric-library-light.webp" data-title="Twenty-preset fabric library with search" data-meta="1600 x 1000 - Fabrics panel search for wool - light theme" data-alt="Muslin v1.4.0 editor in light theme with the Fabric library search set to wool: the list shows Wool, Flannel, Tweed and Velvet with their masses in grams per square metre, and the T-shirt is shown on the avatar." aria-label="Twenty-preset fabric library with search">
+            <img src="./assets/showcase/v14-fabric-library-light-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Fabric library</span>
+          </button>
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/v15-ensemble-front.webp" data-title="Ensemble template render: pleated skirt, zipper, buttons and piping" data-meta="1400 x 1400 - render-3d front - ensemble template" data-alt="Real wgpu render-3d output of the Muslin v1.5.0 ensemble template on the avatar: a block shirt tucked into a pleated skirt, with a centre-front zipper, buttons at the placket and piping at the neckline." aria-label="Ensemble template render: pleated skirt, zipper, buttons and piping">
+            <img src="./assets/showcase/v15-ensemble-front-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Ensemble render</span>
+          </button>
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/v15-hardware-closeup.webp" data-title="Hardware close-up: zipper teeth, button shanks and neckline piping" data-meta="1400 x 1400 - render-3d close-up - ensemble template" data-alt="Real wgpu render-3d close-up of the v1.5.0 ensemble: zipper tape with alternating teeth, slider and pull, button discs with shanks and crossed thread bars, and rounded neckline piping." aria-label="Hardware close-up: zipper teeth, button shanks and neckline piping">
+            <img src="./assets/showcase/v15-hardware-closeup-sm.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><span>Hardware close-up</span>
+          </button>
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/v17-rig-light.webp" data-title="Rig panel with 13 joints, 3 clips and one IK handle" data-meta="1440 x 900 - headless editor capture - light theme" data-alt="Muslin v1.7.0 editor in light theme with the Rig panel open: 13 joints, 3 clips and 1 IK handle for the Shirt and pleated skirt pattern, with joint parent and XYZ controls, IK add and solve, Retarget, and Export GLB and Rig JSON buttons." aria-label="Rig panel with 13 joints, 3 clips and one IK handle">
+            <img src="./assets/showcase/v17-rig-light-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Rig panel</span>
+          </button>
+          <button class="oe2-thumb" type="button" role="listitem" aria-current="false" data-gallery-thumb data-src="./assets/showcase/v17-live-trim-slider.webp" data-title="Live window check: zipper slider opened to 1.00" data-meta="1440 x 900 - real window under Xvfb, driven with xdotool" data-alt="Real Muslin v1.7.0 editor window under Xvfb with llvmpipe software Vulkan: the Trim panel reports centre-front zipper open 1.00, 0 of 89 teeth open, 2 rigid bodies and 6 rigid trim bodies with 61 contacts solved, while the 3D viewport shows the pleated skirt and hardware." aria-label="Live window check: zipper slider opened to 1.00">
+            <img src="./assets/showcase/v17-live-trim-slider-sm.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><span>Live zipper check</span>
+          </button>
         </div>
-        <p class="oe2-source" style="margin-top:10px">Source: <a href="https://github.com/opencodepers/muslin/tree/v1.0.0/assets/showcase" target="_blank" rel="noopener noreferrer">assets/showcase at v1.0.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - PNG originals converted to WebP - UI images from the headless screenshot path on software Vulkan (llvmpipe 17.0.6, host w9cpnext4o) because no display server was available - 3D stills from the real wgpu viewport renderer (llvmpipe) - v0.7.0 Blender renders from Blender 4.2.9 LTS headless on Cycles CPU.</p>
+        <p class="oe2-source" style="margin-top:10px">Source: <a href="https://github.com/opencodepers/muslin/tree/v1.8.0/assets/showcase" target="_blank" rel="noopener noreferrer">assets/showcase at v1.7.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> - PNG originals converted to WebP - UI images from the headless screenshot path on software Vulkan (llvmpipe 17.0.6) or, for v17-live-trim-slider, a real window under Xvfb driven with xdotool - 3D stills from the real wgpu viewport renderer (llvmpipe) - v0.7.0 Blender renders from Blender 4.2.9 LTS headless on Cycles CPU.</p>
       </div>
     </div>
   </section>
@@ -831,43 +1000,102 @@ muslin import-mesh tshirt.obj --output tshirt-roundtrip.fbx</code></pre>
           <span class="label">09 - Performance</span>
           <h2 id="perf-title">Measured on one named VM.</h2>
         </div>
-        <p>These are the numbers in <code>docs/PERFORMANCE.md</code> for v1.0.0, not a benchmark against other hardware or against v0.7.0. Every timing is a wall-clock time around the whole process on software Vulkan (llvmpipe) on host <code>w9cpnext4o</code>: Freebuff cloud VM, 4 exposed vCPUs on an AMD Ryzen 7 3800X, 7.8 GiB RAM, Ubuntu 24.04.5, Linux 7.0.0-38-generic x86_64, rustc 1.100.1, cargo 1.100.1, release profile (<code>lto = "thin"</code>, <code>codegen-units = 1</code>, <code>strip = true</code>), no display server. Three runs per workload; the full script ran twice. <b>No FPS value is derived, no hardware GPU value is claimed and no speedup over v0.7.0 is claimed because workloads differ.</b> <a href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">Method <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+        <p>The newest measurements are for <b>v1.8.0</b> in <code>docs/PERFORMANCE.md</code> and <code>docs/benchmarks/v1.8.0.json</code>: release build on host <code>k11fifbu5e</code> (2 logical CPUs AMD Ryzen 7 3800X, Linux x86_64, llvmpipe software Vulkan where rendering applies). Each number is a median on that named machine; a different machine will differ. <b>No FPS value is derived, no hardware GPU value is claimed, and no speedup over another tool is claimed.</b> The v1.7.0 numbers on host <code>rqsekr2v1k</code>, v1.4.0 on <code>bmbp3lu6s4</code> and v1.0.0 on <code>w9cpnext4o</code> stay below as history. <a href="https://github.com/opencodepers/muslin/blob/v1.8.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">Method <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
       </div>
 
       <div class="alert oe-alert rv">
         <div class="ico" aria-hidden="true"></div>
         <div>
-          <b>Release build, no hardware GPU, no display server.</b>
-          <span>All v1.0.0 numbers use llvmpipe (LLVM 17.0.6, 256 bits) software Vulkan and the release profile. Wall time is measured around the whole process and includes startup, simulation where applicable, rendering and PNG encoding. The editor runs include the default headless simulation before the UI state is applied, so their timings are not the cost of validation or library code. Memory use, peak allocation, isolated startup time, debug builds, other CPUs, larger patterns, finer spacing and other decimation targets are not measured. A different machine will produce different timings.</span>
+          <b>Several named hosts, no hardware GPU, no speed win claimed.</b>
+          <span>v1.8.0 timings come from host <code>k11fifbu5e</code> (2 logical CPUs AMD Ryzen 7 3800X, linux x86_64, release build, 5 or 10 runs as stated in the notes). v1.7.0, v1.6.0 and v1.5.0 timings come from host <code>rqsekr2v1k</code> (2 logical CPUs AMD Ryzen 7 3800X, 3.8 GiB RAM, release build, 3 or 5 runs as stated in the notes). v1.4.0 comes from host <code>bmbp3lu6s4</code>, and the v1.3.0 to v1.0.0 numbers from hosts <code>67qoucsytw</code> and <code>w9cpnext4o</code>. Numbers from different hosts are not compared with each other. The v1.8.0 self-collision before/after (223.5 ms legacy, 3 runs; 218.0 ms, 5 runs) was measured on the same VM and the same scene, which is why the change is stated. Peak RSS is the Linux <code>VmHWM</code> record from <code>muslin bench</code>. Hardware GPU timing, isolated startup time, debug builds and other CPUs are not measured. A different machine will produce different timings.</span>
         </div>
       </div>
 
-      <div class="oe2-counters rv" aria-label="Performance summary">
+      <div class="oe2-counters rv" aria-label="v1.8.0 performance summary">
         <div class="oe2-counter">
-          <span class="label">muslin validate</span>
-          <b>1.3 <em>ms</em></b>
-          <span>Runs 1.3, 1.4, 1.2 ms. T-shirt pattern, 4 pieces, 10 sewing relations. Library save 1.4 ms, list 1.2 ms, open 1.4 ms on a 15 KB pattern.</span>
+          <span class="label">pressure_layers_3 - v1.8.0</span>
+          <b>218.0 <em>ms</em></b>
+          <span>Wall time, 5 runs, host k11fifbu5e, 2,316 particles. Same VM and scene, legacy spatial hash (3 runs): 223.5 ms, so the compact self-collision broad phase is -5.5 ms (-2.5%); reference scene hashes unchanged.</span>
         </div>
         <div class="oe2-counter">
-          <span class="label">Core-loop simulate + exports + report</span>
-          <b>30.8 <em>ms</em></b>
-          <span>Runs 30.8, 30.8, 31.3 ms. 20 steps, 60 mm spacing, 6 iterations, custom measurements, pose blend, per-piece fabric, 10 Pa implicit pressure, PBD; 293 particles, 452 triangles; writes result JSON, OBJ, FBX, GLB, report, SVG.</span>
-        </div>
-        <div class="oe2-counter">
-          <span class="label">scripts/core-loop.sh full loop</span>
-          <b>13.2 <em>s</em></b>
-          <span>Runs 13224.5, 13183.6 ms; median 13,204.1 ms. CLI + batch + library, 2 renders and 6 editor screenshots.</span>
+          <span class="label">tshirt_avatar_60 - v1.8.0</span>
+          <b>177.8 <em>ms</em></b>
+          <span>Wall time, 5 runs, host k11fifbu5e. Other fixed scenes: layered_outfit_avatar_40 140.7 ms, ensemble_trims_avatar_60 596.8 ms, stack_three_layer_flat_60 61.2 ms. Report: docs/benchmarks/v1.8.0.json.</span>
         </div>
       </div>
 
       <div class="rv" style="margin-top:16px">
         <div class="oe-machine">
-          <b>Device:</b> llvmpipe (LLVM 17.0.6, 256 bits), Vulkan, device type <code>Cpu</code>, through Mesa lavapipe; no hardware GPU exposed. Freebuff cloud VM, host <code>w9cpnext4o</code>, Ubuntu 24.04.5 LTS, Linux 7.0.0-38-generic x86_64, AMD Ryzen 7 3800X with 4 exposed vCPUs, 7.8 GiB RAM, rustc 1.100.1 (20ddd0171 2026-11-25), cargo 1.100.1, release profile, no display server.<br>
+          <b>v1.8.0 device and host:</b> host <code>k11fifbu5e</code>, 2 logical CPUs AMD Ryzen 7 3800X, linux x86_64, release build. <code>muslin bench</code> on the fixed scenes, 5 runs, and import timing over 10 runs; medians reported. Report: <a href="https://github.com/opencodepers/muslin/blob/v1.8.0/docs/benchmarks/v1.8.0.json" target="_blank" rel="noopener noreferrer">docs/benchmarks/v1.8.0.json <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.<br>
+          <b>v1.8.0 method:</b> each bench scene runs 5 times; wall time, per-run arrays and medians are recorded. The self-collision before/after ran <code>pressure_layers_3</code> on the same VM and scene (223.5 ms legacy median, 3 runs; 218.0 ms, 5 runs). Moving to this VM from v1.7.0's host (rqsekr2v1k) is not compared as a speedup.
+        </div>
+
+        <div class="oe2-perf-sub">
+          <div class="oe2-subhead"><h3>v1.8.0 fixed-scene benchmark on host k11fifbu5e</h3><span class="label">release build - 5 runs per scene - medians</span></div>
+          <div class="oe-table-wrap" tabindex="0" role="region" aria-label="v1.8.0 benchmark scenes. Scrolls sideways on small screens.">
+            <table class="tbl oe-perf" aria-label="v1.8.0 benchmark scenes and medians">
+              <thead><tr><th scope="col">Scene</th><th scope="col">Wall median</th><th scope="col">What is included</th></tr></thead>
+              <tbody>
+                <tr><td class="res"><code>tshirt_avatar_60</code></td><td class="num hl">177.8 ms</td><td>v1.8.0 notes: full benchmark, same VM, release build, 5 runs</td></tr>
+                <tr><td class="res"><code>layered_outfit_avatar_40</code></td><td class="num hl">140.7 ms</td><td>v1.8.0 notes: full benchmark, same VM, release build, 5 runs</td></tr>
+                <tr><td class="res"><code>ensemble_trims_avatar_60</code></td><td class="num hl">596.8 ms</td><td>v1.8.0 notes: full benchmark, same VM, release build, 5 runs</td></tr>
+                <tr><td class="res"><code>stack_three_layer_flat_60</code></td><td class="num hl">61.2 ms</td><td>v1.8.0 notes: full benchmark, same VM, release build, 5 runs</td></tr>
+                <tr><td class="res"><code>pressure_layers_1</code></td><td class="num hl">72.7 ms</td><td>772 particles, 5-run median</td></tr>
+                <tr><td class="res"><code>pressure_layers_2</code></td><td class="num hl">146.9 ms</td><td>1,544 particles, 2.02x single, 5-run median</td></tr>
+                <tr><td class="res"><code>pressure_layers_3</code></td><td class="num hl">218.0 ms</td><td>2,316 particles, 3.00x single, 5-run median; legacy broad phase on the same scene: 223.5 ms (3 runs)</td></tr>
+                <tr><td class="res"><code>motion_still_45</code></td><td class="num hl">52.4 ms</td><td>Fixed 45-step motion scene, 585 particles, 5-run median</td></tr>
+                <tr><td class="res"><code>motion_walk_45</code></td><td class="num hl">52.4 ms</td><td>Fixed 45-step motion scene, 585 particles, 5-run median</td></tr>
+                <tr><td class="res"><code>motion_turn_45</code></td><td class="num hl">52.9 ms</td><td>Fixed 45-step motion scene, 585 particles, 5-run median</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cap">v1.8.0 notes report wall medians only for these scenes; no CPU or peak RSS values are listed here because the notes do not state them. The CLI 45-step motion runs end with final max stitch gap 0.53 mm still, 0.65 mm walk and 3.80 mm turn; peak centroid displacement walk 1.48 mm, turn 6.67 mm. Import, median of 10 runs on the same host: <code>muslin_sample_tee.svg</code> 0.069 ms (0.062-0.088 ms) and <code>.dxf</code> 0.048 ms (0.045-0.081 ms); process wall median 1.70 ms SVG / 1.48 ms DXF. <a href="https://github.com/opencodepers/muslin/blob/v1.8.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md</a>.</p>
+        </div>
+
+        <div class="oe-machine">
+          <b>v1.7.0 device and host (history):</b> host <code>rqsekr2v1k</code>, 2 logical CPUs AMD Ryzen 7 3800X, 3.8 GiB RAM, linux x86_64, release build, llvmpipe where rendering applies. <code>muslin bench --runs 3</code> on four fixed scenes; medians of 3 runs. Report: <a href="https://github.com/opencodepers/muslin/blob/v1.7.0/docs/benchmarks/v1.7.0.json" target="_blank" rel="noopener noreferrer">docs/benchmarks/v1.7.0.json <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.<br>
+          <b>v1.7.0 method:</b> each scene runs 3 times; wall time, CPU time (Linux <code>/proc/self/stat</code> utime plus stime), peak RSS (<code>VmHWM</code>) and determinism hashes are recorded. The v1.6.0 comparison on the same VM and scene: <code>ensemble_trims_avatar_60</code> 450.7 ms wall / 450.0 ms CPU / 8.8 MiB.
+        </div>
+
+        <div class="oe2-perf-sub">
+          <div class="oe2-subhead"><h3>v1.7.0 workloads on host rqsekr2v1k (history)</h3><span class="label">release build - 3 runs per scene - medians</span></div>
+          <div class="oe-table-wrap" tabindex="0" role="region" aria-label="v1.7.0 benchmark scenes. Scrolls sideways on small screens.">
+            <table class="tbl oe-perf" aria-label="v1.7.0 benchmark scenes, wall time, CPU time and peak RSS">
+              <thead><tr><th scope="col">Scene</th><th scope="col">Wall</th><th scope="col">CPU</th><th scope="col">Peak RSS</th><th scope="col">What is included</th></tr></thead>
+              <tbody>
+                <tr><td class="res"><code>ensemble_trims_avatar_60</code></td><td class="num hl">612.0 ms</td><td class="num">610.0 ms</td><td class="num">8.5 MiB</td><td>Ensemble with trims on the avatar, 60 steps; v1.6.0 on the same VM: 450.7 ms wall / 450.0 ms CPU / 8.8 MiB (+161.3 ms, +35.8%)</td></tr>
+                <tr><td class="res"><code>tshirt_avatar_60</code></td><td class="num hl">181.4 ms</td><td class="num">-</td><td class="num">8.3 MiB</td><td>T-shirt on the avatar, 60 steps</td></tr>
+                <tr><td class="res"><code>layered_outfit_avatar_40</code></td><td class="num hl">152.6 ms</td><td class="num">-</td><td class="num">8.5 MiB</td><td>Layered outfit on the avatar, 40 steps</td></tr>
+                <tr><td class="res"><code>stack_three_layer_flat_60</code></td><td class="num hl">62.0 ms</td><td class="num">-</td><td class="num">8.5 MiB</td><td>Three-layer stack, flat, 60 steps</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cap">Only the notes for <code>ensemble_trims_avatar_60</code> list a CPU time in the v1.7.0 changelog entry; the other CPU values are in <code>docs/benchmarks/v1.7.0.json</code> and are shown as a dash here rather than guessed. <a href="https://github.com/opencodepers/muslin/blob/v1.8.0/docs/PERFORMANCE.md#v170-measurements-2026-12-22" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md</a>.</p>
+        </div>
+
+        <div class="oe2-perf-sub">
+          <div class="oe2-subhead"><h3>v1.4.0 solver before and after</h3><span class="label">host bmbp3lu6s4 - 2 vCPUs Intel Xeon E-2386G, 3.8 GiB RAM - median of 5 runs</span></div>
+          <div class="oe-table-wrap" tabindex="0" role="region" aria-label="v1.4.0 solver before and after. Scrolls sideways on small screens.">
+            <table class="tbl oe-perf" aria-label="v1.4.0 solver before and after">
+              <thead><tr><th scope="col">Workload</th><th scope="col">Before (wall)</th><th scope="col">After (wall)</th><th scope="col">Speedup</th></tr></thead>
+              <tbody>
+                <tr><td class="res">T-shirt on avatar, 60 steps, spacing 25, substeps 1, iterations 8</td><td class="num">125.3 ms</td><td class="num hl">116.9 ms</td><td class="num">1.07x</td></tr>
+                <tr><td class="res">Layered outfit on avatar, 40 steps, spacing 35</td><td class="num">98.2 ms</td><td class="num hl">88.4 ms</td><td class="num">1.11x</td></tr>
+                <tr><td class="res">Flat T-shirt, 120 steps, spacing 25</td><td class="num">135.2 ms</td><td class="num hl">129.2 ms</td><td class="num">1.05x</td></tr>
+                <tr><td class="res">Layered outfit on avatar, 60 steps, spacing 25</td><td class="num">276.3 ms</td><td class="num hl">245.8 ms</td><td class="num">1.12x</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cap">Local timings on host <code>bmbp3lu6s4</code> before and after the v1.4.0 solver work; a different machine will differ. A separate v1.5.0 run on host <code>rqsekr2v1k</code> measured trim geometry and binding at about 5 ms (0.3%) on a 140-step ensemble (1444.0 ms with trims against 1439.1 ms without) and makes no speedup claim over v1.4.0 because the v1.4.0 timings came from another host.</p>
+        </div>
+
+        <div class="oe-machine">
+          <b>v1.0.0 device (history):</b> llvmpipe (LLVM 17.0.6, 256 bits), Vulkan, device type <code>Cpu</code>, through Mesa lavapipe; no hardware GPU exposed. Freebuff cloud VM, host <code>w9cpnext4o</code>, Ubuntu 24.04.5 LTS, Linux 7.0.0-38-generic x86_64, AMD Ryzen 7 3800X with 4 exposed vCPUs, 7.8 GiB RAM, rustc 1.100.1 (20ddd0171 2026-11-25), cargo 1.100.1, release profile, no display server.<br>
           <b>Method:</b> wall-clock time around the whole process, three runs per workload sequentially in one VM session (no CPU pinning), median reported with all runs listed. Commands and caveats are in <a href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>.
         </div>
 
         <div class="oe2-perf-sub">
-          <div class="oe2-subhead"><h3>v1.0.0 workloads on llvmpipe</h3><span class="label">release build - host w9cpnext4o - three runs per workload</span></div>
+          <div class="oe2-subhead"><h3>v1.0.0 workloads on llvmpipe (history)</h3><span class="label">release build - host w9cpnext4o - three runs per workload</span></div>
           <div class="oe-table-wrap" tabindex="0" role="region" aria-label="v1.0.0 timings. Scrolls sideways on small screens.">
             <table class="tbl oe-perf" aria-label="v1.0.0 workloads and medians">
               <thead><tr><th scope="col">Workload</th><th scope="col">Runs (ms)</th><th scope="col" class="hl">Median (ms)</th><th scope="col">What is included</th></tr></thead>
@@ -902,50 +1130,45 @@ muslin import-mesh tshirt.obj --output tshirt-roundtrip.fbx</code></pre>
       <div class="oe2-section-head">
         <div>
           <span class="label">10 - Limits</span>
-          <h2 id="limits-title">What v1.0.0 does not have.</h2>
+          <h2 id="limits-title">What v1.8.0 does not have.</h2>
         </div>
-        <p>These limits stay on the page. Each one links to the repository text that states it. v1.0.0 closes the core loop, but it is still not a parity clone of Marvelous Designer. The roadmap marks v1.0.0 shipped and opens "Beyond 60% - toward parity". The matrix is a point-in-time judgement against its 33 rows, not a measured percentage.</p>
+        <p>These limits stay on the page. Each one links to the repository text that states it. v1.8.0 adds SVG and DXF pattern import, per-layer fabric and pressure, walk and turn body motion and a compact self-collision broad phase, but it is still not a parity clone of Marvelous Designer. <code>docs/MATRIX.md</code> reads 57 yes, 0 partial, 0 no at v1.8.0; it is a point-in-time judgement against those rows, not a measured percentage.</p>
       </div>
       <div class="oe2-limits-grid">
         <article class="oe2-limit">
-          <span class="label">Gap list</span>
-          <h3>Darts, fit and retopology are partial. Sewing order is not built.</h3>
-          <p>Darts are a straight internal line only, with no rotation, transfer or separate legs. Fit is measured and reported in the editor, but hand-edited patterns are not auto-resized. Retopology is quad pairing plus QEM decimation and uniform remesh, not a true quad remesher, and the triangle target is a goal. Sewing order is not implemented: all sewing relations solve together. Workarounds are listed in the gap list above. <a href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/MATRIX.md" target="_blank" rel="noopener noreferrer">docs/MATRIX.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <span class="label">Cost of the new trim physics</span>
+          <h3>v1.8.0 measured costs: import, layers, motion and self-collision.</h3>
+          <p>Release build on host <code>k11fifbu5e</code> (2 logical CPUs AMD Ryzen 7 3800X, linux x86_64). Import, median of 10 runs: SVG 0.069 ms, DXF 0.048 ms. Layers, 5-run medians: 72.7 / 146.9 / 218.0 ms for 1 / 2 / 3 layers (772 / 1,544 / 2,316 particles). Self-collision broad phase on <code>pressure_layers_3</code>, same VM and scene: 223.5 ms legacy (3 runs) to 218.0 ms (5 runs), -5.5 ms (-2.5%), reference scene hashes unchanged. Motion, 5-run medians: 52.4 / 52.4 / 52.9 ms still / walk / turn (585 particles); the CLI 45-step runs end with max stitch gap 0.53 mm still, 0.65 mm walk, 3.80 mm turn. No speedup over v1.7.0 is claimed because v1.7.0 numbers came from another host (<code>rqsekr2v1k</code>). <a href="https://github.com/opencodepers/muslin/blob/v1.8.0/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer">docs/PERFORMANCE.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </article>
         <article class="oe2-limit">
           <span class="label">Windowed app and GPU</span>
-          <h3>Windowed interaction and hardware GPU performance are still unverified.</h3>
-          <p>The build VM has no display server and no GPU. UI states were rendered through the app's headless <code>--screenshot</code> path (real egui UI, offscreen wgpu on llvmpipe), and the edit, save, library and validation logic is covered by Rust tests. Live mouse dragging, keyboard shortcuts, modal clicks and window resizing were not manually tested. All timings are wall times on one VM with llvmpipe; no FPS, hardware GPU value or speedup over v0.7.0 is claimed. <a href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/DECISIONS.md" target="_blank" rel="noopener noreferrer">D-60 and D-61 decisions <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <h3>The live window check is scripted under Xvfb. Hardware GPU timing is unmeasured.</h3>
+          <p>v1.8.0 ran the real editor window under Xvfb with llvmpipe Vulkan on host <code>k11fifbu5e</code> and drove the Pattern import dialog, L1 fabric, L0 pressure, Walk cycle and playback controls with xdotool. That is a scripted check, not a person at a desktop, and it uses software Vulkan. Body motion is a procedural walk or turn cycle only; imported avatar motion is not added. No FPS value and no hardware GPU timing are claimed; earlier runs with no display server used the headless <code>--screenshot</code> and <code>--ui-demo</code> paths.</p>
         </article>
         <article class="oe2-limit">
           <span class="label">Packaging</span>
           <h3>macOS is unsigned. Windows and macOS binaries were built in CI, not run here.</h3>
-          <p>macOS arm64 and Windows x86_64 binaries were built and version-checked in CI but not run in this Linux VM. macOS builds are unsigned and not notarised, so Gatekeeper warns on first open. The <code>docs/releases/v1.0.0.md</code> inside the source archive was captured at tag v1.0.0 with <code>PENDING</code> asset markers; the release page and main branch carry the filled table, and the sizes and hashes on this page were checked against the downloaded files. <a href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/releases/v1.0.0.md" target="_blank" rel="noopener noreferrer">Release notes on main <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <p>macOS arm64 and Windows x86_64 binaries were built and version-checked in CI but not run in this Linux VM. macOS builds are unsigned and not notarised, so Gatekeeper warns on first open. The sizes and SHA-256 values on this page are the v1.8.0 release asset digests. <a href="https://github.com/opencodepers/muslin/releases/tag/v1.8.0" target="_blank" rel="noopener noreferrer">v1.8.0 assets <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </article>
         <article class="oe2-limit">
-          <span class="label">FBX</span>
-          <h3>ASCII FBX 7.4 subset only. Blender cannot import ASCII FBX.</h3>
-          <p>Muslin writes and reads a documented ASCII FBX subset: one geometry and model per piece, normals, UVs, material links and Lambert factors. Binary FBX, FBX animation, skinning, textures and general FBX files are not supported. Blender 4.2.9 rejects ASCII FBX with <code>ASCII FBX files are not supported</code>; Muslin's own reader round-trips its output. Use GLB or OBJ with Blender. <a href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/EXPORT.md" target="_blank" rel="noopener noreferrer">docs/EXPORT.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <span class="label">Export formats and materials</span>
+          <h3>glTF/GLB and FBX carry fabric factors only. ASCII FBX only. No DXF export.</h3>
+          <p>glTF/GLB and FBX carry fabric PBR factors, not image textures; glTF/GLB also carry the rig skin and animation clips when a rig is included. OBJ exports write an <code>.mtl</code> sidecar with one material per fabric and generated 64 x 64 diffuse and roughness PNG maps. ASCII FBX 7.4 subset only: Blender 4.2.9 rejects ASCII FBX (use GLB or OBJ). UVs are generated automatically; there is no manual UV editor. SVG and DXF pattern import ship in v1.8.0 (outlines, closed holes, grain lines and matching-edge seams); DXF export is not supported. <a href="https://github.com/opencodepers/muslin/blob/v1.8.0/docs/EXPORT.md" target="_blank" rel="noopener noreferrer">docs/EXPORT.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </article>
         <article class="oe2-limit">
-          <span class="label">Textures, UVs and editor scope</span>
-          <h3>No image textures, no manual UV editor, no trim or hardware, no animation editor.</h3>
-          <p>Viewport materials are procedural WGSL; glTF/GLB carry PBR factors and sheen only; OBJ has material names only; FBX has Lambert factors only. UVs are generated automatically (seam-aware or shelf) and reported; seam cuts and packing are not user-editable. There is no trim, button, zipper, piping or hardware, no keyframe animation editor or animation export beyond frames, cache and glTF morph targets, no imported avatars or full measurement tables, and no project folders, thumbnails or block libraries: the pattern library is a flat folder of <code>.muslin</code> files. <a href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/MATRIX.md" target="_blank" rel="noopener noreferrer">Caveats in docs/MATRIX.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <span class="label">Retopology, darts and sewing</span>
+          <h3>All-quad retopology is linear, not field-aligned. Dart transfer is CLI and MCP only.</h3>
+          <p>Retopology runs one linear Catmull-Clark step with an optional quad budget; the budget is a target and seam constraints can keep the real count above it (always reported). There are no edge loops or curvature-aligned quad flow. Darts are straight two-leg darts; the editor has the Dart tool, apex and leg handles, intake and a 5 degree rotation, while transfer needs a target mouth centre and is available through <code>transfer-dart</code> and MCP <code>transfer_dart</code>. Sewing timing has no per-seam ramp or tension control, and batch has no <code>set_sewing_timing</code>, <code>set_pin_release</code> or <code>set_tack_release</code> commands (<code>add_sewing</code> accepts timing options). <a href="https://github.com/opencodepers/muslin/blob/v1.7.0/docs/releases/v1.3.0.md" target="_blank" rel="noopener noreferrer">v1.3.0 limits <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </article>
         <article class="oe2-limit">
-          <span class="label">UV quality and decimation</span>
-          <h3>Seam-aware UVs lower mean distortion; max stretch can be higher.</h3>
-          <p>On the T-shirt test scene mean stretch and mean area error drop, but max stretch is higher (4.2336 against 3.6432) on one island and atlas coverage is lower (0.4337 against 0.6830). Decimation keeps seam edges (132) but boundary edge count can drop (196 -> 156 at 250 triangles), and normal deviation is high at coarse targets (mean 26.64 / p95 114.68 degrees). When topology changes, glTF/GLB animation is omitted; per-frame OBJ and the JSON animation cache remain. <a href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/EXPORT.md" target="_blank" rel="noopener noreferrer">docs/EXPORT.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <span class="label">Avatars, library and design assistant</span>
+          <h3>Rule-based assistant. Imported triangles must be outward-wound. Flat pattern library.</h3>
+          <p>The design assistant is offline and rule-based, with no neural model, API key or network code. Imported OBJ, glTF and GLB avatar triangles must be outward-wound. The fabric library has 20 presets in seven categories; the pattern library stays a flat folder of <code>.muslin</code> files without thumbnails. Blocks ship in sizes XS to XL. Live mouse scrubbing, typing an avatar path by hand and clicking a fabric card were not manually tested in the v1.4.0 run; the v1.7.0 scripted live check covered the Trim, Blocks and Rig panels, and the v1.8.0 scripted live check covered the Pattern import dialog, Layer stack and playback controls. <a href="https://github.com/opencodepers/muslin/blob/v1.7.0/docs/releases/v1.4.0.md" target="_blank" rel="noopener noreferrer">v1.4.0 limits <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </article>
         <article class="oe2-limit">
-          <span class="label">Carry-overs</span>
-          <h3>The v0.6.0 studio and v0.5.0 solver limits remain.</h3>
-          <p>Studio: material patterns are procedural shader approximations, not scans or measured BRDFs; no HDRI or IBL; camera presets are fixed bookmarks; turntables write PNG frames, not video; overlays are render-only. Solver: direct pressure and PBD are defaults; implicit pressure is a CFL-capped velocity update, not a gas model; XPBD is evaluation-only. The design assistant is rule-based, with no neural model. <a href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
-        </article>
-        <article class="oe2-limit">
-          <span class="label">Roadmap</span>
-          <h3>v1.0.0 is shipped. "Beyond 60% - toward parity" is open.</h3>
-          <p>The roadmap marks v1.0.0 shipped and lists the next work as open: advanced garment construction and block libraries, trim, buttons, zippers, piping and hardware, rigging and garment animation export, collaboration, cloud and plugin surfaces, industry interchange, and performance work guided by measured profiles on named machines. None of those is in v1.0.0. <a href="https://github.com/opencodepers/muslin/blob/v1.0.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Roadmap <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
+          <span class="label">Matrix and roadmap</span>
+          <h3>The 57-row matrix is full. The rest of the roadmap is not.</h3>
+          <p><code>docs/MATRIX.md</code> reads 57 yes, 0 partial, 0 no at v1.8.0. The v0.7.0 export limits remain: seam-aware UVs lower mean distortion while max stretch can be higher on one island, and decimation keeps seam edges but boundary edges can drop. "Beyond 60% - toward parity" is still open work; the 1.x releases closed trim, hardware, blocks, pleats, rigging, patterns from SVG and DXF, per-layer fabric and pressure, and body motion. Remaining roadmap items are listed in the repository <code>docs/ROADMAP.md</code>. <a href="https://github.com/opencodepers/muslin/blob/v1.8.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">docs/ROADMAP.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></p>
         </article>
       </div>
     </div>
@@ -977,10 +1200,10 @@ muslin import-mesh tshirt.obj --output tshirt-roundtrip.fbx</code></pre>
 
         <div class="oe2-open-card">
           <span class="label">Automation and local server</span>
-          <h3>CLI, 25 MCP tools, local stdio.</h3>
-          <p>The <code>muslin</code> binary covers new, open, validate, library list/save/open/remove, design, sketch, sewing-proposal, design-to-mesh, simulate, regression, export, import-mesh, render, render-3d, 18 pattern-edit commands (including <code>remove-sewing</code>), batch and <code>mcp</code>. The MCP server exposes 25 tools over newline-delimited JSON-RPC 2.0 on stdin/stdout: the 22 tools of v0.7.0 plus <code>remove_sewing</code>, <code>validate_pattern</code> and <code>pattern_library</code>. <code>run_simulation</code> also returns <code>avatar_measurements</code>, <code>pose_blend</code> and <code>piece_fabrics</code>.</p>
+          <h3>CLI, 50 MCP tools, local stdio.</h3>
+          <p>The <code>muslin</code> binary covers new, open, validate, library list/save/open/remove, design, sketch, sewing-proposal, design-to-mesh, import-pattern, simulate, regression, export, import-mesh, render, render-3d, bench, rig, auto-fit, import-pattern and the pattern-edit commands (including <code>remove-sewing</code>, <code>set-sewing-stage</code>, <code>set-sewing-timing</code>, <code>add-dart</code>, <code>add-trim</code>, <code>add-block</code>, <code>sew-block</code>, <code>sew-seams</code>, <code>sew_seams</code>), batch and <code>mcp</code>. The MCP server exposes 50 tools over newline-delimited JSON-RPC 2.0 on stdin/stdout, including <code>import_pattern</code>, <code>auto_fit_pattern</code>, <code>search_fabrics</code>, <code>add_trim</code>, <code>insert_block</code>, <code>sew_block</code>, <code>add_buttonhole</code>, <code>sew_seams</code>, <code>edit_rig</code>, <code>retarget_rig</code> and <code>export_rig</code>.</p>
           <p>The MCP server is a local stdio process. It does not open network ports or authenticate. Run it only from a client you trust and grant only the filesystem access you intend.</p>
-          <p><b>Release facts:</b> version <code>1.0.0</code>, tag commit <code>98bc05a</code>, main <code>96c4022</code>, nine release assets (four archives, four per-archive <code>.sha256</code> files and a combined <code>SHA256SUMS.txt</code>). The Release workflow completed with success. Roadmap: v1.0.0 shipped; "Beyond 60% - toward parity" open; the 33-row matrix is 29 yes, 3 partial, 1 no.</p>
+          <p><b>Release facts:</b> version <code>1.8.0</code>, tag commit <code>07b5721</code>, nine release assets (four archives, four per-archive <code>.sha256</code> files and a combined <code>SHA256SUMS.txt</code>), 50 MCP tools, pattern and result schema <code>1</code>. <code>docs/MATRIX.md</code> reads 57 yes, 0 partial, 0 no at v1.8.0. Roadmap: "Beyond 60% - toward parity" is open.</p>
           <div class="oe2-open-links">
             <a href="./features.html">Feature tour <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-chevron-right"></use></svg></a>
             <a href="./docs.html">Start guide <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-chevron-right"></use></svg></a>

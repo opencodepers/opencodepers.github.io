@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feature tour — OpenEmber</title>
-<meta name="description" content="A tour of OpenEmber v0.23.0: real look frames, before/after pairs, the node graph, Node Details tabs, timeline, particle sprites, presets and the export dialog.">
+<meta name="description" content="A tour of OpenEmber v0.28.0: linked Shape puffs, Force Mode, live Preview channel tiles, real v0.28.0 window captures, the node graph, timeline, particle sprites, presets, the export dialog and the look frames kept from v0.23.0.">
 <link rel="canonical" href="https://opencodepers.github.io/openember/features.html">
 <meta property="og:title" content="Feature tour — OpenEmber">
-<meta property="og:description" content="OpenEmber v0.23.0 look polish frames, before/after pairs and real app captures of the node graph, details tabs, timeline, particle sprites, presets and export.">
+<meta property="og:description" content="OpenEmber v0.28.0 window captures and real features: linked Shape puffs, Force Mode, live Preview channel tiles, node graph, timeline, particle sprites, presets and export.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opencodepers.github.io/openember/features.html">
 <meta property="og:image" content="https://opencodepers.github.io/openember/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A real OpenEmber v0.23.0 explosion frame: a golden-orange fireball with a soft blue rim in a dark studio.">
+<meta property="og:image:alt" content="A real OpenEmber explosion render: a golden-orange fireball with a soft blue rim in a dark studio.">
 <meta property="og:site_name" content="OpenEmber">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Feature tour — OpenEmber">
-<meta name="twitter:description" content="OpenEmber v0.23.0 look polish frames, before/after pairs and real app captures of the node graph, details tabs, timeline, particle sprites, presets and export.">
+<meta name="twitter:description" content="OpenEmber v0.28.0 window captures and real features: linked Shape puffs, Force Mode, live Preview channel tiles, node graph, timeline, particle sprites, presets and export.">
 <meta name="twitter:image" content="https://opencodepers.github.io/openember/assets/img/og-image.jpg">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('mer-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.classList.add('js');}catch(e){document.documentElement.classList.add('js');}</script>
@@ -83,10 +83,10 @@
       <div class="oe2-kicker">
         <a class="label" href="./index.html">OpenEmber</a>
         <span class="label">/ Feature tour</span>
-        <span class="oe2-chip"><i></i>v0.23.0 look polish · real frames</span>
+        <span class="oe2-chip"><i></i>v0.28.0 · linked Shape, Force Mode, live preview</span>
       </div>
       <h1 id="page-title">Look inside the <i>window.</i></h1>
-      <p class="oe2-lede">A live 3D stack built from twelve real OpenEmber plume export frames, then the v0.23.0 look polish in before/after pairs and six parts of the app shown with real captures from the public repository. Move the pointer to orbit the stack; pull the layers apart with the spread control.</p>
+      <p class="oe2-lede">A live 3D stack built from twelve real OpenEmber plume export frames, then the v0.28.0 release in real window captures: linked Shape puffs, Force Mode, the live Preview channel tiles and the Primer interface, followed by six parts of the app and the look frames kept from v0.23.0. Move the pointer to orbit the stack; pull the layers apart with the spread control.</p>
       <div class="oe2-jump" aria-label="Feature sections">
         <a href="#stack"><span>01</span>Layer stack</a>
         <a href="#before-after"><span>02</span>Before / after</a>
@@ -98,7 +98,7 @@
         <a href="#particles"><span>08</span>Particles</a>
         <a href="#presets"><span>09</span>Presets</a>
         <a href="#export"><span>10</span>Export dialog</a>
-        <a href="#new"><span>11</span>New in 0.23.0</a>
+        <a href="#new"><span>11</span>New in 0.28.0</a>
       </div>
 
       <div class="oe2-stack" id="stack" data-stack>
@@ -124,7 +124,7 @@
         <p class="oe2-stack-note" data-stack-note hidden>WebGL 2 is off or motion is reduced. Showing a real engine still; the flipbook sheet below still works.</p>
       </div>
       <div class="oe2-stack-caption">
-        <span>The pixels are 12 real OpenEmber frames from the 480 × 270 plume export. Stacking them in depth is a viewer effect, not a simulation. This export is older than the v0.23.0 look; the new 1920 × 1080 look frames are in sections 02 and 11.</span>
+        <span>The pixels are 12 real OpenEmber frames from the 480 × 270 plume export. Stacking them in depth is a viewer effect, not a simulation. This export is older than the v0.23.0 look frames kept in sections 02 and 11; the v0.28.0 window captures are in section 11.</span>
         <span class="mono">WebGL 2 · no video · no CDN</span>
       </div>
     </div>
@@ -137,7 +137,7 @@
         <span class="label">02 · Same frame, two renders</span>
         <h2 id="ba-title">Drag the split.</h2>
         <p>Both sides are the same plume frame from <code>assets/showcase</code> at v0.23.0: <code>plume-before.png</code> sets <code>grade: "legacy"</code> in the same tuned project and is kept from v0.21; <code>plume-after.png</code> uses the v0.23.0 tuned default look. Rendered headlessly at 256³, 1920 × 1080, 8 samples on software Vulkan (lavapipe, 0zquxpm8yr, Intel Xeon E-2386G, 4 vCPU). Headless run time: 226 s before, 262 s after (250 s in v0.22.0). Drag the handle to compare.</p>
-        <span class="oe2-source">Source: <a href="https://github.com/opencodepers/openember/tree/v0.23.0/assets/showcase" target="_blank" rel="noopener noreferrer">assets/showcase <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
+        <span class="oe2-source">Source: <a href="https://github.com/opencodepers/openember/tree/v0.28.0/assets/showcase" target="_blank" rel="noopener noreferrer">assets/showcase <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
       </div>
       <div class="body">
         <div class="oe2-ba" data-ba>
@@ -191,7 +191,7 @@
         <span class="label">04 · Export files</span>
         <h2 id="exports-title">Open the actual files.</h2>
         <p>These are the files the exporter wrote for the flame and plume presets, copied from the repository. Hover a row to preview it; click to download it from this site. The JSON sidecars list every frame checksum.</p>
-        <span class="oe2-source">Source: <a href="https://github.com/opencodepers/openember/tree/v0.23.0/assets/exports" target="_blank" rel="noopener noreferrer">assets/exports <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
+        <span class="oe2-source">Source: <a href="https://github.com/opencodepers/openember/tree/v0.28.0/assets/exports" target="_blank" rel="noopener noreferrer">assets/exports <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
       </div>
       <div class="body">
         <div class="oe2-export" data-export>
@@ -265,8 +265,8 @@
         <h2 id="graph-title">Everything is a node.</h2>
         <p>Shapes and emitters feed forces, colliders and a simulation, then a render node. Wire them on the graph, search or jump from the node tree, fit the view, read the minimap and randomise seeds. The viewport updates as you edit.</p>
         <div class="oe-rail-links">
-          <a href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/guide.md" target="_blank" rel="noopener noreferrer">Guide <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-          <a href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <a href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/guide.md" target="_blank" rel="noopener noreferrer">Guide <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <a href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </div>
       </div>
       <div class="body">
@@ -306,7 +306,7 @@
         <h2 id="details-title">Every tab has a real control.</h2>
         <p>Select a node and edit it in Node Details. All 45 node kinds have tab strips with wired controls, a keyframe diamond, a reset or randomise menu and an override chip: none, timeline or pinned. Filter rows by name or keyed state.</p>
         <div class="oe-rail-links">
-          <a href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Node parity table <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <a href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Node parity table <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </div>
       </div>
       <div class="body">
@@ -337,7 +337,7 @@
         <h2 id="timeline-title">Key it, scrub it, loop it.</h2>
         <p>Space plays and pauses, L toggles the loop and Shift+F switches between seconds and frames. Keys sit on the timeline with linear, smooth or step curves; Curves opens the editor and key list, and a click on a key moves the playhead to it.</p>
         <div class="oe-rail-links">
-          <a href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/guide.md" target="_blank" rel="noopener noreferrer">Controls <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <a href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/guide.md" target="_blank" rel="noopener noreferrer">Controls <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </div>
       </div>
       <div class="body">
@@ -366,9 +366,9 @@
       <div class="rail">
         <span class="label">08 · Particle sprites</span>
         <h2 id="particles-title">Round sprites, real forces.</h2>
-        <p>The Particle Emitter has ten tabs: Emission, Transform, Freeze, Life, Initial forces, Active forces, Collisions, Shape, Rendering and Injection. Puffs draw as soft round sprites, sorted back to front, with colour, opacity and size over life and additive or translucent blending.</p>
+        <p>The Particle Emitter has ten tabs: Emission, Transform, Freeze, Life, Initial forces, Active forces, Collisions, Shape, Rendering and Injection. Puffs draw as soft round sprites, sorted back to front, with colour, opacity and size over life and additive or translucent blending. In v0.28.0 a Particle Emitter births its puffs from the Shape node wired into its Shape pin, and every Force node has a <b>Mode</b> (Volume, Particles or Both) with the solver's Line, Toroidal, Vector Field and Vorticles math on the particle flight.</p>
         <div class="oe-rail-links">
-          <a href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/PARTICLES.md" target="_blank" rel="noopener noreferrer">Particles doc <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <a href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/PARTICLES.md" target="_blank" rel="noopener noreferrer">Particles doc <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </div>
       </div>
       <div class="body">
@@ -383,7 +383,7 @@
             </div>
           </div>
           <div class="oe-feature-note">
-            <span>Soft round sprites in the live viewport. A crop of the 0.20.0 window.</span>
+            <span>Soft round sprites in the live viewport. A crop of the 0.20.0 window; the v0.28.0 Shape and Force rows are in section 11.</span>
             <span class="mono">Real app capture</span>
           </div>
         </figure>
@@ -397,9 +397,9 @@
       <div class="rail">
         <span class="label">09 · Presets</span>
         <h2 id="presets-title">Start from something that works.</h2>
-        <p>Open the Library from the top bar or press Ctrl+Shift+O for the project palette. Search by title or tag, filter by size, kind or sort order, then open a preset with its graph, keys and render settings ready to change. Duplicate it or save your own .ember file. The repository ships 63 graph presets and a 61-card library catalogue.</p>
+        <p>Open the Library from the top bar or press Ctrl+Shift+O for the project palette. Search by title or tag, filter by size, kind or sort order, then open a preset with its graph, keys and render settings ready to change. Duplicate it or save your own .ember file. The repository ships 66 graph presets and eight complete sample scenes, including the v0.27.0 cinematic presets Rolling Smoke, Fireball and Candle Flame.</p>
         <div class="oe-rail-links">
-          <a href="https://github.com/opencodepers/openember/blob/v0.23.0/README.md#features" target="_blank" rel="noopener noreferrer">README <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <a href="https://github.com/opencodepers/openember/blob/v0.28.0/README.md#features" target="_blank" rel="noopener noreferrer">README <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </div>
       </div>
       <div class="body">
@@ -428,10 +428,10 @@
       <div class="rail">
         <span class="label">10 · Export</span>
         <h2 id="export-title">Out in the formats your pipeline uses.</h2>
-        <p>Set frames, size, pass, quality, frame rate, format and folder in the Export dialog. Write a PNG sequence, PNG flipbook, looping GIF, H.264 MP4, linear HDR EXR or OpenVDB, plus JSON or CSV particle rows. EXR can hold beauty alone or all five passes in one file. MP4 export needs ffmpeg on PATH.</p>
+        <p>Set frames, size, pass, quality, frame rate, format and folder in the Export dialog. Write a PNG sequence (with a progress bar, elapsed time, time left and Cancel since v0.27.0), PNG flipbook, looping GIF, H.264 MP4, linear HDR EXR or OpenVDB, plus JSON or CSV particle rows. EXR can hold beauty alone or all five passes in one file. MP4 export needs <code>ffmpeg</code> on PATH; the panel shows whether it is present and keeps Start off when it is missing.</p>
         <div class="oe-rail-links">
-          <a href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/FORMATS.md" target="_blank" rel="noopener noreferrer">Formats <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
-          <a href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/guide.md#export" target="_blank" rel="noopener noreferrer">Export guide <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <a href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/FORMATS.md" target="_blank" rel="noopener noreferrer">Formats <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
+          <a href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/guide.md#export" target="_blank" rel="noopener noreferrer">Export guide <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>
         </div>
       </div>
       <div class="body">
@@ -446,7 +446,7 @@
             </div>
           </div>
           <div class="oe-feature-note">
-            <span>Export dialog with EXR with all passes selected, frames 30 to 120 at 512 × 288.</span>
+            <span>Export dialog (0.20.0 capture) with EXR with all passes selected, frames 30 to 120 at 512 × 288. The v0.27.0 MP4 panel capture is in section 11.</span>
             <span class="mono">Real app capture</span>
           </div>
         </figure>
@@ -454,23 +454,79 @@
     </div>
   </section>
 
-  <!-- 11 · NEW IN 0.23.0 -->
+  <!-- 11 · NEW IN 0.28.0 -->
   <section class="oe2-feature" id="new" aria-labelledby="new-title">
     <div class="wrap">
       <div class="rail">
-        <span class="label">11 · New in 0.23.0</span>
-        <h2 id="new-title">The look polish release.</h2>
-        <p>OpenEmber 0.23.0 fixes the look gaps left at full 1920 × 1080 size in v0.22.0: the plume core no longer blows out to white, backlit smoke gets a soft blue rim, and the campfire is rebuilt from soft flame sources. Four after frames were re-rendered. Every look frame here is a real engine render from <code>assets/showcase</code>.</p>
-        <span class="oe2-source">Source: <a href="https://github.com/opencodepers/openember/releases/tag/v0.23.0" target="_blank" rel="noopener noreferrer">Release v0.23.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> · <a href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/releases/v0.23.0.md" target="_blank" rel="noopener noreferrer">docs/releases/v0.23.0.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
+        <span class="label">11 · New in 0.28.0</span>
+        <h2 id="new-title">Linked Shape puffs, Force Mode, live preview.</h2>
+        <p>OpenEmber 0.28.0 closes the three biggest gaps v0.27.0 left against EmberGen's node set and workflow: a Particle Emitter births its puffs from the Shape node wired into its Shape pin, every Force node has Mode (Volume, Particles or Both) with full particle force math, and the Preview tab shows live Density, Temperature and Velocity channel tiles. The tabs below cover v0.28.0, v0.24.0 to v0.27.0, and the v0.23.0 look frames kept on this page.</p>
+        <span class="oe2-source">Source: <a href="https://github.com/opencodepers/openember/releases/tag/v0.28.0" target="_blank" rel="noopener noreferrer">Release v0.28.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> · <a href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/releases/v0.28.0.md" target="_blank" rel="noopener noreferrer">docs/releases/v0.28.0.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></span>
       </div>
       <div class="body">
         <div data-tabs>
-          <div class="oe2-tabs" role="tablist" aria-label="v0.23.0 look polish">
-            <button type="button" role="tab" data-tab="look" aria-selected="true">Look polish</button>
+          <div class="oe2-tabs" role="tablist" aria-label="OpenEmber 0.28.0 and earlier releases">
+            <button type="button" role="tab" data-tab="v028" aria-selected="true">0.28.0 release</button>
+            <button type="button" role="tab" data-tab="v024" aria-selected="false">0.24.0 to 0.27.0</button>
+            <button type="button" role="tab" data-tab="look" aria-selected="false">0.23.0 look frames</button>
             <button type="button" role="tab" data-tab="stage" aria-selected="false">Stage and cameras</button>
-            <button type="button" role="tab" data-tab="ui" aria-selected="false">0.21.0 UI captures</button>
+            <button type="button" role="tab" data-tab="ui" aria-selected="false">0.21.0 captures</button>
           </div>
-          <div class="oe2-tab-panel" data-panel="look">
+          <div class="oe2-tab-panel" data-panel="v028">
+            <div class="oe2-shot">
+              <img src="./assets/showcase/ui_primer_preview_dark.webp" width="1600" height="1200" alt="Real OpenEmber v0.28.0 headless window capture in the Primer dark theme: Explosion Breakdown at frame 40 with the Preview tab open, showing Density, Temperature and Velocity channel tiles beside the export size card." loading="lazy" decoding="async">
+              <div class="oe2-shot-bar"><b>Preview tab · Explosion Breakdown frame 40 · v0.28.0</b><span>1600 × 1200 · headless capture · software Vulkan</span></div>
+            </div>
+            <div class="oe2-shot-note"><span>Density, Temperature and Velocity front max projections along z sit beside the export size card, with channel toggles and the measured maxima (density 1.729, temperature 1.7, speed 3.12 m/s in this frame). Captured with <code>--view preview --frame 40</code> on Mesa lavapipe 25.2.8 software Vulkan on the 4 vCPU cloud VM <code>zyurhpzrsc</code>.</span><span class="mono">Real v0.28.0 capture</span></div>
+            <div class="oe2-look-grid" style="margin-top:12px">
+              <article class="oe2-look"><span class="label">Particle Emitter · Shape pin</span><h3>Spawns from the linked Shape node</h3><p>When a Shape node (or Shape Transform, Blend, Modifier, Noise, Import mesh or Mesh Import) is wired into the emitter's Shape pin, puffs are born from that shape: Box, Sphere, Cylinder, Cone, Torus, Plane, Capsule or resolved mesh samples, with the shape's position, rotation and scale. <code>Spawn on surface</code> picks surface or volume. The Shape tab shows <code>Linked Shape: &lt;node name&gt;</code> and hides the unused fallback rows; the old Spawn shape fallback stays when no Shape is linked.</p></article>
+              <article class="oe2-look"><span class="label">Force nodes · Mode</span><h3>Volume, Particles or Both</h3><p>Every Force node has the EmberGen <b>Mode</b> dropdown beside <b>Type</b>, including Line and Vorticles. Old files read as <code>Both</code>. A Particles-only force is skipped by the solver; a Volume-only force is skipped by the particle flight.</p></article>
+              <article class="oe2-look"><span class="label">Particle force math</span><h3>Line, Toroidal, Vector Field and Vorticles</h3><p>Line pushes along the axis only inside the segment half-length; Toroidal swirls around the ring with a radial pull; Vector Field uses the solver's fixed seeded trilinear value-noise direction; Vorticles spin puffs around up to 32 seeded hashed vortices scaled by <code>1 / sqrt(count)</code>. All use the solver's linear, smooth and inverse-square falloff curves.</p></article>
+              <article class="oe2-look"><span class="label">Preview tab</span><h3>Live Density, Temperature and Velocity tiles</h3><p>One front-facing maximum-intensity projection along z per channel, rebuilt when the frame or grid changes. Density is greyscale, temperature uses the render's blackbody ramp (700 K to 5000 K) and velocity encodes direction as RGB with speed as brightness. Six unit tests cover the tiles.</p></article>
+              <article class="oe2-look"><span class="label">Checks</span><h3>997 tests pass, 3 ignored, 0 failed</h3><p>Full non-GPU test run: 152 test binaries reported <code>test result: ok</code>, 997 passed, 3 ignored, 0 failed. Golden look hash <code>0x48a7b2e9b41e16c4</code>, the 32³ sums (<code>2392.1367 / -44307.55</code>) and the existing particle tests pass unchanged. No speed number is claimed for 0.28.0.</p></article>
+              <article class="oe2-look"><span class="label">Renders and limits</span><h3>Eight fresh sample renders, software Vulkan</h3><p>v0.28.0 adds eight 640 × 360 sample renders on <code>zyurhpzrsc</code>: Explosion Breakdown frame 40 on Mesa lavapipe 25.2.8 software Vulkan (1 sample, 101 s) and seven 32³ CPU fallback proof frames. Still open: sprite Lighting and Cast Shadows, static mesh collider triangle collision for puffs, and particle Freeze unfreeze thresholds.</p></article>
+            </div>
+            <div class="oe2-shot" style="margin-top:12px">
+              <img src="./assets/showcase/ui_primer_preview_light.webp" width="1600" height="1200" alt="Real OpenEmber v0.28.0 headless window capture in the Primer light theme: Preview tab of the Explosion Breakdown sample at frame 40 with Density, Temperature and Velocity channel tiles." loading="lazy" decoding="async">
+              <div class="oe2-shot-bar"><b>Preview tab · Explosion Breakdown frame 40 · Primer light theme</b><span>1600 × 1200 · headless capture · software Vulkan</span></div>
+            </div>
+            <div class="oe2-shot" style="margin-top:12px">
+              <img src="./assets/showcase/v0280-explosion-breakdown.webp" width="640" height="360" alt="Real OpenEmber v0.28.0 render of the Explosion Breakdown sample at frame 40: an orange-gold fireball with a cool blue rim on a dark stage." loading="lazy" decoding="async">
+              <div class="oe2-shot-bar"><b>explosion-breakdown · frame 40 · v0.28.0 showcase render</b><span>640 × 360 · Mesa lavapipe 25.2.8 · 1 sample · 101 s</span></div>
+            </div>
+            <div class="oe2-docs-note" style="margin-top:12px"><b>Limits kept visible:</b> particle sprite Lighting and Cast Shadows toggles are stored but not wired; static mesh collider triangle collision for puffs is skipped; particle Freeze unfreeze thresholds are open. No hardware GPU timing is claimed, and a real <code>ffmpeg</code> MP4 encode was not produced on the build VM. <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/PARTICLES.md" target="_blank" rel="noopener noreferrer">Particles doc <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> · <a class="oe-inline-link" href="https://github.com/opencodepers/openember/releases/tag/v0.28.0" target="_blank" rel="noopener noreferrer">Release v0.28.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+          </div>
+          <div class="oe2-tab-panel" data-panel="v024" hidden>
+            <div class="oe2-look-grid">
+              <article class="oe2-look"><span class="label">v0.24.0 · Primer and workflow</span><h3>Primer interface, undo history, Blender bridge, noise library</h3><p>The window uses GitHub Primer tokens with 76 real Octicons and a light/dark toggle. The <code>.ember</code> file keeps undo and redo stacks (format version 5; version 4 files still load with empty history). <code>openember blender &lt;project&gt; --out &lt;folder&gt;</code> writes a VDB sequence, a Blender 4.x script and a manifest. Nine turbulence profiles write the real solver fields; five sample scenes ship in <code>assets/samples/</code>. 933 non-GPU tests pass, 2 ignored.</p></article>
+              <article class="oe2-look"><span class="label">v0.25.0 · Blend weights and solver</span><h3>Multi-emitter Blend weight, 11.0% faster 256³ step</h3><p>Every Emitter and Particle Emitter has a keyable Blend weight (0 to 1). On software Vulkan VM <code>nzbbxdksu8</code> the 256³ solver median fell from 5,900.3 to 5,251.4 ms a step and process CPU time from 45.02 to 40.36 s in six interleaved runs. The first real Primer dark and light window captures ship at 1600 × 1200.</p></article>
+              <article class="oe2-look"><span class="label">v0.26.0 · Interactive flow and OpenVDB</span><h3>Play and scrub while the solver steps; real VDB read/write</h3><p>Play/Pause and Step work while the solver steps; a timeline scrub solves up to 12 ms of steps per frame. Preferences adds Interactive performance (Off, Half, Quarter). <code>openember benchmark --device --json</code> records the real wgpu adapter and <code>hardware_gpu</code> flag. The shared <code>vdb</code> command reads and writes real OpenVDB density and temperature files through OpenVDB-rs.</p></article>
+              <article class="oe2-look"><span class="label">v0.27.0 · Wider VDB, solver, presets, export</span><h3>Velocity grid, Zip/Blosc, coarse-first pressure, MP4 export</h3><p>OpenVDB adds velocity, level-set read and Zip/Blosc write up to 256 cells an axis and 256³ total. Coarse-first pressure projection cut the 256³ median from 6,521.3 to 5,736.1 ms a step (12.0% faster) on <code>nzbbxdksu8</code>. The graph catalogue has 66 presets and the Library lists eight sample scenes. The Export panel adds a PNG sequence progress bar and one-file MP4 through system <code>ffmpeg</code>, with a clear message and Start off when <code>ffmpeg</code> is missing. A real MP4 was not produced on the build VM (<code>ffmpeg</code> not installed).</p></article>
+            </div>
+            <div class="oe2-shot" style="margin-top:12px">
+              <img src="./assets/showcase/ui_primer_export_dark.webp" width="1600" height="1200" alt="Real OpenEmber v0.27.0 headless window capture in the Primer dark theme: the Export panel with MP4 selected, the missing-ffmpeg message and Start off." loading="lazy" decoding="async">
+              <div class="oe2-shot-bar"><b>Export panel · MP4 selected · missing-ffmpeg message · v0.27.0 capture</b><span>1600 × 1200 · headless capture · software Vulkan</span></div>
+            </div>
+            <div class="oe2-look-grid" style="margin-top:12px">
+              <article class="oe2-look"><span class="label">Rolling Smoke</span><h3>A slow, heavy lit billow</h3><p><code>rolling_smoke</code> · <code>assets/samples/rolling-smoke.ember</code> frame 85 · <code>assets/previews/rolling_smoke.png</code>. A real headless render at 1280 × 720, 2 samples, 128³ on Mesa lavapipe Vulkan from the saved project camera and look.</p></article>
+              <article class="oe2-look"><span class="label">Fireball</span><h3>An orange core with a cool-rimmed smoke edge</h3><p><code>fireball</code> · <code>assets/samples/fireball.ember</code> frame 30 · <code>assets/previews/fireball.png</code>. A short explosive fireball rendered at 1280 × 720, 2 samples, 128³ on software Vulkan.</p></article>
+              <article class="oe2-look"><span class="label">Candle Flame</span><h3>A small steady warm flame with a thin blue tip</h3><p><code>candle_flame</code> · <code>assets/samples/candle-flame.ember</code> frame 55 · <code>assets/previews/candle_flame.png</code>. Framed close and low, rendered at 1280 × 720, 2 samples, 128³ on software Vulkan.</p></article>
+            </div>
+            <div class="oe2-shot" style="margin-top:12px">
+              <img src="./assets/showcase/rolling_smoke.webp" width="1280" height="720" alt="Real OpenEmber render of the Rolling Smoke cinematic preset: a slow grey-blue billow lit by a warm key and a cool rim on a dark stage." loading="lazy" decoding="async">
+              <div class="oe2-shot-bar"><b>rolling_smoke · frame 85 · v0.27.0 preview</b><span>1280 × 720 · 128³ · 2 samples · software Vulkan</span></div>
+            </div>
+            <div class="oe2-shot" style="margin-top:12px">
+              <img src="./assets/showcase/fireball.webp" width="1280" height="720" alt="Real OpenEmber render of the Fireball cinematic preset: an orange explosive fireball with a cool-rimmed smoke edge on a dark stage." loading="lazy" decoding="async">
+              <div class="oe2-shot-bar"><b>fireball · frame 30 · v0.27.0 preview</b><span>1280 × 720 · 128³ · 2 samples · software Vulkan</span></div>
+            </div>
+            <div class="oe2-shot" style="margin-top:12px">
+              <img src="./assets/showcase/candle_flame.webp" width="1280" height="720" alt="Real OpenEmber render of the Candle Flame cinematic preset: a small warm flame with a thin blue smoke tip, framed close and low." loading="lazy" decoding="async">
+              <div class="oe2-shot-bar"><b>candle_flame · frame 55 · v0.27.0 preview</b><span>1280 × 720 · 128³ · 2 samples · software Vulkan</span></div>
+            </div>
+            <div class="oe2-docs-note" style="margin-top:12px"><b>Sources:</b> <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/v0.28.0/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG.md at v0.28.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> · <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/VDB.md" target="_blank" rel="noopener noreferrer">docs/VDB.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a> · <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/LOOK-SPEC.md" target="_blank" rel="noopener noreferrer">docs/LOOK-SPEC.md <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a>. No hardware GPU number is claimed.</div>
+          </div>
+          <div class="oe2-tab-panel" data-panel="look" hidden>
             <div class="oe2-look-grid">
               <article class="oe2-look"><span class="label">Golden plume core</span><h3>No more white clip</h3><p>The look path caps blackbody colour at 1950 K (<code>300 + temperature × 760</code>) and rolls emission above a 1.2 peak through a luminance-preserving shoulder. The hottest pixels still exceed 1.0 before tone mapping, but the core stays gold-orange. <code>look_fire</code> emits slower at 1.5 m/s with buoyancy 1.4 for a round ragged top at frame 45.</p></article>
               <article class="oe2-look"><span class="label">Blue rim on backlit smoke</span><h3>A soft blue edge on the thin skin</h3><p>The rim marches 10 steps toward the rim light with 0.95 absorption and cubes that transmittance, so only the thin smoke skin lights up. The tint is blue-biased (<code>look_rim() × (0.40, 0.66, 1.32)</code>, gain 29) with a <code>0.25 + 0.75 × dot²</code> phase. <code>dusk_plume</code> puts the key behind the smoke at azimuth 140°, elevation 20°, and sets the 8000 K rim at 45% of key (azimuth 195°, elevation 22°).</p></article>
@@ -483,8 +539,8 @@
               <img src="./assets/showcase/explosion-after.webp" width="1920" height="1080" alt="OpenEmber explosion_box frame 40, tuned v0.23.0 default look: a golden-orange fireball with a soft blue rim in a dark studio." loading="lazy" decoding="async">
               <div class="oe2-shot-bar"><b>explosion_box · frame 40 · v0.23.0 tuned look</b><span>1920 × 1080 · 256³ · 8 samples · software Vulkan</span></div>
             </div>
-            <div class="oe2-shot-note"><span>The hero frame from <code>assets/showcase/explosion-after.png</code>, re-rendered for v0.23.0. Before frames set <code>grade: "legacy"</code> in the same project and are kept from v0.21; see the split at the top of this page.</span><span class="mono">Real v0.23.0 frame</span></div>
-            <div class="oe2-docs-note" style="margin-top:12px"><b>Twelve showcase presets, each with a saved camera:</b> <code>look_fire</code>, <code>campfire_ring</code>, <code>explosion_box</code>, <code>dusk_plume</code>, <code>candle</code>, <code>fire_tornado</code>, <code>jet_engine</code>, <code>muzzle_flash</code>, <code>steam_vent</code>, <code>chimney_smoke</code>, <code>ghost_wisp</code>, <code>thin_haze</code>. Golden look hash: <code>0x48a7b2e9b41e16c4</code> (FNV-1a over the full 372-float look block), unchanged in v0.23.0. Tests: 903 non-GPU and 411 GPU pass. <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/LOOK-SPEC.md" target="_blank" rel="noopener noreferrer">Look spec <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+            <div class="oe2-shot-note"><span>The v0.23.0 frame from <code>assets/showcase/explosion-after.png</code>, kept here as release history. Before frames set <code>grade: "legacy"</code> in the same project and are kept from v0.21; see the split at the top of this page.</span><span class="mono">Real v0.23.0 frame</span></div>
+            <div class="oe2-docs-note" style="margin-top:12px"><b>Twelve showcase presets, each with a saved camera:</b> <code>look_fire</code>, <code>campfire_ring</code>, <code>explosion_box</code>, <code>dusk_plume</code>, <code>candle</code>, <code>fire_tornado</code>, <code>jet_engine</code>, <code>muzzle_flash</code>, <code>steam_vent</code>, <code>chimney_smoke</code>, <code>ghost_wisp</code>, <code>thin_haze</code>. Golden look hash: <code>0x48a7b2e9b41e16c4</code> (FNV-1a over the full 372-float look block), unchanged in v0.23.0. Tests: 903 non-GPU and 411 GPU pass. <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/LOOK-SPEC.md" target="_blank" rel="noopener noreferrer">Look spec <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
           </div>
           <div class="oe2-tab-panel" data-panel="stage" hidden>
             <div class="oe2-shot">
@@ -496,7 +552,7 @@
               <article class="oe2-look"><span class="label">Camera contract</span><h3>One saved 3/4 low camera</h3><p><code>camera_on = true</code>, non-zero target and radius, vertical FOV 23–28° (about 40–50 mm on a 36 mm sensor at 16:9), 3/4 low yaw and pitch. Every shipped preset saves it; the CLI and the viewport both use it. The twelve showcase scenes use FOV 26° (about 44 mm), yaw 35° and pitch 10°. The campfire uses a raised 26° camera at radius 2.55 aimed at y = −0.55.</p></article>
               <article class="oe2-look"><span class="label">Light rig and stage</span><h3>Warm key, cool rim, dark studio</h3><p>Key temperature 2500–3500 K, rim temperature 6000–9000 K, rim ratio 0.25–0.45 of key. Stage on, dark rough ground on, gradient backdrop with dark top and bottom. The v0.23.0 rim marches 10 steps toward the rim light with 0.95 absorption along the ray, cubes transmittance, and lights only the thin smoke skin. Its blue-biased tint is <code>look_rim() × (0.40, 0.66, 1.32)</code> at gain 29 with a <code>0.25 + 0.75 × dot²</code> phase.</p></article>
             </div>
-            <div class="oe2-docs-note" style="margin-top:12px"><b>Compatibility:</b> <code>.ember</code> version 4 files still load. Old files with <code>"ramp": "fire"</code>, <code>"smoke"</code> or <code>"ember"</code> keep their artist ramp. The golden look hash stays <code>0x48a7b2e9b41e16c4</code> because no default <code>LookSettings</code> row moved. <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/releases/v0.23.0.md" target="_blank" rel="noopener noreferrer">Release notes <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+            <div class="oe2-docs-note" style="margin-top:12px"><b>Compatibility:</b> <code>.ember</code> version 4 files still load. Old files with <code>"ramp": "fire"</code>, <code>"smoke"</code> or <code>"ember"</code> keep their artist ramp. The golden look hash stays <code>0x48a7b2e9b41e16c4</code> because no default <code>LookSettings</code> row moved. <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/v0.28.0/docs/releases/v0.23.0.md" target="_blank" rel="noopener noreferrer">Release notes <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
           </div>
           <div class="oe2-tab-panel" data-panel="ui" hidden>
             <div class="oe2-shot">
@@ -511,7 +567,7 @@
             <div class="oe2-shot-note"><span>Preferences: timeline unit, frame rate, autosave, project folder, undo depth and UI scale. Each saves at once; Reset to defaults is in the dialog.</span><span class="mono">Real 0.21.0 capture</span></div>
           </div>
         </div>
-        <div class="oe2-docs-note" style="margin-top:12px"><b>Version note:</b> the window captures on this page and in the tab above are 0.21.0 and 0.20.0 captures. Fresh v0.23.0 UI screenshots do not exist yet; the look frames are current. 0.23.0 adds the golden plume core, the soft blue rim on backlit smoke and the campfire ring, and re-renders four after frames; it keeps the v0.22.0 studio stage, saved cameras, 8-sample stills and 256³ tier. The roadmap stays at 50/50 (three performance boxes are software Vulkan verified; hardware GPU pending). Tests: 903 non-GPU and 411 GPU pass. <a class="oe-inline-link" href="https://github.com/opencodepers/openember/blob/v0.23.0/docs/releases/v0.23.0.md" target="_blank" rel="noopener noreferrer">Release notes <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
+        <div class="oe2-docs-note" style="margin-top:12px"><b>Version note:</b> the Preview captures and the 0.24.0 to 0.27.0 images are real 1600 × 1200 headless window captures made under Xvfb on Mesa lavapipe software Vulkan (<code>--ui-shot</code>, the same draw path as the window) or real headless renders. The Keybindings and Preferences captures in the last tab are kept from 0.21.0, the look frames are kept from v0.23.0 and the Export dialog figure above is a 0.20.0 capture. v0.28.0 keeps the golden look hash <code>0x48a7b2e9b41e16c4</code> and the 32³ solver sums unchanged. Tests: 997 passed, 3 ignored, 0 failed in the full non-GPU run. The roadmap stays at 50/50 (three performance boxes are software Vulkan verified; hardware GPU pending). <a class="oe-inline-link" href="https://github.com/opencodepers/openember/releases/tag/v0.28.0" target="_blank" rel="noopener noreferrer">Release v0.28.0 <svg class="oe-lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ic-arrow-up-right"></use></svg></a></div>
       </div>
     </div>
   </section>
@@ -519,7 +575,7 @@
   <section class="oe-cta-band" aria-labelledby="cta-title">
     <div class="wrap">
       <div>
-        <span class="label">OpenEmber · v0.23.0 · MIT</span>
+        <span class="label">OpenEmber · v0.28.0 · MIT</span>
         <h2 id="cta-title">Try it on your machine.</h2>
       </div>
       <div class="oe-cta-actions">
